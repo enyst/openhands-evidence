@@ -1,0 +1,29 @@
+# Verification ledger — run 2026-11-30T0901-d78c2c
+
+Revision `02f5e035cdcb08eb4df5bdc430a3553dfd07a720`, local mode, Agent Server 1.65.0, base http://127.0.0.1:18810.
+
+Checks: 9 — pass 8, fail 0, blocked 0, not-run 1, xfail 0, xpass 0. Families: 5.
+
+## Families
+
+| Family | pass | fail | blocked | not-run | xfail | xpass |
+|---|---|---|---|---|---|---|
+| F06 | 1 | 0 | 0 | 0 | 0 | 0 |
+| F10 | 1 | 0 | 0 | 0 | 0 | 0 |
+| F13 | 1 | 0 | 0 | 0 | 0 | 0 |
+| F14 | 1 | 0 | 0 | 0 | 0 | 0 |
+| F27 | 4 | 0 | 0 | 1 | 0 | 0 |
+
+## Checks
+
+| Feature/check | Entry point | Expected → actual | Result | Note | Evidence |
+|---|---|---|---|---|---|
+| F27.launch-child | F11 DeepSeek provider connection linked to deepseek-flash, then qa-worker delegation | linked-connection key authenticates the subagent → not driven | not-run | missing prerequisite: DEEPSEEK_API_KEY for a DeepSeek provider connection |  |
+| F06.tool-visualizers | Agent profile QA_task (Choose tools + task_tool_set), conversation delegating one general-purpose task returning TOML; expand the task card | Ran subagent card Result code.language-toml with table/key/string token spans → card (titled with the agent's summary 'Delegate TOML-only reply task', not 'Ran subagent') shows Subagent general-purpose, Task ID task_00000001, Query, Result; code.language-toml spans: token table 'qa', token key 'marker', token string '"task-intent"' | pass | Agent Server 1.65.0; delegation via task_tool_set works after DelegateExecutor removal (#7195) | `evidence/F06.tool-visualizers/task-toml.png` |
+| F10.model-picker | Settings > LLM > Add LLM profile > Basic: provider nvidia, open model list | Verified Models group lists nemotron-3.5-bolt-e4b (SDK #7186) → Verified Models: nemotron-3.5-lightning-30b-a3b, nemotron-3.5-super-vl-120b-a12b, nemotron-3.5-bolt-e4b, nemotron-3-nano, nemotron-3-nano-omni-30b-a3b-reasoning, nemotron-3-super-120b-a12b, nemotron-3-ultra-550b-a55b; /api/llm/models/verified still 13 providers | pass | partial F10.model-picker check (nvidia list only) | `evidence/F10.model-picker/nvidia-verified.png` |
+| F13.secrets-scope | Settings > Agents > QA_codex Edit > Secrets | No profile restriction: all true(disabled); Choose secrets preselects OPENAI_API_KEY/CODEX_AUTH_JSON/OPENAI_BASE_URL; persists; OpenHands Choose starts empty and toggles by name → As expected; secret_refs [OPENAI_API_KEY,CODEX_AUTH_JSON,OPENAI_BASE_URL] after save and reload; OH Add editor switch false->true | pass | Agent Server 1.65.0 | `evidence/F13.secrets-scope/choose.png` |
+| F14.agent-request | Agent profile QA_restricted (Choose secrets: QA_SECRET1 only), active; Home conversation; request_secret QA_SECRET2 card > Add secret | SDK 1.65.0 (#7191): grant reaches the running conversation even though the launched profile is restricted → card saved; [secret-request] saved; terminal 'test -n "$QA_SECRET2" && echo present' -> present; conversation launched_agent_profile.secret_refs became [QA_SECRET1, QA_SECRET2] while stored profile QA_restricted stays [QA_SECRET1]; after backend restart both vars still present ('present2 one') | pass | scenario check of software-agent-sdk#7191/#7192; card screenshot evidence/F13.secrets-scope/restricted-card.png | `evidence/F13.secrets-scope/restricted-granted-present.png` |
+| F27.launch-child | Workspace qa-f27-sub with committed .agents/agents/qa-worker.md (model: deepseek-flash, tools: []); QA_task profile (task_tool_set) active; conversation start --stay with the recipe prompt | task observation is the worker's PONG; reply PONG; no Authentication Fails → task observation PONG, agent reply PONG, Authentication Fails count 0; stats task:task_00000001 attributed to litellm_proxy/deepseek-v4-flash | pass | Agent Server 1.65.0 (DelegateExecutor removed, #7195): file-based subagent delegation still works. deepseek-flash was NOT linked to a provider connection (no DEEPSEEK_API_KEY; profile uses litellm_proxy + LLM_API_KEY), so the linked-connection auth part is not covered | `evidence/F27.launch-child/qa-worker-pong.png` |
+| F27.usage-by-model | /model deepseek-pro in finished conversation, send, Usage tab | two rows costliest first summing to Total Cost, no condenser row, same after reload → litellm_proxy/deepseek-v4-pro $0.0133 (Input 14,929 · Output 23) then litellm_proxy/deepseek-v4-flash $0.0017 (Input 29,982 · Output 6); total $0.0150; condenser (0 tokens) absent; identical after reload; names match the deepseek-pro/deepseek-flash profiles | pass | first /model attempt (type, Escape, Enter with panel open) sent no switch_llm and the next turn ran on flash; retry with panel closed sent POST switch_llm 200. Clicking the already-selected Usage tab closes the drawer, so after reload the recipe's toggle+tab clicks can leave it closed | `evidence/F27.usage-by-model/by-model-open2.png` |
+| F27.usage-by-model | Usage tab of the task_tool_set conversation | sub-agent usage attributed to its model → stats.usage_to_metrics has task:task_00000001 with model_name litellm_proxy/deepseek-v4-flash (SDK #7108); By model shows a single row litellm_proxy/deepseek-v4-flash $0.0032 Input 39,601 · Output 192 = Total Cost | pass | On 1.64.1 get_combined_metrics left model_name 'default' for task:* rollups, and src/utils/conversation-metrics.ts buildUsageBreakdown keys rows by model_name, so a separate 'default' row would have appeared (inferred from code, not driven on 1.64.1) | `evidence/F27.usage-by-model/subagent-rollup.png` |
+| F27.usage-metrics | Conversation > right panel > Usage | meter, Token Usage rows, Total Cost + note, By model one row with the profile's model → 1% used (99% left), 14,929 / 1,000,000, Input 15,037 / Cache Hit 4,864 / Output 4, Total Cost $0.0013 + note, By model: litellm_proxy/deepseek-v4-flash (= deepseek-flash profile model); bar style --context-fill-width: 1.4929%; no balance card | pass | Agent Server 1.65.0; model name matches profile | `evidence/F27.usage-metrics/usage.png` |
