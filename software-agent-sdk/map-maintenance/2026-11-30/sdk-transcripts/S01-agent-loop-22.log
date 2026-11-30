@@ -1,0 +1,61 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+CID=$(control-sdk conversation new --field id)
+control-sdk conversation send "$CID" --run \
+  --text "Using the terminal, create facts.txt containing the line 'loop ok', then finish." \
+  --check execution_status eq finished
+control-sdk exec --expect-output "loop ok" -- cat facts.txt
+control-sdk exec --model-env --expect-output "All done" -- python examples/01_standalone_sdk/01_hello_world.py
+control-sdk exec --model-env --expect-output EXAMPLE_COST -- python examples/01_standalone_sdk/28_ask_agent_example.py
+{
+  "ok": true,
+  "id": "11fd39fe-f3a5-4d32-8d1f-102d78466539",
+  "execution_status": "finished",
+  "event_count": 6,
+  "kinds": [
+    "ActionEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "Created facts.txt in the workspace containing the single line 'loop ok' (verified via cat).",
+  "accumulated_cost": 0.00036478399999999994,
+  "tools": [
+    "terminal",
+    "file_editor",
+    "task_tracker"
+  ],
+  "script_left": null,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    }
+  ]
+}
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "loop ok\n",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 14.7,
+  "result": null,
+  "stdout_tail": "t is \"loop ok\".\n2. There is no source code, build/dependency manifest, or version control \nmetadata in the workspace.\n3. The project is contained in a run directory (20261130-084618-940747) under \nthe S01-agent-loop-22 block, alongside conversations, home, openhands, and state\ndirectories.\n\n\ud83d\udcc1 Working directory: \n<scratch>/sdk/S01\n/work/S01-agent-loop-22/block1/runs/20261130-084618-940747/workspace\n\ud83d\udc0d Python interpreter: /usr/local/bin/python\n\u2705 Exit code: 0\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nDone. I explored the workspace and wrote 3 facts about the project into \n`FACTS.txt`:\n\n1. The project workspace contains exactly one file, `facts.txt`, whose sole \ncontent is \"loop ok\".\n2. There is no source code, build/dependency manifest, or version control \nmetadata in the workspace.\n3. The project is contained in a run directory (`20261130-084618-940747`) under \nthe `S01-agent-loop-22` block, alongside `conversations`, `home`, `openhands`, \nand `state` directories.\n\nNote: the existing file was lowercase `facts.txt`; I created `FACTS.txt` \n(uppercase) exactly as you requested. Since the filesystem is case-sensitive, \nthese are two separate files \u2014 let me know if you'd prefer I merge into the \nexisting `facts.txt` instead.\n\nTokens: \u2191 input 8.18K (total 36.59K) \u2022 cache hit 95.42% (total 96.55%) \u2022  \nreasoning 0 (total 220) \u2022 \u2193 output 180 (total 1.01K) \u2022 $ (total 0.0007)\n\nAll done!\n",
+  "stderr_tail": "[11/30/26 08:46:37] WARNING  No persistence_dir provided; falling   state.py:688\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 23.0,
+  "result": null,
+  "stdout_tail": "story` |\n| `run.json` | Run metadata (`llm: deepseek-flash`, created timestamp) |\n\nKey details from the state files: the agent was configured with tools `terminal`, `file_editor`, `task_tracker`, a `deepseek-v4.1-flash` model, `NeverConfirm` confirmation policy, and a run that had already `finished`. The `exec.log` showed the agent running `cat facts.txt` and the standalone SDK hello-world example.\n\n**Bottom line:** There was no source code, build manifest, or version control to analyze. The task effectively confirmed the workspace is a minimal OpenHands agent-execution sandbox whose \"content\" is just a marker file (`loop ok`), with the real structure living in the surrounding run/conversation/state directories.\n\n============================================================\nSUMMARY OF ASK_AGENT DEMONSTRATION\n============================================================\n\nQuestions and Responses:\n\n1. Q: Summarize the activity so far in 1 sentence.\n   A: I listed the current workspace directory, finding only two small files (`FACTS.txt` and `facts.txt`)...\n\n2. Q: How's the progress?\n   A: **Progress: complete for the requested task.**\n\nThe task was to explore the current directory and de...\n\n3. Q: Have you finished running?\n   A: No \u2014 I hadn't finished. I was still mid-exploration when this question came in. I had gathered the d...\n\nFinal Question Response: ## Summary\n\nI explored the workspace and its surrounding context to understand its structure. Here's...\nEXAMPLE_COST: 0.0009\n",
+  "stderr_tail": "[11/30/26 08:46:52] WARNING  No persistence_dir provided; falling   state.py:688\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n[11/30/26 08:47:02] ERROR    Agent reached maximum    local_conversation.py:2798\n                             iterations limit (5).                              \n",
+  "ok": true
+}
+
+[exit 0 after 53s]

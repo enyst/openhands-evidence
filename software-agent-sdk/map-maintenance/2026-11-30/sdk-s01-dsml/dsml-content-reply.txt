@@ -1,0 +1,70 @@
+# S01.response-dispatch gotcha: DSML tool-call markup in content (#7124), main@f57204b8af4e, scripted TestLLM through the real agent loop
+$ SCRIPT='[{"text": "<\uff5cDSML\uff5ctool_calls><\uff5cDSML\uff5cinvoke name=\"terminal\"><\uff5cDSML\uff5cparameter name=\"command\" string=\"true\">touch dsml-ran.txt</\uff5cDSML\uff5cparameter></\uff5cDSML\uff5cinvoke></\uff5cDSML\uff5ctool_calls>"}]'
+$ CID=$(control-sdk conversation new --tools terminal --script-json "$SCRIPT" --field id)
+$ control-sdk conversation send "$CID" --text "create dsml-ran.txt" --run --check execution_status eq finished
+{
+  "ok": true,
+  "id": "1826aba3-229c-41d7-bbca-dd0a53f948c8",
+  "execution_status": "finished",
+  "event_count": 3,
+  "kinds": [
+    "MessageEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "<\uff5cDSML\uff5ctool_calls><\uff5cDSML\uff5cinvoke name=\"terminal\"><\uff5cDSML\uff5cparameter name=\"command\" string=\"true\">touch dsml-ran.txt</\uff5cDSML\uff5cparameter></\uff5cDSML\uff5cinvoke></\uff5cDSML\uff5ctool_calls>",
+  "accumulated_cost": 0.0,
+  "tools": [
+    "terminal"
+  ],
+  "script_left": 0,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    }
+  ]
+}
+$ control-sdk conversation events "$CID" --kind ActionEvent --check count eq 0
+{
+  "ok": true,
+  "count": 0,
+  "kinds": [],
+  "events": [],
+  "checks": [
+    {
+      "check": "count eq 0",
+      "ok": true,
+      "actual": "0"
+    }
+  ]
+}
+$ control-sdk conversation events "$CID" --kind MessageEvent
+{
+  "ok": true,
+  "count": 2,
+  "kinds": [
+    "MessageEvent",
+    "MessageEvent"
+  ],
+  "events": [
+    {
+      "index": 1,
+      "kind": "MessageEvent",
+      "source": "user",
+      "id": "64cc319b-ed01-4b3f-8949-29d908a1b5cf",
+      "role": "user",
+      "text": "create dsml-ran.txt"
+    },
+    {
+      "index": 2,
+      "kind": "MessageEvent",
+      "source": "agent",
+      "id": "d7d3de29-36cf-440d-a260-7ed67b06c29c",
+      "role": "assistant",
+      "text": "<\uff5cDSML\uff5ctool_calls><\uff5cDSML\uff5cinvoke name=\"terminal\"><\uff5cDSML\uff5cparameter name=\"command\" string=\"true\">touch dsml-ran.txt</\uff5cDSML\uff5cparameter></\uff5cDSML\uff5cinvoke></\uff5cDSML\uff5ctool_calls>"
+    }
+  ]
+}
+$ find "$SDK_VERIFY_RUN" -name dsml-ran.txt | wc -l
+0

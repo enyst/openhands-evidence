@@ -1,0 +1,247 @@
+{
+  "summary": {
+    "opened": true,
+    "frames": 4,
+    "kinds": {
+      "error": 2,
+      "sync": 1,
+      "transient:ConversationStateUpdateEvent": 1
+    },
+    "stopped": "duration",
+    "close": null
+  },
+  "frames": [
+    {
+      "direction": "opened",
+      "at": "2026-11-30T08:40:25Z"
+    },
+    {
+      "direction": "sent",
+      "at": "2026-11-30T08:40:25Z",
+      "frame": {
+        "content": "QA_F07_BAD"
+      }
+    },
+    {
+      "direction": "sent",
+      "at": "2026-11-30T08:40:25Z",
+      "frame": [
+        1,
+        2
+      ]
+    },
+    {
+      "direction": "received",
+      "at": "2026-11-30T08:40:25Z",
+      "kind": "error",
+      "frame": {
+        "type": "error",
+        "code": "ValidationError",
+        "detail": "1 validation error for Message\nrole\n  Field required [type=missing, input_value={'content': 'QA_F07_BAD'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-11-30T08:40:25Z",
+      "kind": "sync",
+      "frame": {
+        "type": "sync",
+        "through_seq": 4
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-11-30T08:40:25Z",
+      "kind": "transient:ConversationStateUpdateEvent",
+      "frame": {
+        "type": "transient",
+        "event": {
+          "id": "e898581d-dd63-4459-bf11-29620203a360",
+          "timestamp": "2026-11-30T08:40:25.108177",
+          "source": "environment",
+          "key": "full_state",
+          "value": {
+            "id": "a63d750c-2d4f-4716-a0b8-8b329d7410e5",
+            "agent": {
+              "llm": {
+                "model": "litellm_proxy/deepseek-v4.1-flash",
+                "api_key": "**********",
+                "auth_type": "api_key",
+                "base_url": "https://<llm-proxy-host>/",
+                "openrouter_site_url": "https://docs.all-hands.dev/",
+                "openrouter_app_name": "OpenHands",
+                "num_retries": 5,
+                "retry_multiplier": 8.0,
+                "retry_min_wait": 8,
+                "retry_max_wait": 64,
+                "timeout": 300,
+                "stream_idle_timeout": 300.0,
+                "max_message_chars": 30000,
+                "api_mode": "auto",
+                "capability_overrides": {},
+                "stream": false,
+                "drop_params": true,
+                "disable_stop_word": false,
+                "caching_prompt": true,
+                "log_completions_to_file": false,
+                "log_completions": false,
+                "log_completions_folder": "logs/completions",
+                "native_tool_calling": true,
+                "reasoning_effort": "high",
+                "enable_encrypted_reasoning": true,
+                "prompt_cache_retention": "24h",
+                "extended_thinking_budget": 200000,
+                "usage_id": "default",
+                "litellm_extra_body": {},
+                "is_subscription": false
+              },
+              "tools": [],
+              "mcp_config": {},
+              "include_default_tools": [
+                "FinishTool"
+              ],
+              "agent_context": {
+                "skills": [],
+                "load_user_skills": false,
+                "load_public_skills": false,
+                "marketplace_path": "marketplaces/default.json",
+                "registered_marketplaces": [],
+                "load_project_skills": false,
+                "load_memory": false,
+                "disabled_skills": [],
+                "current_datetime": "2026-11-30T08:40:21.144279Z"
+              },
+              "system_prompt_filename": "system_prompt.j2",
+              "security_policy_filename": "security_policy.j2",
+              "system_prompt_kwargs": {
+                "llm_security_analyzer": true
+              },
+              "condenser": {
+                "llm": {
+                  "model": "litellm_proxy/deepseek-v4.1-flash",
+                  "api_key": "**********",
+                  "auth_type": "api_key",
+                  "base_url": "https://<llm-proxy-host>/",
+                  "openrouter_site_url": "https://docs.all-hands.dev/",
+                  "openrouter_app_name": "OpenHands",
+                  "num_retries": 5,
+                  "retry_multiplier": 8.0,
+                  "retry_min_wait": 8,
+                  "retry_max_wait": 64,
+                  "timeout": 300,
+                  "stream_idle_timeout": 300.0,
+                  "max_message_chars": 30000,
+                  "api_mode": "auto",
+                  "capability_overrides": {},
+                  "stream": false,
+                  "drop_params": true,
+                  "disable_stop_word": false,
+                  "caching_prompt": true,
+                  "log_completions_to_file": false,
+                  "log_completions": false,
+                  "log_completions_folder": "logs/completions",
+                  "native_tool_calling": true,
+                  "reasoning_effort": "high",
+                  "enable_encrypted_reasoning": true,
+                  "prompt_cache_retention": "24h",
+                  "extended_thinking_budget": 200000,
+                  "usage_id": "condenser",
+                  "litellm_extra_body": {},
+                  "is_subscription": false
+                },
+                "max_size": 240,
+                "keep_first": 2,
+                "minimum_progress": 0.1,
+                "hard_context_reset_max_retries": 5,
+                "hard_context_reset_context_scaling": 0.8,
+                "kind": "LLMSummarizingCondenser"
+              },
+              "tool_concurrency_limit": 1,
+              "kind": "Agent"
+            },
+            "workspace": {
+              "working_dir": "<scratch>/agent-server/20261130-084000-732d-map-f07/fixtures/workspaces/084020-799452",
+              "kind": "LocalWorkspace"
+            },
+            "persistence_dir": "<scratch>/agent-server/20261130-084000-732d-map-f07/server/workspace/conversations/a63d750c2d4f4716a0b88b329d7410e5",
+            "max_iterations": 500,
+            "stuck_detection": true,
+            "execution_status": "idle",
+            "confirmation_policy": {
+              "kind": "NeverConfirm"
+            },
+            "activated_knowledge_skills": [],
+            "activated_path_rules": [],
+            "invoked_skills": [],
+            "ambient_plugin_skills": [],
+            "ambient_plugin_mcp_servers": [],
+            "runtime_mcp_servers": [],
+            "blocked_actions": {},
+            "blocked_messages": {},
+            "last_user_message_id": "c4cc0ecf-b2f7-41d0-ae96-c731958bc84f",
+            "leaf_event_id": "c4cc0ecf-b2f7-41d0-ae96-c731958bc84f",
+            "head_is_empty": false,
+            "stats": {
+              "usage_to_metrics": {
+                "default": {
+                  "model_name": "litellm_proxy/deepseek-v4.1-flash",
+                  "accumulated_cost": 0.0,
+                  "max_budget_per_task": null,
+                  "accumulated_token_usage": {
+                    "model": "litellm_proxy/deepseek-v4.1-flash",
+                    "prompt_tokens": 0,
+                    "completion_tokens": 0,
+                    "cache_read_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "context_window": 0,
+                    "per_turn_token": 0,
+                    "response_id": ""
+                  }
+                },
+                "condenser": {
+                  "model_name": "litellm_proxy/deepseek-v4.1-flash",
+                  "accumulated_cost": 0.0,
+                  "max_budget_per_task": null,
+                  "accumulated_token_usage": {
+                    "model": "litellm_proxy/deepseek-v4.1-flash",
+                    "prompt_tokens": 0,
+                    "completion_tokens": 0,
+                    "cache_read_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "context_window": 0,
+                    "per_turn_token": 0,
+                    "response_id": ""
+                  }
+                }
+              }
+            },
+            "secret_registry": {
+              "secret_sources": {}
+            },
+            "tags": {},
+            "agent_state": {}
+          },
+          "kind": "ConversationStateUpdateEvent"
+        }
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-11-30T08:40:25Z",
+      "kind": "error",
+      "frame": {
+        "type": "error",
+        "code": "ValidationError",
+        "detail": "1 validation error for Message\n  Input should be a valid dictionary or instance of Message [type=model_type, input_value=[1, 2], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/model_type"
+      }
+    },
+    {
+      "direction": "ended",
+      "at": "2026-11-30T08:40:30Z",
+      "stopped": "duration",
+      "close": null
+    }
+  ]
+}
