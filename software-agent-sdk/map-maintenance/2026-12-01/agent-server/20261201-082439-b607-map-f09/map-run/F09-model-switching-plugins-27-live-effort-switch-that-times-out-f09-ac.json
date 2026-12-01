@@ -1,0 +1,22 @@
+{
+  "file": "F09-model-switching-plugins.md",
+  "bullet": "Live effort switch that times out (`F09.acp-effort-live-timeout`).",
+  "ids": [
+    "F09.acp-effort-live-timeout"
+  ],
+  "line": 705,
+  "script": "control-agent-server api GET \"/api/conversations/$TOID\" --quiet --check agent_state.acp_session_id exists --check available_efforts contains '\"value\": \"high\"' \\\n  --check current_effort eq default --check agent.acp_effort eq null\ncontrol-agent-server api POST \"/api/conversations/$TOID/switch_acp_effort\" --json '{\"effort\": \"high\"}' --expect 504 --check detail eq 'Internal Server Error' --save F09.acp-effort-live-timeout/switch\ncontrol-agent-server api GET \"/api/conversations/$TOID\" --quiet --check current_effort eq default --check agent.acp_effort eq null --check agent_state.acp_current_effort eq default\n",
+  "exit_code": 3,
+  "elapsed_ms": 2785,
+  "failed_line": 1,
+  "failed_command": "control-agent-server api GET \"/api/conversations/$TOID\" --quiet --check agent_state.acp_session_id exists --check available_efforts contains '\"value\": \"high\"' --check current_effort eq default --check agent.acp_effort eq null",
+  "failed_status": 3,
+  "observation": {
+    "ok": false,
+    "exit": 3,
+    "error": "Run 20261201-082439-b607-map-f09 is not running.",
+    "hint": "`control-agent-server restart --run /tmp/claude-0/-home-user/896d22a6-51bd-580b-b0ab-bfbbf48ff69d/scratchpad/agent-server/20261201-082439-b607-map-f09` or launch a new run."
+  },
+  "stdout": "{\n  \"ok\": false,\n  \"exit\": 3,\n  \"error\": \"Run 20261201-082439-b607-map-f09 is not running.\",\n  \"hint\": \"`control-agent-server restart --run /tmp/claude-0/-home-user/896d22a6-51bd-580b-b0ab-bfbbf48ff69d/scratchpad/agent-server/20261201-082439-b607-map-f09` or launch a new run.\"\n}\n",
+  "stderr": ""
+}

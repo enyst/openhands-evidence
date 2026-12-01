@@ -1,0 +1,22 @@
+{
+  "file": "F09-model-switching-plugins.md",
+  "bullet": "Unknown model on a live session (`F09.acp-model-live-unknown`).",
+  "ids": [
+    "F09.acp-model-live-unknown"
+  ],
+  "line": 566,
+  "script": "control-agent-server api GET \"/api/conversations/$LID\" --quiet --check supports_runtime_model_switch eq true \\\n  --check available_models contains '\"model_id\": \"sonnet\"' --check available_models not-contains qa-f09-nope\ncontrol-agent-server api POST \"/api/conversations/$LID/switch_acp_model\" --json '{\"model\": \"qa-f09-nope\"}' --expect 400 \\\n  --check detail contains 'Invalid value for config option model: qa-f09-nope' --save F09.acp-model-live-unknown/switch\ncontrol-agent-server api GET \"/api/conversations/$LID\" --quiet --check current_model_id eq haiku --check agent.acp_model eq haiku\n",
+  "exit_code": 3,
+  "elapsed_ms": 3135,
+  "failed_line": 1,
+  "failed_command": "control-agent-server api GET \"/api/conversations/$LID\" --quiet --check supports_runtime_model_switch eq true --check available_models contains '\"model_id\": \"sonnet\"' --check available_models not-contains qa-f09-nope",
+  "failed_status": 3,
+  "observation": {
+    "ok": false,
+    "exit": 3,
+    "error": "Run 20261201-082439-b607-map-f09 is not running.",
+    "hint": "`control-agent-server restart --run /tmp/claude-0/-home-user/896d22a6-51bd-580b-b0ab-bfbbf48ff69d/scratchpad/agent-server/20261201-082439-b607-map-f09` or launch a new run."
+  },
+  "stdout": "{\n  \"ok\": false,\n  \"exit\": 3,\n  \"error\": \"Run 20261201-082439-b607-map-f09 is not running.\",\n  \"hint\": \"`control-agent-server restart --run /tmp/claude-0/-home-user/896d22a6-51bd-580b-b0ab-bfbbf48ff69d/scratchpad/agent-server/20261201-082439-b607-map-f09` or launch a new run.\"\n}\n",
+  "stderr": ""
+}

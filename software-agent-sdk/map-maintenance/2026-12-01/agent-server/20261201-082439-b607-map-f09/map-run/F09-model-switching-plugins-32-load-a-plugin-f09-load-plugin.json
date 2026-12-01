@@ -1,0 +1,22 @@
+{
+  "file": "F09-model-switching-plugins.md",
+  "bullet": "Load a plugin (`F09.load-plugin`).",
+  "ids": [
+    "F09.load-plugin"
+  ],
+  "line": 838,
+  "script": "AS=$(control-agent-server api GET /api/settings --header 'X-Expose-Secrets: encrypted' --field agent_settings --unsafe-unredacted \\\n  | jq -c --arg m \"$MKT\" '.tools = [] | .agent_context.registered_marketplaces = [{\"name\": \"qa-f09-mkt\", \"source\": $m}]')\nPID=$(control-agent-server conversation start --no-autotitle --body-json \"{\\\"agent_settings\\\": $AS, \\\"secrets_encrypted\\\": true}\" --print-id)\ncontrol-agent-server api GET \"/api/conversations/$PID\" --query include_skills=true --quiet \\\n  --check agent.agent_context.registered_marketplaces.0.name eq qa-f09-mkt --check agent.agent_context.skills len-eq 0 --check hook_config missing\ncontrol-agent-server ws start \"/sockets/events/$PID\" --name qa-f09-plugin --duration 120\ncontrol-agent-server api POST \"/api/conversations/$PID/load_plugin\" --json '{\"plugin_ref\": \"qa-f09-mkt-plugin@qa-f09-mkt\"}' \\\n  --expect 200 --check success eq true --save F09.load-plugin/load\ncontrol-agent-server api GET \"/api/conversations/$PID\" --query include_skills=true --quiet \\\n  --check agent.agent_context.skills len-eq 2 --check agent.agent_context.skills contains qa-f09-mkt-plugin-skill \\\n  --check agent.agent_context.skills contains 'qa-f09-mkt-plugin:qa-hello' \\\n  --check hook_config.user_prompt_submit len-eq 1 --check hook_config.user_prompt_submit.0.hooks.0.command eq 'echo QA_PLUGIN_HOOK' \\\n  --save F09.load-plugin/get\ncontrol-agent-server state cat \"server/workspace/conversations/${PID//-/}/base_state.json\" --max-chars 200 \\\n  --contains qa-f09-mkt-plugin-skill --check hook_config.user_prompt_submit len-eq 1\ncontrol-agent-server ws read qa-f09-plugin --kinds ConversationStateUpdateEvent --contains '\"key\": \"agent\"' --expect-min 1 --wait 20 --save F09.load-plugin/agent-frame\ncontrol-agent-server ws read qa-f09-plugin --contains qa-f09-mkt-plugin-skill --expect-none\ncontrol-agent-server ws stop qa-f09-plugin --kinds ConversationStateUpdateEvent --contains QA_PLUGIN_HOOK --expect-min 1 --wait 20\n",
+  "exit_code": 3,
+  "elapsed_ms": 2401,
+  "failed_line": 2,
+  "failed_command": "AS=$(control-agent-server api GET /api/settings --header 'X-Expose-Secrets: encrypted' --field agent_settings --unsafe-unredacted | jq -c --arg m \"$MKT\" '.tools = [] | .agent_context.registered_marketplaces = [{\"name\": \"qa-f09-mkt\", \"source\": $m}]')",
+  "failed_status": 3,
+  "observation": {
+    "ok": false,
+    "exit": 3,
+    "error": "Run 20261201-082439-b607-map-f09 is not running.",
+    "hint": "`control-agent-server restart --run /tmp/claude-0/-home-user/896d22a6-51bd-580b-b0ab-bfbbf48ff69d/scratchpad/agent-server/20261201-082439-b607-map-f09` or launch a new run."
+  },
+  "stdout": "",
+  "stderr": ""
+}

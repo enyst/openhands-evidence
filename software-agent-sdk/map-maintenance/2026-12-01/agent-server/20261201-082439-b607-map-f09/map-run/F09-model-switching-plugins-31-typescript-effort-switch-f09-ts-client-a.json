@@ -1,0 +1,22 @@
+{
+  "file": "F09-model-switching-plugins.md",
+  "bullet": "TypeScript effort switch (`F09.ts-client-acp-effort`).",
+  "ids": [
+    "F09.ts-client-acp-effort"
+  ],
+  "line": 803,
+  "script": "test -f clients/typescript/dist/clients.js || (cd clients/typescript && npm ci && npm run build)\nTID2=$(control-agent-server conversation start --placeholder-agent --tools none --no-autotitle --print-id)\nAID5=$(control-agent-server conversation start --no-autotitle --body-json '{\"agent_settings\": {\"agent_kind\": \"acp\", \"acp_server\": \"claude-code\", \"acp_model\": \"sonnet\"}}' --print-id)\nF=\"$AGENT_SERVER_VERIFY_RUN/fixtures\"\ncat > \"$F/qa-f09-ts-effort.mjs\" <<'JS'\nimport assert from 'node:assert/strict';\nimport { resolve } from 'node:path';\nimport { pathToFileURL } from 'node:url';\n\nconst { ConversationClient } = await import(pathToFileURL(resolve('clients/typescript/dist/clients.js')).href);\nconst [tid, acp] = process.argv.slice(2);\nconst host = process.env.AGENT_SERVER_URL;\nconst client = new ConversationClient({ host, apiKey: process.env.SESSION_API_KEY });\nawait client.switchAcpEffort(acp, 'high');\nconst info = await client.getConversation(acp);\nassert.equal(info.agent.acp_effort, 'high');\nassert.equal(info.current_effort, 'high');\nawait assert.rejects(client.switchAcpEffort(tid, 'high'), (e) => e.status === 400);\nawait assert.rejects(new ConversationClient({ host }).switchAcpEffort(acp, 'low'), (e) => e.status === 401);\nassert.equal((await client.getConversation(acp)).agent.acp_effort, 'high');\nconsole.log('TS_EFFORT_OK');\nJS\ncontrol-agent-server exec --expect-output TS_EFFORT_OK --save F09.ts-client-acp-effort/program -- node \"$F/qa-f09-ts-effort.mjs\" \"$TID2\" \"$AID5\"\ncontrol-agent-server state cat \"server/workspace/conversations/${AID5//-/}/base_state.json\" --max-chars 200 --check agent.acp_effort eq high\n",
+  "exit_code": 3,
+  "elapsed_ms": 2667,
+  "failed_line": 2,
+  "failed_command": "TID2=$(control-agent-server conversation start --placeholder-agent --tools none --no-autotitle --print-id)",
+  "failed_status": 3,
+  "observation": {
+    "ok": false,
+    "exit": 3,
+    "error": "Run 20261201-082439-b607-map-f09 is not running.",
+    "hint": "`control-agent-server restart --run /tmp/claude-0/-home-user/896d22a6-51bd-580b-b0ab-bfbbf48ff69d/scratchpad/agent-server/20261201-082439-b607-map-f09` or launch a new run."
+  },
+  "stdout": "",
+  "stderr": ""
+}

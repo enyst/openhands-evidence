@@ -1,0 +1,48 @@
+{
+  "file": "F09-model-switching-plugins.md",
+  "bullet": "Socket view of a switch (`F09.switch-llm-ws`).",
+  "ids": [
+    "F09.switch-llm-ws"
+  ],
+  "line": 216,
+  "script": "control-agent-server ws start \"/sockets/events/$CID\" --name qa-f09-switch --duration 120\ncontrol-agent-server api POST \"/api/conversations/$CID/switch_llm\" \\\n  --json '{\"llm\": {\"model\": \"openai/qa-f09-ws\", \"api_key\": \"sk-qa-f09-ws\", \"base_url\": \"http://127.0.0.1:9/v1\", \"usage_id\": \"qa-f09-ws\"}}' --expect 200\ncontrol-agent-server ws read qa-f09-switch --kinds ConversationStateUpdateEvent --contains openai/qa-f09-ws --expect-min 1 --wait 20 --save F09.switch-llm-ws/frames\ncontrol-agent-server ws read qa-f09-switch --kinds ConversationStateUpdateEvent \\\n  --contains '\"key\": \"agent\", \"value\": {\"llm\": {\"model\": \"openai/qa-f09-ws\", \"api_key\": \"**********\"' --expect-min 1\ncontrol-agent-server ws read qa-f09-switch --contains 'redacted:encrypted' --expect-none\ncontrol-agent-server ws stop qa-f09-switch --contains sk-qa-f09-ws --expect-none\ncontrol-agent-server api GET \"/api/conversations/$CID\" --quiet --check agent.llm.model eq openai/qa-f09-ws --check agent.llm.usage_id eq qa-f09-ws\n",
+  "exit_code": 1,
+  "elapsed_ms": 6999,
+  "failed_line": 2,
+  "failed_command": "control-agent-server api POST \"/api/conversations/$CID/switch_llm\" --json '{\"llm\": {\"model\": \"openai/qa-f09-ws\", \"api_key\": \"sk-qa-f09-ws\", \"base_url\": \"http://127.0.0.1:9/v1\", \"usage_id\": \"qa-f09-ws\"}}' --expect 200",
+  "failed_status": 1,
+  "observation": {
+    "ok": false,
+    "status": 404,
+    "request": {
+      "method": "POST",
+      "path": "/api/conversations//switch_llm",
+      "query": [],
+      "auth": "header",
+      "body": {
+        "llm": {
+          "model": "openai/qa-f09-ws",
+          "api_key": "sk-qa-f09-ws",
+          "base_url": "http://127.0.0.1:9/v1",
+          "usage_id": "qa-f09-ws"
+        }
+      },
+      "files": []
+    },
+    "response": {
+      "status": 404,
+      "headers": {
+        "content-length": "22",
+        "content-type": "application/json"
+      },
+      "body": {
+        "detail": "Not Found"
+      },
+      "truncated": false
+    },
+    "elapsed_ms": 558,
+    "hint": "expected 200, got 404"
+  },
+  "stdout": "{\n  \"ok\": true,\n  \"capture\": \"qa-f09-switch\",\n  \"out\": \"/tmp/claude-0/-home-user/896d22a6-51bd-580b-b0ab-bfbbf48ff69d/scratchpad/agent-server/20261201-082439-b607-map-f09/captures/qa-f09-switch.jsonl\",\n  \"hint\": \"`control-agent-server ws stop qa-f09-switch` (or `ws read qa-f09-switch`) after triggering the action\"\n}\n{\n  \"ok\": false,\n  \"status\": 404,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/conversations//switch_llm\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"llm\": {\n        \"model\": \"openai/qa-f09-ws\",\n        \"api_key\": \"sk-qa-f09-ws\",\n        \"base_url\": \"http://127.0.0.1:9/v1\",\n        \"usage_id\": \"qa-f09-ws\"\n      }\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 404,\n    \"headers\": {\n      \"content-length\": \"22\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": \"Not Found\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 558,\n  \"hint\": \"expected 200, got 404\"\n}\n",
+  "stderr": ""
+}

@@ -1,0 +1,22 @@
+{
+  "file": "F09-model-switching-plugins.md",
+  "bullet": "The loaded hook runs (`F09.load-plugin-hook-runs`).",
+  "ids": [
+    "F09.load-plugin-hook-runs"
+  ],
+  "line": 868,
+  "script": "control-agent-server conversation send \"$PID\" --text 'Reply with the single word: ok' --wait --until finished,error --timeout 240\ncontrol-agent-server api GET \"/api/conversations/$PID\" --quiet --check execution_status eq finished\ncontrol-agent-server conversation events \"$PID\" --kinds HookExecutionEvent --contains '\"stdout\": \"QA_PLUGIN_HOOK' --expect-count 1 --save F09.load-plugin-hook-runs/hook-events\n",
+  "exit_code": 3,
+  "elapsed_ms": 2292,
+  "failed_line": 1,
+  "failed_command": "control-agent-server conversation send \"$PID\" --text 'Reply with the single word: ok' --wait --until finished,error --timeout 240",
+  "failed_status": 3,
+  "observation": {
+    "ok": false,
+    "exit": 3,
+    "error": "Run 20261201-082439-b607-map-f09 is not running.",
+    "hint": "`control-agent-server restart --run /tmp/claude-0/-home-user/896d22a6-51bd-580b-b0ab-bfbbf48ff69d/scratchpad/agent-server/20261201-082439-b607-map-f09` or launch a new run."
+  },
+  "stdout": "{\n  \"ok\": false,\n  \"exit\": 3,\n  \"error\": \"Run 20261201-082439-b607-map-f09 is not running.\",\n  \"hint\": \"`control-agent-server restart --run /tmp/claude-0/-home-user/896d22a6-51bd-580b-b0ab-bfbbf48ff69d/scratchpad/agent-server/20261201-082439-b607-map-f09` or launch a new run.\"\n}\n",
+  "stderr": ""
+}

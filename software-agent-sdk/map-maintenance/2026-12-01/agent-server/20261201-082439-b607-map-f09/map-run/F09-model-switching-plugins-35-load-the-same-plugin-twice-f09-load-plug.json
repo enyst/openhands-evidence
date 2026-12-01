@@ -1,0 +1,22 @@
+{
+  "file": "F09-model-switching-plugins.md",
+  "bullet": "Load the same plugin twice (`F09.load-plugin-twice`).",
+  "ids": [
+    "F09.load-plugin-twice"
+  ],
+  "line": 919,
+  "script": "control-agent-server api POST \"/api/conversations/$QID/load_plugin\" --json '{\"plugin_ref\": \"qa-f09-mkt-plugin@qa-f09-mkt\"}' --expect 200 --save F09.load-plugin-twice/second-load\ncontrol-agent-server api GET \"/api/conversations/$QID\" --query include_skills=true --quiet \\\n  --check agent.agent_context.skills len-eq 2 --check agent.agent_context.skills contains qa-f09-mkt-plugin-skill --check hook_config.user_prompt_submit len-ge 1\ncontrol-agent-server api GET \"/api/conversations/$QID\" --quiet --check hook_config.user_prompt_submit len-eq 1 --save F09.load-plugin-twice/get\n",
+  "exit_code": 3,
+  "elapsed_ms": 2715,
+  "failed_line": 1,
+  "failed_command": "control-agent-server api POST \"/api/conversations/$QID/load_plugin\" --json '{\"plugin_ref\": \"qa-f09-mkt-plugin@qa-f09-mkt\"}' --expect 200 --save F09.load-plugin-twice/second-load",
+  "failed_status": 3,
+  "observation": {
+    "ok": false,
+    "exit": 3,
+    "error": "Run 20261201-082439-b607-map-f09 is not running.",
+    "hint": "`control-agent-server restart --run /tmp/claude-0/-home-user/896d22a6-51bd-580b-b0ab-bfbbf48ff69d/scratchpad/agent-server/20261201-082439-b607-map-f09` or launch a new run."
+  },
+  "stdout": "{\n  \"ok\": false,\n  \"exit\": 3,\n  \"error\": \"Run 20261201-082439-b607-map-f09 is not running.\",\n  \"hint\": \"`control-agent-server restart --run /tmp/claude-0/-home-user/896d22a6-51bd-580b-b0ab-bfbbf48ff69d/scratchpad/agent-server/20261201-082439-b607-map-f09` or launch a new run.\"\n}\n",
+  "stderr": ""
+}

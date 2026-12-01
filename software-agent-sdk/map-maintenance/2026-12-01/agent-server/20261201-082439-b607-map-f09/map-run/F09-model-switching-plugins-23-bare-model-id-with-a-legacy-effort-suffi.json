@@ -1,0 +1,22 @@
+{
+  "file": "F09-model-switching-plugins.md",
+  "bullet": "Bare model id with a legacy effort suffix (`F09.acp-model-id-bare`).",
+  "ids": [
+    "F09.acp-model-id-bare"
+  ],
+  "line": 636,
+  "script": "EID=$(control-agent-server conversation start --no-autotitle --body-json '{\"agent_settings\": {\"agent_kind\": \"acp\", \"acp_server\": \"claude-code\", \"acp_model\": \"sonnet/high\", \"acp_effort\": \"low\"}}' \\\n  --secret ANTHROPIC_API_KEY=\"$DEEPSEEK_API_KEY\" --secret ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic --secret IS_SANDBOX=1 \\\n  --prompt 'Reply with the single word: ok' --wait --until finished --timeout 300 --print-id)\nESESS=$(control-agent-server api GET \"/api/conversations/$EID\" --check execution_status eq finished --check current_model_id eq sonnet \\\n  --check agent.acp_model eq sonnet/high --check agent.acp_effort eq low --check current_effort eq low \\\n  --check available_efforts contains '\"value\": \"high\"' --check available_models contains '\"model_id\": \"sonnet\"' \\\n  --save F09.acp-model-id-bare/get --field agent_state.acp_session_id)\ntest -n \"$ESESS\"\n",
+  "exit_code": 3,
+  "elapsed_ms": 3007,
+  "failed_line": 3,
+  "failed_command": "EID=$(control-agent-server conversation start --no-autotitle --body-json '{\"agent_settings\": {\"agent_kind\": \"acp\", \"acp_server\": \"claude-code\", \"acp_model\": \"sonnet/high\", \"acp_effort\": \"low\"}}' --secret ANTHROPIC_API_KEY=\"$DEEPSEEK_API_KEY\" --secret ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic --secret IS_SANDBOX=1 --prompt 'Reply with the single word: ok' --wait --until finished --timeout 300 --print-id)",
+  "failed_status": 3,
+  "observation": {
+    "ok": false,
+    "exit": 3,
+    "error": "Run 20261201-082439-b607-map-f09 is not running.",
+    "hint": "`control-agent-server restart --run /tmp/claude-0/-home-user/896d22a6-51bd-580b-b0ab-bfbbf48ff69d/scratchpad/agent-server/20261201-082439-b607-map-f09` or launch a new run."
+  },
+  "stdout": "",
+  "stderr": ""
+}

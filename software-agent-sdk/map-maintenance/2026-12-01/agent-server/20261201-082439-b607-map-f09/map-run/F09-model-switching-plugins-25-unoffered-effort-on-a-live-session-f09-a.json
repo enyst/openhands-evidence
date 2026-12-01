@@ -1,0 +1,22 @@
+{
+  "file": "F09-model-switching-plugins.md",
+  "bullet": "Unoffered effort on a live session (`F09.acp-effort-unoffered`).",
+  "ids": [
+    "F09.acp-effort-unoffered"
+  ],
+  "line": 672,
+  "script": "control-agent-server api GET \"/api/conversations/$EID\" --quiet --check available_efforts not-contains ultra --check current_effort eq high\ncontrol-agent-server api POST \"/api/conversations/$EID/switch_acp_effort\" --json '{\"effort\": \"ultra\"}' --expect 400 \\\n  --check detail eq \"Reasoning effort 'ultra' is not offered for the current model; choose one of: default, low, medium, high, xhigh, max.\" --save F09.acp-effort-unoffered/ultra\ncontrol-agent-server api POST \"/api/conversations/$EID/switch_acp_effort\" --json '{\"effort\": \"  \"}' --expect 400 --check detail eq 'effort must be a non-empty string'\ncontrol-agent-server api GET \"/api/conversations/$EID\" --quiet --check current_effort eq high --check agent.acp_effort eq high --check agent_state.acp_current_effort eq high\n",
+  "exit_code": 3,
+  "elapsed_ms": 2755,
+  "failed_line": 1,
+  "failed_command": "control-agent-server api GET \"/api/conversations/$EID\" --quiet --check available_efforts not-contains ultra --check current_effort eq high",
+  "failed_status": 3,
+  "observation": {
+    "ok": false,
+    "exit": 3,
+    "error": "Run 20261201-082439-b607-map-f09 is not running.",
+    "hint": "`control-agent-server restart --run /tmp/claude-0/-home-user/896d22a6-51bd-580b-b0ab-bfbbf48ff69d/scratchpad/agent-server/20261201-082439-b607-map-f09` or launch a new run."
+  },
+  "stdout": "{\n  \"ok\": false,\n  \"exit\": 3,\n  \"error\": \"Run 20261201-082439-b607-map-f09 is not running.\",\n  \"hint\": \"`control-agent-server restart --run /tmp/claude-0/-home-user/896d22a6-51bd-580b-b0ab-bfbbf48ff69d/scratchpad/agent-server/20261201-082439-b607-map-f09` or launch a new run.\"\n}\n",
+  "stderr": ""
+}

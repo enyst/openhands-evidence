@@ -1,0 +1,22 @@
+{
+  "file": "F09-model-switching-plugins.md",
+  "bullet": "TypeScript client (`F09.ts-client`).",
+  "ids": [
+    "F09.ts-client"
+  ],
+  "line": 735,
+  "script": "test -f clients/typescript/dist/clients.js || (cd clients/typescript && npm ci && npm run build)\nTID=$(control-agent-server conversation start --placeholder-agent --tools none --no-autotitle --print-id)\nAID4=$(control-agent-server conversation start --no-autotitle --body-json '{\"agent_settings\": {\"agent_kind\": \"acp\", \"acp_server\": \"claude-code\", \"acp_model\": \"sonnet\"}}' --print-id)\nF=\"$AGENT_SERVER_VERIFY_RUN/fixtures\"\ncat > \"$F/qa-f09-ts.mjs\" <<'JS'\nimport assert from 'node:assert/strict';\nimport { resolve } from 'node:path';\nimport { pathToFileURL } from 'node:url';\n\nconst dist = (name) => import(pathToFileURL(resolve('clients/typescript/dist', name)).href);\nconst { ConversationClient } = await dist('clients.js');\nconst { ConversationManager } = await dist('index.js');\nconst [tid, acp] = process.argv.slice(2);\nconst host = process.env.AGENT_SERVER_URL;\nconst apiKey = process.env.SESSION_API_KEY;\nconst client = new ConversationClient({ host, apiKey });\nconst llm = { model: 'openai/qa-f09-ts', api_key: 'sk-qa-f09-ts', base_url: 'http://127.0.0.1:9/v1', usage_id: 'qa-f09-ts' };\nawait client.switchLLM(tid, llm);\nlet info = await client.getConversation(tid);\nassert.equal(info.agent.llm.model, 'openai/qa-f09-ts');\nassert.equal(info.agent.llm.usage_id, 'qa-f09-ts');\nawait new ConversationManager({ host, apiKey }).switchProfile(tid, 'deepseek-pro');\ninfo = await client.getConversation(tid);\nassert.equal(info.agent.llm.model, 'deepseek/deepseek-v4-pro');\nassert.equal(info.agent.llm.usage_id, 'profile:deepseek-pro');\nawait client.switchProfile(tid, 'deepseek-flash');\nassert.equal((await client.getConversation(tid)).agent.llm.usage_id, 'profile:deepseek-flash');\nawait assert.rejects(client.switchProfile(tid, 'qa-f09-missing'), (e) => e.status === 404);\nawait assert.rejects(client.switchAcpModel(tid, 'opus'), (e) => e.status === 400);\nawait assert.rejects(new ConversationClient({ host }).switchLLM(tid, llm), (e) => e.status === 401);\nassert.equal((await client.getConversation(tid)).agent.llm.usage_id, 'profile:deepseek-flash');\nawait client.switchAcpModel(acp, 'opus');\ninfo = await client.getConversation(acp);\nassert.equal(info.agent.acp_model, 'opus');\nassert.equal(info.current_model_id, 'opus');\nconsole.log('TS_SWITCH_OK');\nJS\ncontrol-agent-server exec --expect-output TS_SWITCH_OK --save F09.ts-client/program -- node \"$F/qa-f09-ts.mjs\" \"$TID\" \"$AID4\"\ncontrol-agent-server api GET \"/api/conversations/$TID\" --quiet --check agent.llm.model eq deepseek/deepseek-flash --check agent.llm.usage_id eq profile:deepseek-flash\ncontrol-agent-server state cat \"server/workspace/conversations/${AID4//-/}/base_state.json\" --max-chars 200 --check agent.acp_model eq opus\n",
+  "exit_code": 3,
+  "elapsed_ms": 2396,
+  "failed_line": 2,
+  "failed_command": "TID=$(control-agent-server conversation start --placeholder-agent --tools none --no-autotitle --print-id)",
+  "failed_status": 3,
+  "observation": {
+    "ok": false,
+    "exit": 3,
+    "error": "Run 20261201-082439-b607-map-f09 is not running.",
+    "hint": "`control-agent-server restart --run /tmp/claude-0/-home-user/896d22a6-51bd-580b-b0ab-bfbbf48ff69d/scratchpad/agent-server/20261201-082439-b607-map-f09` or launch a new run."
+  },
+  "stdout": "",
+  "stderr": ""
+}

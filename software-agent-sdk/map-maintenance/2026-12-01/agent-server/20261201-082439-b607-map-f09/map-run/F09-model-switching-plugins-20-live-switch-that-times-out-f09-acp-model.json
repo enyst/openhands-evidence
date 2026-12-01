@@ -1,0 +1,22 @@
+{
+  "file": "F09-model-switching-plugins.md",
+  "bullet": "Live switch that times out (`F09.acp-model-live-timeout`).",
+  "ids": [
+    "F09.acp-model-live-timeout"
+  ],
+  "line": 587,
+  "script": "TOID=$(control-agent-server conversation start --no-autotitle --body-json '{\"agent_settings\": {\"agent_kind\": \"acp\", \"acp_server\": \"claude-code\", \"acp_model\": \"sonnet\", \"acp_prompt_timeout\": 0.001}}' \\\n  --secret ANTHROPIC_API_KEY=\"$DEEPSEEK_API_KEY\" --secret ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic --secret IS_SANDBOX=1 \\\n  --prompt 'Reply with the single word: ok' --wait --until finished,error --timeout 300 --print-id)\ncontrol-agent-server api GET \"/api/conversations/$TOID\" --quiet --check agent_state.acp_session_id exists --check current_model_id eq sonnet --check agent.acp_prompt_timeout eq 0.001\ncontrol-agent-server api POST \"/api/conversations/$TOID/switch_acp_model\" --json '{\"model\": \"haiku\"}' --expect 504 --check detail eq 'Internal Server Error' --save F09.acp-model-live-timeout/switch\ncontrol-agent-server api GET \"/api/conversations/$TOID\" --quiet --check current_model_id eq sonnet --check agent.acp_model eq sonnet --check agent_state.acp_current_model_id eq sonnet\n",
+  "exit_code": 3,
+  "elapsed_ms": 2894,
+  "failed_line": 3,
+  "failed_command": "TOID=$(control-agent-server conversation start --no-autotitle --body-json '{\"agent_settings\": {\"agent_kind\": \"acp\", \"acp_server\": \"claude-code\", \"acp_model\": \"sonnet\", \"acp_prompt_timeout\": 0.001}}' --secret ANTHROPIC_API_KEY=\"$DEEPSEEK_API_KEY\" --secret ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic --secret IS_SANDBOX=1 --prompt 'Reply with the single word: ok' --wait --until finished,error --timeout 300 --print-id)",
+  "failed_status": 3,
+  "observation": {
+    "ok": false,
+    "exit": 3,
+    "error": "Run 20261201-082439-b607-map-f09 is not running.",
+    "hint": "`control-agent-server restart --run /tmp/claude-0/-home-user/896d22a6-51bd-580b-b0ab-bfbbf48ff69d/scratchpad/agent-server/20261201-082439-b607-map-f09` or launch a new run."
+  },
+  "stdout": "",
+  "stderr": ""
+}
