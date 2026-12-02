@@ -1,0 +1,1830 @@
+<!doctype html><meta charset=utf-8><title>verify-openhands 2026-12-02</title><style>body{font:14px system-ui;max-width:1200px;margin:auto;padding:16px}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:3px;vertical-align:top}</style><h1>verify-openhands delta pass 2026-12-02</h1>
+<p>OpenHands/OpenHands BASE main@9aa6c2c3643b27ba617797cef9a51527dcef4330 → TARGET main@6bb06afaee41ed868f64cae8638209885d501882. Local backend, Agent Server 1.65.0, automation 1.37.0, Paper theme, desktop 1440×1000 and phone 390×844. LLM: litellm_proxy/deepseek-v4-flash and -pro through an OpenAI-compatible proxy (no DEEPSEEK_API_KEY was available). Every run used control-openhands with a patch that generates an SDK-compatible OH_SECRET_KEY: with cryptography 51.0.0, released 2026-12-02, a random hex key fails secret writes with HTTP 500 (OpenHands/software-agent-sdk#7243).</p>
+<p>This file collects the rendered ledgers of each run in this pass. Each run is a separate launch --new.</p>
+<hr>
+<h2>Run 2026-12-02T0905-5480d1 — F04 By tag, F07/F27 smoke (coordinator)</h2>
+<h3>Verification ledger — run 2026-12-02T0905-5480d1</h3>
+<p>Revision <code>6bb06afaee41ed868f64cae8638209885d501882</code>, local mode, Agent Server 1.65.0, base <a href="http://127.0.0.1:18800">http://127.0.0.1:18800</a>.</p>
+<p>Checks: 11 — pass 11, fail 0, blocked 0, not-run 0, xfail 0, xpass 0. Families: 3.</p>
+<h2>Families</h2>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>pass</th>
+<th>fail</th>
+<th>blocked</th>
+<th>not-run</th>
+<th>xfail</th>
+<th>xpass</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F04</td>
+<td>9</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F07</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F27</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody></table>
+<h2>Checks</h2>
+<table>
+<thead>
+<tr>
+<th>Feature/check</th>
+<th>Entry point</th>
+<th>Expected → actual</th>
+<th>Result</th>
+<th>Note</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F04.edit-tags</td>
+<td>⋮ &gt; Edit tags (arrange for By tag)</td>
+<td>Tags updated, tags persisted; reserved names refused → team=docs / area=atlas saved (api tags); key &#39;project&#39; refused with &#39;This tag name is reserved&#39;</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F04.group-by-tag/folders.png</code></td>
+</tr>
+<tr>
+<td>F04.folder-collapse</td>
+<td>By tag: click team=docs heading</td>
+<td>folder collapses and expands → aria-expanded false, 0 cards; click again 2 cards</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F04.group-by-tag/folders.png</code></td>
+</tr>
+<tr>
+<td>F04.folder-reorder</td>
+<td>By tag: drag No tag before team=docs</td>
+<td>order persists, keys tag:<facet> and __none_tag → after reload: No tag, team=docs, area=atlas; groupFolderOrder [__none_tag, tag:team=docs, tag:area=atlas]</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F04.group-by-tag/folders.png</code></td>
+</tr>
+<tr>
+<td>F04.group-by-tag</td>
+<td>View &gt; By tag (desktop)</td>
+<td>one folder per key=value tag, multi-tag row in each, untagged under No tag, no folder + → folders team=docs (beta, alpha), area=atlas (alpha), No tag (gamma); add-conversation-to-group count 0; By tag checked after reload</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F04.group-by-tag/folders.png</code></td>
+</tr>
+<tr>
+<td>F04.group-by-tag</td>
+<td>By tag: row listed twice, ⋮ on second copy</td>
+<td>one menu, under the clicked copy → context-menu count 1, opened under area=atlas copy</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F04.group-by-tag/duplicate-row-menu.png</code></td>
+</tr>
+<tr>
+<td>F04.group-by-tag</td>
+<td>By tag: pin a multi-tag row</td>
+<td>row moves to Pinned and leaves every tag folder → Pinned shows alpha once; area=atlas folder gone; team=docs keeps beta; unpin restores</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F04.group-by-tag/pinned-excluded.png</code></td>
+</tr>
+<tr>
+<td>F04.group-by-tag</td>
+<td>By tag at phone (390x844) drawer</td>
+<td>folders in the drawer, no page overflow → drawer lists No tag, team=docs, area=atlas; scrollWidth&lt;=innerWidth</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F04.group-by-tag/phone-drawer.png</code></td>
+</tr>
+<tr>
+<td>F04.organize</td>
+<td>View &gt; More options &gt; Organize</td>
+<td>Organize lists By workspace, By tag, By date; choice saved → By tag [checked] after reload; organize-grouped switches to workspace folders, organize-by-tag back to tag folders</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F04.organize/organize-by-tag.png</code></td>
+</tr>
+<tr>
+<td>F04.view-menu</td>
+<td>Sidebar &gt; Conversations &gt; View (desktop)</td>
+<td>presets By workspace, Recent, Active, Compact + Filter by tags, More options, Delete all → radios By workspace, By tag, Recent [checked], Active, Compact; Filter by tags, More options, Delete all (map lacks By tag: drift)</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F04.view-menu/by-tag-menu.png</code></td>
+</tr>
+<tr>
+<td>F07.open-by-url</td>
+<td>Sidebar By tag row click (area=atlas copy)</td>
+<td>conversation opens; open row highlighted → /conversations/e4874fe5...; both alpha copies (team=docs, area=atlas) highlighted; 0 app errors</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F07.open-by-url/by-tag-open.png</code></td>
+</tr>
+<tr>
+<td>F27.terminal-empty</td>
+<td>Conversation &gt; right panel &gt; Terminal (smoke)</td>
+<td>No terminal output yet → No terminal output yet shown for a no-tool conversation; 0 app errors</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F27.terminal-empty/smoke.png</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Run 2026-12-02T0906-28e39a — F05/F06/F12/F13/F32 composer + menu</h2>
+<h3>Verification ledger — run 2026-12-02T0906-28e39a</h3>
+<p>Revision <code>6bb06afaee41ed868f64cae8638209885d501882</code>, local mode, Agent Server 1.65.0, base <a href="http://127.0.0.1:18810">http://127.0.0.1:18810</a>.</p>
+<p>Checks: 51 — pass 29, fail 4, blocked 0, not-run 18, xfail 0, xpass 0. Families: 5.</p>
+<h2>Families</h2>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>pass</th>
+<th>fail</th>
+<th>blocked</th>
+<th>not-run</th>
+<th>xfail</th>
+<th>xpass</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F05</td>
+<td>24</td>
+<td>4</td>
+<td>0</td>
+<td>18</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F06</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F13</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F32</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody></table>
+<h2>Checks</h2>
+<table>
+<thead>
+<tr>
+<th>Feature/check</th>
+<th>Entry point</th>
+<th>Expected → actual</th>
+<th>Result</th>
+<th>Note</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F05.conversation-add-secret</td>
+<td>Conversation opened by its dashless id (/conversations/5e52e067b0aa4722834baa32ae063b0c; project page Open coordinator and board cards link this way)</td>
+<td>+ menu offers Add secret, Add MCP, Add LLM Profile as on /conversations/<dashed id> → dashless URL: + menu &#39;Macros, Show Available Skills, Show Available Hooks, Show Agent Tools &amp; Metadata, Add Files and Images&#39; (no Add secret/MCP/LLM); model pill footer is the LLM Profiles link instead of Add LLM Profile; same conversation at the dashed URL shows all three; project coordinator f0ad73cb… and worker b0c31055… same</td>
+<td>fail</td>
+<td>product defect: canAdd compares conversation.id (dashed) with the route id (dashless)</td>
+<td><code>evidence/F05.conversation-add-secret/dashless-url-menu.png</code></td>
+</tr>
+<tr>
+<td>F05.overflow-menu</td>
+<td>narrow 320 px &gt; More input actions &gt; Model &gt; third row (deepseek-flash)</td>
+<td>every profile row clickable → with three routes the third row deepseek-flash sits below the 700 px edge (insideViewport false) and its click times out &#39;element is outside of the viewport&#39;; selection stays deepseek-pro</td>
+<td>fail</td>
+<td>Same root cause as #18063 (submenu opens right/down off screen); more rows now that routes accumulate</td>
+<td><code>evidence/F05.overflow-menu/third-row-offscreen.png</code></td>
+</tr>
+<tr>
+<td>F05.overflow-menu</td>
+<td>narrow 320 px &gt; More input actions &gt; Model</td>
+<td>submenu rows and footer insideViewport true; switch via submenu; Escape returns focus → submenu lists default, deepseek-pro, deepseek-flash, Add LLM Profile; option-deepseek-pro x 269 w 210 insideViewport false (switch to it still works via the on-screen strip); Add LLM Profile row y 780 insideViewport false, click times out; Escape closes, aria-expanded false, focus More input actions</td>
+<td>fail</td>
+<td>Known failure #18063 still reproduces; it now also hides the overflow Add LLM Profile row</td>
+<td><code>evidence/F05.overflow-menu/model-submenu-narrow.png</code></td>
+</tr>
+<tr>
+<td>F05.plus-menu</td>
+<td>Phone 390x844 conversation + &gt; Macros</td>
+<td>macros-submenu insideViewport true → macros-submenu x 260.7 width 201 insideViewport false (known #19146); top-level menu incl. Add secret/MCP/LLM inside viewport</td>
+<td>fail</td>
+<td>Known failure #19146 still reproduces</td>
+<td><code>evidence/F05.plus-menu/menu-phone.png</code></td>
+</tr>
+<tr>
+<td>F05.attach-files</td>
+<td>F05 recipe</td>
+<td>per map → not driven in this delta pass</td>
+<td>not-run</td>
+<td>outside the surface changed by the conversation-configuration change (composer + menu, model pill); covered by the daily rotation</td>
+<td></td>
+</tr>
+<tr>
+<td>F05.attach-size-limit</td>
+<td>F05 recipe</td>
+<td>per map → not driven in this delta pass</td>
+<td>not-run</td>
+<td>outside the surface changed by the conversation-configuration change (composer + menu, model pill); covered by the daily rotation</td>
+<td></td>
+</tr>
+<tr>
+<td>F05.build-plan-shortcut</td>
+<td>F05 recipe</td>
+<td>per map → not driven in this delta pass</td>
+<td>not-run</td>
+<td>outside the surface changed by the conversation-configuration change (composer + menu, model pill); covered by the daily rotation</td>
+<td></td>
+</tr>
+<tr>
+<td>F05.composer-resize</td>
+<td>F05 recipe</td>
+<td>per map → not driven in this delta pass</td>
+<td>not-run</td>
+<td>outside the surface changed by the conversation-configuration change (composer + menu, model pill); covered by the daily rotation</td>
+<td></td>
+</tr>
+<tr>
+<td>F05.context-window-meter</td>
+<td>F05 recipe</td>
+<td>per map → not driven in this delta pass</td>
+<td>not-run</td>
+<td>outside the surface changed by the conversation-configuration change (composer + menu, model pill); covered by the daily rotation</td>
+<td></td>
+</tr>
+<tr>
+<td>F05.conversation-mention-picker</td>
+<td>F05 recipe</td>
+<td>per map → not driven in this delta pass</td>
+<td>not-run</td>
+<td>outside the surface changed by the conversation-configuration change (composer + menu, model pill); covered by the daily rotation</td>
+<td></td>
+</tr>
+<tr>
+<td>F05.dictation</td>
+<td>F05 recipe</td>
+<td>per map → not driven in this delta pass</td>
+<td>not-run</td>
+<td>outside the surface changed by the conversation-configuration change (composer + menu, model pill); covered by the daily rotation</td>
+<td></td>
+</tr>
+<tr>
+<td>F05.draft-persistence</td>
+<td>F05 recipe</td>
+<td>per map → not driven in this delta pass</td>
+<td>not-run</td>
+<td>outside the surface changed by the conversation-configuration change (composer + menu, model pill); covered by the daily rotation</td>
+<td></td>
+</tr>
+<tr>
+<td>F05.image-only-send</td>
+<td>F05 recipe</td>
+<td>per map → not driven in this delta pass</td>
+<td>not-run</td>
+<td>outside the surface changed by the conversation-configuration change (composer + menu, model pill); covered by the daily rotation</td>
+<td></td>
+</tr>
+<tr>
+<td>F05.paste</td>
+<td>F05 recipe</td>
+<td>per map → not driven in this delta pass</td>
+<td>not-run</td>
+<td>outside the surface changed by the conversation-configuration change (composer + menu, model pill); covered by the daily rotation</td>
+<td></td>
+</tr>
+<tr>
+<td>F05.plan-preview</td>
+<td>F05 recipe</td>
+<td>per map → not driven in this delta pass</td>
+<td>not-run</td>
+<td>outside the surface changed by the conversation-configuration change (composer + menu, model pill); covered by the daily rotation</td>
+<td></td>
+</tr>
+<tr>
+<td>F05.queued-message</td>
+<td>F05 recipe</td>
+<td>per map → not driven in this delta pass</td>
+<td>not-run</td>
+<td>outside the surface changed by the conversation-configuration change (composer + menu, model pill); covered by the daily rotation</td>
+<td></td>
+</tr>
+<tr>
+<td>F05.resolved-banner</td>
+<td>F05 recipe</td>
+<td>per map → not driven in this delta pass</td>
+<td>not-run</td>
+<td>outside the surface changed by the conversation-configuration change (composer + menu, model pill); covered by the daily rotation</td>
+<td></td>
+</tr>
+<tr>
+<td>F05.slash-btw</td>
+<td>F05 recipe</td>
+<td>per map → not driven in this delta pass</td>
+<td>not-run</td>
+<td>outside the surface changed by the conversation-configuration change (composer + menu, model pill); covered by the daily rotation</td>
+<td></td>
+</tr>
+<tr>
+<td>F05.slash-goal</td>
+<td>F05 recipe</td>
+<td>per map → not driven in this delta pass</td>
+<td>not-run</td>
+<td>outside the surface changed by the conversation-configuration change (composer + menu, model pill); covered by the daily rotation</td>
+<td></td>
+</tr>
+<tr>
+<td>F05.slash-plan-code</td>
+<td>F05 recipe</td>
+<td>per map → not driven in this delta pass</td>
+<td>not-run</td>
+<td>outside the surface changed by the conversation-configuration change (composer + menu, model pill); covered by the daily rotation</td>
+<td></td>
+</tr>
+<tr>
+<td>F05.slash-plan-code-task</td>
+<td>F05 recipe</td>
+<td>per map → not driven in this delta pass</td>
+<td>not-run</td>
+<td>outside the surface changed by the conversation-configuration change (composer + menu, model pill); covered by the daily rotation</td>
+<td></td>
+</tr>
+<tr>
+<td>F05.stop-resume</td>
+<td>F05 recipe</td>
+<td>per map → not driven in this delta pass</td>
+<td>not-run</td>
+<td>outside the surface changed by the conversation-configuration change (composer + menu, model pill); covered by the daily rotation</td>
+<td></td>
+</tr>
+<tr>
+<td>F05.agent-profile-pill</td>
+<td>Home agent-profile pill</td>
+<td>popover AVAILABLE PROFILES/default/Manage agent profiles; Escape closes with focus back; hidden at phone; model pill same Escape behavior → as expected; Escape count 0 focus chat-input-agent-profile; llm pill Escape count 0 focus chat-input-llm-profile; phone: agent pill visible false, llm pill visible true</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.agent-profile-pill/home-pill-open.png</code></td>
+</tr>
+<tr>
+<td>F05.agent-profile-switch</td>
+<td>Home + &gt; Switch agent profile</td>
+<td>AVAILABLE PROFILES, default, Manage agent profiles; link to /settings/agents; absent in started conversation → submenu text as expected; Manage link landed on settings/agents; count 0 in conversation; Home + menu has no Add secret/MCP/LLM</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.agent-profile-switch/home-submenu.png</code></td>
+</tr>
+<tr>
+<td>F05.conversation-add-llm</td>
+<td>Conversation + &gt; Add LLM Profile &gt; deepseek-pro</td>
+<td>list of saved profiles, the running one &#39;Already added&#39; (disabled); click adds a model-router route; row becomes Already added → deepseek-flash · litellm_proxy/deepseek-v4-flash · Already added [disabled], deepseek-pro enabled; click -&gt; POST /api/conversations/<id>/model_router/routes 200; &#39;Added deepseek-pro to this conversation.&#39;; both rows Already added</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.conversation-add-llm/pro-added.png</code></td>
+</tr>
+<tr>
+<td>F05.conversation-add-llm</td>
+<td>Composer pill after Add LLM &gt; pick deepseek-pro &gt; follow-up</td>
+<td>pill lists the added profile; switching to it runs the next turn on it → popover &#39;default / litellm_proxy/deepseek-v4-flash&#39;, &#39;deepseek-pro / litellm_proxy/deepseek-v4-pro&#39;, &#39;Add LLM Profile&#39;; pick -&gt; &#39;You switched models to deepseek-pro&#39;; reply &#39;pro-ok&#39;; usage_to_metrics profile:deepseek-pro prompt tokens 0 -&gt; 16533, default unchanged 138616; pill deepseek-pro after reload; conversation status model &#39;router&#39;</td>
+<td>pass</td>
+<td>the launch route is listed as &#39;default&#39;, not &#39;deepseek-flash&#39;, once the router is on (matches unit test design)</td>
+<td><code>evidence/F05.conversation-add-llm/pro-reply.png</code></td>
+</tr>
+<tr>
+<td>F05.conversation-add-llm</td>
+<td>Add LLM Profile modal &gt; Add LLM Profile (new) &gt; Cancel</td>
+<td>secondary form closes, list returns, nothing saved → after Cancel conversation-llm-name count 0, list shows deepseek-flash/deepseek-pro Already added; GET /api/profiles still deepseek-flash, deepseek-pro</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.conversation-add-llm/after-cancel.png</code></td>
+</tr>
+<tr>
+<td>F05.conversation-add-llm</td>
+<td>Picker footer Add LLM Profile (chat-input-add-llm-profile-to-conversation) &gt; new profile with model, base URL, key</td>
+<td>profile saved, route added, row Already added; pill can switch to it and the next turn runs on it → POST /api/profiles/qa-conv-llm 201, POST .../model_router/routes 200, &#39;Added qa-conv-llm to this conversation.&#39;; key field type password; picker listed qa-conv-llm / openai/deepseek-v4-flash; reply &#39;new-ok&#39;; usage profile:qa-conv-llm 16606 prompt tokens; on local the profile also appears in GET /api/profiles</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.conversation-add-llm/new-reply.png</code></td>
+</tr>
+<tr>
+<td>F05.conversation-add-llm</td>
+<td>Phone 390x844 Add LLM Profile &gt; new &gt; Basic &gt; LLM Model dropdown</td>
+<td>dropdown stays inside the viewport and scrolls inside → modal 351x675 insideViewport true; model listbox 288 px high insideViewport true, scrollHeight 788/clientHeight 288</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.conversation-add-llm/phone-model-dropdown.png</code></td>
+</tr>
+<tr>
+<td>F05.conversation-add-mcp</td>
+<td>Conversation + &gt; Add MCP &gt; Installed qa_mcp &gt; Add (1)</td>
+<td>Installed lists only enabled non-SSE saved servers; Add (1) POSTs /api/conversations/<id>/mcp; row Already added; agent can call the tool; shared MCP settings unchanged → Installed listed qa_mcp only (qa_disabled enabled:false and qa_sse filtered); POST .../mcp 200; &#39;Added qa_mcp to this conversation.&#39;, row &#39;Already added&#39;; agent called qa_mcp_qa_echo -&gt; &#39;QA_ECHO: mcp-ok&#39;; GET /api/settings mcp_config identical before/after</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.conversation-add-mcp/saved-added.png</code></td>
+</tr>
+<tr>
+<td>F05.conversation-add-mcp</td>
+<td>Conversation + &gt; Add MCP &gt; Add custom server (STDIO)</td>
+<td>custom form offers STDIO and SHTTP (no SSE); Add Server POSTs /api/conversations/<id>/mcp; agent can call it; shared MCP settings unchanged → Server Type options STDIO, SHTTP; qa_custom (node server.mjs) -&gt; POST .../mcp 200, &#39;Added qa_custom to this conversation.&#39;; conversation agent.mcp_config has qa_mcp + qa_custom; agent called qa_custom_qa_echo -&gt; &#39;QA_ECHO: custom-ok&#39;; GET /api/settings mcp_config unchanged (qa_mcp, qa_disabled, qa_sse only)</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.conversation-add-mcp/custom-added.png</code></td>
+</tr>
+<tr>
+<td>F05.conversation-add-mcp</td>
+<td>Conversation + &gt; Add MCP &gt; Library Time checkbox &gt; Add MCP (1) &gt; Install</td>
+<td>template install modal (uvx mcp-server-time), Install tests then POSTs to conversation; shared settings unchanged → mcp-install-modal command &#39;uvx mcp-server-time&#39;; Install -&gt; POST /api/mcp/test 200 then POST /api/conversations/<id>/mcp 200; &#39;Added time to this conversation.&#39;; conversation mcp_config keys qa_mcp, qa_custom, time; settings mcp_config unchanged</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.conversation-add-mcp/time-installed.png</code></td>
+</tr>
+<tr>
+<td>F05.conversation-add-mcp</td>
+<td>Phone 390x844 + &gt; Add MCP</td>
+<td>modal inside viewport, Library scrolls inside, actions visible → modal 351x675 insideViewport true, Installed qa_mcp Already added, Add MCP (0) / Add custom server visible; Escape count 0</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.conversation-add-mcp/phone.png</code></td>
+</tr>
+<tr>
+<td>F05.conversation-add-secret</td>
+<td>Conversation + &gt; Add secret &gt; Add a new secret</td>
+<td>modal &#39;Add secret&#39; with scope note, saved secrets list, new secret form (masked value); POST /api/conversations/<id>/secrets; &#39;Added QA_SECRET to this conversation.&#39;; saved secrets unchanged → modal text as expected (OPENHANDS_AUTOMATION_API_KEY Already added); value field type password; POST .../secrets 200; status &#39;Added QA_SECRET to this conversation.&#39;; GET /api/settings/secrets still only OPENHANDS_AUTOMATION_API_KEY</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.conversation-add-secret/added.png</code></td>
+</tr>
+<tr>
+<td>F05.conversation-add-secret</td>
+<td>Follow-up message after Add secret</td>
+<td>agent&#39;s terminal sees QA_SECRET; value never displayed → agent ran test -n &quot;$QA_SECRET&quot; &amp;&amp; echo present -&gt; &#39;present&#39;; page innerText has no qa-dummy-value; conversation events --grep qa-dummy-value count 0</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.conversation-add-secret/agent-sees-secret.png</code></td>
+</tr>
+<tr>
+<td>F05.conversation-add-secret</td>
+<td>Conversation + &gt; Add secret &gt; saved secret checkbox &gt; Add (1)</td>
+<td>saved secret created after start is listed unchecked; checking it gives Add (1); POST .../secrets; row shows Already added; agent sees it → QA_SAVED_SECRET listed, Add (1), POST /api/conversations/<id>/secrets 200, &#39;Added QA_SAVED_SECRET to this conversation.&#39;, row &#39;Already added&#39;; agent test -n $QA_SAVED_SECRET -&gt; saved-present</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.conversation-add-secret/saved-attached.png</code></td>
+</tr>
+<tr>
+<td>F05.conversation-add-secret</td>
+<td>Phone 390x844 + &gt; Add secret</td>
+<td>+ menu items and modal inside viewport; Escape closes → menu rows inside viewport; modal bbox x 19.5 w 351 insideViewport true, no horizontal overflow; Escape count 0</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.conversation-add-secret/phone.png</code></td>
+</tr>
+<tr>
+<td>F05.conversation-add-secret</td>
+<td>Second conversation, same shell check</td>
+<td>QA_SECRET added to conversation 1 is not in another conversation → agent in 43fb48df ran test -n &quot;$QA_SECRET&quot; ... -&gt; absent; its mcp_config has no qa_custom/time</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.conversation-add-secret/other-conversation-absent.png</code></td>
+</tr>
+<tr>
+<td>F05.llm-profile-picker</td>
+<td>Fresh conversation model pill (chat-input-llm-profile)</td>
+<td>(map) AVAILABLE PROFILES deepseek-flash, deepseek-pro, LLM Profiles; (current design) only the conversation&#39;s own profile plus an Add LLM Profile footer → popover &#39;AVAILABLE PROFILES / deepseek-flash / litellm_proxy/deepseek-v4-flash / Add LLM Profile&#39;; chat-input-llm-profile-option-deepseek-pro absent (click timed out); no LLM Profiles link</td>
+<td>pass</td>
+<td>map drift: in a started conversation the pill lists only routed profiles; bullet and recipe rewritten</td>
+<td><code>evidence/F05.llm-profile-picker/popover-fresh.png</code></td>
+</tr>
+<tr>
+<td>F05.llm-profile-picker</td>
+<td>Home model pill</td>
+<td>Home lists every saved profile with the LLM Profiles link → AVAILABLE PROFILES deepseek-flash, deepseek-pro, qa-conv-llm, LLM Profiles (no Add LLM Profile footer on Home)</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.llm-profile-picker/home-popover.png</code></td>
+</tr>
+<tr>
+<td>F05.phone</td>
+<td>Conversation composer at 390x844</td>
+<td>composer inside viewport, controls on one row → interactive-chat-box x16 w358 insideViewport true, no horizontal overflow; +, model pill, ring, mic, Send on one row</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.phone/composer.png</code></td>
+</tr>
+<tr>
+<td>F05.plus-menu</td>
+<td>Conversation composer + (chat-plus-button)</td>
+<td>menu: Macros, Show skills/hooks/agent tools, Add secret, Add MCP, Add LLM Profile, Add Files and Images; macro fills composer; Escape closes and refocuses + → testids macros-button, show-skills/hooks/agent-tools, conversation-add-secret-button, conversation-add-mcp-button, conversation-add-llm-button, add-files-and-images-button; Fix README filled composer, user-message count 1 unchanged; Escape count 0, focus chat-plus-button; 3 show dialogs open/close</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.plus-menu/menu-desktop.png</code></td>
+</tr>
+<tr>
+<td>F05.profile-identity</td>
+<td>qa-zeta conversation pill, reload, Settings default change</td>
+<td>pill qa-zeta before/after reload; home follows new default qa-alpha; conversation keeps qa-zeta → qa-zeta, qa-zeta after reload, metadata stamp qa-zeta; after Set active qa-alpha home pill qa-alpha, conversation pill qa-zeta</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.profile-identity/conversation-keeps-qa-zeta.png</code></td>
+</tr>
+<tr>
+<td>F05.send-message</td>
+<td>Conversation composer type/Shift+Enter/Send</td>
+<td>Send disabled empty, enabled with text, newline kept, reply persists after reload → aria-label Send message; enabled false-&gt;true; innerText &#39;Reply with only:\nok2&#39;; after reload user-message has-text ok2 count 1, last agent message &#39;ok2 / Just now&#39;</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.send-message/sent.png</code></td>
+</tr>
+<tr>
+<td>F05.slash-menu</td>
+<td>Type / in conversation composer</td>
+<td>Commands /btw /model /goal /plan /code then skills; (map) 41 options with extensions 0.43.0 → 43 options with @openhands/extensions 0.45.0; Commands /btw, /model, /goal, ... then skills</td>
+<td>pass</td>
+<td>map drift: option count updated to 43 for extensions 0.45.0</td>
+<td><code>evidence/F05.slash-menu/menu.png</code></td>
+</tr>
+<tr>
+<td>F05.slash-model</td>
+<td>/model deepseek-pro, /model, /model qa-nope, /model deepseek-flash in a fresh conversation</td>
+<td>switch note, pill deepseek-pro; Available profiles; qa-nope toast; restore → &#39;You switched models to deepseek-pro&#39;, pill deepseek-pro, model_router enabled with routes default+deepseek-pro (conversation status model &#39;router&#39;); bare /model &#39;Available profiles (3)&#39;; toast &quot;Profile &#39;qa-nope&#39; not found&quot;, pill kept deepseek-pro; /model deepseek-flash -&gt; pill deepseek-flash, routes default, deepseek-pro, deepseek-flash</td>
+<td>pass</td>
+<td>a /model switch to a profile outside the router adds it as a route; afterwards the pill lists &#39;default&#39; and &#39;deepseek-flash&#39; with the same model</td>
+<td><code>evidence/F05.slash-model/popover-after-model-flash.png</code></td>
+</tr>
+<tr>
+<td>F06.thinking</td>
+<td>Home model pill pick deepseek-pro, conversation start --stay (thinking prompt)</td>
+<td>Home pill still lists deepseek-pro and runs it; 2 event groups; Thinking row inside the step group opens with one click → pill deepseek-pro, model litellm_proxy/deepseek-v4-pro; ActionEvent has reasoning and thought; event-group 2; text Initialized session, Agent connection, thought, Ran echo 9.9, Thinking, reply; collapsible-thinking-toggle 2 (the final agent MessageEvent also carried reasoning_content), one click -&gt; content 1; no app errors</td>
+<td>pass</td>
+<td>toggle count 2 vs map&#39;s 1 is model-dependent: the reply message also had reasoning</td>
+<td><code>evidence/F06.thinking/thought-and-reasoning.png</code></td>
+</tr>
+<tr>
+<td>F12.home-pick-skips-routing</td>
+<td>Home pill pick deepseek-flash on QA_oh (router QA_router, Run on first message on), send from Home; then New Chat send without pick</td>
+<td>picked launch: no route_task_to_model action, no ROUTE_AT_CONVERSATION_START, tool attached; next Home launch routes → 8417ff70: terminal echo routed first, model-messages 0, system prompt has route_task_to_model (1) and no ROUTE_AT_CONVERSATION_START (0); 5f566315: route_task_to_model first, &#39;Model router switched models to deepseek-flash / Model router’s reason: model: deepseek-flash&#39;, ROUTE_AT_CONVERSATION_START present</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F12.home-pick-skips-routing/next-no-pick-routes.png</code></td>
+</tr>
+<tr>
+<td>F12.route-first-message</td>
+<td>Home launch on QA_oh with QA_router, Run on first message on</td>
+<td>first action route_task_to_model, router note in chat → 5f566315: route_task_to_model, observation &#39;Classified task as model: deepseek-flash and switched to LLM profile deepseek-flash&#39;, then echo routed; model-messages note present; conversation model_router endpoint stays enabled false with no routes (meta-profile routing is separate from conversation routes)</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F12.home-pick-skips-routing/next-no-pick-routes.png</code></td>
+</tr>
+<tr>
+<td>F13.llm-pill-precedence</td>
+<td>Home pills with QA_oh (deepseek-pro) active</td>
+<td>agent pill QA_oh, LLM pill deepseek-pro; pick saves to profile, active LLM unchanged; launch runs deepseek-v4-pro with llm_profile_ref null; default shows active LLM → QA_oh / deepseek-pro; pick flash -&gt; QA_oh llm_profile_ref deepseek-flash, active_profile deepseek-flash; pick pro -&gt; back to deepseek-pro; launch ef966fa2 model litellm_proxy/deepseek-v4-pro, launched_agent_profile.llm_profile_ref null; switch to default -&gt; LLM pill deepseek-flash</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F13.llm-pill-precedence/home-pills.png</code></td>
+</tr>
+<tr>
+<td>F32.attach</td>
+<td>Worker b0c31055 (project QA F32) composer + &gt; Add Project File</td>
+<td>menu item, picker lists project files, pick attaches; Cancel closes; absent outside a project → + menu ends &#39;Add Files and Images, Add Project File&#39; (after Add secret/MCP/LLM on the dashed URL); picker &#39;Add a file from this project / qa-plan.md / Cancel&#39;; pick -&gt; qa-plan.md MD chip; Cancel count 0; non-project conversation 5e52e067 menu has no Add Project File</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F32.attach/attached.png</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Run 2026-12-02T0907-e740d7 — F10/F16/F17 settings shared components</h2>
+<h3>Verification ledger — run 2026-12-02T0907-e740d7</h3>
+<p>Revision <code>6bb06afaee41ed868f64cae8638209885d501882</code>, local mode, Agent Server 1.65.0, base <a href="http://127.0.0.1:18830">http://127.0.0.1:18830</a>.</p>
+<p>Checks: 49 — pass 43, fail 4, blocked 2, not-run 0, xfail 0, xpass 0. Families: 3.</p>
+<h2>Families</h2>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>pass</th>
+<th>fail</th>
+<th>blocked</th>
+<th>not-run</th>
+<th>xfail</th>
+<th>xpass</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F10</td>
+<td>15</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F16</td>
+<td>9</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F17</td>
+<td>19</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody></table>
+<h2>Checks</h2>
+<table>
+<thead>
+<tr>
+<th>Feature/check</th>
+<th>Entry point</th>
+<th>Expected → actual</th>
+<th>Result</th>
+<th>Note</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F10.create-prefill</td>
+<td>Settings &gt; LLM &gt; Add LLM Profile &gt; All tab (Stream switch) &gt; Save</td>
+<td>Save stores what the form shows, including the Stream switch → new editor shows Stream unchecked (inherited from agent settings stream=false); Save of QA_nostream2 stores config.stream true; also unchecking Stream on QA_edited&#39;s Edit &gt; All and saving sends stream:true in validate and save bodies, and reopening shows Stream checked</td>
+<td>fail</td>
+<td>product defect: buildProfileLlmConfig (llm-profile-form.ts) forces llmConfig.stream = true after merging form values; see also /tmp/claude-0/ohverify/2026-12-02T0907-e740d7/evidence/F10.create-prefill/stream-unchecked-before-save.png and stream-checked-after-reopen.png</td>
+<td><code>evidence/F10.create-prefill/new-stream-unchecked.png</code></td>
+</tr>
+<tr>
+<td>F10.edit</td>
+<td>Settings &gt; LLM &gt; row menu &gt; Edit &gt; All &gt; Stream off &gt; Save</td>
+<td>the saved profile keeps Stream off → toast &#39;Profile &quot;QA_edited&quot; updated&#39; but POST bodies carry stream:true and GET config.stream is true; reopened editor shows Stream checked</td>
+<td>fail</td>
+<td>same defect as the F10.create-prefill fail row</td>
+<td><code>evidence/F10.create-prefill/stream-checked-after-reopen.png</code></td>
+</tr>
+<tr>
+<td>F16.title-model-clear</td>
+<td>Settings &gt; Application &gt; Title generation model, mouse-click on the × glyph (x+8,y+8)</td>
+<td>click on the visible × clears → value stays &#39;deepseek-flash · ...&#39; and the listbox opens (count 1)</td>
+<td>fail</td>
+<td>Known failure #20028 still reproduces; unchanged by the dropdown scroll change</td>
+<td><code>evidence/F16.title-model-clear/click-on-x-glyph.png</code></td>
+</tr>
+<tr>
+<td>F17.install-unsupported</td>
+<td>/mcp HubSpot Install</td>
+<td>registration-failure error ends, wraps, Install/Cancel stay in view → Install back after ~0.5 s; error &#39;Could not reach the server ... Registration failed: 404 <!DOCTYPE html>...&#39; length 9704; Install button insideViewport false</td>
+<td>fail</td>
+<td>Known failure #18862 still reproduces; unchanged by this delta</td>
+<td><code>evidence/F17.install-unsupported/hubspot-error.png</code></td>
+</tr>
+<tr>
+<td>F10.schema-validation</td>
+<td>Gotcha: Known issue OpenHands/software-agent-sdk#5181 (output-limit cap / reasoning_effort drop)</td>
+<td>check the gotcha&#39;s symptom → not driven</td>
+<td>blocked</td>
+<td>prerequisite: an authenticated OpenRouter/proxy route exposing lower-limit endpoints and capability metadata; issue closed as stale (not planned), gotcha text left to the coordinator</td>
+<td><code>evidence/F10.schema-validation/invalid-json.png</code></td>
+</tr>
+<tr>
+<td>F17.custom-add-remote</td>
+<td>/mcp Add custom server SHTTP qa_shttp with Bearer token</td>
+<td>Connected — 16 tool(s); HTTP card; masked token → not driven</td>
+<td>blocked</td>
+<td>prerequisite: the local Streamable HTTP fixture (npx @modelcontextprotocol/server-everything streamableHttp started in the background) - starting it was refused by this session&#39;s permission policy; the SHTTP form path itself was exercised by F17.custom-validation/test-connection</td>
+<td><code>evidence/F17.custom-add/qa_time-card.png</code></td>
+</tr>
+<tr>
+<td>F10.create</td>
+<td>Settings &gt; LLM &gt; Add LLM Profile &gt; Save</td>
+<td>Save, Validating..., Saving..., toast created, row listed after reload → observed Save -&gt; Validating... -&gt; Saving... -&gt; editor closed; toast &#39;Profile &quot;QA_adv&quot; created&#39;; row &#39;QA_adv litellm_proxy/deepseek-v4-flash&#39; after reload; stored config.stream true (CLI-made profiles have false)</td>
+<td>pass</td>
+<td>saved via Advanced on the eval proxy; Basic-only deepseek saves and &#39;first profile becomes Default&#39; not driven (needs DEEPSEEK_API_KEY / fresh run without preset)</td>
+<td><code>evidence/F10.create/list-after-create.png</code></td>
+</tr>
+<tr>
+<td>F10.create-prefill</td>
+<td>Settings &gt; LLM &gt; Add LLM Profile (after Default temperature 0.3)</td>
+<td>opens on All, backend default model, inherited temperature 0.3 saved → tabs Basic:false,Advanced:false,All:true; custom model openai/gpt-5.6-sol; temperature 0.3; QA_inherit saved with config.temperature 0.3</td>
+<td>pass</td>
+<td>inherited-temperature half passes; the Stream half fails (separate row)</td>
+<td><code>evidence/F10.create-prefill/inherited-before-save.png</code></td>
+</tr>
+<tr>
+<td>F10.create-validation</td>
+<td>Settings &gt; LLM &gt; Add &gt; Basic deepseek/deepseek-flash, empty key, Save</td>
+<td>Save, Validating..., Save; provider auth toast; editor stays; nothing saved → states Save -&gt; Validating... [disabled][busy] -&gt; Save; toast &#39;litellm.AuthenticationError: AuthenticationError: DeepseekException - Authentication Fails (governor)&#39;; title still Add LLM Profile; profiles unchanged (deepseek-flash, deepseek-pro); validate body carries stream:true</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F10.create-validation/auth-fails.png</code></td>
+</tr>
+<tr>
+<td>F10.custom-model</td>
+<td>Settings &gt; LLM &gt; Add &gt; Advanced</td>
+<td>custom model carries Basic choice; empty model refused &#39;Model is required&#39;; model+Base URL save → custom model prefilled deepseek/deepseek-flash, base-url placeholder <a href="https://api.openai.com">https://api.openai.com</a>; empty -&gt; &#39;Model is required&#39;; litellm_proxy/deepseek-v4-flash + eval proxy Base URL + key saved: toast &#39;Profile &quot;QA_adv&quot; created&#39;, GET config base_url = proxy URL</td>
+<td>pass</td>
+<td>eval litellm proxy stands in for api.deepseek.com (no DEEPSEEK_API_KEY)</td>
+<td><code>evidence/F10.custom-model/model-required.png</code></td>
+</tr>
+<tr>
+<td>F10.edit</td>
+<td>Settings &gt; LLM &gt; QA_adv row menu &gt; Edit</td>
+<td>Editing title/description, masked key, Save disabled until change, taken name invalid, rename+save keeps key; refused save shows server reason → title Edit LLM Profile, &#39;Editing profile &quot;QA_adv&quot; - save to apply changes&#39;, placeholder <hidden>, set-indicator 1, Save false; deepseek-pro name aria-invalid true + Save false; model-&gt;litellm_proxy/deepseek-v4-pro + name QA_edited: Validating..-&gt;Saving.., toast &#39;Profile &quot;QA_edited&quot; updated&#39;, calls validate/rename/save, row QA_edited, QA_adv 0, api_key_set true; regression block: 500 + context-window toast, editor stays</td>
+<td>pass</td>
+<td>server reason shot: /tmp/claude-0/ohverify/2026-12-02T0907-e740d7/evidence/F10.edit/server-save-reason.png</td>
+<td><code>evidence/F10.edit/loaded.png</code></td>
+</tr>
+<tr>
+<td>F10.edit</td>
+<td>errors sweep after F10/F16 (browser errors --app-only --no-warnings)</td>
+<td>no page errors; only expected HTTP errors → pageErrors 0; appErrors 5 all from the refused-save fixture (POST /api/profiles/QA_KNOWN_SAVE_REASON[/validate] 500 + its console errors)</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F10.edit/server-save-reason.png</code></td>
+</tr>
+<tr>
+<td>F10.edit-default-reapply</td>
+<td>Settings &gt; LLM &gt; Default deepseek-flash &gt; Edit &gt; All &gt; temperature 0.3 &gt; Save</td>
+<td>agent settings take the Default&#39;s new values → toast &#39;Profile &quot;deepseek-flash&quot; updated&#39;; GET /api/settings agent_settings.llm.temperature 0.3; reopened Edit &gt; All shows 0.3</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F10.schema-validation/invalid-json.png</code></td>
+</tr>
+<tr>
+<td>F10.model-list-scroll</td>
+<td>Settings &gt; LLM &gt; Add LLM Profile &gt; Basic provider and model lists, wheel over the open list, desktop and phone</td>
+<td>list capped at 18rem, wheel scrolls only the list, never the settings page → desktop provider list 6620/288 wheeled 144-&gt;744-&gt;6332(end), no other element scrolled; phone main at 50 stays 50 while model list 72-&gt;500(end)-&gt;0; control wheel over form scrolls main to 128</td>
+<td>pass</td>
+<td>phone shot /tmp/claude-0/ohverify/2026-12-02T0907-e740d7/evidence/F10.model-picker/model-list-wheel-phone.png</td>
+<td><code>evidence/F10.model-picker/provider-list-wheel-desktop.png</code></td>
+</tr>
+<tr>
+<td>F10.model-picker</td>
+<td>Settings &gt; LLM &gt; Add LLM Profile &gt; Basic, provider and model comboboxes (desktop + phone)</td>
+<td>list scrolls inside itself (max 18rem); wheel inside the list never scrolls the page/settings container, also past the list ends → desktop: provider listbox max-height 288px overflow auto overscroll contain, wheel moved list 144-&gt;744-&gt;6332 (end), no other scroller moved; phone: main scrolled to 50 stays 50 while model list wheeled 72-&gt;500(end)-&gt;0(top); control: wheel over the form scrolls main to 128</td>
+<td>pass</td>
+<td>phone shot: /tmp/claude-0/ohverify/2026-12-02T0907-e740d7/evidence/F10.model-picker/model-list-wheel-phone.png</td>
+<td><code>evidence/F10.model-picker/provider-list-wheel-desktop.png</code></td>
+</tr>
+<tr>
+<td>F10.model-picker</td>
+<td>Settings &gt; LLM &gt; Add &gt; Basic provider/model comboboxes</td>
+<td>Verified/Other groups, OpenHands first, label selected on focus, typing filters, provider change clears model, OpenHands help → order OpenHands|Anthropic|deepseek|...|qwen|a2a|...; selection 0-6 of 6; &#39;anth&#39; -&gt; Anthropic|anthropic_text; deepseek clears model, Verified deepseek-chat.. Other deepseek-coder..; OpenHands account + key help texts match</td>
+<td>pass</td>
+<td>also /tmp/claude-0/ohverify/2026-12-02T0907-e740d7/evidence/F10.model-picker/openhands-provider.png</td>
+<td><code>evidence/F10.model-picker/anth-filtered.png</code></td>
+</tr>
+<tr>
+<td>F10.name-autofill</td>
+<td>Settings &gt; LLM &gt; Add &gt; Basic, provider/model pickers</td>
+<td>name follows model until typed; cleared resumes; existing-profile name not reused → after provider pick still gpt-5.6-sol; deepseek-coder -&gt; name deepseek-coder; deepseek-flash (an existing profile on this preset run) -&gt; empty (Gotcha); typed QA_typed sticks over deepseek-v4-pro; cleared -&gt; deepseek-coder then deepseek-v4-pro</td>
+<td>pass</td>
+<td>deepseek-coder used in place of deepseek-flash because the preset already owns that name</td>
+<td><code>evidence/F10.name-validation/duplicate-paper.png</code></td>
+</tr>
+<tr>
+<td>F10.name-validation</td>
+<td>Settings &gt; LLM &gt; Add &gt; Profile Name</td>
+<td>bad names disable Save + aria-invalid, taken name alert, valid name enables → &#39;QA bad&#39;, &#39;-QA&#39;, 65 chars: Save disabled, aria-invalid true; &#39;deepseek-pro&#39;: Save disabled + alert &#39;An LLM profile with this name already exists. Choose a different name, or edit the existing one.&#39;; QA_flash2 enabled</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F10.name-validation/duplicate-paper.png</code></td>
+</tr>
+<tr>
+<td>F10.phone</td>
+<td>phone 390x844 /settings/llm list, row menu, Edit</td>
+<td>no horizontal overflow; menu inside viewport; name input 348px → add button and row insideViewport, no overflow; menu insideViewport; Edit name input 348px, no overflow; model listbox 288px tall inside viewport</td>
+<td>pass</td>
+<td>editor shot /tmp/claude-0/ohverify/2026-12-02T0907-e740d7/evidence/F10.phone/editor-basic.png</td>
+<td><code>evidence/F10.phone/list.png</code></td>
+</tr>
+<tr>
+<td>F10.provider-list-complete</td>
+<td>Settings &gt; LLM &gt; Add &gt; Basic provider combobox</td>
+<td>listbox count = union of /api/llm/providers and verified keys; xai offered, picks, loads its models → providers 177 + verified 13 (5 missing from first list: digitalocean, glm, nvidia, openhands, qwen) = union 182 = listbox 182; xai count 1, picked value xai, model empty, 63 Other models grok-4.20, grok-4.20-0309...</td>
+<td>pass</td>
+<td>map&#39;s &#39;today&#39; counts drifted (165/170/60 -&gt; 177/182/63); map updated</td>
+<td><code>evidence/F10.provider-list-complete/xai-picked.png</code></td>
+</tr>
+<tr>
+<td>F10.schema-validation</td>
+<td>Settings &gt; LLM &gt; Default row &gt; Edit &gt; All &gt; Save</td>
+<td>Temperature 5, Top P 3, &#39;{bad&#39; Extra Headers refused with field toasts → toasts &#39;Temperature must be at most 2&#39;, &#39;Top P must be at most 1&#39;, &#39;Invalid JSON for Extra Headers&#39;</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F10.schema-validation/invalid-json.png</code></td>
+</tr>
+<tr>
+<td>F16.color-theme</td>
+<td>Settings &gt; Application &gt; Color Theme dropdown</td>
+<td>six themes listed; Light+ applies at once without Save, persists → options DeepSea, Neutral, Neo, Light+, Solarized Light, Paper[selected]; Light+ -&gt; &#39;light light-plus&#39;, Save false; after reload Light+; restored Paper via dropdown</td>
+<td>pass</td>
+<td>short list (6 options) fits the 18rem cap without an inner scrollbar</td>
+<td><code>evidence/F16.color-theme/light-plus.png</code></td>
+</tr>
+<tr>
+<td>F16.dropdown-filter</td>
+<td>Settings &gt; Application &gt; Language typed &#39;Deu&#39; then Escape</td>
+<td>only Deutsch; Escape restores English, Save disabled → listbox only &#39;Deutsch&#39;; after Escape value English, Save false</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F16.dropdown-filter/after-escape.png</code></td>
+</tr>
+<tr>
+<td>F16.dropdown-scroll</td>
+<td>Settings &gt; Application &gt; Language dropdown (16 options), mouse wheel over the open list, desktop and phone</td>
+<td>list capped at 18rem and scrolls inside itself; the settings page does not move, also when wheeling past the list ends → desktop: listbox 648/288 style max-height 18rem overflow auto overscroll contain; page container at 40 stays 40 while list goes 0-&gt;360(end)-&gt;0; control wheel over Git field after closing scrolls page to 554. phone: main at 30 stays 30 while list 0-&gt;360-&gt;0; list insideViewport</td>
+<td>pass</td>
+<td>phone shot /tmp/claude-0/ohverify/2026-12-02T0907-e740d7/evidence/F16.dropdown-scroll/language-list-wheel-phone.png</td>
+<td><code>evidence/F16.dropdown-filter/language-list-wheel-desktop.png</code></td>
+</tr>
+<tr>
+<td>F16.keyboard</td>
+<td>Settings &gt; Application, Tab from Color Theme dropdown</td>
+<td>Tab visits the four switches before title-llm-profile-input → enable-analytics-switch, enable-sound-notifications-switch, show-getting-started-checklist-switch, show-recommended-automations-switch, title-llm-profile-input</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F16.keyboard/tab-order.png</code></td>
+</tr>
+<tr>
+<td>F16.language</td>
+<td>Settings &gt; Application &gt; Language dropdown + Save</td>
+<td>French then Arabic switch the UI, persist, lang/dir follow; English restores → Save enabled; button &#39;Enregistrer les modifications&#39; without reload; after reload Français, API fr, &#39;fr ltr&#39;, &#39;Rechercher des commandes&#39;; Arabic &#39;ar rtl&#39;, sidebar x 1140; English restore &#39;Save Changes&#39;, &#39;en ltr&#39;</td>
+<td>pass</td>
+<td>arabic: /tmp/claude-0/ohverify/2026-12-02T0907-e740d7/evidence/F16.language/arabic.png</td>
+<td><code>evidence/F16.language/french.png</code></td>
+</tr>
+<tr>
+<td>F16.phone</td>
+<td>phone 390x844 /settings/app</td>
+<td>no horizontal overflow, width 348 at x16, Save reachable → x 16 width 348 no overflow; Save insideViewport after scroll; Language listbox 288px inside viewport</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F16.phone/top.png</code></td>
+</tr>
+<tr>
+<td>F16.title-model</td>
+<td>Settings &gt; Application &gt; Title generation model dropdown + Save</td>
+<td>Automatic + one &#39;name · model&#39; per profile; choice persists; new conversation gets a title → Automatic + 6 profile options; deepseek-pro saved, toast Settings saved, after reload value &#39;deepseek-pro · litellm_proxy/deepseek-v4-pro&#39;, API title_llm_profile deepseek-pro; conversation 6f5a6ecd finished with title &quot;Reply with only &#39;ok&#39;&quot;</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F16.title-model/saved-deepseek-pro.png</code></td>
+</tr>
+<tr>
+<td>F16.title-model-clear</td>
+<td>Settings &gt; Application &gt; Title generation model, Clear selection via Tab+Enter and pointer at left edge</td>
+<td>resets to Automatic (recommended), Save disabled → Tab lands on &#39;Clear selection&#39;, Enter -&gt; Automatic, Save false; mouse-click x+2,y+8 -&gt; Automatic, Save false</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F16.title-model/saved-deepseek-pro.png</code></td>
+</tr>
+<tr>
+<td>F16.title-model-fallback</td>
+<td>Settings &gt; Application title model qa-title, deleted from Settings &gt; LLM row menu</td>
+<td>dropdown shows Automatic, Save disabled, preference cleared → value Automatic (recommended), Save false, title_llm_profile absent (null)</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F16.title-model-fallback/automatic.png</code></td>
+</tr>
+<tr>
+<td>F17.custom-add</td>
+<td>/mcp Add custom server STDIO qa_time &gt; Add Server</td>
+<td>saves, closes, card listed after reload → one POST /api/settings/mcp/qa_time 201; editor detached; card &#39;qa_time STDIO Timezone-aware ... uvx mcp-server-time Not checked yet Test connection&#39;, data-server-id qa_time, aria-label &#39;Edit qa_time&#39;</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F17.custom-add/qa_time-card.png</code></td>
+</tr>
+<tr>
+<td>F17.custom-edit</td>
+<td>/mcp qa_time detail line &gt; Edit MCP server</td>
+<td>prefilled editor without type field, masked env, Test reuses stored env, Save persists args → heading Edit MCP server, no server-type field, Delete button; env &#39;UV_NATIVE_TLS=**********&#39;; args -&gt; mcp-server-time/--local-timezone/UTC; Test &#39;Connected — 3 tool(s) available&#39;; one PATCH /api/settings/mcp/qa_time 200; card verdict seeded &#39;Reachable — credentials not verified&#39;; after reload detail &#39;uvx mcp-server-time --local-timezone UTC&#39;</td>
+<td>pass</td>
+<td>remote Timeout (seconds) half blocked: needs the Streamable HTTP fixture (start refused by this session&#39;s permission policy)</td>
+<td><code>evidence/F17.custom-edit/qa_time-utc.png</code></td>
+</tr>
+<tr>
+<td>F17.custom-validation</td>
+<td>/mcp Add custom server editor (SSE/SHTTP/STDIO), desktop and phone</td>
+<td>inline messages for each bad input; type dropdown SSE/STDIO/SHTTP with SSE default; Escape on open listbox keeps editor → type default SSE, options SSE/STDIO/SHTTP; URL is required; Invalid URL format; URL must use http:// or https://; name invalid; Header authentication requires a header; OAuth client secret requires a client ID; Timeout must be positive / at least 1 second / cannot exceed 3600 seconds (1 hour); Name is required; Command is required; Command cannot contain spaces; Environment variables must follow KEY=value format; &#39;time&#39; -&gt; A STDIO server with this name already exists; Escape on listbox keeps editor (qa_keep, aria-expanded false), 2nd Escape closes, desktop+phone; Headers must follow KEY=value format desktop+phone</td>
+<td>pass</td>
+<td>phone: /tmp/claude-0/ohverify/2026-12-02T0907-e740d7/evidence/F17.custom-validation/header-format-phone.png</td>
+<td><code>evidence/F17.custom-validation/header-format-desktop.png</code></td>
+</tr>
+<tr>
+<td>F17.delete-server</td>
+<td>/mcp sentry card detail &gt; Edit MCP server &gt; Delete</td>
+<td>confirm modal; Cancel keeps; Confirm removes with toast → &#39;Are you sure you want to delete this server? Cancel Confirm&#39;; Cancel keeps editor; Confirm toast &#39;MCP server removed.&#39;; after reload card 0, mcp_config {}</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F17.delete-server/after-delete.png</code></td>
+</tr>
+<tr>
+<td>F17.install-args</td>
+<td>/mcp Filesystem card</td>
+<td>required Paths field; tokens appended to args → read-only command, Paths field + hint, docs link target _blank; empty Install -&gt; &#39;Please fill out this field.&#39;, 0 requests; two paths -&gt; Install/Verifying…/Saving.../closed; args [-y, @modelcontextprotocol/server-filesystem, .../qa-fs-a, .../qa-fs-b]</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F17.install-args/filesystem-card.png</code></td>
+</tr>
+<tr>
+<td>F17.install-error</td>
+<td>/mcp Fetch card Install with uv trust settings moved aside</td>
+<td>Install, Verifying…, Install; red error; modal stays; nothing saved → Install -&gt; Verifying… [disabled] -&gt; Install (0.37 s); error &#39;Connection failed: MCPError: Connection closed&#39; (stack.log UnknownIssuer); after Cancel+reload installed-empty 1</td>
+<td>pass</td>
+<td>map spelled McpError; current text MCPError (map updated)</td>
+<td><code>evidence/F17.install-error/fetch-failed.png</code></td>
+</tr>
+<tr>
+<td>F17.install-oauth</td>
+<td>/mcp Granola card</td>
+<td>OAuth info panel, URL, no key field → panel text matches; URL <a href="https://mcp.granola.ai/mcp">https://mcp.granola.ai/mcp</a>; api_key field count 0</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F17.install-oauth/granola.png</code></td>
+</tr>
+<tr>
+<td>F17.install-options</td>
+<td>/mcp Sentry card, Connection method tabs, API token option Install</td>
+<td>two tabs, switching swaps command/fields and clears them, Install works with secret off → tablist OAuth sign-in[selected] / API key or token; API tab: oauth panel 0, command &#39;npx -y @sentry/mcp-server&#39;, token password, host field, 2 &#39;Also save as secret&#39; (token checked); token cleared after tab round-trip; Install -&gt; Verifying… -&gt; Saving... -&gt; closed, toast &#39;MCP server saved.&#39; only; card &#39;Sentry STDIO ... Not checked yet Test connection&#39;; env token **********; no secret saved</td>
+<td>pass</td>
+<td>installed: /tmp/claude-0/ohverify/2026-12-02T0907-e740d7/evidence/F17.install-options/sentry-installed.png</td>
+<td><code>evidence/F17.install-options/sentry-token.png</code></td>
+</tr>
+<tr>
+<td>F17.install-remote</td>
+<td>/mcp Stripe card install modal</td>
+<td>read-only URL, required password key, no request with empty key → URL <a href="https://mcp.stripe.com/">https://mcp.stripe.com/</a> disabled; empty Install -&gt; &#39;Please fill out this field.&#39;, 0 /api/mcp requests; key field type password, masked dots</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F17.install-remote/stripe-masked.png</code></td>
+</tr>
+<tr>
+<td>F17.install-stdio</td>
+<td>/mcp Time card Install (twice), search installed</td>
+<td>Install, Verifying…, Saving..., closed; Time card; second install time_1 keeps catalog identity; search filters installed → states Install/Verifying…/Saving.../<absent> both times; cards &#39;Time STDIO ... uvx mcp-server-time Not checked yet Test connection&#39; and &#39;time_1 ...&#39;; badges time:Time,time_1:Time; toggle aria-checked false; &#39;Timezone&#39; keeps time,time_1 + 1 library card; nonsense -&gt; &#39;No matches for your search.&#39;</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F17.install-stdio/time-and-time_1.png</code></td>
+</tr>
+<tr>
+<td>F17.install-unsupported</td>
+<td>/mcp Cloudflare Bindings Install</td>
+<td>OAuth panel, no unavailable notice, Install starts OAuth pop-up with S256 + registered client → URL <a href="https://bindings.mcp.cloudflare.com/mcp">https://bindings.mcp.cloudflare.com/mcp</a>, unavailable 0; Install -&gt; Verifying… [disabled]; pop-up <a href="https://bindings.mcp.cloudflare.com/oauth/authorize?...client_id=IemgOXZkTqfVkshf">https://bindings.mcp.cloudflare.com/oauth/authorize?...client_id=IemgOXZkTqfVkshf</a>; POST /api/mcp/oauth/start 200 + status polls; redirect_uri is <a href="http://127.0.0.1:18830/api/mcp/oauth/redirect">http://127.0.0.1:18830/api/mcp/oauth/redirect</a> (ingress) on pinned agent-server 1.65.0</td>
+<td>pass</td>
+<td>map said pinned server uses localhost:<random>/callback; now the ingress redirect (map updated)</td>
+<td><code>evidence/F17.install-unsupported/cloudflare-verifying.png</code></td>
+</tr>
+<tr>
+<td>F17.library-catalog</td>
+<td>/mcp Time card: click, + toggle, Enter; Cancel, X, Escape</td>
+<td>card is a button opening the install modal; modal closes by Cancel/X/Escape → card role=button tabIndex 0 with + toggle (no checkbox: settings page passes no onToggle); modal &#39;Time ... Command Cancel Install&#39;, command &#39;uvx mcp-server-time&#39; read-only; Cancel/X/Escape each close (count 0), click/toggle/Enter each open (1)</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F17.library-catalog/time-modal.png</code></td>
+</tr>
+<tr>
+<td>F17.oauth-abandoned</td>
+<td>/mcp Cloudflare Bindings Install, pop-up closed</td>
+<td>after ~2 min &#39;Sign-in was not completed...&#39; and Install back; nothing saved → button Verifying… after closing pop-up; error &#39;Sign-in was not completed. Finish signing in from the pop-up window, then try again.&#39;; button Install; after reload installed-empty still 1</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F17.oauth-abandoned/signin-not-completed.png</code></td>
+</tr>
+<tr>
+<td>F17.page-states</td>
+<td>/mcp direct URL, fresh run</td>
+<td>empty-state copy, 56 library cards, headings MCP/Installed/Library → &#39;No MCP servers installed yet. Pick one from the marketplace below to get started.&#39;; 56 cards; h2s [Model Context Protocol (MCP), Installed, Library]</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F17.page-states/empty-desktop.png</code></td>
+</tr>
+<tr>
+<td>F17.page-states</td>
+<td>F17 errors sweep after the family (browser errors --app-only --no-warnings)</td>
+<td>pageErrors 0 → pageErrors 0, appErrors 0; mcp_config {} after deleting qa_time, time, time_1, filesystem, tavily through the editor</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F17.page-states/after-cleanup.png</code></td>
+</tr>
+<tr>
+<td>F17.phone</td>
+<td>phone 390x844 /mcp: Add custom server editor, Stripe and Sentry install modals</td>
+<td>editor and install modal inside viewport without overflow; dropdowns inside; wheel over a dropdown does not scroll the page → custom editor, server-type listbox, Stripe modal, Sentry options row all insideViewport, no overflow; wheel over auth listbox leaves main at 0</td>
+<td>pass</td>
+<td>install modal /tmp/claude-0/ohverify/2026-12-02T0907-e740d7/evidence/F17.phone/install-modal.png</td>
+<td><code>evidence/F17.phone/custom-editor.png</code></td>
+</tr>
+<tr>
+<td>F17.save-as-secret</td>
+<td>/mcp GitHub install modal secret toggle (keyboard/tooltip/click); Tavily Install with Also save as secret</td>
+<td>checkbox default on, Space toggles, help button leaves choice, click toggles; Tavily install saves server and secret → GitHub toggle inside viewport, default true; Space -&gt; false; tooltip &#39;MCP credentials aren&#39;t shared with automations...&#39;; Enter on help keeps false; click -&gt; true. Tavily: key password, toggle true, toasts &#39;MCP server saved.&#39; + &#39;Saved to secrets: TAVILY_API_KEY&#39;; Secrets list has TAVILY_API_KEY</td>
+<td>pass</td>
+<td>Paper theme only (themes not under change); secrets list /tmp/claude-0/ohverify/2026-12-02T0907-e740d7/evidence/F17.save-as-secret/secrets-list.png</td>
+<td><code>evidence/F17.save-as-secret/paper-desktop-focus.png</code></td>
+</tr>
+<tr>
+<td>F17.search</td>
+<td>/mcp search box</td>
+<td>time -&gt; 1 card; nonsense -&gt; No matches; X clears to 56 → 1 card; &#39;No matches for your search.&#39;; value &#39;&#39; and 56 cards</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F17.page-states/empty-desktop.png</code></td>
+</tr>
+<tr>
+<td>F17.test-connection</td>
+<td>/mcp Add custom server &gt; Test connection (SHTTP refused, STDIO uvx mcp-server-time)</td>
+<td>red categorized error and Add stays open; Verifying… then green Connected — N tool(s) → &#39;Could not reach the server (check the URL and server type): Client failed to connect: All connection attempts failed&#39; text-feedback-error; Add Server leaves editor open (1); STDIO: Test connection -&gt; Verifying… [disabled] -&gt; Test connection, &#39;Connected — 3 tool(s) available&#39; text-feedback-success</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F17.test-connection/stdio-success.png</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Run 2026-12-02T0906-ce6202 — F03/F21/F22/F25/F26 automations and runtime</h2>
+<h3>Verification ledger — run 2026-12-02T0906-ce6202</h3>
+<p>Revision <code>6bb06afaee41ed868f64cae8638209885d501882</code>, local mode, Agent Server 1.65.0, base <a href="http://127.0.0.1:18820">http://127.0.0.1:18820</a>.</p>
+<p>Checks: 28 — pass 20, fail 2, blocked 5, not-run 0, xfail 1, xpass 0. Families: 5.</p>
+<h2>Families</h2>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>pass</th>
+<th>fail</th>
+<th>blocked</th>
+<th>not-run</th>
+<th>xfail</th>
+<th>xpass</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F03</td>
+<td>7</td>
+<td>1</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F21</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F22</td>
+<td>8</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F25</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F26</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody></table>
+<h2>Checks</h2>
+<table>
+<thead>
+<tr>
+<th>Feature/check</th>
+<th>Entry point</th>
+<th>Expected → actual</th>
+<th>Result</th>
+<th>Note</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F03.recommended-automations-rail</td>
+<td>Home rail: github-pr-reviewer card (desktop, local)</td>
+<td>setup dialog GitHub code review with no responder choice and no GitHub install dialog → Known failure #20201 reproduces unchanged: responder choice first; Continue with local setup opens Before you start (GitHub) with Continue disabled</td>
+<td>fail</td>
+<td>Known failure #20201 (not a regression of the launcher change; same as 2026-12-01)</td>
+<td><code>evidence/F03.recommended-automations-rail/pr-reviewer-responder-choice.png</code> <code>evidence/F03.recommended-automations-rail/pr-reviewer-blocked.png</code></td>
+</tr>
+<tr>
+<td>F21.empty-rail</td>
+<td>Empty /automations rail (phone): github-issue-to-pr card</td>
+<td>click opens /automations/new/github-issue-to-pr → responder choice modal first; Continue with local setup opens /automations/new/github-issue-to-pr on Before you start with Continue disabled</td>
+<td>fail</td>
+<td>Same root cause as known failure #20201 (GitHub worker templates on local); F21 bullet lacks the known-failure note</td>
+<td><code>evidence/F21.empty-rail/phone-issue-to-pr.png</code> <code>evidence/F21.empty-rail/phone-issue-to-pr-blocked.png</code></td>
+</tr>
+<tr>
+<td>F03.recommended-built-in-integration-choice</td>
+<td>Home rail card on Cloud backend</td>
+<td>Choose your setup → not driven; local cards go to setup or responder choice (rows above)</td>
+<td>blocked</td>
+<td>Needs OpenHands Cloud backend with a built-in integration enabled</td>
+<td></td>
+</tr>
+<tr>
+<td>F03.recommended-prompt-launch</td>
+<td>Home rail card with no setup form and nothing missing</td>
+<td>conversation sends the automation prompt → not driven</td>
+<td>blocked</td>
+<td>Blocked locally per map (needs a Tavily/Linear/Jira integration installed); the F22.template-launch-conversation stored-config path passed</td>
+<td></td>
+</tr>
+<tr>
+<td>F22.built-in-integration-choice</td>
+<td>Templates card on Cloud/Enterprise with built-in GitHub (config-reported vs Auth Providers row)</td>
+<td>config-reported provider opens Choose your setup; Auth-Providers-only provider skips it but counts as connected → not driven; locally Slack channel monitor opens the responder choice instead (see F22.responder-deployment-choice row)</td>
+<td>blocked</td>
+<td>Needs OpenHands Cloud/Enterprise backend with built-in integration enabled (and enable_oauth_v2_login with an Auth Providers git row for the new case); no stand-in in scripts/fixtures/</td>
+<td></td>
+</tr>
+<tr>
+<td>F25.cloud-device-flow</td>
+<td>Cloud backend recipe (settings-service: web-client/config feature flags incl. enable_model_router)</td>
+<td>Cloud recipe per F25 Cloud backend bullet → not driven</td>
+<td>blocked</td>
+<td>Needs an OpenHands Cloud account (F25 Preconditions); fetchCloudIntegrationsConfig only runs against a Cloud backend</td>
+<td></td>
+</tr>
+<tr>
+<td>F25.cloud-git-connections</td>
+<td>Cloud/Enterprise backend with enable_oauth_v2_login: connected Auth-Providers git provider counts as built-in for templates</td>
+<td>GET /oauth/git-providers read; template cards show Connected; setup opens without the &#39;does not have the Built-in GitHub Integration configured&#39; notice; templates wait for the list → not driven</td>
+<td>blocked</td>
+<td>Needs an OpenHands Cloud/Enterprise backend with feature_flags.enable_oauth_v2_login and a connected git provider defined under Super Admin &gt; Auth Providers; scripts/fixtures/ has no Cloud/Enterprise stand-in (only digitalocean-standin, app-backend-echo, library-host, local helpers)</td>
+<td></td>
+</tr>
+<tr>
+<td>F22.setup-prerequisites</td>
+<td>known bug: github-worker</td>
+<td>true → false</td>
+<td>xfail</td>
+<td>known bug reproduced at its marked assertion; pass-2026-12-02 attempt 1</td>
+<td><code>evidence/known-bugs/F22.setup-prerequisites-github-worker-1796202649001-1.json</code></td>
+</tr>
+<tr>
+<td>F03.recommended-automations-rail</td>
+<td>Home rail: fades, custom-automation and news-digest cards (desktop)</td>
+<td>left fade false/right true, scrolling turns left true; custom-automation and news-digest open /automations/new/<id> → fades false/true then left true; custom-automation -&gt; /automations/new/custom-automation, news-digest -&gt; /automations/new/news-digest</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F03.recommended-automations-rail/scrolled-end.png</code></td>
+</tr>
+<tr>
+<td>F03.recommended-automations-rail</td>
+<td>Home rail custom-automation card (phone)</td>
+<td>opens /automations/new/custom-automation, dialog inside viewport → as expected</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F03.recommended-automations-rail/phone.png</code></td>
+</tr>
+<tr>
+<td>F03.recommended-hides-added</td>
+<td>Home rail after importing/deleting &#39;Daily news digest&#39;</td>
+<td>news-digest count 1 -&gt; 0 after import -&gt; 1 after delete → 1 -&gt; 0 -&gt; 1</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F03.recommended-hides-added/hidden.png</code> <code>evidence/F03.recommended-hides-added/back.png</code></td>
+</tr>
+<tr>
+<td>F03.recommended-missing-integration</td>
+<td>Home rail research-brief-writer card</td>
+<td>dialog Tavily (npx -y tavily-mcp, API key); Cancel closes, no conversation → as expected; conversation count 0 after</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F03.recommended-missing-integration/tavily.png</code></td>
+</tr>
+<tr>
+<td>F03.recommended-missing-integration</td>
+<td>Home rail research-brief-writer card (phone)</td>
+<td>Tavily install dialog; Cancel closes → as expected</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F03.recommended-missing-integration/phone.png</code></td>
+</tr>
+<tr>
+<td>F03.recommended-responder-choice</td>
+<td>Home rail github-agents-md-maintainer card from /conversations (desktop, local)</td>
+<td>Choose how your responder should run; Continue with local setup saves OPENHANDS_URL and opens GitHub install dialog; Cancel closes on /conversations → as expected: modal with both options; continue-local -&gt; dialog GitHub (Personal access token), OPENHANDS_URL saved; Cancel -&gt; 0 dialogs on /conversations; secret deleted via Settings &gt; Secrets</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F03.recommended-responder-choice/modal.png</code> <code>evidence/F03.recommended-responder-choice/github-install.png</code></td>
+</tr>
+<tr>
+<td>F03.responder-cloud-option</td>
+<td>Home rail slack-channel-monitor &gt; Open OpenHands Cloud integrations / close</td>
+<td>modal closes, tab app.all-hands.dev/settings/integrations, no OPENHANDS_URL; close X closes → as expected</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F03.responder-cloud-option/modal.png</code></td>
+</tr>
+<tr>
+<td>F21.empty-rail</td>
+<td>Empty /automations rail (desktop): click, back, fades, drag, drag-release+Enter</td>
+<td>custom-automation -&gt; Before you start; fades false/true; drag scrollLeft 300 URL unchanged; Enter on news-digest -&gt; /automations/new/news-digest → as expected (dismiss X count 0)</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F21.empty-rail/setup.png</code> <code>evidence/F21.empty-rail/dragged.png</code></td>
+</tr>
+<tr>
+<td>F21.empty-rail</td>
+<td>Empty /automations rail (phone): drag</td>
+<td>scrollLeft grows ~150, URL unchanged → 433 -&gt; 583, URL /automations</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F21.empty-rail/phone-dragged.png</code></td>
+</tr>
+<tr>
+<td>F22.phone</td>
+<td>Templates and custom-automation setup at 390px</td>
+<td>no page overflow, chips rail scrolls (fade right true), Slack chip 3, setup dialog inside viewport → as expected (import-dialog step not re-run)</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F22.phone/templates.png</code> <code>evidence/F22.phone/setup.png</code></td>
+</tr>
+<tr>
+<td>F22.responder-deployment-choice</td>
+<td>Templates &gt; Slack channel monitor (local)</td>
+<td>Choose how your responder should run; Escape/X close; Cloud opens app.all-hands.dev/settings/integrations; Continue local saves OPENHANDS_URL and opens Slack install → as expected</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F22.responder-deployment-choice/modal.png</code> <code>evidence/F22.responder-deployment-choice/slack-install.png</code></td>
+</tr>
+<tr>
+<td>F22.setup-prerequisites</td>
+<td>custom-automation Before you start; /automations/new/incident-retrospective-drafter</td>
+<td>custom: GitHub Optional, Continue enabled; incident: Slack/Linear/Notion, Continue disabled → as expected</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F22.setup-prerequisites/custom-before-you-start.png</code> <code>evidence/F22.setup-prerequisites/blocking.png</code></td>
+</tr>
+<tr>
+<td>F22.template-card</td>
+<td>/automations/templates cards</td>
+<td>research-brief-writer testids, 0 external, logos GitHub/Bitbucket/[Jira,Bitbucket], 26 cron / 13 event, overflow popover 2 MCPs → as expected</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F22.template-card/cards.png</code></td>
+</tr>
+<tr>
+<td>F22.template-launch-conversation</td>
+<td>Templates &gt; Jira issue to Bitbucket PR (missing, then qa-rovo stored config)</td>
+<td>missing: Atlassian Rovo install dialog, Cancel stays; with stored config: new conversation, composer &#39;Set up the Jira issue to Bitbucket PR automation&#39;, 0 user messages → as expected</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F22.template-launch-conversation/prefilled.png</code></td>
+</tr>
+<tr>
+<td>F22.template-launch-setup</td>
+<td>Templates &gt; Custom automation card</td>
+<td>/automations/new/custom-automation; Continue -&gt; Custom automation form with listed fields → as expected (no trigger selector, no agent profile)</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F22.template-launch-setup/form.png</code></td>
+</tr>
+<tr>
+<td>F22.template-mcp-install-queue</td>
+<td>Templates &gt; Linear triage assistant, Cancel</td>
+<td>dialog Linear (mcp.linear.app); Cancel: 0 dialogs, URL stays, no conversation, mcp_config empty → as expected</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F22.template-mcp-install-queue/linear.png</code></td>
+</tr>
+<tr>
+<td>F22.templates-page</td>
+<td>Sidebar Automations &gt; Templates (desktop)</td>
+<td>h1 Templates, 29 cards, 22 More templates, chips All..Event driven, Suggested 7 → as expected</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F22.templates-page/grid.png</code></td>
+</tr>
+<tr>
+<td>F25.cloud-git-connections</td>
+<td>Local backend: Home rail, Templates, setup, responder/install dialogs, LAN + loopback conversations (browser network since start of session)</td>
+<td>local backend makes no GET /oauth/git-providers and no request carries git_provider_id (local half of the bullet) → browser network --filter &#39;/oauth/git-providers&#39; total 0 (also --external 0); &#39;git_provider_id&#39; total 0; only the lazy JS chunk use-cloud-git-providers-*.js loads; no app-origin web-client/config request</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F25.cloud-git-connections/local-templates.png</code> <code>evidence/F25.cloud-git-connections/network-local-no-git-providers.json</code> <code>evidence/F25.cloud-git-connections/network-local-after-conversations.json</code></td>
+</tr>
+<tr>
+<td>F26.lan-http-origin</td>
+<td>$OH_VERIFY_LAN_URL Home &gt; conversation start --stay (deepseek-flash)</td>
+<td>secure false/randomUUID undefined/clipboard undefined; conversation finished at <lan>/conversations/<id>; agent-message pong without reload; appErrors 0; no error toast; copy button Copied to clipboard, clipboard holds prompt → as expected: <a href="http://lan.openhands.test:18820/conversations/9bb3b938-">http://lan.openhands.test:18820/conversations/9bb3b938-</a>..., status finished, reply pong, appErrors 0, pageErrors 0, toasts only status; copy aria-label &#39;Copied to clipboard&#39;, clipboard = prompt</td>
+<td>pass</td>
+<td>Prompt had &#39;Do not run any tools.&#39; appended per pass brief</td>
+<td><code>evidence/F26.lan-http-origin/conversation.png</code> <code>evidence/F26.lan-http-origin/copy.png</code></td>
+</tr>
+<tr>
+<td>F26.seeded-local-backend</td>
+<td>Loopback Local backend: conversation start --prompt ... --wait (agent-server adapter path)</td>
+<td>conversation starts on the seeded Local backend and the agent reply renders without page errors → conversation f52c01b4 finished; agent-message rendered (model answered &#39;pong&#39; to a ping prompt: model behavior); appErrors 0; GET /api/conversations/<id> carries secret_registry</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F26.seeded-local-backend/loopback-conversation.png</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Run 2026-12-02T0928-6450b2 — #20223 independent reproduction</h2>
+<h3>Verification ledger — run 2026-12-02T0928-6450b2</h3>
+<p>Revision <code>8f74b8c3620d956f79b6d1fff5ef39ea26020324</code>, local mode, Agent Server 1.65.0, base <a href="http://127.0.0.1:18810">http://127.0.0.1:18810</a>.</p>
+<p>Checks: 2 — pass 1, fail 1, blocked 0, not-run 0, xfail 0, xpass 0. Families: 1.</p>
+<h2>Families</h2>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>pass</th>
+<th>fail</th>
+<th>blocked</th>
+<th>not-run</th>
+<th>xfail</th>
+<th>xpass</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F05</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody></table>
+<h2>Checks</h2>
+<table>
+<thead>
+<tr>
+<th>Feature/check</th>
+<th>Entry point</th>
+<th>Expected → actual</th>
+<th>Result</th>
+<th>Note</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F05.conversation-add-secret</td>
+<td>/conversations/e5df0364613f4b1195a612d973356714 (dashless, project-page link form) &gt; chat-plus-button</td>
+<td>same three conversation-add actions as dashed URL → menu: Macros, Show Available Skills, Show Available Hooks, Show Agent Tools &amp; Metadata, Add Files and Images; counts secret=0 mcp=0 llm=0 (2/2 attempts, reload between); picker shows &#39;LLM Profiles&#39; link instead of Add LLM Profile row (add-llm row count 0)</td>
+<td>fail</td>
+<td>Product defect. Repro stable: also /tmp/claude-0/ohverify/2026-12-02T0928-6450b2/evidence/F05.conversation-add-secret/dashless-menu-2.png, /tmp/claude-0/ohverify/2026-12-02T0928-6450b2/evidence/F05.conversation-add-secret/dashless-picker.png, /tmp/claude-0/ohverify/2026-12-02T0928-6450b2/evidence/F05.conversation-add-secret/dashless-picker-2.png. Likely cause: chat-add-file-button.tsx canAdd requires conversation?.id === route conversationId (dashed id vs dashless param).</td>
+<td><code>evidence/F05.conversation-add-secret/dashless-menu.png</code></td>
+</tr>
+<tr>
+<td>F05.conversation-add-secret</td>
+<td>/conversations/e5df0364-613f-4b11-95a6-12d973356714 (dashed) &gt; chat-plus-button</td>
+<td>tools-context-menu shows Add secret / Add MCP / Add LLM Profile; picker popover shows Add LLM Profile row → menu: Macros, Show Available Skills, Show Available Hooks, Show Agent Tools &amp; Metadata, Add secret, Add MCP, Add LLM Profile, Add Files and Images; counts secret=1 mcp=1 llm=1; picker has chat-input-add-llm-profile-to-conversation (Add LLM Profile)</td>
+<td>pass</td>
+<td>picker screenshot: /tmp/claude-0/ohverify/2026-12-02T0928-6450b2/evidence/F05.conversation-add-secret/dashed-picker.png</td>
+<td><code>evidence/F05.conversation-add-secret/dashed-menu.png</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Run 2026-12-02T0936-1cbd68 — independent re-run of F04/F05/F12/F32 edits</h2>
+<h3>Verification ledger — run 2026-12-02T0936-1cbd68</h3>
+<p>Revision <code>a66b15922d2051ff6a98ba08f18aac2d7fe301f4</code>, local mode, Agent Server 1.65.0, base <a href="http://127.0.0.1:18810">http://127.0.0.1:18810</a>.</p>
+<p>Checks: 14 — pass 9, fail 4, blocked 0, not-run 1, xfail 0, xpass 0. Families: 4.</p>
+<h2>Families</h2>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>pass</th>
+<th>fail</th>
+<th>blocked</th>
+<th>not-run</th>
+<th>xfail</th>
+<th>xpass</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F04</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F05</td>
+<td>5</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F32</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody></table>
+<h2>Checks</h2>
+<table>
+<thead>
+<tr>
+<th>Feature/check</th>
+<th>Entry point</th>
+<th>Expected → actual</th>
+<th>Result</th>
+<th>Note</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F04.group-by-tag</td>
+<td>View &gt; By tag (layout-preset-by-tag)</td>
+<td>folders team=docs, area=atlas, No tag; team-docs 2 cards; no add buttons; by-tag persists; menu under clicked copy; pin removes area=atlas folder; after drag No-tag before team=docs + reload order starts with No tag and groupFolderOrder __none_tag, tag:team=docs, tag:area=atlas; open highlights both alpha; phone drawer same folders, no overflow → all pass except reorder: after pin+unpin of alpha the folders read area=atlas, team=docs, No tag (alpha&#39;s update bumped area=atlas to first); drag __none_tag before team-docs + reload gives area=atlas, No tag, team=docs and groupFolderOrder [tag:area=atlas, __none_tag, tag:team=docs]</td>
+<td>fail</td>
+<td>map drift in recipe ordering: pin/unpin earlier in the recipe reorders folders, so the stated post-drag order does not hold; other checks pass (screens context-menu.png, pinned.png, highlighted.png, phone-drawer.png)</td>
+<td><code>evidence/F04.group-by-tag/reordered.png</code></td>
+</tr>
+<tr>
+<td>F05.conversation-add-secret</td>
+<td>Conversation + &gt; Add secret</td>
+<td>modal text with OPENHANDS_AUTOMATION_API_KEY Already added, Add (0), Add a new secret; new secret form masked; Added QA_SECRET; POST .../secrets 200; saved secrets unchanged; agent sees present, value never in chat; other conv absent; saved secret Add (1) then Already added and saved-present; phone inside viewport; dashless URL offers same items → all as map at dashed URL (form: Name, Value password, Show secret, Add secret, Cancel; POST /api/conversations/<id>/secrets 200 for both; /api/settings/secrets unchanged; agent: present, qa-dummy-value not in page nor events (count 0); other conv absent; QA_SAVED_SECRET unchecked -&gt; Add (1) -&gt; Already added, command printed saved-present; phone modal 351x446 insideViewport true, no overflow). Dashless URL: menu Macros, Show Available Skills, Show Available Hooks, Show Agent Tools &amp; Metadata, Add Files and Images; add-secret count 0; pill shows LLM Profiles link instead of Add LLM Profile</td>
+<td>fail</td>
+<td>known #20223 reproduces. Also: &#39;Already added&#39; on OPENHANDS_AUTOMATION_API_KEY loads asynchronously; a browser text read right after opening (as the recipe does) can show the row without it (seen twice); it appears ~1-3 s later</td>
+<td><code>evidence/F05.conversation-add-secret/dashless-url-menu.png</code></td>
+</tr>
+<tr>
+<td>F05.overflow-menu</td>
+<td>Composer at narrow (320x700) &gt; More input actions</td>
+<td>at narrow the pill is replaced by More input actions; menu Model submenu rows insideViewport true; switching via submenu works; toggle + Escape close with focus on trigger → following the recipe literally (pill reads &#39;default&#39; after Switch LLM profile switched back) the pill stays inline at 320x700 and there is no More input actions button; only after switching to deepseek-pro (longer label) does the overflow appear. Then: observed <absent> -&gt; Model; aria-expanded true; Model text Model/AVAILABLE PROFILES/default/deepseek-pro/Add LLM Profile; option-default x 269 w 210 insideViewport false, Add LLM Profile row y 726 insideViewport false; pro/default switches work; 2nd click closes; Escape from trigger/item/submenu closes, focus More input actions</td>
+<td>fail</td>
+<td>known #18063 reproduces; map mismatches: (1) the collapse depends on the pill label width, &#39;default&#39; fits at 320 px, so the recipe precondition needs deepseek-pro selected; (2) recipe focuses chat-input-llm-profile-option-deepseek-flash but the routes are default and deepseek-pro (no such option; used option-default); recording escape-narrow.gif</td>
+<td><code>evidence/F05.overflow-menu/model-submenu-narrow.png</code></td>
+</tr>
+<tr>
+<td>F05.plus-menu</td>
+<td>Conversation composer + (chat-plus-button)</td>
+<td>8 items incl Add secret/Add MCP/Add LLM Profile above Add Files and Images; Home: Switch agent profile, Macros, Show Available Skills, Add Files and Images; phone rows inside viewport; macros submenu inside viewport; macro fills composer; Escape returns focus → testids and text exactly as map; Home text exactly as map; all 8 top-level rows insideViewport true at phone; macros-submenu at phone x 260.7 width 201 insideViewport false; fix-readme fills &#39;Please look at the README...&#39; with user-message count unchanged (1); Escape -&gt; count 0, focus chat-plus-button</td>
+<td>fail</td>
+<td>known #19146 reproduces (macros-submenu x 260.67, width 201, insideViewport false at 390x844); rest pass (menu-phone.png, macro-filled.png)</td>
+<td><code>evidence/F05.plus-menu/macros-phone.png</code></td>
+</tr>
+<tr>
+<td>F05.conversation-add-secret</td>
+<td>F05 how-to note: + configuration items hidden in archived conversations</td>
+<td>items and pill Add LLM Profile hidden in archived conversations (map: not driven here) → a locally archived conversation (Gamma, ⋮ &gt; Archive, tag archived=true) still shows Add secret, Add MCP, Add LLM Profile and the pill&#39;s Add LLM Profile row; source gate useIsArchivedConversation is runtime-unavailable sandbox_status, not the archived tag</td>
+<td>not-run</td>
+<td>map wording &#39;archived conversations&#39; means a conversation whose runtime/sandbox is unavailable (Cloud), not one archived from the list; consider rewording</td>
+<td><code>evidence/F05.conversation-add-secret/archived-menu.png</code></td>
+</tr>
+<tr>
+<td>F04.organize</td>
+<td>View &gt; More options &gt; Organize</td>
+<td>sections Organize/Sort by/Threads/Additional/Automations/Metadata; Organize By workspace, By tag, By date; By date survives reload with 0 ws folders; grouped brings folders back; by-tag aria-checked true after reload → snapshot has all six sections, Organize radios By workspace/By tag/By date; chronological aria-checked true, after reload ws-folder count 0 and any thread-folder count 0 (3 flat rows); grouped -&gt; thread-folder-__none_workspace folder (No workspace; no ws- folders because arranged convs have no workspace); by-tag aria-checked true after reload, folders team=docs, area=atlas, No tag</td>
+<td>pass</td>
+<td>with only no-workspace conversations the recipe&#39;s thread-folder-ws- count is 0 in grouped mode too (folder is thread-folder-__none_workspace), so the check is only discriminating with the F04 qa-f04-repo arrangement</td>
+<td><code>evidence/F04.organize/by-tag.png</code></td>
+</tr>
+<tr>
+<td>F04.view-menu</td>
+<td>Sidebar &gt; View (conversation-layouts-toggle), fresh profile</td>
+<td>radios By workspace, By tag, Recent [checked], Active, Compact; Filter by tags, More options, Delete all disabled; No tags yet; Escape closes → snapshot exactly: By workspace, By tag, Recent [checked], Active, Compact, Filter by tags, More options, Delete all [disabled]; recent aria-checked true; delete enabled false; tag-filters-empty &#39;No tags yet&#39;; Escape -&gt; menu count 0</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F04.view-menu/menu.png</code></td>
+</tr>
+<tr>
+<td>F05.conversation-add-llm</td>
+<td>Conversation + &gt; Add LLM Profile, and pill &gt; Add LLM Profile</td>
+<td>modal heading, subheading, flash Already added disabled, pro enabled, Add LLM Profile; add -&gt; &#39;Added deepseek-pro...&#39;, POST .../model_router/routes 200; pro-ok; Cancel leaves profiles unchanged; new profile POST /api/profiles/qa-conv-llm 201 then routes 200; new-ok on profile:qa-conv-llm; phone dropdown inside viewport ~288px scroll → snapshot as map (models read litellm_proxy/... with eval-proxy profiles); &#39;Added deepseek-pro to this conversation.&#39;, both rows Already added, POST model_router/routes 200; pro-ok, profile:deepseek-pro 14886 prompt tokens; cancel -&gt; name count 0, list back, /api/profiles unchanged; save -&gt; POST /api/profiles/qa-conv-llm 201, POST routes 200, &#39;Added qa-conv-llm to this conversation.&#39;; reply new-ok, profile:qa-conv-llm 14942 prompt tokens; phone listbox 312x288 insideViewport true, scrollHeight 788 &gt; clientHeight 288; qa-conv-llm deleted after</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.conversation-add-llm/phone-model-dropdown.png</code></td>
+</tr>
+<tr>
+<td>F05.conversation-add-mcp</td>
+<td>Conversation + &gt; Add MCP</td>
+<td>Installed qa_mcp only (no disabled/sse), Add (0); check -&gt; Add (1); Added qa_mcp, Already added, POST .../mcp 200; qa_mcp_qa_echo -&gt; QA_ECHO: mcp-ok; custom: STDIO/SHTTP only, Added qa_custom, qa_custom_qa_echo custom-ok; Time template uvx mcp-server-time, POST /api/mcp/test then .../mcp, Added time; conv mcp_config qa_mcp, qa_custom, time; shared settings unchanged; phone inside viewport → all as map: section &#39;Installed qa_mcp Add (0)&#39;; checkbox named &#39;Add qa_mcp to this conversation&#39;; status &#39;Added qa_mcp to this conversation.&#39;, row Already added after reopen; POST /api/conversations/<id>/mcp 200; action qa_mcp_qa_echo reply QA_ECHO: mcp-ok; server type options STDIO, SHTTP; &#39;Added qa_custom...&#39; and qa_custom_qa_echo -&gt; QA_ECHO: custom-ok; Time install modal Command &#39;uvx mcp-server-time&#39;; POST /api/mcp/test 200, POST .../bash/execute_bash_command 200, POST .../mcp 200; &#39;Added time to this conversation.&#39;; conv mcp_config keys [qa_mcp, qa_custom, time]; settings mcp_config equals before; phone modal insideViewport true</td>
+<td>pass</td>
+<td>network also shows a POST /api/conversations/<id>/bash/execute_bash_command between /api/mcp/test and /mcp (not mentioned in map); the custom-server agent prompt is not spelled out in the recipe (used the mcp-ok prompt with qa_custom_qa_echo/custom-ok)</td>
+<td><code>evidence/F05.conversation-add-mcp/custom-added.png</code></td>
+</tr>
+<tr>
+<td>F05.llm-profile-picker</td>
+<td>Conversation composer model pill (chat-input-llm-profile)</td>
+<td>fresh: AVAILABLE PROFILES, deepseek-flash, Add LLM Profile (no pro, no LLM Profiles link); after add: default, deepseek-pro, Add LLM Profile; switch note &#39;You switched models to deepseek-pro&#39;; selection manual deepseek-pro; model router; pro-ok only on profile:deepseek-pro; pill survives reload; Home lists all + LLM Profiles link; note wraps at phone → all as map, except model strings read litellm_proxy/deepseek-v4-flash / litellm_proxy/deepseek-v4-pro (eval-proxy profiles stand in for preset); reply pro-ok, profile:deepseek-pro prompt tokens 0-&gt;14882, default unchanged 15015; pill deepseek-pro after reload; Home: deepseek-flash, deepseek-pro, LLM Profiles; at phone the note box 358 wide insideViewport true, no page overflow</td>
+<td>pass</td>
+<td>recipe ambiguity: the phone note check is listed after browser reload, but the user&#39;s switch note does not survive a reload (as the bullet says), so it had to be re-triggered by a fresh switch at phone (note-phone-live.png)</td>
+<td><code>evidence/F05.llm-profile-picker/popover-routes.png</code></td>
+</tr>
+<tr>
+<td>F05.slash-menu</td>
+<td>Conversation composer, type /</td>
+<td>43 options; Commands /btw /model /goal /plan /code then skills (/agent-creator...); no /new; &#39;mo&#39; drops count; first selected, ArrowDown -&gt; /plan; Escape keeps /mo; Tab on /btw -&gt; &#39;/btw &#39;; &#39;/model &#39; lists /model deepseek-flash, /model deepseek-pro; Enter inserts &#39;/model deepseek-flash &#39; → 43 options; text as map; no /new option; &#39;mo&#39; -&gt; 38; nth=0 aria-selected true; ArrowDown -&gt; /plan; Escape closes, field /mo; Tab -&gt; &#39;/btw &#39;; /model menu lists both profiles (descriptions &#39;Switch to litellm_proxy/...&#39;); Enter inserted &#39;/model deepseek-flash &#39; without sending (user-message count 2 unchanged)</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F05.slash-menu/model-args.png</code></td>
+</tr>
+<tr>
+<td>F05.slash-model</td>
+<td>Conversation composer /model</td>
+<td>/model deepseek-pro on fresh conv: note, pill deepseek-pro, router enabled routes default+deepseek-pro selection deepseek-pro, list default/deepseek-pro/Add LLM Profile; /model deepseek-flash adds 3rd route same model as default; bare /model &#39;Available profiles (2)&#39; + details model/base_url/api_key set; /model qa-nope toasts not found, pill keeps deepseek-pro → all as map (fresh pill list deepseek-flash + Add LLM Profile; after /model deepseek-pro routes [default, deepseek-pro], selection deepseek-pro; after /model deepseek-flash routes [default, deepseek-pro, deepseek-flash], flash model listed twice); details show model litellm_proxy/deepseek-v4-pro, base_url <eval proxy URL> (not &#39;—&#39;, eval-proxy profile), api_key set; toast &#39;Profile &#39;qa-nope&#39; not found&#39;; pill read deepseek-flash (not deepseek-pro) because the recipe&#39;s earlier /model deepseek-flash step already switched it</td>
+<td>pass</td>
+<td>recipe ordering: &#39;the pill keeps deepseek-pro&#39; after /model qa-nope contradicts the preceding /model deepseek-flash step; the pill keeps whatever it had (deepseek-flash). Behavior correct; map text should say &#39;keeps its profile&#39; or reorder</td>
+<td><code>evidence/F05.slash-model/popover-after-model-flash.png</code></td>
+</tr>
+<tr>
+<td>F12.route-first-message</td>
+<td>F12 &#39;How to get to it&#39; note: per-conversation Add LLM Profile vs meta-profile</td>
+<td>Add LLM Profile fills the conversation&#39;s own model_router routes (not a meta-profile); a conversation routing through a meta-profile reports enabled false with no routes → convs ca2e4f3e and 8ab9f90e after Add LLM Profile: model_router enabled true, routes default + deepseek-pro (+ qa-conv-llm), /api/meta-profiles untouched; conv b2027b89 launched with default agent profile meta_profile_ref QA_router: route_task_to_model ran (switched to deepseek-flash, note &#39;Model router switched models to deepseek-flash&#39;), and GET /api/conversations/<id>/model_router is enabled false, routes [], selection null</td>
+<td>pass</td>
+<td>verifies the F12 how-to note (no own ID); arrangement: QA_router created in Custom editor (UI), agent profile router set by api POST /api/agent-profiles/default (arrange)</td>
+<td><code>evidence/F12.model-router-howto/router-conversation.png</code></td>
+</tr>
+<tr>
+<td>F32.attach</td>
+<td>Project worker conversation composer + &gt; Add Project File</td>
+<td>Add Project File last after Add Files and Images; picker &#39;Add a file from this project&#39;, file names, Cancel; pick attaches qa-plan.md MD chip; cancel closes; absent outside project → worker (started by coordinator) menu: ... Add Files and Images, Add Project File (last; add-project-file-button); picker text &#39;Add a file from this project / qa-plan.md / 29s / Cancel&#39; (each row also shows the file&#39;s age); Cancel -&gt; picker count 0; picking qa-plan.md closes picker and adds chip &#39;qa-plan.md MD&#39;; outside the project (conv ca2e4f3e) count 0; phone: item insideViewport true</td>
+<td>pass</td>
+<td>picker rows also show a relative time (e.g. 29s) between the file name and Cancel, not mentioned in the map</td>
+<td><code>evidence/F32.attach/attached.png</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Run 2026-12-02T0936-3b38de — independent re-run of F10/F16/F17/F21/F22/F25 edits</h2>
+<h3>Verification ledger — run 2026-12-02T0936-3b38de</h3>
+<p>Revision <code>a66b15922d2051ff6a98ba08f18aac2d7fe301f4</code>, local mode, Agent Server 1.65.0, base <a href="http://127.0.0.1:18800">http://127.0.0.1:18800</a>.</p>
+<p>Checks: 15 — pass 9, fail 4, blocked 2, not-run 0, xfail 0, xpass 0. Families: 6.</p>
+<h2>Families</h2>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>pass</th>
+<th>fail</th>
+<th>blocked</th>
+<th>not-run</th>
+<th>xfail</th>
+<th>xpass</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F10</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F16</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F17</td>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F21</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F22</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F25</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody></table>
+<h2>Checks</h2>
+<table>
+<thead>
+<tr>
+<th>Feature/check</th>
+<th>Entry point</th>
+<th>Expected → actual</th>
+<th>Result</th>
+<th>Note</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F10.create-prefill</td>
+<td>Settings &gt; LLM &gt; Add &gt; All &gt; Stream switch (new profile)</td>
+<td>new editor shows agent&#39;s stream (unchecked) and saved profile stores false → switch unchecked before save; POST body and stored config.stream true</td>
+<td>fail</td>
+<td>known #20224 reproduces</td>
+<td><code>evidence/F10.edit/stream-new-before-save.png</code></td>
+</tr>
+<tr>
+<td>F10.edit</td>
+<td>Settings &gt; LLM &gt; Add/Edit &gt; All &gt; Stream switch</td>
+<td>stored stream equals switch (false on new profile left unchecked, false after unchecking on edit); reopening Edit &gt; All shows it unchanged → new editor showed Stream unchecked (false); create POST sent &quot;stream&quot;:true, --pick config.stream true; edit: switch true, unchecked to false, Save POST sent &quot;stream&quot;:true, stored true; reopened Edit &gt; All shows checked (true). QA_nostream deleted.</td>
+<td>fail</td>
+<td>known #20224 reproduces; also covers F10.create-prefill; pre-save shot evidence/F10.edit/stream-new-before-save.png</td>
+<td><code>evidence/F10.edit/stream-reopened.png</code></td>
+</tr>
+<tr>
+<td>F17.install-unsupported</td>
+<td>/mcp &gt; HubSpot card &gt; Install</td>
+<td>error &#39;Could not reach the server ... Registration failed: 404&#39; ends there, wraps in dialog; Install/Cancel in view; nothing saved → Install back after ~0.7 s; error starts as stated but continues with 404 HTML page, textContent length 9704; Install button at y=1180 (insideViewport false) at desktop; modal stays open; mcp_config {}</td>
+<td>fail</td>
+<td>known #18862 reproduces</td>
+<td><code>evidence/F17.install-unsupported/hubspot-error-desktop.png</code></td>
+</tr>
+<tr>
+<td>F21.empty-rail</td>
+<td>/automations empty dashboard &gt; Recommended rail</td>
+<td>custom-automation -&gt; /automations/new/custom-automation with Before you start; fades left false/right true; rail stays with Home rail hidden, no dismiss; drag -300 scrollLeft 300, URL unchanged; drag outside then Enter opens news-digest; phone drag +150, github-issue-to-pr opens its setup. Known #20201: GitHub worker cards open Choose your setup then Before you start with Continue disabled → all rail checks as stated (custom-automation Before you start; fade false/true; rail 1 dismiss 0; scrollLeft 300 URL /automations; Enter -&gt; /automations/new/news-digest; phone 433-&gt;583). github-issue-to-pr (desktop and 390 px) stays on /automations with dialog &#39;Choose how your responder should run&#39; (Poll locally / Use OpenHands Cloud); Continue with local setup -&gt; /automations/new/github-issue-to-pr &#39;Before you start&#39; with Continue [disabled]</td>
+<td>fail</td>
+<td>known #20201 reproduces; MAP MISMATCH: first dialog is titled &#39;Choose how your responder should run&#39;, not &#39;Choose your setup&#39;; shots gh-issue-to-pr-desktop.png, gh-issue-to-pr-phone.png, dragged.png</td>
+<td><code>evidence/F21.empty-rail/gh-issue-to-pr-desktop-after-continue.png</code></td>
+</tr>
+<tr>
+<td>F22.built-in-integration-choice</td>
+<td>Cloud backend &gt; template card</td>
+<td>Choose your setup with Native Integration (Recommended) / MCP Server tabs, connected vs not-connected states, stacked tabs on narrow screen → not run</td>
+<td>blocked</td>
+<td>needs an OpenHands Cloud backend with a built-in integration enabled (and linked for connected state)</td>
+<td></td>
+</tr>
+<tr>
+<td>F25.cloud-git-connections</td>
+<td>Cloud backend with enable_oauth_v2_login</td>
+<td>GET /oauth/git-providers, per-connection picker entries, git_provider_id on git/ requests, Connected pills, no provider-setup-notice → not run</td>
+<td>blocked</td>
+<td>needs an OpenHands Cloud/Enterprise account with feature_flags.enable_oauth_v2_login true and a connected Auth Providers git provider</td>
+<td></td>
+</tr>
+<tr>
+<td>F10.model-list-scroll</td>
+<td>Settings &gt; LLM &gt; Add &gt; Basic &gt; Provider/Model list (desktop, phone)</td>
+<td>listbox style max-height 18rem/overflow-y auto/overscroll contain, clientHeight 288; wheel reaches end, no other element scrolls; phone: main stays 50 while list reaches end and top; bbox insideViewport, no h-overflow; control: wheel over name input moves main → style exact, 6620/288; scrollTop 6332 = end, others []; phone main 912/784, list 0-&gt;500(end)-&gt;0 with main 50; insideViewport true, pageHorizontalOverflow false; control main 50-&gt;128</td>
+<td>pass</td>
+<td>phone: evidence/F10.model-list-scroll/model-list-wheel-phone.png</td>
+<td><code>evidence/F10.model-list-scroll/provider-list-wheel-desktop.png</code></td>
+</tr>
+<tr>
+<td>F10.provider-list-complete</td>
+<td>Settings &gt; LLM &gt; Add &gt; Basic &gt; Provider list</td>
+<td>providers 177, verified keys 13 (5 missing: digitalocean,glm,nvidia,openhands,qwen), union 182 = listbox count; xai count 1, sorts before xiaomi_mimo/xinference/zai; picking xai empties model; model list Other Models 63 starting grok-4.20, grok-4.20-0309 → 177 / 13 / same five / union 182 / listbox 182; OpenHands, Mistral AI, Azure AI Studio labels present; last four xai|xiaomi_mimo|xinference|zai; provider value xai, model empty; 63 options grok-4.20, grok-4.20-0309,...; Escape+cancel returns to list</td>
+<td>pass</td>
+<td>independent re-verify</td>
+<td><code>evidence/F10.provider-list-complete/xai-picked.png</code></td>
+</tr>
+<tr>
+<td>F16.dropdown-scroll</td>
+<td>Settings &gt; Application &gt; Language dropdown (desktop, phone)</td>
+<td>container scrollTop 40; listbox style + 648/288; 3x wheel 600 -&gt; list 360, container 40; 3x -600 -&gt; 0, container 40; control moves container; phone: main 30, list 0-&gt;360-&gt;0, main stays 30, bbox insideViewport 288 tall, no h-overflow; Save disabled → 40 on div.custom-scrollbar.overflow-auto; style exact 648/288; 360/40 then 0/40; control: container 40-&gt;554; phone main 1674/784 set 30: list 160(after hover)-&gt;360-&gt;0, main 30; bbox 348x288 insideViewport true, pageHorizontalOverflow false; Save enabled=false</td>
+<td>pass</td>
+<td>phone shot evidence/F16.dropdown-scroll/language-list-wheel-phone.png; at phone the hover on Deutsch had already scrolled the list to 160 (map says starts 0)</td>
+<td><code>evidence/F16.dropdown-scroll/language-list-wheel-desktop.png</code></td>
+</tr>
+<tr>
+<td>F17.install-error</td>
+<td>/mcp &gt; Fetch / Memory &gt; Install with trust files moved aside</td>
+<td>Fetch: command uvx mcp-server-fetch; Install, Verifying… [disabled], Install within a few s; error &#39;Connection failed: MCPError: Connection closed&#39;; modal stays; stack.log UnknownIssuer; Memory: ~17 s &#39;Connection timed out. Check the URL and try again.&#39;; after reload installed-empty 1 → as expected: Fetch back to Install at 373 ms, exact error, modal open, UnknownIssuer in stack.log; Memory back at 17092 ms with exact timeout text; installed-empty 1, mcp_config {}; trust files restored</td>
+<td>pass</td>
+<td>memory: /tmp/claude-0/ohverify/2026-12-02T0936-3b38de/evidence/F17.install-error/memory-timeout.png</td>
+<td><code>evidence/F17.install-error/fetch-error.png</code></td>
+</tr>
+<tr>
+<td>F17.install-oauth</td>
+<td>/mcp &gt; Granola card</td>
+<td>OAuth info two lines, URL <a href="https://mcp.granola.ai/mcp">https://mcp.granola.ai/mcp</a>, no api_key field → exact two lines; URL <a href="https://mcp.granola.ai/mcp">https://mcp.granola.ai/mcp</a>; mcp-install-field-api_key count 0; cancelled</td>
+<td>pass</td>
+<td></td>
+<td><code>evidence/F17.install-oauth/granola.png</code></td>
+</tr>
+<tr>
+<td>F17.install-unsupported</td>
+<td>/mcp &gt; Cloudflare Bindings card &gt; Install</td>
+<td>OAuth panel, URL <a href="https://bindings.mcp.cloudflare.com/mcp">https://bindings.mcp.cloudflare.com/mcp</a>, unavailable 0; Install -&gt; Verifying… [disabled]; pop-up on bindings.mcp.cloudflare.com/oauth/authorize with client_id and S256; POST /api/mcp/oauth/start 200 ending callback_base_url &lt;redacted 22 chars&gt;, status polls; redirect_uri http%3A%2F%2F127.0.0.1%3A<ingress>%2Fapi%2Fmcp%2Foauth%2Fredirect; phone modal insideViewport, no h-overflow → all as stated: client_id=3L09d_yHc1E4P0nk, code_challenge_method=S256, redirect_uri=http%3A%2F%2F127.0.0.1%3A18800%2Fapi%2Fmcp%2Foauth%2Fredirect; POST start 200 body ends callback_base_url &lt;redacted 22 chars&gt; (len of <a href="http://127.0.0.1:18800">http://127.0.0.1:18800</a> = 22) + 3 status polls; phone modal 351x458 insideViewport true, pageHorizontalOverflow false</td>
+<td>pass</td>
+<td>phone: /tmp/claude-0/ohverify/2026-12-02T0936-3b38de/evidence/F17.install-unsupported/cloudflare-phone.png; also confirms the OAuth redirect target gotcha</td>
+<td><code>evidence/F17.install-unsupported/cloudflare-verifying.png</code></td>
+</tr>
+<tr>
+<td>F17.oauth-abandoned</td>
+<td>/mcp &gt; Cloudflare &gt; Install &gt; close pop-up</td>
+<td>still Verifying…; after ~2 min error &#39;Sign-in was not completed...&#39;; Install; reload -&gt; installed-empty 1 → as expected</td>
+<td>pass</td>
+<td>run as continuation of F17.install-unsupported</td>
+<td><code>evidence/F17.install-unsupported/cloudflare-verifying.png</code></td>
+</tr>
+<tr>
+<td>F22.built-in-integration-choice</td>
+<td>/automations/templates &gt; GitHub issue to PR, Slack channel monitor, GitLab issue to MR, Jira issue to PR, Jira issue to GitLab MR (local)</td>
+<td>every local backend skips Choose your setup → no &#39;Choose your setup&#39; on any: GitHub/Slack open &#39;Choose how your responder should run&#39;, GitLab opens the GitLab MCP install dialog, Jira cards open the Atlassian Rovo install dialog</td>
+<td>pass</td>
+<td>local half only; Cloud half blocked: needs OpenHands Cloud backend with built-in GitHub/GitLab/Jira/Slack integration (connected and not connected states)</td>
+<td><code>evidence/F22.built-in-integration-choice/local-github-issue-to-pr.png</code></td>
+</tr>
+<tr>
+<td>F25.cloud-git-connections</td>
+<td>Local backend: Home rail, /automations empty rail, /automations/templates</td>
+<td>browser network --filter &#39;/oauth/git-providers&#39; total 0; only lazy use-cloud-git-providers-*.js chunk matches &#39;git-providers&#39;; no git_provider_id → /oauth/git-providers total 0; &#39;git-providers&#39; matches only /assets/use-cloud-git-providers-BJfrjycO.js (14 loads); &#39;git_provider_id&#39; total 0</td>
+<td>pass</td>
+<td>local half only</td>
+<td><code>evidence/F25.cloud-git-connections/local-templates.png</code></td>
+</tr>
+</tbody></table>
