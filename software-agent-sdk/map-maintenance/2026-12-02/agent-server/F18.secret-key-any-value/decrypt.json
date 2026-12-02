@@ -1,0 +1,12 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-c",
+    "import json, os; from openhands.sdk.utils.cipher import Cipher; c = Cipher(os.environ[\"QA_F18_AKEY\"]); d = os.environ[\"QA_F18_STORE\"]; s = json.load(open(d + \"/settings.json\")); t = json.load(open(d + \"/secrets.json\")); print(\"QA_F18_DECRYPTED\", c.decrypt(s[\"agent_settings\"][\"llm\"][\"api_key\"]).get_secret_value(), c.decrypt(t[\"custom_secrets\"][\"QA_F18_ANYKEY\"][\"secret\"]).get_secret_value())"
+  ],
+  "cwd": "/home/user/sdk-edit",
+  "exit_code": 0,
+  "elapsed_ms": 5171,
+  "stdout": "QA_F18_DECRYPTED qa-f18-anykey-llm qa-f18-anykey-secret\n",
+  "stderr": ""
+}

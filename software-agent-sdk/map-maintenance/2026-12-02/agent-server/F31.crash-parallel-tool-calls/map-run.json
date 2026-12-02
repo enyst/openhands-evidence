@@ -1,0 +1,92 @@
+{
+  "file": "F31-persistence-and-limits.md",
+  "bullet": "Crash during a parallel tool-call batch (`F31.crash-parallel-tool-calls`), known bug #7221.",
+  "ids": [
+    "F31.crash-parallel-tool-calls"
+  ],
+  "line": 272,
+  "script": "QA_BATCH_DIR=\"$AGENT_SERVER_VERIFY_RUN/fixtures/qa-f31-batch\"\nmkdir -p \"$QA_BATCH_DIR\"\nBATCH_STEP=$(jq -rn --arg a \"touch $QA_BATCH_DIR/a-done\" --arg b \"touch $QA_BATCH_DIR/b-started; sleep 300\" \\\n  '\"tools:\" + ([{tool: \"terminal\", args: {command: $a}}, {tool: \"terminal\", args: {command: $b}}] | tojson)')\nBATCH=$(control-agent-server fixture llm-stub --name qa-f31-batch --step \"$BATCH_STEP\" --print-path)\nBATCH_AGENT=\"{\\\"llm\\\": {\\\"model\\\": \\\"openai/qa-stub\\\", \\\"api_key\\\": \\\"qa-stub-key\\\", \\\"base_url\\\": \\\"$BATCH/v1\\\", \\\"num_retries\\\": 0}, \\\"tools\\\": [{\\\"name\\\": \\\"terminal\\\"}]}\"\nPB=$(control-agent-server conversation start --body-json \"{\\\"agent\\\": $BATCH_AGENT}\" --no-autotitle --print-id)\ncontrol-agent-server conversation send \"$PB\" --text 'Deploy a and b.' --no-run\ncontrol-agent-server api POST \"/api/conversations/$PB/run\" --expect 200 --check success eq true\nfor i in $(seq 1 120); do test -f \"$QA_BATCH_DIR/b-started\" && break; sleep 0.5; done\ntest -f \"$QA_BATCH_DIR/a-done\"\ntest -f \"$QA_BATCH_DIR/b-started\"\ncontrol-agent-server api GET \"/api/conversations/$PB/events/search\" --query kind=$ACTION_KIND --check items len-eq 2 \\\n  --save F31.crash-parallel-tool-calls/actions\nCA=$(control-agent-server api GET \"/api/conversations/$PB/events/search\" --query kind=$ACTION_KIND --field items.0.tool_call_id)\nCB=$(control-agent-server api GET \"/api/conversations/$PB/events/search\" --query kind=$ACTION_KIND --field items.1.tool_call_id)\ncontrol-agent-server api GET \"/api/conversations/$PB/events/count\" --query kind=$OBSERVATION_KIND --check . eq 0\ncontrol-agent-server restart --hard\ncontrol-agent-server api GET \"/api/conversations/$PB\" --check execution_status eq error --quiet\ncontrol-agent-server api GET \"/api/conversations/$PB/events/search\" --query kind=$AGENT_ERROR_KIND --check items.0.tool_call_id eq \"$CA\" \\\n  --check items len-eq 2 --check items.1.tool_call_id eq \"$CB\" --check items.0.recovery_reason eq server_restart \\\n  --check items.1.recovery_reason eq server_restart --save F31.crash-parallel-tool-calls/agent-errors  # bug: checks.0.ok eq true && response.body.items len-eq 1 && response.body.items.0.recovery_reason eq server_restart\ncontrol-agent-server api GET \"/api/conversations/$PB/events/count\" --query kind=$OBSERVATION_KIND --check . eq 0\ncontrol-agent-server fixture llm-stub --name qa-f31-batch --step 'tool:finish:{\"message\":\"QA_F31_BATCH_RESUMED\"}'\ncontrol-agent-server api POST \"/api/conversations/$PB/run\" --expect 200 --check success eq true\ncontrol-agent-server conversation wait \"$PB\" --until finished --timeout 60\ncontrol-agent-server api GET \"/api/conversations/$PB/agent_final_response\" --check response eq QA_F31_BATCH_RESUMED\ncontrol-agent-server sink read --name qa-f31-batch --contains \"\\\"tool_call_id\\\": \\\"$CA\\\"\" --expect-min 1\ncontrol-agent-server sink read --name qa-f31-batch --contains \"\\\"tool_call_id\\\": \\\"$CB\\\"\" --expect-min 1 \\\n  --save F31.crash-parallel-tool-calls/resumed-request\n",
+  "exit_code": 1,
+  "elapsed_ms": 11016,
+  "failed_line": 20,
+  "failed_command": "control-agent-server api GET \"/api/conversations/$PB/events/search\" --query kind=$AGENT_ERROR_KIND --check items.0.tool_call_id eq \"$CA\" --check items len-eq 2 --check items.1.tool_call_id eq \"$CB\" --check items.0.recovery_reason eq server_restart --check items.1.recovery_reason eq server_restart --save F31.crash-parallel-tool-calls/agent-errors",
+  "failed_status": 1,
+  "observation": {
+    "ok": false,
+    "status": 200,
+    "request": {
+      "method": "GET",
+      "path": "/api/conversations/3c020c23-d6b8-495b-84d3-727c07236199/events/search",
+      "query": [
+        [
+          "kind",
+          "openhands.sdk.event.llm_convertible.observation.AgentErrorEvent"
+        ]
+      ],
+      "auth": "header",
+      "body": null,
+      "files": []
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-length": "556",
+        "content-type": "application/json"
+      },
+      "body": {
+        "items": [
+          {
+            "id": "28098573-40b1-48cd-adaf-668bd74ac967",
+            "timestamp": "2026-12-02T08:53:18.223597",
+            "source": "agent",
+            "parent_id": "6a2ef4a0-ca42-4829-b44e-ee8d3c8f6e36",
+            "tool_name": "terminal",
+            "tool_call_id": "call_qa_766280d2_0",
+            "error": "A restart occurred while this tool was in progress. This may indicate a fatal memory error or system crash. The tool execution was interrupted and did not complete.",
+            "classification": {
+              "kind": "internal",
+              "retryable": false,
+              "user_action": "none"
+            },
+            "recovery_reason": "server_restart",
+            "kind": "AgentErrorEvent"
+          }
+        ],
+        "next_page_id": null
+      },
+      "truncated": false
+    },
+    "elapsed_ms": 53,
+    "checks": [
+      {
+        "check": "items.0.tool_call_id eq call_qa_766280d2_0",
+        "ok": true,
+        "actual": "call_qa_766280d2_0"
+      },
+      {
+        "check": "items len-eq 2",
+        "ok": false,
+        "actual": "[{\"id\": \"28098573-40b1-48cd-adaf-668bd74ac967\", \"timestamp\": \"2026-12-02T08:53:18.223597\", \"source\": \"agent\", \"parent_id\": \"6a2ef4a0-ca42-4829-b44e-ee8d3c8f6e36\", \"tool_name\": \"terminal\", \"tool_call_i\u2026"
+      },
+      {
+        "check": "items.1.tool_call_id eq call_qa_766280d2_1",
+        "ok": false,
+        "actual": "null"
+      },
+      {
+        "check": "items.0.recovery_reason eq server_restart",
+        "ok": true,
+        "actual": "server_restart"
+      },
+      {
+        "check": "items.1.recovery_reason eq server_restart",
+        "ok": false,
+        "actual": "null"
+      }
+    ],
+    "saved": "/tmp/claude-0/-home-user/475f4559-16db-5e1e-8d97-c23022f44ace/scratchpad/agent-server/20261202-085154-3438-map-f31/evidence/F31.crash-parallel-tool-calls/agent-errors.json",
+    "hint": "failed check: items len-eq 2; items.1.tool_call_id eq call_qa_766280d2_1; items.1.recovery_reason eq server_restart"
+  },
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"body\": {\n    \"success\": true\n  }\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/conversations/3c020c23-d6b8-495b-84d3-727c07236199/run\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"16\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"success\": true\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 52,\n  \"checks\": [\n    {\n      \"check\": \"success eq true\",\n      \"ok\": true,\n      \"actual\": \"true\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/3c020c23-d6b8-495b-84d3-727c07236199/events/search\",\n    \"query\": [\n      [\n        \"kind\",\n        \"openhands.sdk.event.llm_convertible.action.ActionEvent\"\n      ]\n    ],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"2109\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"items\": [\n        {\n          \"id\": \"6a2ef4a0-ca42-4829-b44e-ee8d3c8f6e36\",\n          \"timestamp\": \"2026-12-02T08:53:09.432025\",\n          \"source\": \"agent\",\n          \"parent_id\": \"7f67d5a5-5c07-4ca1-92e2-252171804078\",\n          \"thought\": [],\n          \"thinking_blocks\": [],\n          \"action\": {\n            \"command\": \"touch /tmp/claude-0/-home-user/475f4559-16db-5e1e-8d97-c23022f44ace/scratchpad/agent-server/20261202-085154-3438-map-f31/fixtures/qa-f31-batch/a-done\",\n            \"is_input\": false,\n            \"reset\": false,\n            \"kind\": \"TerminalAction\"\n          },\n          \"tool_name\": \"terminal\",\n          \"tool_call_id\": \"call_qa_766280d2_0\",\n          \"tool_call\": {\n            \"id\": \"call_qa_766280d2_0\",\n            \"name\": \"terminal\",\n            \"arguments\": \"{\\\"command\\\": \\\"touch /tmp/claude-0/-home-user/475f4559-16db-5e1e-8d97-c23022f44ace/scratchpad/agent-server/20261202-085154-3438-map-f31/fixtures/qa-f31-batch/a-done\\\"}\",\n            \"origin\": \"completion\"\n          },\n          \"llm_response_id\": \"chatcmpl-qa-33b79181\",\n          \"security_risk\": \"UNKNOWN\",\n          \"summary\": \"terminal: {\\\"command\\\": \\\"touch /tmp/claude-0/-home-user/475f4559-16db-5e1e-8d97-c23022f44ace/scratchpad/agent-server/20261202-085154-3438-map-f31/fixtures/qa-f31-batch/a-done\\\"}\",\n          \"kind\": \"ActionEvent\"\n        },\n        {\n          \"id\": \"6ef6ed40-e3fe-4c59-9e97-4a49ba3c5a37\",\n          \"timestamp\": \"2026-12-02T08:53:09.439886\",\n          \"source\": \"agent\",\n          \"parent_id\": \"6a2ef4a0-ca42-4829-b44e-ee8d3c8f6e36\",\n          \"thought\": [],\n          \"thinking_blocks\": [],\n          \"action\": {\n            \"command\": \"touch /tmp/claude-0/-home-user/475f4559-16db-5e1e-8d97-c23022f44ace/scratchpad/agent-server/20261202-085154-3438-map-f31/fixtures/qa-f31-batch/b-started; sleep 300\",\n            \"is_input\": false,\n            \"reset\": false,\n            \"kind\": \"TerminalAction\"\n          },\n          \"tool_name\": \"terminal\",\n          \"tool_call_id\": \"call_qa_766280d2_1\",\n          \"tool_call\": {\n            \"id\": \"call_qa_766280d2_1\",\n            \"name\": \"terminal\",\n            \"arguments\": \"{\\\"command\\\": \\\"touch /tmp/claude-0/-home-user/475f4559-16db-5e1e-8d97-c23022f44ace/scratchpad/agent-server/20261202-085154-3438-map-f31/fixtures/qa-f31-batch/b-started; sleep 300\\\"}\",\n            \"origin\": \"completion\"\n          },\n          \"llm_response_id\": \"chatcmpl-qa-33b79181\",\n          \"security_risk\": \"UNKNOWN\",\n          \"summary\": \"terminal: {\\\"command\\\": \\\"touch /tmp/claude-0/-home-user/475f4559-16db-5e1e-8d97-c23022f44ace/scratchpad/agent-server/20261202-085154-3438-map-f31/fixtures/qa-f31-batch/b-started; sleep 300\\\"}\",\n          \"kind\": \"ActionEvent\"\n        }\n      ],\n      \"next_page_id\": null\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 82,\n  \"checks\": [\n    {\n      \"check\": \"items len-eq 2\",\n      \"ok\": true,\n      \"actual\": \"[{\\\"id\\\": \\\"6a2ef4a0-ca42-4829-b44e-ee8d3c8f6e36\\\", \\\"timestamp\\\": \\\"2026-12-02T08:53:09.432025\\\", \\\"source\\\": \\\"agent\\\", \\\"parent_id\\\": \\\"7f67d5a5-5c07-4ca1-92e2-252171804078\\\", \\\"thought\\\": [], \\\"thinking_blocks\\\": [],\\u2026\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/475f4559-16db-5e1e-8d97-c23022f44ace/scratchpad/agent-server/20261202-085154-3438-map-f31/evidence/F31.crash-parallel-tool-calls/actions.json\"\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/3c020c23-d6b8-495b-84d3-727c07236199/events/count\",\n    \"query\": [\n      [\n        \"kind\",\n        \"openhands.sdk.event.llm_convertible.observation.ObservationEvent\"\n      ]\n    ],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"1\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": 0,\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 53,\n  \"checks\": [\n    {\n      \"check\": \". eq 0\",\n      \"ok\": true,\n      \"actual\": \"0\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"run\": \"/tmp/claude-0/-home-user/475f4559-16db-5e1e-8d97-c23022f44ace/scratchpad/agent-server/20261202-085154-3438-map-f31\",\n  \"url\": \"http://127.0.0.1:52071\",\n  \"rotated_key\": false,\n  \"hard\": true,\n  \"rotated_secret_key\": false,\n  \"kept_previous_secret_key\": false,\n  \"ready_ms\": 6350,\n  \"ready_path\": \"/ready\"\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/3c020c23-d6b8-495b-84d3-727c07236199\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"3715\",\n      \"content-type\": \"application/json\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 57,\n  \"checks\": [\n    {\n      \"check\": \"execution_status eq error\",\n      \"ok\": true,\n      \"actual\": \"error\"\n    }\n  ]\n}\n{\n  \"ok\": false,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/3c020c23-d6b8-495b-84d3-727c07236199/events/search\",\n    \"query\": [\n      [\n        \"kind\",\n        \"openhands.sdk.event.llm_convertible.observation.AgentErrorEvent\"\n      ]\n    ],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"556\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"items\": [\n        {\n          \"id\": \"28098573-40b1-48cd-adaf-668bd74ac967\",\n          \"timestamp\": \"2026-12-02T08:53:18.223597\",\n          \"source\": \"agent\",\n          \"parent_id\": \"6a2ef4a0-ca42-4829-b44e-ee8d3c8f6e36\",\n          \"tool_name\": \"terminal\",\n          \"tool_call_id\": \"call_qa_766280d2_0\",\n          \"error\": \"A restart occurred while this tool was in progress. This may indicate a fatal memory error or system crash. The tool execution was interrupted and did not complete.\",\n          \"classification\": {\n            \"kind\": \"internal\",\n            \"retryable\": false,\n            \"user_action\": \"none\"\n          },\n          \"recovery_reason\": \"server_restart\",\n          \"kind\": \"AgentErrorEvent\"\n        }\n      ],\n      \"next_page_id\": null\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 53,\n  \"checks\": [\n    {\n      \"check\": \"items.0.tool_call_id eq call_qa_766280d2_0\",\n      \"ok\": true,\n      \"actual\": \"call_qa_766280d2_0\"\n    },\n    {\n      \"check\": \"items len-eq 2\",\n      \"ok\": false,\n      \"actual\": \"[{\\\"id\\\": \\\"28098573-40b1-48cd-adaf-668bd74ac967\\\", \\\"timestamp\\\": \\\"2026-12-02T08:53:18.223597\\\", \\\"source\\\": \\\"agent\\\", \\\"parent_id\\\": \\\"6a2ef4a0-ca42-4829-b44e-ee8d3c8f6e36\\\", \\\"tool_name\\\": \\\"terminal\\\", \\\"tool_call_i\\u2026\"\n    },\n    {\n      \"check\": \"items.1.tool_call_id eq call_qa_766280d2_1\",\n      \"ok\": false,\n      \"actual\": \"null\"\n    },\n    {\n      \"check\": \"items.0.recovery_reason eq server_restart\",\n      \"ok\": true,\n      \"actual\": \"server_restart\"\n    },\n    {\n      \"check\": \"items.1.recovery_reason eq server_restart\",\n      \"ok\": false,\n      \"actual\": \"null\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/475f4559-16db-5e1e-8d97-c23022f44ace/scratchpad/agent-server/20261202-085154-3438-map-f31/evidence/F31.crash-parallel-tool-calls/agent-errors.json\",\n  \"hint\": \"failed check: items len-eq 2; items.1.tool_call_id eq call_qa_766280d2_1; items.1.recovery_reason eq server_restart\"\n}\n",
+  "stderr": ""
+}
