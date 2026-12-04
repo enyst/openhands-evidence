@@ -1,0 +1,230 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+CID=$(control-sdk conversation new --tools terminal,glob,grep,apply_patch --script S14/search_and_patch.json --field id)
+control-sdk conversation send "$CID" --text "Fix add in src/calc.py" --run \
+  --check execution_status eq finished --check last_agent_message eq "calc.add fixed"
+control-sdk conversation events "$CID" --kind ObservationEvent \
+  --check count eq 8 \
+  --check events.1.text contains "Found 2 file" --check events.1.text contains "'**/*.py'" \
+  --check events.2.text contains "Found 1 file" --check events.2.text contains "'return a - b'" \
+  --check events.2.text contains src/calc.py \
+  --check events.3.is_error eq false --check events.3.text eq "Done!" \
+  --check events.4.is_error eq true --check events.4.text contains "Invalid Context" \
+  --check events.5.is_error eq true --check events.5.text contains "escaping paths are not allowed" \
+  --check events.6.text contains "5 1.0"
+control-sdk exec --expect-output "return a + b" -- cat src/calc.py
+control-sdk exec --expect-exit 1 -- test -e notes/todo.txt
+control-sdk exec --expect-exit 1 -- test -e ../outside.txt
+{
+  "ok": true,
+  "id": "f1e10389-88ea-4d69-97ce-b82c6ee32e02",
+  "execution_status": "finished",
+  "event_count": 18,
+  "kinds": [
+    "ActionEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "calc.add fixed",
+  "accumulated_cost": 0.0,
+  "tools": [
+    "terminal",
+    "glob",
+    "grep",
+    "apply_patch"
+  ],
+  "script_left": 0,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "last_agent_message eq calc.add fixed",
+      "ok": true,
+      "actual": "calc.add fixed"
+    }
+  ]
+}
+{
+  "ok": true,
+  "count": 8,
+  "kinds": [
+    "ObservationEvent",
+    "ObservationEvent",
+    "ObservationEvent",
+    "ObservationEvent",
+    "ObservationEvent",
+    "ObservationEvent",
+    "ObservationEvent",
+    "ObservationEvent"
+  ],
+  "events": [
+    {
+      "index": 3,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "124c4efc-9232-41bf-9486-f18a729a2e36",
+      "tool": "terminal",
+      "text": "ready",
+      "is_error": false
+    },
+    {
+      "index": 5,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "8d1e1f08-3f3c-41c1-8d07-231fdd3f5235",
+      "tool": "glob",
+      "text": "Found 2 file(s) matching pattern '**/*.py' in '/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/rerun-S14/work/S14-core-tools-01/block1/runs/20261204-085805-34d059/workspace':\n/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/rerun-S14/work/S14-core-tools-01/block1/runs/20261204-085805-34d059/workspace/src/calc.py\n/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/rerun-S14/work/S14-core-tools-01/block1/runs/20261204-085805-34d059/workspace/src/pkg/use.py",
+      "is_error": false
+    },
+    {
+      "index": 7,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "e740cff1-886a-40ad-a874-da0ab2e57dfe",
+      "tool": "grep",
+      "text": "Found 1 file(s) containing pattern 'return a - b' in '/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/rerun-S14/work/S14-core-tools-01/block1/runs/20261204-085805-34d059/workspace' (filtered by '*.py'):\n/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/rerun-S14/work/S14-core-tools-01/block1/runs/20261204-085805-34d059/workspace/src/calc.py",
+      "is_error": false
+    },
+    {
+      "index": 9,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "6a966937-165f-4874-aa08-651ca734b92b",
+      "tool": "apply_patch",
+      "text": "Done!",
+      "is_error": false
+    },
+    {
+      "index": 11,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "59d0361a-9d86-453f-a527-a3882260d9de",
+      "tool": "apply_patch",
+      "text": "Invalid Context 0:\n    this line does not exist",
+      "is_error": true
+    },
+    {
+      "index": 13,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "0aa33b34-913c-4953-beb7-62674263049c",
+      "tool": "apply_patch",
+      "text": "Absolute or escaping paths are not allowed",
+      "is_error": true
+    },
+    {
+      "index": 15,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "1e5e7f3e-a7fa-4355-bf90-9c5c98ad9dc4",
+      "tool": "terminal",
+      "text": "5 1.0",
+      "is_error": false
+    },
+    {
+      "index": 17,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "7ba64190-cb95-48b7-94fb-abdd71010b70",
+      "tool": "finish",
+      "text": "calc.add fixed",
+      "is_error": false
+    }
+  ],
+  "checks": [
+    {
+      "check": "count eq 8",
+      "ok": true,
+      "actual": "8"
+    },
+    {
+      "check": "events.1.text contains Found 2 file",
+      "ok": true,
+      "actual": "Found 2 file(s) matching pattern '**/*.py' in '/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/rerun-S14/work/S14-core-tools-01/block1/runs/20261204-085805-34d059/workspac"
+    },
+    {
+      "check": "events.1.text contains '**/*.py'",
+      "ok": true,
+      "actual": "Found 2 file(s) matching pattern '**/*.py' in '/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/rerun-S14/work/S14-core-tools-01/block1/runs/20261204-085805-34d059/workspac"
+    },
+    {
+      "check": "events.2.text contains Found 1 file",
+      "ok": true,
+      "actual": "Found 1 file(s) containing pattern 'return a - b' in '/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/rerun-S14/work/S14-core-tools-01/block1/runs/20261204-085805-34d059/w"
+    },
+    {
+      "check": "events.2.text contains 'return a - b'",
+      "ok": true,
+      "actual": "Found 1 file(s) containing pattern 'return a - b' in '/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/rerun-S14/work/S14-core-tools-01/block1/runs/20261204-085805-34d059/w"
+    },
+    {
+      "check": "events.2.text contains src/calc.py",
+      "ok": true,
+      "actual": "Found 1 file(s) containing pattern 'return a - b' in '/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/rerun-S14/work/S14-core-tools-01/block1/runs/20261204-085805-34d059/w"
+    },
+    {
+      "check": "events.3.is_error eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "events.3.text eq Done!",
+      "ok": true,
+      "actual": "Done!"
+    },
+    {
+      "check": "events.4.is_error eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "events.4.text contains Invalid Context",
+      "ok": true,
+      "actual": "Invalid Context 0:\n    this line does not exist"
+    },
+    {
+      "check": "events.5.is_error eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "events.5.text contains escaping paths are not allowed",
+      "ok": true,
+      "actual": "Absolute or escaping paths are not allowed"
+    },
+    {
+      "check": "events.6.text contains 5 1.0",
+      "ok": true,
+      "actual": "5 1.0"
+    }
+  ]
+}
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "def add(a, b):\n    return a + b\n",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 1,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 1,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "",
+  "stderr_tail": "",
+  "ok": true
+}
+
+[exit 0 after 12s]

@@ -1,0 +1,176 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/marketplaces/catalog",
+    "query": [
+      [
+        "marketplace",
+        "qa-f41"
+      ]
+    ],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "3002",
+      "content-type": "application/json"
+    },
+    "body": {
+      "marketplaces": [
+        {
+          "name": "qa-f41",
+          "source": "file:///tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/agent-server/20261204-085604-ffd7-map-f41/fixtures/marketplaces/qa-f41",
+          "ref": null,
+          "repo_path": null,
+          "scope": "personal",
+          "trusted": false,
+          "auto_load": false,
+          "token_secret": null,
+          "is_default": false,
+          "resolved_ref": "020606a13ead12bb1ba82b66cfff1b69d1c37d3b",
+          "last_refreshed_at": "2026-12-04T08:56:26.383450Z",
+          "error_count": 1
+        }
+      ],
+      "entries": [
+        {
+          "kind": "plugin",
+          "name": "qa-f41-plugin",
+          "marketplace": "qa-f41",
+          "title": "qa-f41-plugin",
+          "description": null,
+          "tags": [],
+          "version": null,
+          "runs_code": true,
+          "install_source": {
+            "source": "file:///tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/agent-server/20261204-085604-ffd7-map-f41/fixtures/marketplaces/qa-f41",
+            "ref": null,
+            "repo_path": "plugins/qa-f41-plugin"
+          },
+          "requires": [],
+          "manifest": null,
+          "install_state": "not_installed",
+          "installed_from": null,
+          "id": "plugin:qa-f41-plugin@qa-f41"
+        },
+        {
+          "kind": "skill",
+          "name": "qa-f41-skill",
+          "marketplace": "qa-f41",
+          "title": "qa-f41-skill",
+          "description": null,
+          "tags": [],
+          "version": null,
+          "runs_code": false,
+          "install_source": {
+            "source": "file:///tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/agent-server/20261204-085604-ffd7-map-f41/fixtures/marketplaces/qa-f41",
+            "ref": null,
+            "repo_path": "skills/qa-f41-skill"
+          },
+          "requires": [],
+          "manifest": null,
+          "install_state": "not_installed",
+          "installed_from": null,
+          "id": "skill:qa-f41-skill@qa-f41"
+        },
+        {
+          "kind": "mcp",
+          "name": "qa-f41-http",
+          "marketplace": "qa-f41",
+          "title": "QA HTTP",
+          "description": null,
+          "tags": [],
+          "version": null,
+          "runs_code": false,
+          "install_source": null,
+          "requires": [],
+          "manifest": {
+            "id": "qa-f41-http",
+            "name": "QA HTTP",
+            "connectionOptions": [
+              {
+                "provider": "mcp",
+                "transport": {
+                  "kind": "shttp",
+                  "url": "http://127.0.0.1:9/mcp"
+                }
+              }
+            ]
+          },
+          "install_state": "not_installed",
+          "installed_from": null,
+          "id": "mcp:qa-f41-http@qa-f41"
+        },
+        {
+          "kind": "mcp",
+          "name": "qa-f41-stdio",
+          "marketplace": "qa-f41",
+          "title": "QA stdio",
+          "description": null,
+          "tags": [],
+          "version": null,
+          "runs_code": true,
+          "install_source": null,
+          "requires": [],
+          "manifest": {
+            "id": "qa-f41-stdio",
+            "name": "QA stdio",
+            "connectionOptions": [
+              {
+                "provider": "mcp",
+                "transport": {
+                  "kind": "stdio",
+                  "command": "python3",
+                  "args": [
+                    "-m",
+                    "qa_f41"
+                  ]
+                }
+              }
+            ]
+          },
+          "install_state": "not_installed",
+          "installed_from": null,
+          "id": "mcp:qa-f41-stdio@qa-f41"
+        },
+        {
+          "kind": "app",
+          "name": "qa-f41-app",
+          "marketplace": "qa-f41",
+          "title": "QA app",
+          "description": null,
+          "tags": [],
+          "version": null,
+          "runs_code": true,
+          "install_source": {
+            "source": "file:///tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/agent-server/20261204-085604-ffd7-map-f41/fixtures/marketplaces/qa-f41",
+            "ref": null,
+            "repo_path": "apps/qa-f41-app"
+          },
+          "requires": [],
+          "manifest": {
+            "id": "qa-f41-app",
+            "name": "QA app",
+            "source": "./apps/qa-f41-app"
+          },
+          "install_state": "not_installed",
+          "installed_from": null,
+          "id": "app:qa-f41-app@qa-f41"
+        }
+      ],
+      "errors": [
+        {
+          "marketplace": "qa-f41",
+          "kind": "mcp",
+          "entry": "integrations/qa-f41-broken.json",
+          "message": "Cannot read JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+        }
+      ]
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 47
+}

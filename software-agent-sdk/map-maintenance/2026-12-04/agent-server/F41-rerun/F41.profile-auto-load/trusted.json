@@ -1,0 +1,182 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/agent-profiles/qa-f41-prof/materialize",
+    "query": [],
+    "auth": "header",
+    "body": {},
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "3984",
+      "content-type": "application/json"
+    },
+    "body": {
+      "agent_kind": "openhands",
+      "valid": true,
+      "errors": [],
+      "unusable_tools": [],
+      "llm_profile_ref": "qa-f41-llm",
+      "llm_profile_resolved": true,
+      "llm_api_key_set": true,
+      "mcp_server_refs": [],
+      "resolved_mcp_config_keys": [],
+      "dangling_mcp_server_refs": [],
+      "disabled_skills": [],
+      "public_skills": null,
+      "resolved_skills": [
+        "qa-f41-ext-skill"
+      ],
+      "secret_refs": null,
+      "integration_refs": null,
+      "acp_api_key_secret_name": null,
+      "acp_base_url_secret_name": null,
+      "acp_file_secret_names": [],
+      "meta_profile_ref": null,
+      "dangling_meta_profile_ref": null,
+      "dangling_meta_profile_llm_refs": [],
+      "resolved_settings": {
+        "schema_version": 10,
+        "agent_kind": "openhands",
+        "agent": "CodeActAgent",
+        "llm": {
+          "model": "openai/qa-f41",
+          "api_key": "**********",
+          "provider_connection_id": null,
+          "auth_type": "api_key",
+          "subscription_vendor": null,
+          "base_url": "http://127.0.0.1:9/v1",
+          "api_version": null,
+          "aws_access_key_id": null,
+          "aws_secret_access_key": null,
+          "aws_session_token": null,
+          "aws_region_name": null,
+          "aws_profile_name": null,
+          "aws_role_name": null,
+          "aws_session_name": null,
+          "aws_bedrock_runtime_endpoint": null,
+          "openrouter_site_url": "https://docs.all-hands.dev/",
+          "openrouter_app_name": "OpenHands",
+          "num_retries": 0,
+          "retry_multiplier": 8.0,
+          "retry_min_wait": 8,
+          "retry_max_wait": 64,
+          "timeout": 300,
+          "stream_idle_timeout": 300.0,
+          "max_message_chars": 30000,
+          "temperature": null,
+          "top_p": null,
+          "top_k": null,
+          "max_input_tokens": null,
+          "max_output_tokens": null,
+          "model_canonical_name": null,
+          "api_mode": "auto",
+          "capability_overrides": {},
+          "extra_headers": null,
+          "input_cost_per_token": null,
+          "output_cost_per_token": null,
+          "ollama_base_url": null,
+          "stream": true,
+          "drop_params": true,
+          "disable_vision": null,
+          "disable_stop_word": false,
+          "caching_prompt": true,
+          "log_completions_to_file": false,
+          "log_completions": false,
+          "log_completions_folder": "logs/completions",
+          "custom_tokenizer": null,
+          "native_tool_calling": true,
+          "force_string_serializer": null,
+          "inline_image_urls": null,
+          "reasoning_effort": "high",
+          "reasoning_summary": null,
+          "enable_encrypted_reasoning": true,
+          "prompt_cache_retention": "24h",
+          "extended_thinking_budget": 200000,
+          "seed": null,
+          "usage_id": "default",
+          "litellm_extra_body": {},
+          "is_subscription": false
+        },
+        "tools": [],
+        "enable_classify_and_switch_llm_tool": false,
+        "active_meta_profile": null,
+        "meta_profile": null,
+        "meta_profile_llms": {},
+        "tool_concurrency_limit": 1,
+        "mcp_config": {},
+        "persona": null,
+        "agent_context": {
+          "skills": [
+            {
+              "name": "qa-f41-ext-skill",
+              "content": "# qa-f41-ext-skill\n\nWhen this skill is active, include the exact phrase QA_SKILL_MARKER.",
+              "trigger": {
+                "type": "keyword",
+                "keywords": [
+                  "qa-f41-ext-skill"
+                ]
+              },
+              "source": "/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/agent-server/20261204-085604-ffd7-map-f41/fixtures/marketplaces/qa-f41-ext/skills/qa-f41-ext-skill/SKILL.md",
+              "mcp_tools": null,
+              "inputs": [],
+              "is_agentskills_format": true,
+              "version": "1.0.0",
+              "description": "QA fixture skill qa-f41-ext-skill; mention QA_SKILL_MARKER when asked about qa-f41-ext-skill.",
+              "license": null,
+              "compatibility": null,
+              "metadata": null,
+              "allowed_tools": null,
+              "disable_model_invocation": false,
+              "resources": null
+            }
+          ],
+          "system_message_suffix": null,
+          "user_message_suffix": null,
+          "load_user_skills": false,
+          "load_public_skills": false,
+          "marketplace_path": "marketplaces/default.json",
+          "registered_marketplaces": [
+            {
+              "name": "qa-f41-auto",
+              "source": "/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/agent-server/20261204-085604-ffd7-map-f41/fixtures/marketplaces/qa-f41-auto",
+              "ref": null,
+              "repo_path": null,
+              "auto_load": true
+            }
+          ],
+          "load_project_skills": true,
+          "load_memory": false,
+          "project_context": null,
+          "disabled_skills": [],
+          "secrets": null,
+          "current_datetime": "2026-12-04T08:56:35.830023Z"
+        },
+        "condenser": {
+          "condenser_kind": "llm_summarizing",
+          "enabled": true,
+          "max_size": 240,
+          "max_tokens": null,
+          "keep_first": 2,
+          "minimum_progress": 0.1,
+          "hard_context_reset_max_retries": 5,
+          "hard_context_reset_context_scaling": 0.8
+        },
+        "verification": {
+          "critic_enabled": false,
+          "critic_mode": "finish_and_message",
+          "enable_iterative_refinement": false,
+          "critic_threshold": 0.6,
+          "max_refinement_iterations": 3,
+          "critic_server_url": null,
+          "critic_model_name": null,
+          "critic_api_key": null
+        }
+      }
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 95
+}

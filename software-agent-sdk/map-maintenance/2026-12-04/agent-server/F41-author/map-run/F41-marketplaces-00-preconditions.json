@@ -1,0 +1,15 @@
+{
+  "file": "F41-marketplaces.md",
+  "bullet": "Preconditions",
+  "ids": [],
+  "line": 92,
+  "script": "export GIT_CONFIG_GLOBAL=\"$AGENT_SERVER_VERIFY_RUN/home/.gitconfig\"\nMK=$(control-agent-server fixture marketplace --name qa-f41 --print-path)\nEXT=$(control-agent-server fixture marketplace --name qa-f41-ext --print-path)\nOPS=$(control-agent-server fixture marketplace --name qa-f41-ops --print-path)\nAUTO=$(control-agent-server fixture marketplace --name qa-f41-auto --print-path)\nTSM=$(control-agent-server fixture marketplace --name qa-f41-ts --print-path)\nAPP=$(control-agent-server fixture canvas-app --name qa-f41-app --print-path)\nif [ ! -d \"$MK/.git\" ]; then\n  mkdir -p \"$MK/integrations\" \"$MK/apps\"\n  cp -r \"$APP\" \"$MK/apps/qa-f41-app\" && rm -rf \"$MK/apps/qa-f41-app/.git\"\n  printf '%s\\n' '[{\"id\": \"qa-f41-app\", \"name\": \"QA app\", \"source\": \"./apps/qa-f41-app\"}]' > \"$MK/apps/catalog.json\"\n  printf '%s\\n' '{\"id\": \"qa-f41-http\", \"name\": \"QA HTTP\", \"connectionOptions\": [{\"provider\": \"mcp\", \"transport\": {\"kind\": \"shttp\", \"url\": \"http://127.0.0.1:9/mcp\"}}]}' \\\n    > \"$MK/integrations/qa-f41-http.json\"\n  printf '%s\\n' '{\"id\": \"qa-f41-stdio\", \"name\": \"QA stdio\", \"connectionOptions\": [{\"provider\": \"mcp\", \"transport\": {\"kind\": \"stdio\", \"command\": \"python3\", \"args\": [\"-m\", \"qa_f41\"]}}]}' \\\n    > \"$MK/integrations/qa-f41-stdio.json\"\n  printf '{broken' > \"$MK/integrations/qa-f41-broken.json\"\n  jq '. + {catalogs: {mcp: \"integrations/*.json\", app: \"apps/catalog.json\"}}' \"$MK/.plugin/marketplace.json\" > \"$MK/manifest.tmp\"\n  mv \"$MK/manifest.tmp\" \"$MK/.plugin/marketplace.json\"\n  git -C \"$MK\" init -q -b main && git -C \"$MK\" add -A\n  git -C \"$MK\" -c user.name=QA -c user.email=qa@example.invalid -c commit.gpgsign=false commit -qm v1\nfi\nHEAD1=$(git -C \"$MK\" rev-parse HEAD)\nS=\"$AGENT_SERVER_VERIFY_RUN/home/.openhands/settings.json\"\ncontrol-agent-server restart --env EXTENSIONS_PATH=\"$EXT\" \\\n  --env OH_REGISTERED_MARKETPLACES=\"[{\\\"name\\\": \\\"qa-f41-ops\\\", \\\"source\\\": \\\"$OPS\\\"}]\"\n",
+  "exit_code": 0,
+  "elapsed_ms": 7884,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"run\": \"/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/agent-server/20261204-084312-bee9-map-f41\",\n  \"url\": \"http://127.0.0.1:57017\",\n  \"rotated_key\": false,\n  \"hard\": false,\n  \"rotated_secret_key\": false,\n  \"kept_previous_secret_key\": false,\n  \"ready_ms\": 6076,\n  \"ready_path\": \"/ready\"\n}\n",
+  "stderr": ""
+}

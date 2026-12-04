@@ -1,0 +1,142 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S08/market --arg runtime \
+  --check status eq finished --check skills_before eq '[]' --check skills_after eq '["late-skill"]' \
+  --check hook_log_before eq '[]' --check terminal_same_object eq true --check resolved_plugins eq '["late"]' \
+  --check tools_first_call eq '["finish", "terminal"]' \
+  --check tools_last_call contains echo --check tools_last_call contains invoke_skill \
+  --check observations.2 contains "echo: loaded at runtime" \
+  --check hook_log eq '["plugin-late:echo", "plugin-late:terminal", "plugin-late:finish"]' \
+  --check unknown_plugin_error eq PluginNotFoundError \
+  --check no_context_error contains "No agent context available" \
+  --check no_market_error contains "No marketplaces registered"
+{
+  "ok": true,
+  "mode": "runtime",
+  "skills_before": [],
+  "hook_log_before": [],
+  "skills_after": [
+    "late-skill"
+  ],
+  "terminal_same_object": true,
+  "resolved_plugins": [
+    "late"
+  ],
+  "tools_first_call": [
+    "finish",
+    "terminal"
+  ],
+  "tools_last_call": [
+    "add",
+    "counter",
+    "die",
+    "echo",
+    "fail",
+    "finish",
+    "getenv",
+    "headers",
+    "invoke_skill",
+    "kind_echo",
+    "nested",
+    "picture",
+    "register_extra",
+    "register_late",
+    "remove_extra",
+    "reverse",
+    "session",
+    "slow",
+    "structured",
+    "terminal"
+  ],
+  "observations": [
+    "first",
+    "first done",
+    "[Tool 'echo' executed.]echo: loaded at runtime",
+    "second",
+    "second done"
+  ],
+  "hook_log": [
+    "plugin-late:echo",
+    "plugin-late:terminal",
+    "plugin-late:finish"
+  ],
+  "status": "finished",
+  "unknown_plugin_error": "PluginNotFoundError",
+  "no_context_error": "No agent context available. Configure agent_context with registered_marketplaces to use load_plugin().",
+  "no_market_error": "No marketplaces registered. Configure registered_marketplaces in AgentContext to use load_plugin().",
+  "_exit": 0,
+  "_seconds": 5.2,
+  "checks": [
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "skills_before eq []",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "skills_after eq [\"late-skill\"]",
+      "ok": true,
+      "actual": "[\"late-skill\"]"
+    },
+    {
+      "check": "hook_log_before eq []",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "terminal_same_object eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "resolved_plugins eq [\"late\"]",
+      "ok": true,
+      "actual": "[\"late\"]"
+    },
+    {
+      "check": "tools_first_call eq [\"finish\", \"terminal\"]",
+      "ok": true,
+      "actual": "[\"finish\", \"terminal\"]"
+    },
+    {
+      "check": "tools_last_call contains echo",
+      "ok": true,
+      "actual": "[\"add\", \"counter\", \"die\", \"echo\", \"fail\", \"finish\", \"getenv\", \"headers\", \"invoke_skill\", \"kind_echo\", \"nested\", \"picture\", \"register_extra\", \"register_late\", \"remove_extra\", \"reverse\", \"session\", \"slo"
+    },
+    {
+      "check": "tools_last_call contains invoke_skill",
+      "ok": true,
+      "actual": "[\"add\", \"counter\", \"die\", \"echo\", \"fail\", \"finish\", \"getenv\", \"headers\", \"invoke_skill\", \"kind_echo\", \"nested\", \"picture\", \"register_extra\", \"register_late\", \"remove_extra\", \"reverse\", \"session\", \"slo"
+    },
+    {
+      "check": "observations.2 contains echo: loaded at runtime",
+      "ok": true,
+      "actual": "[Tool 'echo' executed.]echo: loaded at runtime"
+    },
+    {
+      "check": "hook_log eq [\"plugin-late:echo\", \"plugin-late:terminal\", \"plugin-late:finish\"]",
+      "ok": true,
+      "actual": "[\"plugin-late:echo\", \"plugin-late:terminal\", \"plugin-late:finish\"]"
+    },
+    {
+      "check": "unknown_plugin_error eq PluginNotFoundError",
+      "ok": true,
+      "actual": "PluginNotFoundError"
+    },
+    {
+      "check": "no_context_error contains No agent context available",
+      "ok": true,
+      "actual": "No agent context available. Configure agent_context with registered_marketplaces to use load_plugin()."
+    },
+    {
+      "check": "no_market_error contains No marketplaces registered",
+      "ok": true,
+      "actual": "No marketplaces registered. Configure registered_marketplaces in AgentContext to use load_plugin()."
+    }
+  ]
+}
+
+[exit 0 after 5s]

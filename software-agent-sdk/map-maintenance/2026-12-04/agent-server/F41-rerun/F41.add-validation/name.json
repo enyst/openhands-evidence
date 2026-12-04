@@ -1,0 +1,38 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/marketplaces",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "source": "/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/agent-server/20261204-085604-ffd7-map-f41/fixtures/marketplaces/qa-f41-auto",
+      "name": "a/b"
+    },
+    "files": []
+  },
+  "response": {
+    "status": 422,
+    "headers": {
+      "content-length": "209",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": [
+        {
+          "type": "string_pattern_mismatch",
+          "loc": [
+            "body",
+            "name"
+          ],
+          "msg": "String should match pattern '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$'",
+          "input": "a/b",
+          "ctx": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+          }
+        }
+      ]
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 49
+}

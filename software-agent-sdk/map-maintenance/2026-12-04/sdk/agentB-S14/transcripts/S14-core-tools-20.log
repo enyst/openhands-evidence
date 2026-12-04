@@ -1,0 +1,69 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+CID=$(control-sdk conversation new --tools terminal,file_editor --field id)
+control-sdk conversation send "$CID" --run \
+  --text "Create hello.sh in the current directory that prints 'hello from sh', make it executable, run it with the terminal, then finish." \
+  --check execution_status eq finished
+control-sdk exec --expect-output "hello from sh" -- sh ./hello.sh
+[12/04/26 08:38:04] WARNING  LLM request failed:              retry_mixin.py:236
+                             exception_type=litellm.exception                   
+                             s.ServiceUnavailableError                          
+                             status_code=503 attempt=1                          
+                             max_attempts=5                                     
+                             retry_eligible=True                                
+                             will_retry=True                                    
+[12/04/26 08:38:12] WARNING  LLM request failed:              retry_mixin.py:236
+                             exception_type=litellm.exception                   
+                             s.ServiceUnavailableError                          
+                             status_code=503 attempt=2                          
+                             max_attempts=5                                     
+                             retry_eligible=True                                
+                             will_retry=True                                    
+[12/04/26 08:38:28] WARNING  LLM request failed:              retry_mixin.py:236
+                             exception_type=litellm.exception                   
+                             s.ServiceUnavailableError                          
+                             status_code=503 attempt=3                          
+                             max_attempts=5                                     
+                             retry_eligible=True                                
+                             will_retry=True                                    
+[12/04/26 08:39:01] WARNING  LLM request failed:              retry_mixin.py:236
+                             exception_type=litellm.exception                   
+                             s.ServiceUnavailableError                          
+                             status_code=503 attempt=4                          
+                             max_attempts=5                                     
+                             retry_eligible=True                                
+                             will_retry=True                                    
+[12/04/26 08:40:05] WARNING  LLM request failed:              retry_mixin.py:236
+                             exception_type=litellm.exception                   
+                             s.ServiceUnavailableError                          
+                             status_code=503 attempt=5                          
+                             max_attempts=5                                     
+                             retry_eligible=True                                
+                             will_retry=False                                   
+{
+  "ok": false,
+  "id": "ff547468-2041-4b7e-93bb-5fb5f8d39459",
+  "execution_status": "error",
+  "event_count": 3,
+  "kinds": [
+    "ConversationErrorEvent",
+    "MessageEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": null,
+  "accumulated_cost": 0.0,
+  "tools": [
+    "terminal",
+    "file_editor"
+  ],
+  "script_left": null,
+  "error": "ConversationRunError: Conversation run failed for id=ff547468-2041-4b7e-93bb-5fb5f8d39459: litellm.ServiceUnavailableError: ServiceUnavailableError: Litellm_proxyException - no available server\n\nConversation logs are stored at: /tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S14/work/S14-core-tools-20/block1/runs/20261204-083755-0753eb/conversations/ff54746820414b7e93bb5fb5f8d39459\n\nTo help debug this issue, please file a bug report at:\n  https://github.com/Op",
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": false,
+      "actual": "error"
+    }
+  ]
+}
+
+[exit 1 after 131s]

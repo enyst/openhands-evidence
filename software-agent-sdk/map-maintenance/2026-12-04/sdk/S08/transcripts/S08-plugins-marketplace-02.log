@@ -1,0 +1,239 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S08/attach --arg conversation \
+  --check resolved_before eq null --check skills_before eq '[]' \
+  --check skills_after eq '["amb-skill", "cc-plugin-skill", "cc-plugin:review", "gitp-skill", "portable:report", "summarize"]' \
+  --check cc_skill_body eq CC-PLUGIN-SKILL-BODY --check gitp_skill_body eq GITP-V1 --check amb_skill_body eq PROJECT-AMB \
+  --check command_injected eq true \
+  --check first_tools contains cc-plugin-mcp_getenv --check first_tools contains tools_getenv \
+  --check observations.0 eq hi \
+  --check registered_agents eq '["cc-plugin-helper", "portable-helper"]' \
+  --check hook_log.0 eq explicit --check hook_log.1 eq plugin-cc-plugin --check hook_log len-eq 14 \
+  --check resolved len-eq 3 --check resolved.0.resolved_ref eq null \
+  --check resolved.1.source eq '${GITP_URL}' --check resolved.1.original_ref eq v1 \
+  --check resolved.1.repo_path eq plugins/gitp --check git_ref_is_v1 eq true \
+  --check resolved_has_secret_value eq false --check resolved_names_ambient eq false
+{
+  "ok": true,
+  "mode": "conversation",
+  "resolved_before": null,
+  "skills_before": [],
+  "skills_after": [
+    "amb-skill",
+    "cc-plugin-skill",
+    "cc-plugin:review",
+    "gitp-skill",
+    "portable:report",
+    "summarize"
+  ],
+  "cc_skill_body": "CC-PLUGIN-SKILL-BODY",
+  "gitp_skill_body": "GITP-V1",
+  "amb_skill_body": "PROJECT-AMB",
+  "resolved": [
+    {
+      "source": "/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/S08/work/S08-plugins-marketplace-02/block1/runs/20261204-082831-c78813/src/cc-plugin",
+      "resolved_ref": null,
+      "original_ref": null,
+      "repo_path": null
+    },
+    {
+      "source": "${GITP_URL}",
+      "resolved_ref": "09f2e1ce7b7929112de1f62ac0792cdc95e793db",
+      "original_ref": "v1",
+      "repo_path": "plugins/gitp"
+    },
+    {
+      "source": "/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/S08/work/S08-plugins-marketplace-02/block1/runs/20261204-082831-c78813/src/portable",
+      "resolved_ref": null,
+      "original_ref": null,
+      "repo_path": null
+    }
+  ],
+  "git_ref_is_v1": true,
+  "resolved_has_secret_value": false,
+  "resolved_names_ambient": false,
+  "first_tools": [
+    "cc-plugin-mcp_add",
+    "cc-plugin-mcp_counter",
+    "cc-plugin-mcp_die",
+    "cc-plugin-mcp_echo",
+    "cc-plugin-mcp_fail",
+    "cc-plugin-mcp_getenv",
+    "cc-plugin-mcp_headers",
+    "cc-plugin-mcp_kind_echo",
+    "cc-plugin-mcp_nested",
+    "cc-plugin-mcp_picture",
+    "cc-plugin-mcp_register_extra",
+    "cc-plugin-mcp_register_late",
+    "cc-plugin-mcp_remove_extra",
+    "cc-plugin-mcp_reverse",
+    "cc-plugin-mcp_session",
+    "cc-plugin-mcp_slow",
+    "cc-plugin-mcp_structured",
+    "finish",
+    "invoke_skill",
+    "terminal",
+    "tools_add",
+    "tools_counter",
+    "tools_die",
+    "tools_echo",
+    "tools_fail",
+    "tools_getenv",
+    "tools_headers",
+    "tools_kind_echo",
+    "tools_nested",
+    "tools_picture",
+    "tools_register_extra",
+    "tools_register_late",
+    "tools_remove_extra",
+    "tools_reverse",
+    "tools_session",
+    "tools_slow",
+    "tools_structured"
+  ],
+  "command_injected": true,
+  "observations": [
+    "hi",
+    "[Tool 'cc-plugin-mcp_getenv' executed.]nekot-tsoh",
+    "[Tool 'cc-plugin-mcp_getenv' executed.]yek-nigulp",
+    "[Tool 'cc-plugin-mcp_getenv' executed.]fallback",
+    "[Tool 'tools_getenv' executed.]${TOKEN}",
+    "eec-bc45-36bd1bc67c9d/scratchpad/sdk/S08/work/S08-plugins-marketplace-02/block1/runs/20261204-082831-c78813/src/portable",
+    "done"
+  ],
+  "registered_agents": [
+    "cc-plugin-helper",
+    "portable-helper"
+  ],
+  "hook_log": [
+    "explicit",
+    "plugin-cc-plugin",
+    "explicit",
+    "plugin-cc-plugin",
+    "explicit",
+    "plugin-cc-plugin",
+    "explicit",
+    "plugin-cc-plugin",
+    "explicit",
+    "plugin-cc-plugin",
+    "explicit",
+    "plugin-cc-plugin",
+    "explicit",
+    "plugin-cc-plugin"
+  ],
+  "_exit": 0,
+  "_seconds": 6.1,
+  "checks": [
+    {
+      "check": "resolved_before eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "skills_before eq []",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "skills_after eq [\"amb-skill\", \"cc-plugin-skill\", \"cc-plugin:review\", \"gitp-skill\", \"portable:report\", \"summarize\"]",
+      "ok": true,
+      "actual": "[\"amb-skill\", \"cc-plugin-skill\", \"cc-plugin:review\", \"gitp-skill\", \"portable:report\", \"summarize\"]"
+    },
+    {
+      "check": "cc_skill_body eq CC-PLUGIN-SKILL-BODY",
+      "ok": true,
+      "actual": "CC-PLUGIN-SKILL-BODY"
+    },
+    {
+      "check": "gitp_skill_body eq GITP-V1",
+      "ok": true,
+      "actual": "GITP-V1"
+    },
+    {
+      "check": "amb_skill_body eq PROJECT-AMB",
+      "ok": true,
+      "actual": "PROJECT-AMB"
+    },
+    {
+      "check": "command_injected eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "first_tools contains cc-plugin-mcp_getenv",
+      "ok": true,
+      "actual": "[\"cc-plugin-mcp_add\", \"cc-plugin-mcp_counter\", \"cc-plugin-mcp_die\", \"cc-plugin-mcp_echo\", \"cc-plugin-mcp_fail\", \"cc-plugin-mcp_getenv\", \"cc-plugin-mcp_headers\", \"cc-plugin-mcp_kind_echo\", \"cc-plugin-m"
+    },
+    {
+      "check": "first_tools contains tools_getenv",
+      "ok": true,
+      "actual": "[\"cc-plugin-mcp_add\", \"cc-plugin-mcp_counter\", \"cc-plugin-mcp_die\", \"cc-plugin-mcp_echo\", \"cc-plugin-mcp_fail\", \"cc-plugin-mcp_getenv\", \"cc-plugin-mcp_headers\", \"cc-plugin-mcp_kind_echo\", \"cc-plugin-m"
+    },
+    {
+      "check": "observations.0 eq hi",
+      "ok": true,
+      "actual": "hi"
+    },
+    {
+      "check": "registered_agents eq [\"cc-plugin-helper\", \"portable-helper\"]",
+      "ok": true,
+      "actual": "[\"cc-plugin-helper\", \"portable-helper\"]"
+    },
+    {
+      "check": "hook_log.0 eq explicit",
+      "ok": true,
+      "actual": "explicit"
+    },
+    {
+      "check": "hook_log.1 eq plugin-cc-plugin",
+      "ok": true,
+      "actual": "plugin-cc-plugin"
+    },
+    {
+      "check": "hook_log len-eq 14",
+      "ok": true,
+      "actual": "[\"explicit\", \"plugin-cc-plugin\", \"explicit\", \"plugin-cc-plugin\", \"explicit\", \"plugin-cc-plugin\", \"explicit\", \"plugin-cc-plugin\", \"explicit\", \"plugin-cc-plugin\", \"explicit\", \"plugin-cc-plugin\", \"explic"
+    },
+    {
+      "check": "resolved len-eq 3",
+      "ok": true,
+      "actual": "[{\"source\": \"/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/S08/work/S08-plugins-marketplace-02/block1/runs/20261204-082831-c78813/src/cc-plugin\", \"resolved_ref\": null, \""
+    },
+    {
+      "check": "resolved.0.resolved_ref eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "resolved.1.source eq ${GITP_URL}",
+      "ok": true,
+      "actual": "${GITP_URL}"
+    },
+    {
+      "check": "resolved.1.original_ref eq v1",
+      "ok": true,
+      "actual": "v1"
+    },
+    {
+      "check": "resolved.1.repo_path eq plugins/gitp",
+      "ok": true,
+      "actual": "plugins/gitp"
+    },
+    {
+      "check": "git_ref_is_v1 eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "resolved_has_secret_value eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "resolved_names_ambient eq false",
+      "ok": true,
+      "actual": "false"
+    }
+  ]
+}
+
+[exit 0 after 6s]

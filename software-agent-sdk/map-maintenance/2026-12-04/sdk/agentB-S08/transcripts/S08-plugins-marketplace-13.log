@@ -1,0 +1,64 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S08/market --arg auto-load \
+  --check skills_before eq '[]' --check status eq finished \
+  --check skills eq '["alpha-skill", "beta-skill", "dup-skill", "picked", "solo"]' \
+  --check alpha_body eq ALPHA-EXPLICIT --check dup_body eq DUP-FROM-PLUGIN --check solo_body eq SOLO-STANDALONE \
+  --check registered_only_skills eq '[]'
+{
+  "ok": true,
+  "mode": "auto-load",
+  "skills_before": [],
+  "skills": [
+    "alpha-skill",
+    "beta-skill",
+    "dup-skill",
+    "picked",
+    "solo"
+  ],
+  "alpha_body": "ALPHA-EXPLICIT",
+  "dup_body": "DUP-FROM-PLUGIN",
+  "solo_body": "SOLO-STANDALONE",
+  "status": "finished",
+  "registered_only_skills": [],
+  "_exit": 0,
+  "_seconds": 3.9,
+  "checks": [
+    {
+      "check": "skills_before eq []",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "skills eq [\"alpha-skill\", \"beta-skill\", \"dup-skill\", \"picked\", \"solo\"]",
+      "ok": true,
+      "actual": "[\"alpha-skill\", \"beta-skill\", \"dup-skill\", \"picked\", \"solo\"]"
+    },
+    {
+      "check": "alpha_body eq ALPHA-EXPLICIT",
+      "ok": true,
+      "actual": "ALPHA-EXPLICIT"
+    },
+    {
+      "check": "dup_body eq DUP-FROM-PLUGIN",
+      "ok": true,
+      "actual": "DUP-FROM-PLUGIN"
+    },
+    {
+      "check": "solo_body eq SOLO-STANDALONE",
+      "ok": true,
+      "actual": "SOLO-STANDALONE"
+    },
+    {
+      "check": "registered_only_skills eq []",
+      "ok": true,
+      "actual": "[]"
+    }
+  ]
+}
+
+[exit 0 after 4s]

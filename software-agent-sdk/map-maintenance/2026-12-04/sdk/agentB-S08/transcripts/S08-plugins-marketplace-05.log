@@ -1,0 +1,83 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S08/attach --arg fetch \
+  --check cached_under_persistence eq true --check cache_dir_name matches '^fetchable-[0-9a-f]{16}$' \
+  --check v1_version eq v1 --check default_version eq v1 --check same_cache_dir eq true \
+  --check distinct_cache_per_url eq true --check no_update_version eq v1 --check update_version eq v2 \
+  --check missing_repo_path_error eq PluginFetchError --check bad_url_error eq PluginFetchError \
+  --check local_returned_as_is eq true
+{
+  "ok": true,
+  "mode": "fetch",
+  "cached_under_persistence": true,
+  "cache_dir_name": "fetchable-c4e62dd12097a9b4",
+  "v1_version": "v1",
+  "default_version": "v1",
+  "same_cache_dir": true,
+  "distinct_cache_per_url": true,
+  "no_update_version": "v1",
+  "update_version": "v2",
+  "missing_repo_path_error": "PluginFetchError",
+  "bad_url_error": "PluginFetchError",
+  "local_returned_as_is": true,
+  "_exit": 0,
+  "_seconds": 4.0,
+  "checks": [
+    {
+      "check": "cached_under_persistence eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "cache_dir_name matches ^fetchable-[0-9a-f]{16}$",
+      "ok": true,
+      "actual": "fetchable-c4e62dd12097a9b4"
+    },
+    {
+      "check": "v1_version eq v1",
+      "ok": true,
+      "actual": "v1"
+    },
+    {
+      "check": "default_version eq v1",
+      "ok": true,
+      "actual": "v1"
+    },
+    {
+      "check": "same_cache_dir eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "distinct_cache_per_url eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "no_update_version eq v1",
+      "ok": true,
+      "actual": "v1"
+    },
+    {
+      "check": "update_version eq v2",
+      "ok": true,
+      "actual": "v2"
+    },
+    {
+      "check": "missing_repo_path_error eq PluginFetchError",
+      "ok": true,
+      "actual": "PluginFetchError"
+    },
+    {
+      "check": "bad_url_error eq PluginFetchError",
+      "ok": true,
+      "actual": "PluginFetchError"
+    },
+    {
+      "check": "local_returned_as_is eq true",
+      "ok": true,
+      "actual": "true"
+    }
+  ]
+}
+
+[exit 0 after 4s]

@@ -1,0 +1,211 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S08/store --arg plugins \
+  --check store_under_persistence eq true --check install_name eq gitplug --check install_version eq 1.0.0 \
+  --check install_requested_ref eq v1 --check install_resolved_is_v1 eq true --check install_path_in_store eq true \
+  --check listed eq '["gitplug", "localplug"]' --check metadata_keys eq '["extensions"]' \
+  --check loaded eq '["gitplug", "localplug"]' --check skills_enabled eq '["git-skill", "local-skill"]' \
+  --check reinstall_error eq FileExistsError --check disable eq true --check disabled_flag eq false \
+  --check loaded_after_disable eq '["gitplug"]' --check skills_disabled eq '["git-skill"]' \
+  --check force_keeps_disabled eq true --check enable eq true --check enabled_flag eq true \
+  --check track_update_version eq 2.0.0 --check track_update_resolved_is_new eq true \
+  --check track_installed_file_version eq 2.0.0 --check update_missing eq null \
+  --check uninstall eq true --check uninstall_again eq false --check dir_removed eq true \
+  --check listed_end eq '["localplug"]' --check get_missing eq null
+{
+  "ok": true,
+  "mode": "plugins",
+  "store_under_persistence": true,
+  "install_name": "gitplug",
+  "install_version": "1.0.0",
+  "install_requested_ref": "v1",
+  "install_resolved_is_v1": true,
+  "install_path_in_store": true,
+  "listed": [
+    "gitplug",
+    "localplug"
+  ],
+  "metadata_keys": [
+    "extensions"
+  ],
+  "metadata_names": [
+    "gitplug",
+    "localplug"
+  ],
+  "loaded": [
+    "gitplug",
+    "localplug"
+  ],
+  "skills_enabled": [
+    "git-skill",
+    "local-skill"
+  ],
+  "reinstall_error": "FileExistsError",
+  "disable": true,
+  "disabled_flag": false,
+  "loaded_after_disable": [
+    "gitplug"
+  ],
+  "skills_disabled": [
+    "git-skill"
+  ],
+  "force_keeps_disabled": true,
+  "enable": true,
+  "enabled_flag": true,
+  "track_update_version": "2.0.0",
+  "track_update_resolved_is_new": true,
+  "track_installed_file_version": "2.0.0",
+  "update_version": "2.0.0",
+  "update_resolved_is_v2": true,
+  "update_resolved_is_v1": false,
+  "update_requested_ref": null,
+  "installed_file_version": "2.0.0",
+  "update_missing": null,
+  "uninstall": true,
+  "uninstall_again": false,
+  "dir_removed": true,
+  "listed_end": [
+    "localplug"
+  ],
+  "get_missing": null,
+  "_exit": 0,
+  "_seconds": 3.9,
+  "checks": [
+    {
+      "check": "store_under_persistence eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "install_name eq gitplug",
+      "ok": true,
+      "actual": "gitplug"
+    },
+    {
+      "check": "install_version eq 1.0.0",
+      "ok": true,
+      "actual": "1.0.0"
+    },
+    {
+      "check": "install_requested_ref eq v1",
+      "ok": true,
+      "actual": "v1"
+    },
+    {
+      "check": "install_resolved_is_v1 eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "install_path_in_store eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "listed eq [\"gitplug\", \"localplug\"]",
+      "ok": true,
+      "actual": "[\"gitplug\", \"localplug\"]"
+    },
+    {
+      "check": "metadata_keys eq [\"extensions\"]",
+      "ok": true,
+      "actual": "[\"extensions\"]"
+    },
+    {
+      "check": "loaded eq [\"gitplug\", \"localplug\"]",
+      "ok": true,
+      "actual": "[\"gitplug\", \"localplug\"]"
+    },
+    {
+      "check": "skills_enabled eq [\"git-skill\", \"local-skill\"]",
+      "ok": true,
+      "actual": "[\"git-skill\", \"local-skill\"]"
+    },
+    {
+      "check": "reinstall_error eq FileExistsError",
+      "ok": true,
+      "actual": "FileExistsError"
+    },
+    {
+      "check": "disable eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "disabled_flag eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "loaded_after_disable eq [\"gitplug\"]",
+      "ok": true,
+      "actual": "[\"gitplug\"]"
+    },
+    {
+      "check": "skills_disabled eq [\"git-skill\"]",
+      "ok": true,
+      "actual": "[\"git-skill\"]"
+    },
+    {
+      "check": "force_keeps_disabled eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "enable eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "enabled_flag eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "track_update_version eq 2.0.0",
+      "ok": true,
+      "actual": "2.0.0"
+    },
+    {
+      "check": "track_update_resolved_is_new eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "track_installed_file_version eq 2.0.0",
+      "ok": true,
+      "actual": "2.0.0"
+    },
+    {
+      "check": "update_missing eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "uninstall eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "uninstall_again eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "dir_removed eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "listed_end eq [\"localplug\"]",
+      "ok": true,
+      "actual": "[\"localplug\"]"
+    },
+    {
+      "check": "get_missing eq null",
+      "ok": true,
+      "actual": "null"
+    }
+  ]
+}
+
+[exit 0 after 4s]

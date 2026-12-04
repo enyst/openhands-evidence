@@ -1,0 +1,128 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S08/market --arg manifest \
+  --check name eq m-one --check owner eq "Verify Team" --check metadata_version eq 3.0.0 \
+  --check plugins eq '["rel", "gh", "url", "abs"]' --check skills eq '["solo"]' --check path eq true \
+  --check rel eq true --check gh eq '["github:owner/repo", "v2", "plugins/gh"]' \
+  --check url eq '["https://git.example/x.git", "main", null]' --check abs eq '["/opt/plugins/abs", null, null]' \
+  --check rel_entry_version eq 1.2.0 --check missing_entry eq null --check claude_plugin_dir_name eq m-two \
+  --check no_manifest_error contains "Marketplace manifest not found" \
+  --check bad_github_error contains "GitHub source requires 'repo' field"
+{
+  "ok": true,
+  "mode": "manifest",
+  "name": "m-one",
+  "owner": "Verify Team",
+  "metadata_version": "3.0.0",
+  "plugins": [
+    "rel",
+    "gh",
+    "url",
+    "abs"
+  ],
+  "skills": [
+    "solo"
+  ],
+  "path": true,
+  "rel": true,
+  "gh": [
+    "github:owner/repo",
+    "v2",
+    "plugins/gh"
+  ],
+  "url": [
+    "https://git.example/x.git",
+    "main",
+    null
+  ],
+  "abs": [
+    "/opt/plugins/abs",
+    null,
+    null
+  ],
+  "rel_entry_version": "1.2.0",
+  "missing_entry": null,
+  "claude_plugin_dir_name": "m-two",
+  "no_manifest_error": "Marketplace manifest not found. Expected marketplace.json in .plugin or .claude-plugin directory under /tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/S08/work/S08-plugins-marketplace-11/block1/runs/20261204-082917-fa3519/empty",
+  "bad_github_error": "1 validation error for Marketplace\nplugins.0.source\n  Value error, GitHub source requires 'repo' field [type=value_error, input_value={'source': 'github'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+  "_exit": 0,
+  "_seconds": 4.2,
+  "checks": [
+    {
+      "check": "name eq m-one",
+      "ok": true,
+      "actual": "m-one"
+    },
+    {
+      "check": "owner eq Verify Team",
+      "ok": true,
+      "actual": "Verify Team"
+    },
+    {
+      "check": "metadata_version eq 3.0.0",
+      "ok": true,
+      "actual": "3.0.0"
+    },
+    {
+      "check": "plugins eq [\"rel\", \"gh\", \"url\", \"abs\"]",
+      "ok": true,
+      "actual": "[\"rel\", \"gh\", \"url\", \"abs\"]"
+    },
+    {
+      "check": "skills eq [\"solo\"]",
+      "ok": true,
+      "actual": "[\"solo\"]"
+    },
+    {
+      "check": "path eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "rel eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "gh eq [\"github:owner/repo\", \"v2\", \"plugins/gh\"]",
+      "ok": true,
+      "actual": "[\"github:owner/repo\", \"v2\", \"plugins/gh\"]"
+    },
+    {
+      "check": "url eq [\"https://git.example/x.git\", \"main\", null]",
+      "ok": true,
+      "actual": "[\"https://git.example/x.git\", \"main\", null]"
+    },
+    {
+      "check": "abs eq [\"/opt/plugins/abs\", null, null]",
+      "ok": true,
+      "actual": "[\"/opt/plugins/abs\", null, null]"
+    },
+    {
+      "check": "rel_entry_version eq 1.2.0",
+      "ok": true,
+      "actual": "1.2.0"
+    },
+    {
+      "check": "missing_entry eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "claude_plugin_dir_name eq m-two",
+      "ok": true,
+      "actual": "m-two"
+    },
+    {
+      "check": "no_manifest_error contains Marketplace manifest not found",
+      "ok": true,
+      "actual": "Marketplace manifest not found. Expected marketplace.json in .plugin or .claude-plugin directory under /tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/S08/work/S08-plugins"
+    },
+    {
+      "check": "bad_github_error contains GitHub source requires 'repo' field",
+      "ok": true,
+      "actual": "1 validation error for Marketplace\nplugins.0.source\n  Value error, GitHub source requires 'repo' field [type=value_error, input_value={'source': 'github'}, input_type=dict]\n    For further information"
+    }
+  ]
+}
+
+[exit 0 after 4s]

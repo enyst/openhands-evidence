@@ -1,0 +1,65 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S14/terminal_heredoc --arg tmux \
+  --check execution_status eq finished --check steps.heredoc.text contains heredoc-body-line \
+  --check steps.next.text contains next-command --check steps.third.text contains third \
+  --check steps.next.text not-contains 'Previous command outputs are truncated' \
+  --check steps.third.text not-contains 'Previous command outputs are truncated'
+{
+  "ok": true,
+  "mode": "tmux",
+  "execution_status": "finished",
+  "steps": {
+    "slow_prompt": {
+      "exit_code": 0,
+      "text": "\n[The command completed with exit code 0.]\n[Current working directory: /tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S14/work/S14-core-tools-10/block1/runs/20261204-083654-27721b/workspace]\n[Python interpreter: /usr/local/bin/python]\n[Command finished with exit code 0]"
+    },
+    "heredoc": {
+      "exit_code": 0,
+      "text": "alias oh_test='echo alias-expanded'; cat <<EOF\nheredoc-body-line\nEOF\n\nheredoc-body-line\n\n\noh_test\nalias-expanded\n[The command completed with exit code 0.]\n[Current working directory: /tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S14/work/S14-core-tools-10/block1/runs/20261204-083654-27721b/workspace]\n[Python interpreter: /usr/local/bin/python]\n[Command finished with exit code 0]"
+    },
+    "next": {
+      "exit_code": 0,
+      "text": "next-command\n[The command completed with exit code 0.]\n[Current working directory: /tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S14/work/S14-core-tools-10/block1/runs/20261204-083654-27721b/workspace]\n[Python interpreter: /usr/local/bin/python]\n[Command finished with exit code 0]"
+    },
+    "third": {
+      "exit_code": 0,
+      "text": "third\n[The command completed with exit code 0.]\n[Current working directory: /tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S14/work/S14-core-tools-10/block1/runs/20261204-083654-27721b/workspace]\n[Python interpreter: /usr/local/bin/python]\n[Command finished with exit code 0]"
+    }
+  },
+  "_exit": 0,
+  "_seconds": 6.9,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "steps.heredoc.text contains heredoc-body-line",
+      "ok": true,
+      "actual": "alias oh_test='echo alias-expanded'; cat <<EOF\nheredoc-body-line\nEOF\n\nheredoc-body-line\n\n\noh_test\nalias-expanded\n[The command completed with exit code 0.]\n[Current working directory: /tmp/claude-0/-ho"
+    },
+    {
+      "check": "steps.next.text contains next-command",
+      "ok": true,
+      "actual": "next-command\n[The command completed with exit code 0.]\n[Current working directory: /tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S14/work/S14-core-tools-10/block1"
+    },
+    {
+      "check": "steps.third.text contains third",
+      "ok": true,
+      "actual": "third\n[The command completed with exit code 0.]\n[Current working directory: /tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S14/work/S14-core-tools-10/block1/runs/2"
+    },
+    {
+      "check": "steps.next.text not-contains Previous command outputs are truncated",
+      "ok": true,
+      "actual": "next-command\n[The command completed with exit code 0.]\n[Current working directory: /tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S14/work/S14-core-tools-10/block1"
+    },
+    {
+      "check": "steps.third.text not-contains Previous command outputs are truncated",
+      "ok": true,
+      "actual": "third\n[The command completed with exit code 0.]\n[Current working directory: /tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S14/work/S14-core-tools-10/block1/runs/2"
+    }
+  ]
+}
+
+[exit 0 after 7s]

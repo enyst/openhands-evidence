@@ -1,0 +1,13 @@
+$ # no model
+export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk exec --expect-output "Skills defined: 2" -- python examples/05_skills_and_plugins/04_mixed_marketplace_skills/main.py
+{
+  "exit": 0,
+  "seconds": 4.4,
+  "result": null,
+  "stdout_tail": "================================================================================\nMarketplace Information\n================================================================================\n\nMarketplace directory: /home/user/software-agent-sdk/examples/05_skills_and_plugins/04_mixed_marketplace_skills\nName: mixed-skills-marketplace\nDescription: Example marketplace with both local and remote skills\nSkills defined: 2\n\nSkills:\n  - greeting-helper (local)\n    Source: ./skills/greeting-helper\n    Description: A local skill that helps generate creative greetings\n  - github (remote)\n    Source: https://github.com/OpenHands/extensions/blob/main/skills/github\n    Description: GitHub best practices from the OpenHands extensions repository\n\n--------------------------------------------------------------------------------\nUsage:\n  python main.py --install        # Install all skills\n  python main.py --install --force # Force reinstall\n  python main.py --list           # List installed skills\nEXAMPLE_COST: 0\n",
+  "stderr_tail": "",
+  "ok": true
+}
+
+[exit 0 after 5s]

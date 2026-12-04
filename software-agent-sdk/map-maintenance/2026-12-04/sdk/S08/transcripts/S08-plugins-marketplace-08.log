@@ -1,0 +1,118 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S08/store --arg resume \
+  --check enabled.skills eq '["resplug-skill", "resplug:review"]' --check enabled.mcp_servers eq '["resplug-mcp"]' \
+  --check enabled.recorded_skills eq '["resplug-skill", "resplug:review"]' --check enabled.recorded_mcp eq '["resplug-mcp"]' \
+  --check disable eq true --check resumed_same_id eq true \
+  --check after_disable.skills eq '[]' --check after_disable.mcp_servers eq '[]' \
+  --check after_disable.recorded_skills eq '[]' --check after_disable.recorded_mcp eq '[]' \
+  --check after_enable.skills eq '["resplug-skill", "resplug:review"]' --check after_enable.mcp_servers eq '["resplug-mcp"]'
+{
+  "ok": true,
+  "mode": "resume",
+  "enabled": {
+    "skills": [
+      "resplug-skill",
+      "resplug:review"
+    ],
+    "mcp_servers": [
+      "resplug-mcp"
+    ],
+    "recorded_skills": [
+      "resplug-skill",
+      "resplug:review"
+    ],
+    "recorded_mcp": [
+      "resplug-mcp"
+    ]
+  },
+  "disable": true,
+  "resumed_same_id": true,
+  "after_disable": {
+    "skills": [],
+    "mcp_servers": [],
+    "recorded_skills": [],
+    "recorded_mcp": []
+  },
+  "after_enable": {
+    "skills": [
+      "resplug-skill",
+      "resplug:review"
+    ],
+    "mcp_servers": [
+      "resplug-mcp"
+    ],
+    "recorded_skills": [
+      "resplug-skill",
+      "resplug:review"
+    ],
+    "recorded_mcp": [
+      "resplug-mcp"
+    ]
+  },
+  "_exit": 0,
+  "_seconds": 6.1,
+  "checks": [
+    {
+      "check": "enabled.skills eq [\"resplug-skill\", \"resplug:review\"]",
+      "ok": true,
+      "actual": "[\"resplug-skill\", \"resplug:review\"]"
+    },
+    {
+      "check": "enabled.mcp_servers eq [\"resplug-mcp\"]",
+      "ok": true,
+      "actual": "[\"resplug-mcp\"]"
+    },
+    {
+      "check": "enabled.recorded_skills eq [\"resplug-skill\", \"resplug:review\"]",
+      "ok": true,
+      "actual": "[\"resplug-skill\", \"resplug:review\"]"
+    },
+    {
+      "check": "enabled.recorded_mcp eq [\"resplug-mcp\"]",
+      "ok": true,
+      "actual": "[\"resplug-mcp\"]"
+    },
+    {
+      "check": "disable eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "resumed_same_id eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "after_disable.skills eq []",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "after_disable.mcp_servers eq []",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "after_disable.recorded_skills eq []",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "after_disable.recorded_mcp eq []",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "after_enable.skills eq [\"resplug-skill\", \"resplug:review\"]",
+      "ok": true,
+      "actual": "[\"resplug-skill\", \"resplug:review\"]"
+    },
+    {
+      "check": "after_enable.mcp_servers eq [\"resplug-mcp\"]",
+      "ok": true,
+      "actual": "[\"resplug-mcp\"]"
+    }
+  ]
+}
+
+[exit 0 after 6s]

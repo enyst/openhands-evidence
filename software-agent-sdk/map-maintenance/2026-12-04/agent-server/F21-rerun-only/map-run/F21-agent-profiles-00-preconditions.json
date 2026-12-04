@@ -1,0 +1,35 @@
+{
+  "file": "F21-agent-profiles.md",
+  "bullet": "Preconditions",
+  "ids": [],
+  "line": 120,
+  "script": "control-agent-server llm preset deepseek\ncontrol-agent-server state ls 'home/.openhands/agent-profiles/*.json' --expect-count 0\nmkdir -p \"$AGENT_SERVER_VERIFY_RUN/home/.agents/skills/qa-f21-skill\"\nprintf -- '---\\nname: qa-f21-skill\\ndescription: QA F21 user skill\\n---\\nQA_F21_SKILL_BODY\\n' \\\n  > \"$AGENT_SERVER_VERIFY_RUN/home/.agents/skills/qa-f21-skill/SKILL.md\"\n",
+  "exit_code": 1,
+  "elapsed_ms": 967,
+  "failed_line": 1,
+  "failed_command": "control-agent-server llm preset deepseek",
+  "failed_status": 1,
+  "observation": {
+    "ok": false,
+    "via": "proxy",
+    "profiles": [
+      {
+        "profile": "deepseek-flash",
+        "model": "litellm_proxy/deepseek-v4.1-flash",
+        "validate": {
+          "status": 200,
+          "body": {
+            "valid": false,
+            "error": {
+              "type": "LLMServiceUnavailableError",
+              "message": "litellm.ServiceUnavailableError: ServiceUnavailableError: Litellm_proxyException - no available server"
+            }
+          }
+        },
+        "error": "validation failed; profile not saved"
+      }
+    ]
+  },
+  "stdout": "{\n  \"ok\": false,\n  \"via\": \"proxy\",\n  \"profiles\": [\n    {\n      \"profile\": \"deepseek-flash\",\n      \"model\": \"litellm_proxy/deepseek-v4.1-flash\",\n      \"validate\": {\n        \"status\": 200,\n        \"body\": {\n          \"valid\": false,\n          \"error\": {\n            \"type\": \"LLMServiceUnavailableError\",\n            \"message\": \"litellm.ServiceUnavailableError: ServiceUnavailableError: Litellm_proxyException - no available server\"\n          }\n        }\n      },\n      \"error\": \"validation failed; profile not saved\"\n    }\n  ]\n}\n",
+  "stderr": ""
+}

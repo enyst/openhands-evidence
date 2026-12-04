@@ -1,0 +1,420 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S08/layouts \
+  --check cc.format eq ClaudeCodePluginFormat --check cc.skills eq '["cc-plugin-skill"]' \
+  --check cc.commands eq '["review"]' --check cc.agents eq '["cc-plugin-helper"]' \
+  --check cc.hook_events eq '["post_tool_use"]' --check cc.mcp_servers eq '["cc-plugin-mcp"]' \
+  --check author_as_string eq "Plugin Author" --check dot_plugin_name eq dot-plugin \
+  --check no_manifest_name eq no-manifest --check single_skill_plugin eq '["single"]' \
+  --check command_skill.name eq cc-plugin:review --check command_skill.triggers eq '["/cc-plugin:review"]' \
+  --check command_skill.description eq "Review the change." --check command_skill.has_arguments_hint eq true \
+  --check portable.format eq AgentPluginsFormat --check portable.skills eq '["summarize"]' \
+  --check portable.commands eq '["report"]' --check portable.agents eq '["portable-helper"]' \
+  --check portable.entry_slash_command eq /portable:report \
+  --check portable.mcp_servers eq '["local-http", "tools"]' --check portable.tools_command matches '/portable/bin/serve\.sh$' \
+  --check portable.root_expanded eq true --check portable.data_expanded eq true \
+  --check portable.literal_kept eq '${TOKEN}' --check portable.local_http_headers eq '["X-Root"]' \
+  --check fatal_manifest_error contains "Invalid Agent Plugins manifest" \
+  --check bad_mcp.skills eq '["still-here"]' --check bad_mcp.mcp_servers eq '[]' \
+  --check contained.skills eq '["contained-skill"]' --check contained.mcp_servers eq '[]' \
+  --check merge.names eq '["cc-plugin-skill", "other", "cc-plugin:review"]' \
+  --check merge.overridden_content eq CC-PLUGIN-SKILL-BODY --check merge.original_untouched eq true \
+  --check merge.max_skills_error eq "ValueError: Total skills (3) exceeds maximum (2)" \
+  --check merge_mcp.names eq '["cc-plugin-mcp", "keep"]' --check merge_mcp.overridden eq true \
+  --check merge_mcp.original_untouched eq true --check load_all eq '["cc-plugin", "portable", "single"]' \
+  --check sources.0 eq '["github:owner/repo", "github", "https://github.com/owner/repo.git"]' \
+  --check sources.1 eq '["https://gitlab.com/org/repo", "git", "https://gitlab.com/org/repo.git"]' \
+  --check sources.2 eq '["git@bitbucket.org:team/repo.git", "git", "git@bitbucket.org:team/repo.git"]' \
+  --check sources.3.1 eq git --check sources.4.1 eq local --check sources.5.1 eq local \
+  --check bad_source_error contains "Invalid GitHub shorthand format" \
+  --check repo_path_absolute_error eq true --check repo_path_dotdot_error eq true \
+  --check github_blob eq '["owner", "repo", "main", "plugins/x"]'
+{
+  "ok": true,
+  "cc": {
+    "format": "ClaudeCodePluginFormat",
+    "name": "cc-plugin",
+    "version": "2.0.0",
+    "author": "Ann",
+    "skills": [
+      "cc-plugin-skill"
+    ],
+    "commands": [
+      "review"
+    ],
+    "agents": [
+      "cc-plugin-helper"
+    ],
+    "hook_events": [
+      "post_tool_use"
+    ],
+    "mcp_servers": [
+      "cc-plugin-mcp"
+    ]
+  },
+  "command_skill": {
+    "name": "cc-plugin:review",
+    "triggers": [
+      "/cc-plugin:review"
+    ],
+    "description": "Review the change.",
+    "has_arguments_hint": true
+  },
+  "author_as_string": "Plugin Author",
+  "dot_plugin_name": "dot-plugin",
+  "no_manifest_name": "no-manifest",
+  "single_skill_plugin": [
+    "single"
+  ],
+  "portable": {
+    "format": "AgentPluginsFormat",
+    "name": "portable",
+    "skills": [
+      "summarize"
+    ],
+    "commands": [
+      "report"
+    ],
+    "agents": [
+      "portable-helper"
+    ],
+    "entry_slash_command": "/portable:report",
+    "mcp_servers": [
+      "local-http",
+      "tools"
+    ],
+    "tools_command": "/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S08/work/S08-plugins-marketplace-01/block1/runs/20261204-083412-057b02/plugins/portable/bin/serve.sh",
+    "root_expanded": true,
+    "data_expanded": true,
+    "data_value": "/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S08/work/S08-plugins-marketplace-01/block1/runs/20261204-083412-057b02/openhands/plugin-data/portable-8a108a00fec9e03d",
+    "literal_kept": "${TOKEN}",
+    "local_http_headers": [
+      "X-Root"
+    ]
+  },
+  "fatal_manifest_error": "ValueError: Invalid Agent Plugins manifest /tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S08/work/S08-plugins-marketplace-01/block1/runs/20261204-083412-057b02/pl",
+  "bad_mcp": {
+    "skills": [
+      "still-here"
+    ],
+    "mcp_servers": []
+  },
+  "contained": {
+    "skills": [
+      "contained-skill"
+    ],
+    "mcp_servers": [],
+    "commands": [
+      "review"
+    ]
+  },
+  "merge": {
+    "names": [
+      "cc-plugin-skill",
+      "other",
+      "cc-plugin:review"
+    ],
+    "overridden_content": "CC-PLUGIN-SKILL-BODY",
+    "original_untouched": true,
+    "max_skills_error": "ValueError: Total skills (3) exceeds maximum (2)"
+  },
+  "merge_mcp": {
+    "names": [
+      "cc-plugin-mcp",
+      "keep"
+    ],
+    "overridden": true,
+    "original_untouched": true
+  },
+  "load_all": [
+    "cc-plugin",
+    "portable",
+    "single"
+  ],
+  "sources": [
+    [
+      "github:owner/repo",
+      "github",
+      "https://github.com/owner/repo.git"
+    ],
+    [
+      "https://gitlab.com/org/repo",
+      "git",
+      "https://gitlab.com/org/repo.git"
+    ],
+    [
+      "git@bitbucket.org:team/repo.git",
+      "git",
+      "git@bitbucket.org:team/repo.git"
+    ],
+    [
+      "git://example.com/repo.git",
+      "git",
+      "git://example.com/repo.git"
+    ],
+    [
+      "/abs/plugin",
+      "local",
+      "/abs/plugin"
+    ],
+    [
+      "./rel/plugin",
+      "local",
+      "./rel/plugin"
+    ]
+  ],
+  "bad_source_error": "ExtensionFetchError: Invalid GitHub shorthand format: github:only-owner. Expected format: github:owner/repo[/path]",
+  "repo_path_absolute_error": true,
+  "repo_path_dotdot_error": true,
+  "github_blob": [
+    "owner",
+    "repo",
+    "main",
+    "plugins/x"
+  ],
+  "_exit": 0,
+  "_seconds": 4.1,
+  "checks": [
+    {
+      "check": "cc.format eq ClaudeCodePluginFormat",
+      "ok": true,
+      "actual": "ClaudeCodePluginFormat"
+    },
+    {
+      "check": "cc.skills eq [\"cc-plugin-skill\"]",
+      "ok": true,
+      "actual": "[\"cc-plugin-skill\"]"
+    },
+    {
+      "check": "cc.commands eq [\"review\"]",
+      "ok": true,
+      "actual": "[\"review\"]"
+    },
+    {
+      "check": "cc.agents eq [\"cc-plugin-helper\"]",
+      "ok": true,
+      "actual": "[\"cc-plugin-helper\"]"
+    },
+    {
+      "check": "cc.hook_events eq [\"post_tool_use\"]",
+      "ok": true,
+      "actual": "[\"post_tool_use\"]"
+    },
+    {
+      "check": "cc.mcp_servers eq [\"cc-plugin-mcp\"]",
+      "ok": true,
+      "actual": "[\"cc-plugin-mcp\"]"
+    },
+    {
+      "check": "author_as_string eq Plugin Author",
+      "ok": true,
+      "actual": "Plugin Author"
+    },
+    {
+      "check": "dot_plugin_name eq dot-plugin",
+      "ok": true,
+      "actual": "dot-plugin"
+    },
+    {
+      "check": "no_manifest_name eq no-manifest",
+      "ok": true,
+      "actual": "no-manifest"
+    },
+    {
+      "check": "single_skill_plugin eq [\"single\"]",
+      "ok": true,
+      "actual": "[\"single\"]"
+    },
+    {
+      "check": "command_skill.name eq cc-plugin:review",
+      "ok": true,
+      "actual": "cc-plugin:review"
+    },
+    {
+      "check": "command_skill.triggers eq [\"/cc-plugin:review\"]",
+      "ok": true,
+      "actual": "[\"/cc-plugin:review\"]"
+    },
+    {
+      "check": "command_skill.description eq Review the change.",
+      "ok": true,
+      "actual": "Review the change."
+    },
+    {
+      "check": "command_skill.has_arguments_hint eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "portable.format eq AgentPluginsFormat",
+      "ok": true,
+      "actual": "AgentPluginsFormat"
+    },
+    {
+      "check": "portable.skills eq [\"summarize\"]",
+      "ok": true,
+      "actual": "[\"summarize\"]"
+    },
+    {
+      "check": "portable.commands eq [\"report\"]",
+      "ok": true,
+      "actual": "[\"report\"]"
+    },
+    {
+      "check": "portable.agents eq [\"portable-helper\"]",
+      "ok": true,
+      "actual": "[\"portable-helper\"]"
+    },
+    {
+      "check": "portable.entry_slash_command eq /portable:report",
+      "ok": true,
+      "actual": "/portable:report"
+    },
+    {
+      "check": "portable.mcp_servers eq [\"local-http\", \"tools\"]",
+      "ok": true,
+      "actual": "[\"local-http\", \"tools\"]"
+    },
+    {
+      "check": "portable.tools_command matches /portable/bin/serve\\.sh$",
+      "ok": true,
+      "actual": "/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S08/work/S08-plugins-marketplace-01/block1/runs/20261204-083412-057b02/plugins/portable/bin/serve.sh"
+    },
+    {
+      "check": "portable.root_expanded eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "portable.data_expanded eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "portable.literal_kept eq ${TOKEN}",
+      "ok": true,
+      "actual": "${TOKEN}"
+    },
+    {
+      "check": "portable.local_http_headers eq [\"X-Root\"]",
+      "ok": true,
+      "actual": "[\"X-Root\"]"
+    },
+    {
+      "check": "fatal_manifest_error contains Invalid Agent Plugins manifest",
+      "ok": true,
+      "actual": "ValueError: Invalid Agent Plugins manifest /tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S08/work/S08-plugins-marketplace-01/block1/runs/20261204-083412-057b02/pl"
+    },
+    {
+      "check": "bad_mcp.skills eq [\"still-here\"]",
+      "ok": true,
+      "actual": "[\"still-here\"]"
+    },
+    {
+      "check": "bad_mcp.mcp_servers eq []",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "contained.skills eq [\"contained-skill\"]",
+      "ok": true,
+      "actual": "[\"contained-skill\"]"
+    },
+    {
+      "check": "contained.mcp_servers eq []",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "merge.names eq [\"cc-plugin-skill\", \"other\", \"cc-plugin:review\"]",
+      "ok": true,
+      "actual": "[\"cc-plugin-skill\", \"other\", \"cc-plugin:review\"]"
+    },
+    {
+      "check": "merge.overridden_content eq CC-PLUGIN-SKILL-BODY",
+      "ok": true,
+      "actual": "CC-PLUGIN-SKILL-BODY"
+    },
+    {
+      "check": "merge.original_untouched eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "merge.max_skills_error eq ValueError: Total skills (3) exceeds maximum (2)",
+      "ok": true,
+      "actual": "ValueError: Total skills (3) exceeds maximum (2)"
+    },
+    {
+      "check": "merge_mcp.names eq [\"cc-plugin-mcp\", \"keep\"]",
+      "ok": true,
+      "actual": "[\"cc-plugin-mcp\", \"keep\"]"
+    },
+    {
+      "check": "merge_mcp.overridden eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "merge_mcp.original_untouched eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "load_all eq [\"cc-plugin\", \"portable\", \"single\"]",
+      "ok": true,
+      "actual": "[\"cc-plugin\", \"portable\", \"single\"]"
+    },
+    {
+      "check": "sources.0 eq [\"github:owner/repo\", \"github\", \"https://github.com/owner/repo.git\"]",
+      "ok": true,
+      "actual": "[\"github:owner/repo\", \"github\", \"https://github.com/owner/repo.git\"]"
+    },
+    {
+      "check": "sources.1 eq [\"https://gitlab.com/org/repo\", \"git\", \"https://gitlab.com/org/repo.git\"]",
+      "ok": true,
+      "actual": "[\"https://gitlab.com/org/repo\", \"git\", \"https://gitlab.com/org/repo.git\"]"
+    },
+    {
+      "check": "sources.2 eq [\"git@bitbucket.org:team/repo.git\", \"git\", \"git@bitbucket.org:team/repo.git\"]",
+      "ok": true,
+      "actual": "[\"git@bitbucket.org:team/repo.git\", \"git\", \"git@bitbucket.org:team/repo.git\"]"
+    },
+    {
+      "check": "sources.3.1 eq git",
+      "ok": true,
+      "actual": "git"
+    },
+    {
+      "check": "sources.4.1 eq local",
+      "ok": true,
+      "actual": "local"
+    },
+    {
+      "check": "sources.5.1 eq local",
+      "ok": true,
+      "actual": "local"
+    },
+    {
+      "check": "bad_source_error contains Invalid GitHub shorthand format",
+      "ok": true,
+      "actual": "ExtensionFetchError: Invalid GitHub shorthand format: github:only-owner. Expected format: github:owner/repo[/path]"
+    },
+    {
+      "check": "repo_path_absolute_error eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "repo_path_dotdot_error eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "github_blob eq [\"owner\", \"repo\", \"main\", \"plugins/x\"]",
+      "ok": true,
+      "actual": "[\"owner\", \"repo\", \"main\", \"plugins/x\"]"
+    }
+  ]
+}
+
+[exit 0 after 4s]

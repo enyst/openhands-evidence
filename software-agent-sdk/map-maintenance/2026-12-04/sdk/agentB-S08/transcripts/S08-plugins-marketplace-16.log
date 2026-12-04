@@ -1,0 +1,246 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S08/catalog \
+  --check on_disk.ids eq '["plugin:hooked@cat", "skill:solo@cat", "app:a@cat", "app:b@cat", "app:c@cat"]' \
+  --check on_disk.resolved_ref eq null --check on_disk.skill_install_is_folder eq true \
+  --check git.ids len-eq 5 --check git.resolved_is_head eq true \
+  --check git.skill_install.ref eq v1 --check git.skill_install.repo_path eq skills/solo \
+  --check git.skill_install.source matches '^file://.*/catalog/gitrepo$' --check git.app_a_install.repo_path eq apps \
+  --check unreachable.ids eq '[]' --check unreachable.error_scope eq '[["private", null, null]]' \
+  --check unreachable.errors.0.2 contains "Failed to fetch" --check unreachable.credential_seen eq false
+{
+  "ok": true,
+  "local": {
+    "ids": [
+      "plugin:hooked@cat",
+      "skill:solo@cat",
+      "app:a@cat",
+      "app:b@cat",
+      "app:c@cat",
+      "deep:y@cat",
+      "deep:x@cat"
+    ],
+    "errors": [
+      [
+        "app",
+        "apps/bad.json",
+        "Missing 'id'"
+      ],
+      [
+        "deep",
+        "deep/link.json",
+        "File is outside the repo"
+      ]
+    ],
+    "resolved_ref": null,
+    "plugin_runs_code": true,
+    "skill_runs_code": false,
+    "app_a_install": "/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S08/work/S08-plugins-marketplace-16/block1/runs/20261204-083531-05ff42/catalog/local/apps",
+    "app_a_manifest": {
+      "id": "a",
+      "path": "./apps"
+    },
+    "outside_secret_seen": false,
+    "no_readers": {
+      "ids": [
+        "plugin:hooked@cat",
+        "skill:solo@cat"
+      ],
+      "errors": [],
+      "resolved_ref": null
+    }
+  },
+  "shape_string": {
+    "ids": [
+      "plugin:hooked@cat",
+      "skill:solo@cat"
+    ],
+    "errors": [
+      [
+        null,
+        null,
+        "'catalogs' must map kinds to globs"
+      ]
+    ],
+    "resolved_ref": null,
+    "manifest_plugins": [
+      "hooked"
+    ]
+  },
+  "shape_list": {
+    "ids": [
+      "plugin:hooked@cat",
+      "skill:solo@cat"
+    ],
+    "errors": [
+      [
+        null,
+        null,
+        "'catalogs' must map kinds to globs"
+      ]
+    ],
+    "resolved_ref": null,
+    "manifest_plugins": [
+      "hooked"
+    ]
+  },
+  "shape_bad_glob": {
+    "ids": [
+      "plugin:hooked@cat",
+      "skill:solo@cat"
+    ],
+    "errors": [
+      [
+        "app",
+        null,
+        "Invalid glob 5"
+      ],
+      [
+        "deep",
+        null,
+        "Invalid glob '../escape/*.json'"
+      ]
+    ],
+    "resolved_ref": null,
+    "manifest_plugins": [
+      "hooked"
+    ]
+  },
+  "on_disk": {
+    "ids": [
+      "plugin:hooked@cat",
+      "skill:solo@cat",
+      "app:a@cat",
+      "app:b@cat",
+      "app:c@cat"
+    ],
+    "errors": [
+      [
+        "app",
+        "apps/bad.json",
+        "Missing 'id'"
+      ]
+    ],
+    "resolved_ref": null,
+    "skill_install": "/tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S08/work/S08-plugins-marketplace-16/block1/runs/20261204-083531-05ff42/catalog/generated/skills/solo",
+    "skill_install_is_folder": true
+  },
+  "git": {
+    "ids": [
+      "plugin:hooked@cat",
+      "skill:solo@cat",
+      "app:a@cat",
+      "app:b@cat",
+      "app:c@cat"
+    ],
+    "errors": [
+      [
+        "app",
+        "apps/bad.json",
+        "Missing 'id'"
+      ]
+    ],
+    "resolved_ref": "2d6d57fc4780963f36d1c1543b6815046ccd8e90",
+    "resolved_is_head": true,
+    "skill_install": {
+      "source": "file:///tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S08/work/S08-plugins-marketplace-16/block1/runs/20261204-083531-05ff42/catalog/gitrepo",
+      "ref": "v1",
+      "repo_path": "skills/solo"
+    },
+    "app_a_install": {
+      "source": "file:///tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S08/work/S08-plugins-marketplace-16/block1/runs/20261204-083531-05ff42/catalog/gitrepo",
+      "ref": "v1",
+      "repo_path": "apps"
+    },
+    "source_url": "file:///tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S08/work/S08-plugins-marketplace-16/block1/runs/20261204-083531-05ff42/catalog/gitrepo"
+  },
+  "unreachable": {
+    "ids": [],
+    "errors": [
+      [
+        null,
+        null,
+        "Failed to fetch plugin from http://****@127.0.0.1:43605/x.git"
+      ]
+    ],
+    "resolved_ref": null,
+    "error_scope": [
+      [
+        "private",
+        null,
+        null
+      ]
+    ],
+    "credential_seen": false
+  },
+  "_exit": 0,
+  "_seconds": 3.5,
+  "checks": [
+    {
+      "check": "on_disk.ids eq [\"plugin:hooked@cat\", \"skill:solo@cat\", \"app:a@cat\", \"app:b@cat\", \"app:c@cat\"]",
+      "ok": true,
+      "actual": "[\"plugin:hooked@cat\", \"skill:solo@cat\", \"app:a@cat\", \"app:b@cat\", \"app:c@cat\"]"
+    },
+    {
+      "check": "on_disk.resolved_ref eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "on_disk.skill_install_is_folder eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "git.ids len-eq 5",
+      "ok": true,
+      "actual": "[\"plugin:hooked@cat\", \"skill:solo@cat\", \"app:a@cat\", \"app:b@cat\", \"app:c@cat\"]"
+    },
+    {
+      "check": "git.resolved_is_head eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "git.skill_install.ref eq v1",
+      "ok": true,
+      "actual": "v1"
+    },
+    {
+      "check": "git.skill_install.repo_path eq skills/solo",
+      "ok": true,
+      "actual": "skills/solo"
+    },
+    {
+      "check": "git.skill_install.source matches ^file://.*/catalog/gitrepo$",
+      "ok": true,
+      "actual": "file:///tmp/claude-0/-home-user/d9ab98ee-2cc2-5eec-bc45-36bd1bc67c9d/scratchpad/sdk/agentB-S08/work/S08-plugins-marketplace-16/block1/runs/20261204-083531-05ff42/catalog/gitrepo"
+    },
+    {
+      "check": "git.app_a_install.repo_path eq apps",
+      "ok": true,
+      "actual": "apps"
+    },
+    {
+      "check": "unreachable.ids eq []",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "unreachable.error_scope eq [[\"private\", null, null]]",
+      "ok": true,
+      "actual": "[[\"private\", null, null]]"
+    },
+    {
+      "check": "unreachable.errors.0.2 contains Failed to fetch",
+      "ok": true,
+      "actual": "Failed to fetch plugin from http://****@127.0.0.1:43605/x.git"
+    },
+    {
+      "check": "unreachable.credential_seen eq false",
+      "ok": true,
+      "actual": "false"
+    }
+  ]
+}
+
+[exit 0 after 4s]
