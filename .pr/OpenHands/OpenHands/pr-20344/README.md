@@ -6,6 +6,8 @@ PR: https://github.com/OpenHands/OpenHands/pull/20344
 
 Working baseline: `ee9f3e1d1de282cba00570b971176062d39cf137` (prerequisite #20336). After: `850e4e6b604e78fbecd956e4632ef011797c64fb`. Current unrepaired main `1abf5908ce42999f761258d5c1694b37483a2373` cannot build because release #20244 deleted runtime defaults; see #20335 and the separate repair [proof](../pr-20336/README.md). Both sides here have that identical repair applied, so the comparison isolates this lint migration. The four lint candidates are independent of one another and combine cleanly via merge-tree.
 
+Prerequisite #20336 is now merged at `9328e1a1476feee45e69563a23e3b97d24eebdc6`. Its full Git tree is identical to the launched working baseline. Current lint head: `12165a50bbaa40c8d92aa6ac3605b1f2dd7d925e`; its full Git tree `300b30cd66778db4d5d968e2568374a71887f0e8` is identical to the captured/tested after head above. The only change is merge ancestry, and the duplicate repair files are absent from this PR's three-dot diff. See [exact verification](current-head-verification.json).
+
 ## Observed results
 
 Published before/after measurement JSON matches exactly. The project header retains the 100% + 0.625rem extension, -10px left margin and its existing padding. The coordinator header's status SVG retains its fixed 3.5px margin and 24x24 dimensions at desktop, phone and 260x700. The existing status menu opens and closes through its real button. Project and coordinator routes use a disposable idle project, not a model-generated fixture.

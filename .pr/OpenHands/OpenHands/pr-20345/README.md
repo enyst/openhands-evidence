@@ -6,6 +6,8 @@ PR: https://github.com/OpenHands/OpenHands/pull/20345
 
 Working baseline: `ee9f3e1d1de282cba00570b971176062d39cf137` (prerequisite #20336). After: `1137e0fef6bbba24d29c49bd4d6ea2e40943742f`. Current unrepaired main `1abf5908ce42999f761258d5c1694b37483a2373` cannot build because release #20244 deleted runtime defaults; see #20335 and the separate repair [proof](../pr-20336/README.md). Both sides here have that identical repair applied, so the comparison isolates this lint migration. The four lint candidates are independent of one another and combine cleanly via merge-tree.
 
+Prerequisite #20336 is now merged at `9328e1a1476feee45e69563a23e3b97d24eebdc6`. Its full Git tree is identical to the launched working baseline. Current lint head: `7431cda46ba88456718c25486ac1422c53d79860`; its full Git tree `8a6bc2805512be8155014701c4d02ce8d46d5ef4` is identical to the captured/tested after head above. The only change is merge ancestry, and the duplicate repair files are absent from this PR's three-dot diff. See [exact verification](current-head-verification.json).
+
 ## Observed results
 
 Published before/after measurement JSON matches exactly. The project coordinator button's computed foreground, background and opacity match exactly in all six themes actually offered by the UI: OpenHands-DeepSea, OpenHands-Neutral, OpenHands-Neo, Light+, Solarized Light and Paper. Selection uses the real settings dropdown and inventory. The new text-on-accent utility resolves to the same --oh-accent-foreground variable as the former bracketed class; no palette or contrast adjustment is claimed.

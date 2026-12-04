@@ -6,6 +6,8 @@ PR: https://github.com/OpenHands/OpenHands/pull/20342
 
 Working baseline: `ee9f3e1d1de282cba00570b971176062d39cf137` (prerequisite #20336). After: `348b76a89285e32facc34f641236af385174b74e`. Current unrepaired main `1abf5908ce42999f761258d5c1694b37483a2373` cannot build because release #20244 deleted runtime defaults; see #20335 and the separate repair [proof](../pr-20336/README.md). Both sides here have that identical repair applied, so the comparison isolates this lint migration. The four lint candidates are independent of one another and combine cleanly via merge-tree.
 
+Prerequisite #20336 is now merged at `9328e1a1476feee45e69563a23e3b97d24eebdc6`. Its full Git tree is identical to the launched working baseline. Current lint head: `fa2586736024421149583abaa10c2ac4ad8d20f0`; its full Git tree `0c6dbad88558683213803f8aec5e23294e74f7eb` is identical to the captured/tested after head above. The only change is merge ancestry, and the duplicate repair files are absent from this PR's three-dot diff. See [exact verification](current-head-verification.json).
+
 ## Observed results
 
 Published before/after measurement JSON matches exactly. The backend list retains a 70vh maximum (700px desktop and 590.8px phone), and the managed dialog retains an actual 80vh height (800px desktop and 675.1875px phone). The managed branch is reached through the actual provider connect/session/menu UI, backed by the repository's documented local DigitalOcean stand-in. This is a real Canvas and Agent Server flow with a local substitute for the external provider; it does not verify DigitalOcean's own service, billing, token scopes or real provisioning.

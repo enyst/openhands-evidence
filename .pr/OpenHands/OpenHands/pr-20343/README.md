@@ -6,6 +6,8 @@ PR: https://github.com/OpenHands/OpenHands/pull/20343
 
 Working baseline: `ee9f3e1d1de282cba00570b971176062d39cf137` (prerequisite #20336). After: `1fa5c46a5479b5eaf7638f2fa371a416ee62ce1d`. Current unrepaired main `1abf5908ce42999f761258d5c1694b37483a2373` cannot build because release #20244 deleted runtime defaults; see #20335 and the separate repair [proof](../pr-20336/README.md). Both sides here have that identical repair applied, so the comparison isolates this lint migration. The four lint candidates are independent of one another and combine cleanly via merge-tree.
 
+Prerequisite #20336 is now merged at `9328e1a1476feee45e69563a23e3b97d24eebdc6`. Its full Git tree is identical to the launched working baseline. Current lint head: `f56e8193e63d1d5144ada2864a794bcf8df6844e`; its full Git tree `574341a7781f48b12fd0ff18b7bccf4393e1e79a` is identical to the captured/tested after head above. The only change is merge ancestry, and the duplicate repair files are absent from this PR's three-dot diff. See [exact verification](current-head-verification.json).
+
 ## Observed results
 
 Published before/after measurement JSON matches exactly. The real Add custom MCP server editor retains its preferred 520px width, 90vw width cap and 90vh height cap. At desktop it is 520x490 with caps 1296x900; on phone it is 351x534 with caps 351x759.6. Scrolling and close controls remain on their existing elements. No server was added, authenticated or tested.
