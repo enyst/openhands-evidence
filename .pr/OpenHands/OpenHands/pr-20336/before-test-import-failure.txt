@@ -1,0 +1,22 @@
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |jsdom| __tests__/components/backends/manage-backends-modal.test.tsx [ __tests__/components/backends/manage-backends-modal.test.tsx ]
+TypeError: Cannot read properties of undefined (reading 'posthogApiKey')
+ ❯ src/services/telemetry.ts:72:22
+     70| const DEFAULT_POSTHOG_API_KEY: string =
+     71|   (import.meta.env.VITE_POSTHOG_API_KEY as string | undefined) ||
+     72|   defaults.telemetry.posthogApiKey;
+       |                      ^
+     73|
+     74| // Default to OpenHands' reverse proxy to bypass ad blockers.
+ ❯ src/contexts/active-backend-context.tsx:25:1
+ ❯ __tests__/components/backends/manage-backends-modal.test.tsx:14:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  73 passed (73)
+   Start at  00:00:23
+   Duration  7.14s (tests 82%, transform 7%, setup 5%, environment 4%, import 3%)
+
