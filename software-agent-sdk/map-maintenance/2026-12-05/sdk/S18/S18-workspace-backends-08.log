@@ -1,0 +1,16 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output EXAMPLE_COST -- python examples/02_remote_agent_server/01_convo_with_local_agent_server.py
+control-sdk exec --model-env --expect-output EXAMPLE_COST -- python examples/02_remote_agent_server/13_workspace_get_llm.py
+{
+  "exit": 1,
+  "seconds": 15.1,
+  "result": null,
+  "stdout_tail": "Starting OpenHands API server on http://127.0.0.1:8001...\n[SERVER] Starting OpenHands Agent Server on 127.0.0.1:8001\n[SERVER] API docs will be available at http://127.0.0.1:8001/docs\n[SERVER] Auto-reload: disabled\n[SERVER] DEBUG mode: DISABLED\n[SERVER] \n",
+  "stderr_tail": ", \"message\": \"\\u26a0\\ufe0f OH_SECRET_KEY was not defined. Secrets will not be persisted between restarts.\"}\n[SERVER] {\"asctime\": \"2026-12-05 08:32:48,914\", \"levelname\": \"WARNING\", \"name\": \"openhands.tools.browser_use.impl\", \"filename\": \"impl.py\", \"lineno\": 514, \"message\": \"Running as root - disabling Chromium sandbox (required for root). This reduces security isolation.\"}\n[SERVER] {\"asctime\": \"2026-12-05 08:32:49,601\", \"levelname\": \"WARNING\", \"name\": \"openhands.agent_server.mcp_oauth_store\", \"filename\": \"mcp_oauth_store.py\", \"lineno\": 502, \"message\": \"Saving MCP OAuth state without encryption (no OH_SECRET_KEY configured). Configure OH_SECRET_KEY for production deployments.\"}\n[SERVER] {\"asctime\": \"2026-12-05 08:32:49,603\", \"levelname\": \"ERROR\", \"name\": \"uvicorn.error\", \"filename\": \"server.py\", \"lineno\": 190, \"message\": \"[Errno 98] error while attempting to bind on address ('127.0.0.1', 8001): [errno 98] address already in use\", \"litellm_redacted\": \"<object object at 0x7fdc66d2b0d0>\"}\nTraceback (most recent call last):\n  File \"/home/user/software-agent-sdk/examples/02_remote_agent_server/01_convo_with_local_agent_server.py\", line 38, in <module>\n    with ManagedAPIServer(port=8001) as server:\n         ~~~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"/home/user/software-agent-sdk/examples/02_remote_agent_server/scripts/utils.py\", line 113, in __enter__\n    raise RuntimeError(\n    ...<2 lines>...\n    )\nRuntimeError: Server process exited before becoming healthy. Check the server logs above.\n",
+  "missing_output": [
+    "EXAMPLE_COST"
+  ],
+  "ok": false
+}
+
+[exit 1 after 15s]

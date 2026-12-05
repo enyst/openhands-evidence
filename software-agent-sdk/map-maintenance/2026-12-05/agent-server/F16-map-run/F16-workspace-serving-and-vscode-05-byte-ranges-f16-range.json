@@ -1,0 +1,17 @@
+{
+  "file": "F16-workspace-serving-and-vscode.md",
+  "bullet": "Byte ranges (`F16.range`).",
+  "ids": [
+    "F16.range"
+  ],
+  "line": 197,
+  "script": "control-agent-server api GET \"/api/conversations/$CID/workspace/sub/docs/notes.txt\" --header 'Range: bytes=0-5' --expect 206 \\\n  --check . eq qa-f16 --check-header content-range eq 'bytes 0-5/16' --save F16.range/first-six\n",
+  "exit_code": 0,
+  "elapsed_ms": 375,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 206,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/e1d30470-b984-4954-a479-0998d4bf3903/workspace/sub/docs/notes.txt\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 206,\n    \"headers\": {\n      \"content-type\": \"text/plain; charset=utf-8\",\n      \"content-length\": \"6\",\n      \"etag\": \"\\\"b23afb19125bbb43b4a488d26ba0d64d\\\"\"\n    },\n    \"body\": \"qa-f16\",\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 55,\n  \"checks\": [\n    {\n      \"check\": \". eq qa-f16\",\n      \"ok\": true,\n      \"actual\": \"qa-f16\"\n    },\n    {\n      \"check\": \"header content-range eq bytes 0-5/16\",\n      \"ok\": true,\n      \"actual\": \"bytes 0-5/16\"\n    }\n  ],\n  \"saved\": \"<scratch>/agent-server/20261205-082511-86db-map-f16/evidence/F16.range/first-six.json\"\n}\n",
+  "stderr": ""
+}

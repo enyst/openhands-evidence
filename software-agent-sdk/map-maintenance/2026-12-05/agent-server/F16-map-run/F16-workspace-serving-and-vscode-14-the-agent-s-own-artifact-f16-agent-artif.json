@@ -1,0 +1,32 @@
+{
+  "file": "F16-workspace-serving-and-vscode.md",
+  "bullet": "The agent's own artifact (`F16.agent-artifact`).",
+  "ids": [
+    "F16.agent-artifact"
+  ],
+  "line": 316,
+  "script": "mkdir -p \"$F/agent\"\nAID=$(control-agent-server conversation start --no-run --tools file_editor --no-autotitle --workspace \"$F/agent\" --print-id)\ncontrol-agent-server ws start \"/sockets/events/$AID\" --name qa-f16-agent --duration 300\ncontrol-agent-server conversation send \"$AID\" --text 'Use the file_editor tool to create the file qa-f16-agent.html in the current working directory containing exactly: <p>qa-f16-agent</p>' \\\n  --wait --until finished --timeout 300\ncontrol-agent-server ws stop qa-f16-agent --kinds ObservationEvent --contains qa-f16-agent.html --expect-min 1 --wait 20 --save F16.agent-artifact/events\ncontrol-agent-server api GET \"/api/conversations/$AID/workspace/qa-f16-agent.html\" --expect 200 --check . contains qa-f16-agent \\\n  --check-header content-type eq 'text/html; charset=utf-8' --save F16.agent-artifact/served\ntest -f \"$F/agent/qa-f16-agent.html\"\n",
+  "exit_code": 1,
+  "elapsed_ms": 302351,
+  "failed_line": 4,
+  "failed_command": "control-agent-server conversation send \"$AID\" --text 'Use the file_editor tool to create the file qa-f16-agent.html in the current working directory containing exactly: <p>qa-f16-agent</p>' --wait --until finished --timeout 300",
+  "failed_status": 1,
+  "observation": {
+    "ok": false,
+    "status": 200,
+    "body": {
+      "success": true
+    },
+    "wait": {
+      "ok": false,
+      "status": "error",
+      "transitions": [
+        "running",
+        "error"
+      ],
+      "hint": "still error after 300s; wanted ['finished']"
+    }
+  },
+  "stdout": "{\n  \"ok\": true,\n  \"capture\": \"qa-f16-agent\",\n  \"out\": \"<scratch>/agent-server/20261205-082511-86db-map-f16/captures/qa-f16-agent.jsonl\",\n  \"hint\": \"`control-agent-server ws stop qa-f16-agent` (or `ws read qa-f16-agent`) after triggering the action\"\n}\n{\n  \"ok\": false,\n  \"status\": 200,\n  \"body\": {\n    \"success\": true\n  },\n  \"wait\": {\n    \"ok\": false,\n    \"status\": \"error\",\n    \"transitions\": [\n      \"running\",\n      \"error\"\n    ],\n    \"hint\": \"still error after 300s; wanted ['finished']\"\n  }\n}\n",
+  "stderr": ""
+}
