@@ -1,0 +1,64 @@
+{
+  "file": "F15-git.md",
+  "bullet": "A file replaced by a directory (`F15.diff-commit`), known bug #7322.",
+  "ids": [
+    "F15.diff-commit"
+  ],
+  "line": 407,
+  "script": "cp -r \"$REPO\" \"$F/swap\"\ngit -C \"$F/swap\" rm -q src/util.py\nmkdir \"$F/swap/src/util.py\"\nprintf 'QA intro\\n' > \"$F/swap/src/util.py/intro\"\ngit -C \"$F/swap\" add src/util.py/intro\ngit -C \"$F/swap\" commit -qm 'QA file to directory'\nCD=$(git -C \"$F/swap\" rev-parse HEAD)\ngit -C \"$F/swap\" rm -rq src/util.py\nprintf 'QA file again\\n' > \"$F/swap/src/util.py\"\ngit -C \"$F/swap\" add src/util.py\ngit -C \"$F/swap\" commit -qm 'QA directory to file'\nCF=$(git -C \"$F/swap\" rev-parse HEAD)\ncontrol-agent-server api GET /api/git/diff --query path=\"$F/swap/src/util.py/intro\" --query commit=\"$CD\" --expect 200 \\\n  --check original eq '' --check modified eq 'QA intro'\ncontrol-agent-server api GET /api/git/diff --query path=\"$F/swap/src/util.py\" --query commit=\"$CD\" --expect 200 \\\n  --check original eq \"$(git -C \"$REPO\" show HEAD:src/util.py)\" --check modified eq '' --save F15.diff-commit/file-to-dir # bug: status eq 200 && response.body.modified matches '^tree [0-9a-f]+:src/util.py'\ncontrol-agent-server api GET /api/git/diff --query path=\"$F/swap/src/util.py\" --query commit=\"$CF\" --expect 200 \\\n  --check original eq '' --check modified eq 'QA file again' --save F15.diff-commit/dir-to-file # bug: status eq 200 && response.body.original matches '^tree [0-9a-f]+:src/util.py'\n",
+  "exit_code": 1,
+  "elapsed_ms": 778,
+  "failed_line": 15,
+  "failed_command": "control-agent-server api GET /api/git/diff --query path=\"$F/swap/src/util.py\" --query commit=\"$CD\" --expect 200 --check original eq \"$(git -C \"$REPO\" show HEAD:src/util.py)\" --check modified eq '' --save F15.diff-commit/file-to-dir",
+  "failed_status": 1,
+  "observation": {
+    "ok": false,
+    "status": 200,
+    "request": {
+      "method": "GET",
+      "path": "/api/git/diff",
+      "query": [
+        [
+          "path",
+          "/tmp/claude-0/pass/agent-server/20261206-083334-8244-map-f15/fixtures/qa-f15/swap/src/util.py"
+        ],
+        [
+          "commit",
+          "f338f83d575d9a4c95c52172bd8139ae904f3c6b"
+        ]
+      ],
+      "auth": "header",
+      "body": null,
+      "files": []
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-length": "127",
+        "content-type": "application/json"
+      },
+      "body": {
+        "modified": "tree f338f83d575d9a4c95c52172bd8139ae904f3c6b:src/util.py\n\nintro",
+        "original": "def add(a, b):\n    return a + b"
+      },
+      "truncated": false
+    },
+    "elapsed_ms": 70,
+    "checks": [
+      {
+        "check": "original eq def add(a, b):\n    return a + b",
+        "ok": true,
+        "actual": "def add(a, b):\n    return a + b"
+      },
+      {
+        "check": "modified eq ",
+        "ok": false,
+        "actual": "tree f338f83d575d9a4c95c52172bd8139ae904f3c6b:src/util.py\n\nintro"
+      }
+    ],
+    "saved": "/tmp/claude-0/pass/agent-server/20261206-083334-8244-map-f15/evidence/F15.diff-commit/file-to-dir.json",
+    "hint": "failed check: modified eq "
+  },
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/git/diff\",\n    \"query\": [\n      [\n        \"path\",\n        \"/tmp/claude-0/pass/agent-server/20261206-083334-8244-map-f15/fixtures/qa-f15/swap/src/util.py/intro\"\n      ],\n      [\n        \"commit\",\n        \"f338f83d575d9a4c95c52172bd8139ae904f3c6b\"\n      ]\n    ],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"37\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"modified\": \"QA intro\",\n      \"original\": \"\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 83,\n  \"checks\": [\n    {\n      \"check\": \"original eq \",\n      \"ok\": true,\n      \"actual\": \"\"\n    },\n    {\n      \"check\": \"modified eq QA intro\",\n      \"ok\": true,\n      \"actual\": \"QA intro\"\n    }\n  ]\n}\n{\n  \"ok\": false,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/git/diff\",\n    \"query\": [\n      [\n        \"path\",\n        \"/tmp/claude-0/pass/agent-server/20261206-083334-8244-map-f15/fixtures/qa-f15/swap/src/util.py\"\n      ],\n      [\n        \"commit\",\n        \"f338f83d575d9a4c95c52172bd8139ae904f3c6b\"\n      ]\n    ],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"127\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"modified\": \"tree f338f83d575d9a4c95c52172bd8139ae904f3c6b:src/util.py\\n\\nintro\",\n      \"original\": \"def add(a, b):\\n    return a + b\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 70,\n  \"checks\": [\n    {\n      \"check\": \"original eq def add(a, b):\\n    return a + b\",\n      \"ok\": true,\n      \"actual\": \"def add(a, b):\\n    return a + b\"\n    },\n    {\n      \"check\": \"modified eq \",\n      \"ok\": false,\n      \"actual\": \"tree f338f83d575d9a4c95c52172bd8139ae904f3c6b:src/util.py\\n\\nintro\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/pass/agent-server/20261206-083334-8244-map-f15/evidence/F15.diff-commit/file-to-dir.json\",\n  \"hint\": \"failed check: modified eq \"\n}\n",
+  "stderr": ""
+}
