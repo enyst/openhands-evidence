@@ -6,8 +6,53 @@
   "agentServer": "1.66.0",
   "automation": "1.39.0",
   "mockBackend": false,
-  "successfulModelExecution": false,
-  "note": "PARTIAL LIVE VERIFICATION. The actual idle plan-mode composer retains its 1px rgb(89,127,244) border on desktop and phone. No prompt is sent. The generated plan preview and Cloud-only mode pill are not demonstrated here. DeepSeek rejected the verification call with Insufficient Balance. This PR stays draft pending the remaining evidence; the compiled CSS and focused component suites pass.",
+  "successfulModelExecution": true,
+  "model": "openhands/deepseek-v4.1-flash",
+  "profile": "deepseek-v4.1-flash-app-proxy",
+  "proxy": "https://llm-proxy.app.all-hands.dev",
+  "theme": "Paper",
+  "note": "Real DeepSeek V4.1 Flash plans were generated independently on the exact baseline and PR head through the App Proxy. On desktop (1440\u00d71000) and phone (390\u00d7844), plan-card and composer borders remain rgb(89,127,244); Read more remains rgb(74,103,189). Read more opens the actual Planner tab on both revisions. Generated wording, wrapping and scroll position naturally differ between independent model runs; they are not claimed to be pixel-identical. The Cloud-only mode pill was not exercised live; its disabled, hover and mode branches are covered by the focused component suites and compiled scoped CSS contracts.",
+  "actions": {
+    "before": [
+      {
+        "kind": "ActionEvent",
+        "source": "agent",
+        "tool": "planning_file_editor",
+        "text": "view",
+        "ts": "2026-12-06T09:41:50.092164"
+      },
+      {
+        "kind": "ActionEvent",
+        "source": "agent",
+        "tool": "planning_file_editor",
+        "text": "str_replace",
+        "ts": "2026-12-06T09:41:54.270141"
+      }
+    ],
+    "after": [
+      {
+        "kind": "ActionEvent",
+        "source": "agent",
+        "tool": "planning_file_editor",
+        "text": "view",
+        "ts": "2026-12-06T09:38:37.834726"
+      },
+      {
+        "kind": "ActionEvent",
+        "source": "agent",
+        "tool": "planning_file_editor",
+        "text": "str_replace",
+        "ts": "2026-12-06T09:38:42.296602"
+      },
+      {
+        "kind": "ActionEvent",
+        "source": "agent",
+        "tool": "planning_file_editor",
+        "text": "str_replace",
+        "ts": "2026-12-06T09:38:42.300547"
+      }
+    ]
+  },
   "sourceOwners": [
     "src/components/features/chat/change-agent-button.tsx",
     "src/components/features/chat/chat-message.tsx",
