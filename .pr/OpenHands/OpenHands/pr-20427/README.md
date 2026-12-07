@@ -6,6 +6,6 @@ All composer observations match. The overflow control remains hidden when action
 
 Before: `f21a48ed889767716a06bac8d69fcb9096a45be8`
 Captured after: `5b98ac35af951e6c7ec83d65c77a4c0f253d575b`
-Current PR head: `5b98ac35af951e6c7ec83d65c77a4c0f253d575b`
+Current PR head: `817ad326b1e12d11642dce6f1ae2840c9c90c27e`
 
-Captured appearance source is byte-identical to the final head; intervening changes only relocate guide/guard registrations. See index.html, measurements.json and verification.json. Download comparison.mp4 for labelled Before/After slides with quiet ambience.
+Captured component source is byte-identical to the final head; shared CSS declarations/rules are equivalent after whitespace normalization. Intervening changes relocate guide/guard registrations, restore unrelated CSS formatting for the existing contrast parser. See index.html, measurements.json and verification.json. Download comparison.mp4 for labelled Before/After slides with quiet ambience.

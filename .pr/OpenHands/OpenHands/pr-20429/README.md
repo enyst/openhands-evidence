@@ -6,6 +6,6 @@ All observed badge properties match across DeepSea, Neutral, Neo, Light+, Solari
 
 Before: `f21a48ed889767716a06bac8d69fcb9096a45be8`
 Captured after: `69d1dec8b1f97cb93b16d92ca3cf1d41118f0005`
-Current PR head: `3857fc12c6d561babdc54e8a7cdef45869e8e8cd`
+Current PR head: `d63ab40770f88dd38772ec69cbeb0fe5f2247744`
 
-Captured appearance source is byte-identical to the final head; intervening changes only relocate guide/guard registrations. See index.html, measurements.json and verification.json. Download comparison.mp4 for labelled Before/After slides with quiet ambience.
+Captured component source is byte-identical to the final head; shared CSS declarations/rules are equivalent after whitespace normalization. Intervening changes relocate guide/guard registrations, restore unrelated CSS formatting for the existing contrast parser, and update the MCP template consumer assertion to its actual runtime mask variable. See index.html, measurements.json and verification.json. Download comparison.mp4 for labelled Before/After slides with quiet ambience.
