@@ -1,0 +1,40 @@
+                             'WriteArtifactAction',                             
+                             'ReactAction', 'UnreactAction',                    
+                             'TaskAction',                                      
+                             'TaskTrackerAction',                               
+                             'TerminalAction',                                  
+                             'WorkflowAction']); using a                        
+                             stand-in, the other events stay                    
+                             readable.                                          
+[12/09/26 12:28:43] WARNING  Event file                       event_store.py:281
+                             events/event-00000-7d3708cd-7cc4                   
+                             -421c-b534-a4aa1cbb4ab4.json is                    
+                             unreadable (Value error,                           
+                             Unexpected kind 'QaF27EchoTool'                    
+                             for ToolDefinition. Expected one                   
+                             of: AskOracleTool, AskUserTool,                    
+                             BrowserClickTool,                                  
+                             642c010 continues without                          
+                             tools whose modules could not                      
+                             be imported: 'qa_f27_echo'                         
+                             (qa_f27_tools)                                     
+[12/09/26 12:28:43] INFO     Registered file-based agent         registry.py:365
+                             'qa-helper' from                                   
+[12/09/26 12:28:43] ERROR    init_state: User message found in      agent.py:708
+                             prefix before SystemPromptEvent!                   
+                             conversation_id=1174ac8b-4f0f-40fb-838             
+                             a-025a0642c010,                                    
+                             prefix_events=['ConversationErrorEvent             
+                             ', 'MessageEvent',                                 
+                             'ConversationStateUpdateEvent']                    
+[12/09/26 12:28:43] ERROR    Unhandled exception on POST              api.py:967
+                             /api/conversations/1174ac8b-4f0f-40fb-83           
+                             │    715 │   │   │   │   f"prefix_even │           
+                             ╰──────────────────────────────────────╯           
+                             AssertionError: Unexpected state: user             
+                             message exists before SystemPromptEvent.           
+                             conversation_id=1174ac8b-4f0f-40fb-838a-           
+                             025a0642c010, event_count=22,                      
+                             prefix_event_types=['ConversationErrorEv           
+                             ent', 'MessageEvent',                              
+                             'ConversationStateUpdateEvent'].                   

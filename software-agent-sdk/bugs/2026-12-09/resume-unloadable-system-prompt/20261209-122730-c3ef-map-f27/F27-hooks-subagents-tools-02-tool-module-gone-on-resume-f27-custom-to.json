@@ -1,0 +1,53 @@
+{
+  "file": "F27-hooks-subagents-tools.md",
+  "bullet": "Tool module gone on resume (`F27.custom-tool-missing-on-resume`).",
+  "ids": [
+    "F27.custom-tool-missing-on-resume"
+  ],
+  "line": 865,
+  "script": "W0=$(control-agent-server logs --grep 'Failed to import' | jq -r .total_matching)\ncontrol-agent-server restart --reset-config\ncontrol-agent-server api GET \"/api/conversations/$MCID\" --expect 200 --check tool_module_qualnames.qa_f27_echo eq qa_f27_tools --quiet\ncontrol-agent-server api POST \"/api/conversations/$MCID/events\" --json '{\"role\": \"user\", \"content\": [{\"type\": \"text\", \"text\": \"Reply with the single word ok.\"}], \"run\": false}' --expect 200 --save F27.custom-tool-missing-on-resume/send\ncontrol-agent-server logs --grep 'Failed to import' --expect-min \"$((W0 + 1))\"\ncontrol-agent-server logs --grep 'continues without tools whose modules could not be imported' --expect-min 1\ncontrol-agent-server api GET \"/api/conversations/$MCID/events/search\" --expect 200 --check items len-ge 1 --quiet\n",
+  "exit_code": 1,
+  "elapsed_ms": 10445,
+  "failed_line": 4,
+  "failed_command": "control-agent-server api POST \"/api/conversations/$MCID/events\" --json '{\"role\": \"user\", \"content\": [{\"type\": \"text\", \"text\": \"Reply with the single word ok.\"}], \"run\": false}' --expect 200 --save F27.custom-tool-missing-on-resume/send",
+  "failed_status": 1,
+  "observation": {
+    "ok": false,
+    "status": 500,
+    "request": {
+      "method": "POST",
+      "path": "/api/conversations/1174ac8b-4f0f-40fb-838a-025a0642c010/events",
+      "query": [],
+      "auth": "header",
+      "body": {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Reply with the single word ok."
+          }
+        ],
+        "run": false
+      },
+      "files": []
+    },
+    "response": {
+      "status": 500,
+      "headers": {
+        "content-length": "323",
+        "content-type": "application/json"
+      },
+      "body": {
+        "detail": "Internal Server Error",
+        "exception": "Unexpected state: user message exists before SystemPromptEvent. conversation_id=1174ac8b-4f0f-40fb-838a-025a0642c010, event_count=22, prefix_event_types=['ConversationErrorEvent', 'MessageEvent', 'ConversationStateUpdateEvent'].",
+        "error_id": "6880683e530a4cdbb74bb4912d5e8bc6"
+      },
+      "truncated": false
+    },
+    "elapsed_ms": 877,
+    "saved": "/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-122730-c3ef-map-f27/evidence/F27.custom-tool-missing-on-resume/send.json",
+    "hint": "expected 200, got 500"
+  },
+  "stdout": "{\n  \"ok\": true,\n  \"run\": \"/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-122730-c3ef-map-f27\",\n  \"url\": \"http://127.0.0.1:38219\",\n  \"rotated_key\": false,\n  \"hard\": false,\n  \"rotated_secret_key\": false,\n  \"kept_previous_secret_key\": false,\n  \"ready_ms\": 7875,\n  \"ready_path\": \"/ready\"\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/1174ac8b-4f0f-40fb-838a-025a0642c010\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"6060\",\n      \"content-type\": \"application/json\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 84,\n  \"checks\": [\n    {\n      \"check\": \"tool_module_qualnames.qa_f27_echo eq qa_f27_tools\",\n      \"ok\": true,\n      \"actual\": \"qa_f27_tools\"\n    }\n  ]\n}\n{\n  \"ok\": false,\n  \"status\": 500,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/conversations/1174ac8b-4f0f-40fb-838a-025a0642c010/events\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"Reply with the single word ok.\"\n        }\n      ],\n      \"run\": false\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 500,\n    \"headers\": {\n      \"content-length\": \"323\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": \"Internal Server Error\",\n      \"exception\": \"Unexpected state: user message exists before SystemPromptEvent. conversation_id=1174ac8b-4f0f-40fb-838a-025a0642c010, event_count=22, prefix_event_types=['ConversationErrorEvent', 'MessageEvent', 'ConversationStateUpdateEvent'].\",\n      \"error_id\": \"6880683e530a4cdbb74bb4912d5e8bc6\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 877,\n  \"saved\": \"/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-122730-c3ef-map-f27/evidence/F27.custom-tool-missing-on-resume/send.json\",\n  \"hint\": \"expected 200, got 500\"\n}\n",
+  "stderr": ""
+}
