@@ -1,0 +1,31 @@
+{
+  "file": "F36-projects.md",
+  "bullet": "The user reacts in a member (`F36.reaction`).",
+  "ids": [
+    "F36.reaction"
+  ],
+  "line": 455,
+  "script": "control-agent-server api PATCH /api/settings/experimental/conversation_reactions --json '{\"enabled\": true}' --expect 200\ncontrol-agent-server api POST \"/api/conversations/$W2/reactions\" --json '{\"emoji\": \"+1\"}' --expect 200 --save F36.reaction/post\nW2_HEX=$(printf %s \"$W2\" | tr -d -)\nfor _ in $(seq 30); do\n  control-agent-server conversation events \"$CAT\" --kinds MessageEvent --contains \"[Reaction from the user in\" >/dev/null 2>&1 && break\n  sleep 1\ndone\ncontrol-agent-server conversation events \"$CAT\" --kinds MessageEvent --contains \"conversation:$W2_HEX), a conversation in your project. For your awareness: that conversation already sees it\" --expect-min 1 \\\n  --save F36.reaction/coordinator-copy\ncontrol-agent-server conversation events \"$CAT\" --kinds MessageEvent --contains \"The user reacted\" --expect-min 1\ncontrol-agent-server api GET \"/api/conversations/$CAT\" --check execution_status matches '^(idle|finished)$'\ncontrol-agent-server api GET \"/api/conversations/$W2\" --check tags.turn eq finished\n",
+  "exit_code": 1,
+  "elapsed_ms": 41565,
+  "failed_line": 8,
+  "failed_command": "control-agent-server conversation events \"$CAT\" --kinds MessageEvent --contains \"conversation:$W2_HEX), a conversation in your project. For your awareness: that conversation already sees it\" --expect-min 1 --save F36.reaction/coordinator-copy",
+  "failed_status": 1,
+  "observation": {
+    "ok": false,
+    "id": "d026cca3-fdfd-419f-8b98-02f9a37ca662",
+    "total": 38,
+    "kinds": {
+      "SystemPromptEvent": 1,
+      "MessageEvent": 10,
+      "ConversationStateUpdateEvent": 21,
+      "ActionEvent": 3,
+      "ObservationEvent": 3
+    },
+    "matching": 0,
+    "events": [],
+    "saved": "/tmp/agent-server-verify/20261209-034608-c03e-map-f36/evidence/F36.reaction/coordinator-copy.json"
+  },
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"PATCH\",\n    \"path\": \"/api/settings/experimental/conversation_reactions\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"enabled\": true\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"304\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"key\": \"conversation_reactions\",\n      \"label\": \"Conversation reactions\",\n      \"description\": \"The agent can put an emoji reaction on your messages, for example \\ud83d\\udc40 when it starts on something before it answers, and you can react to its messages. Applies to conversations started after you turn it on.\",\n      \"enabled\": true\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 66\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/conversations/30cd6d11-4331-4ebd-97aa-4418aca6fe46/reactions\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"emoji\": \"+1\"\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"319\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"id\": \"f376a092-a5c1-413b-83e4-04ecead26410\",\n      \"timestamp\": \"2026-12-09T03:47:01.080416\",\n      \"source\": \"user\",\n      \"parent_id\": \"ca7fb7e0-0dd0-4a98-86aa-a23d1ab055df\",\n      \"target_event_id\": \"0969fa5d-ee27-4815-9986-daa9d98370d0\",\n      \"emoji\": \"+1\",\n      \"removed\": false,\n      \"target_text_ending\": \"noted\",\n      \"target_text_clipped\": false,\n      \"kind\": \"ReactionEvent\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 73,\n  \"saved\": \"/tmp/agent-server-verify/20261209-034608-c03e-map-f36/evidence/F36.reaction/post.json\"\n}\n{\n  \"ok\": false,\n  \"id\": \"d026cca3-fdfd-419f-8b98-02f9a37ca662\",\n  \"total\": 38,\n  \"kinds\": {\n    \"SystemPromptEvent\": 1,\n    \"MessageEvent\": 10,\n    \"ConversationStateUpdateEvent\": 21,\n    \"ActionEvent\": 3,\n    \"ObservationEvent\": 3\n  },\n  \"matching\": 0,\n  \"events\": [],\n  \"saved\": \"/tmp/agent-server-verify/20261209-034608-c03e-map-f36/evidence/F36.reaction/coordinator-copy.json\"\n}\n",
+  "stderr": ""
+}
