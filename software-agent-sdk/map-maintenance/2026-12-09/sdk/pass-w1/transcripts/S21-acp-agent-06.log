@@ -1,0 +1,121 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S21/acp_conversation --arg timeouts \
+  --check cases.slow.status eq finished --check cases.slow.seconds ge 3.5 --check cases.slow.prompts_sent eq 1 \
+  --check cases.flaky.status eq finished --check cases.flaky.prompts_sent eq 2 --check cases.flaky.seconds ge 4 \
+  --check cases.fail.status eq error --check cases.fail.prompts_sent eq 1 --check cases.fail.errors.0.code eq ACPPromptError \
+  --check cases.fail.raised contains ConversationRunError
+{
+  "ok": true,
+  "mode": "timeouts",
+  "cases": {
+    "slow": {
+      "raised": null,
+      "seconds": 4.1,
+      "status": "finished",
+      "prompts_sent": 1,
+      "cancel_sent": 0,
+      "finished": true,
+      "errors": [],
+      "agent_messages": [
+        ""
+      ]
+    },
+    "flaky": {
+      "raised": null,
+      "seconds": 5.0,
+      "status": "finished",
+      "prompts_sent": 2,
+      "cancel_sent": 0,
+      "finished": true,
+      "errors": [],
+      "agent_messages": [
+        ""
+      ]
+    },
+    "fail": {
+      "raised": "ConversationRunError: Conversation run failed for id=89ce3b79-8fc7-4a81-97ad-04b3ed3b6b8c: Prompt rejected: model exploded",
+      "seconds": 0.0,
+      "status": "error",
+      "prompts_sent": 1,
+      "cancel_sent": 0,
+      "finished": false,
+      "errors": [
+        {
+          "code": "ACPPromptError",
+          "detail": "[-32602] Prompt rejected: model exploded"
+        }
+      ],
+      "agent_messages": [
+        "ACP error: [-32602] Prompt rejected: model exploded"
+      ]
+    },
+    "hang": {
+      "raised": null,
+      "seconds": 2.0,
+      "status": "error",
+      "prompts_sent": 1,
+      "cancel_sent": 1,
+      "finished": false,
+      "errors": [],
+      "agent_messages": [
+        "ACP prompt timed out after 2s with no activity from the agent. The agent may have stalled, or it may have completed its "
+      ]
+    }
+  },
+  "_exit": 0,
+  "_seconds": 15.9,
+  "checks": [
+    {
+      "check": "cases.slow.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "cases.slow.seconds ge 3.5",
+      "ok": true,
+      "actual": "4.1"
+    },
+    {
+      "check": "cases.slow.prompts_sent eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "cases.flaky.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "cases.flaky.prompts_sent eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "cases.flaky.seconds ge 4",
+      "ok": true,
+      "actual": "5.0"
+    },
+    {
+      "check": "cases.fail.status eq error",
+      "ok": true,
+      "actual": "error"
+    },
+    {
+      "check": "cases.fail.prompts_sent eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "cases.fail.errors.0.code eq ACPPromptError",
+      "ok": true,
+      "actual": "ACPPromptError"
+    },
+    {
+      "check": "cases.fail.raised contains ConversationRunError",
+      "ok": true,
+      "actual": "ConversationRunError: Conversation run failed for id=89ce3b79-8fc7-4a81-97ad-04b3ed3b6b8c: Prompt rejected: model exploded"
+    }
+  ]
+}
+
+[exit 0 after 16s]

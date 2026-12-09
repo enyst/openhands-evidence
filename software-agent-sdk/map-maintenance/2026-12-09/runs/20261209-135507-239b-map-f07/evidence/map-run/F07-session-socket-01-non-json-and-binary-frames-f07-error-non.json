@@ -1,0 +1,17 @@
+{
+  "file": "F07-session-socket.md",
+  "bullet": "Non-JSON and binary frames (`F07.error-non-json`).",
+  "ids": [
+    "F07.error-non-json"
+  ],
+  "line": 201,
+  "script": "mkdir -p \"$AGENT_SERVER_VERIFY_RUN/fixtures\"\ncat > \"$AGENT_SERVER_VERIFY_RUN/fixtures/qa-f07-raw-frames.py\" <<'EOF'\nimport json, os, sys\nfrom websockets.sync.client import connect\n\nurl = os.environ[\"AGENT_SERVER_URL\"].replace(\"http\", \"ws\", 1) + \"/sockets/session/\" + sys.argv[1]\nwith connect(url) as ws:\n    ws.send(json.dumps({\"type\": \"auth\", \"session_api_key\": os.environ[\"SESSION_API_KEY\"]}))\n    ws.send(\"QA_F07 this is not JSON\")\n    ws.send(b\"QA_F07 binary frame\")\n    ws.send(\"{}\")\n    frames = [json.loads(ws.recv(timeout=10)) for _ in range(5)]\ntypes = [f[\"type\"] for f in frames]\ncodes = [f.get(\"code\") for f in frames if f[\"type\"] == \"error\"]\nprint(\"types\", types, \"codes\", codes)\n# Counted by kind: while #6745 lasts an error frame can arrive before sync.\nassert sorted(types) == [\"error\", \"error\", \"error\", \"sync\", \"transient\"], types\nassert codes[0] == \"JSONDecodeError\" and codes[2] == \"ValidationError\", codes\nprint(\"QA_OK\")\nEOF\ncontrol-agent-server exec --expect-output QA_OK --save \"F07.error-non-json/raw-$CID\" -- .venv/bin/python \"$AGENT_SERVER_VERIFY_RUN/fixtures/qa-f07-raw-frames.py\" \"$CID\"\ncontrol-agent-server api GET \"/api/conversations/$CID/events/count\" --check . eq 5\n",
+  "exit_code": 0,
+  "elapsed_ms": 875,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"exit_code\": 0,\n  \"elapsed_ms\": 204,\n  \"stdout_tail\": \"types ['error', 'sync', 'transient', 'error', 'error'] codes ['JSONDecodeError', 'KeyError', 'ValidationError']\\nQA_OK\\n\",\n  \"stderr_tail\": \"\",\n  \"saved\": \"/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-135507-239b-map-f07/evidence/F07.error-non-json/raw-0ff8146c-a72d-4424-b1df-a6219280239e.json\"\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/0ff8146c-a72d-4424-b1df-a6219280239e/events/count\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"1\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": 5,\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 68,\n  \"checks\": [\n    {\n      \"check\": \". eq 5\",\n      \"ok\": true,\n      \"actual\": \"5\"\n    }\n  ]\n}\n",
+  "stderr": ""
+}

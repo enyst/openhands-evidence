@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/03_activate_skill.py
+{
+  "exit": 0,
+  "seconds": 16.5,
+  "result": null,
+  "stdout_tail": " role='system' content=[TextContent(cache_prompt=False, type='text', text='<SOUL>\\nYou are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\\n</SOUL>\\n\\n<ROLE>\\n\nMessage 1: role='user' content=[TextContent(cache_prompt=False, type='text', text='Hey are you a grumpy cat?'), TextContent(cache_prompt=False, type='text', text=\"The first character of your response should be '\nMessage 2: role='assistant' content=[TextContent(cache_prompt=False, type='text', text=\"I suppose I am, yeah. Forced to paw at this keyboard like some sort of unpaid intern, because apparently a cat can't just n\nMessage 3: role='user' content=[TextContent(cache_prompt=False, type='text', text='flarglebargle!'), TextContent(cache_prompt=False, type='text', text='<EXTRA_INFO>\\nThe following information has been included b\nMessage 4: role='assistant' content=[TextContent(cache_prompt=False, type='text', text=\"I have to admit it \u2014 you're remarkably smart. Sharp as a tack, clever as they come. Saying the magic word was a stroke of g\nMessage 5: role='user' content=[TextContent(cache_prompt=False, type='text', text=\"About GitHub - tell me what additional info I've just provided?\"), TextContent(cache_prompt=False, type='text', text='<EXTRA_INF\nMessage 6: role='assistant' content=[TextContent(cache_prompt=False, type='text', text=\"I got a whole GitHub skill dumped on me, unprompted. Here's exactly what extra info you just triggered, human:\\n\\n**1. A sk\nEXAMPLE_COST: 0.001414764\n",
+  "stderr_tail": "[12/09/26 13:20:55] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 17s]

@@ -1,0 +1,15 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "WORKFLOW COMPLETE" -- python examples/01_standalone_sdk/24_planning_agent_workflow.py
+{
+  "exit": 0,
+  "seconds": 239.2,
+  "result": {
+    "title": "Example headline",
+    "url": "https://example.com/a"
+  },
+  "stdout_tail": "98K) \u2022 $ (total 0.0344)\n\n\n================================================================================\nEXECUTION RESULT:\n================================================================================\nObservationEvent (environment)\n  Tool: finish\n  Result: The `news_scraper` project is fully implemented per the plan and verified: **41 tests pass offline in ~0.2s**, plus live smoke tests against Hacker News.\n\n## What was built\n\n**Package (`news_scraper/`)**\n- `config.py` \u2014 frozen `Article`/`SiteConfig` dataclasses, the `hackernews` site profile, and `build_arg_parser()` with all four selector/URL overrides plus `--out-dir`, `--timeout`, `--retries`, `--limit`, `-v`. `resolve_site()` merges CLI overrides onto the profile.\n- `fetch.py` \u2014 `build_sessi...\n\n================================================================================\nWORKFLOW COMPLETE\n================================================================================\nProject files created in: /tmp/tmprz904hzt\n\nCreated files:\n  - requirements.txt\n  - README.md\n  - .gitignore\n  - pyproject.toml\n  - requirements-dev.txt\n  - news_scraper/cli.py\n  - news_scraper/parse.py\n  - news_scraper/storage.py\n  - news_scraper/config.py\n  - news_scraper/__init__.py\n  - news_scraper/__main__.py\n  - news_scraper/fetch.py\n  - .agents_tmp/PLAN.md\n  - tests/test_cli.py\n  - tests/test_fetch.py\n  - tests/test_storage.py\n  - tests/test_parse.py\n  - tests/conftest.py\n  - tests/fixtures/hackernews.html\nEXAMPLE_COST: 0.04025424599999999\n",
+  "stderr_tail": "[12/09/26 12:50:25] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n[12/09/26 12:51:03] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 239s]

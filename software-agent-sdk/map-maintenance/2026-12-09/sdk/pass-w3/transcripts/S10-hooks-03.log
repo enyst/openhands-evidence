@@ -1,0 +1,67 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S10/blocked_prompt --arg with-context \
+  --check message_has_context eq true --check user_prompt_hook_blocked.1 eq true \
+  --check blocked_id_is_message_id eq true --check hooks_after_message eq true \
+  --check run_error missing --check execution_status eq finished --check blocked_after_run eq 0
+{
+  "ok": true,
+  "blocked_after_send": 1,
+  "block_reason": "asking for the secret is not allowed",
+  "blocked_after_reopen": 1,
+  "same_message_blocked": true,
+  "action_block_after_reopen": true,
+  "run_error": "ConversationRunError: Conversation run failed for id=55adc1ea-2e5d-4d98-b07d-9e5cd9f9dd5f: TestLLM: no more scripted responses (exhausted after 0 calls)\n\nConversation logs are stored at: /tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/sdk/pass-w3/work/S10-hooks-03/block1/run",
+  "execution_status": "error",
+  "agent_messages": [],
+  "blocked_after_run": 1,
+  "action_block_after_pop": false,
+  "user_prompt_hook_blocked": [
+    false,
+    true
+  ],
+  "hook_message_id_set": true,
+  "blocked_id_is_message_id": false,
+  "hooks_after_message": false,
+  "message_has_context": true,
+  "_exit": 0,
+  "_seconds": 5.2,
+  "checks": [
+    {
+      "check": "message_has_context eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "user_prompt_hook_blocked.1 eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "blocked_id_is_message_id eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "hooks_after_message eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "run_error missing",
+      "ok": false,
+      "actual": "ConversationRunError: Conversation run failed for id=55adc1ea-2e5d-4d98-b07d-9e5cd9f9dd5f: TestLLM: no more scripted responses (exhausted after 0 calls)\n\nConversation logs are stored at: /tmp/claude-0"
+    },
+    {
+      "check": "execution_status eq finished",
+      "ok": false,
+      "actual": "error"
+    },
+    {
+      "check": "blocked_after_run eq 0",
+      "ok": false,
+      "actual": "1"
+    }
+  ]
+}
+
+[exit 1 after 5s]

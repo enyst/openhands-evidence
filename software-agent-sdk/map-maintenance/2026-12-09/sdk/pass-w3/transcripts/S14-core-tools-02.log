@@ -1,0 +1,104 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk exec -- sh -c 'printf "project rules\n" > QA_AGENTS.md && ln -s QA_AGENTS.md QA_CLAUDE.md'
+CID=$(control-sdk conversation new --tools apply_patch --script-json '[{"tool": "apply_patch", "args": {"patch": "*** Begin Patch\n*** Delete File: QA_CLAUDE.md\n*** End Patch"}}, {"finish": "deleted"}]' --field id)
+control-sdk conversation send "$CID" --text "Delete QA_CLAUDE.md" --run --check execution_status eq finished
+control-sdk conversation events "$CID" --kind ObservationEvent --check count eq 2 \
+  --check events.0.tool eq apply_patch --check events.0.text eq "Done!" --check events.0.is_error eq false
+control-sdk exec --expect-output "project rules" -- cat QA_AGENTS.md
+control-sdk exec --expect-exit 1 -- test -L QA_CLAUDE.md
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "ok": true,
+  "id": "62dab7d0-1357-4390-9d6a-d5d45db74798",
+  "execution_status": "finished",
+  "event_count": 6,
+  "kinds": [
+    "ActionEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "deleted",
+  "accumulated_cost": 0.0,
+  "tools": [
+    "apply_patch"
+  ],
+  "script_left": 0,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    }
+  ]
+}
+{
+  "ok": true,
+  "count": 2,
+  "kinds": [
+    "ObservationEvent",
+    "ObservationEvent"
+  ],
+  "events": [
+    {
+      "index": 3,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "41814577-bbaf-4330-9085-8ed34e70b452",
+      "tool": "apply_patch",
+      "text": "Done!",
+      "is_error": false
+    },
+    {
+      "index": 5,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "22179e14-4886-4cee-818a-1e2bdfc7b412",
+      "tool": "finish",
+      "text": "deleted",
+      "is_error": false
+    }
+  ],
+  "checks": [
+    {
+      "check": "count eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "events.0.tool eq apply_patch",
+      "ok": true,
+      "actual": "apply_patch"
+    },
+    {
+      "check": "events.0.text eq Done!",
+      "ok": true,
+      "actual": "Done!"
+    },
+    {
+      "check": "events.0.is_error eq false",
+      "ok": true,
+      "actual": "false"
+    }
+  ]
+}
+{
+  "exit": 1,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "",
+  "stderr_tail": "cat: QA_AGENTS.md: No such file or directory\n",
+  "missing_output": [
+    "project rules"
+  ],
+  "ok": false
+}
+
+[exit 1 after 17s]

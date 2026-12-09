@@ -1,0 +1,95 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S17/custom_tools --arg agent_init \
+  --check default eq '["finish", "word_count"]' \
+  --check only_finish eq '["finish", "word_count"]' --check none eq '["word_count"]' \
+  --check unknown_builtin contains "Unknown built-in tool class: 'NoSuchTool'" \
+  --check duplicate eq "ValueError: Duplicate tool names found: {'word_count'}" \
+  --check custom_finish_action eq CustomFinishAction --check custom_finish_status eq finished \
+  --check custom_finish_results.0.text contains "custom finish: built True" \
+  --check runtime_replace contains "Duplicate tool names found"
+{
+  "ok": true,
+  "mode": "agent_init",
+  "built_in_classes": [
+    "ClassifyAndSwitchLLMTool",
+    "FinishTool",
+    "InvokeSkillTool",
+    "SwitchLLMTool",
+    "ThinkTool",
+    "VisionInspectTool"
+  ],
+  "default": [
+    "finish",
+    "word_count"
+  ],
+  "only_finish": [
+    "finish",
+    "word_count"
+  ],
+  "none": [
+    "word_count"
+  ],
+  "unknown_builtin": "ValueError: Unknown built-in tool class: 'NoSuchTool'. Expected one of: ['FinishTool', 'ThinkTool', 'InvokeSkillTool', 'SwitchLLMTool', 'VisionInspectTool', 'ClassifyAndSwitchLLMTool']",
+  "duplicate": "ValueError: Duplicate tool names found: {'word_count'}",
+  "custom_finish_action": "CustomFinishAction",
+  "custom_finish_status": "finished",
+  "custom_finish_results": [
+    {
+      "tool": "finish",
+      "is_error": false,
+      "text": "1 note(s): custom finish: built True"
+    }
+  ],
+  "runtime_replace": "ValueError: Duplicate tool names found: {'finish'}",
+  "_exit": 0,
+  "_seconds": 5.0,
+  "checks": [
+    {
+      "check": "default eq [\"finish\", \"word_count\"]",
+      "ok": true,
+      "actual": "[\"finish\", \"word_count\"]"
+    },
+    {
+      "check": "only_finish eq [\"finish\", \"word_count\"]",
+      "ok": true,
+      "actual": "[\"finish\", \"word_count\"]"
+    },
+    {
+      "check": "none eq [\"word_count\"]",
+      "ok": true,
+      "actual": "[\"word_count\"]"
+    },
+    {
+      "check": "unknown_builtin contains Unknown built-in tool class: 'NoSuchTool'",
+      "ok": true,
+      "actual": "ValueError: Unknown built-in tool class: 'NoSuchTool'. Expected one of: ['FinishTool', 'ThinkTool', 'InvokeSkillTool', 'SwitchLLMTool', 'VisionInspectTool', 'ClassifyAndSwitchLLMTool']"
+    },
+    {
+      "check": "duplicate eq ValueError: Duplicate tool names found: {'word_count'}",
+      "ok": true,
+      "actual": "ValueError: Duplicate tool names found: {'word_count'}"
+    },
+    {
+      "check": "custom_finish_action eq CustomFinishAction",
+      "ok": true,
+      "actual": "CustomFinishAction"
+    },
+    {
+      "check": "custom_finish_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "custom_finish_results.0.text contains custom finish: built True",
+      "ok": true,
+      "actual": "1 note(s): custom finish: built True"
+    },
+    {
+      "check": "runtime_replace contains Duplicate tool names found",
+      "ok": true,
+      "actual": "ValueError: Duplicate tool names found: {'finish'}"
+    }
+  ]
+}
+
+[exit 0 after 5s]

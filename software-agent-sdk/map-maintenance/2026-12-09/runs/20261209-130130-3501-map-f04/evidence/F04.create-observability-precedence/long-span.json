@@ -1,0 +1,51 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "workspace": {
+        "working_dir": "/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-130130-3501-map-f04/fixtures/qa-f04-ws"
+      },
+      "agent": {
+        "llm": {
+          "model": "openai/qa-offline",
+          "api_key": "qa-offline-key",
+          "base_url": "http://127.0.0.1:9/v1",
+          "num_retries": 0
+        },
+        "tools": [],
+        "agent_context": {
+          "skills": [
+            {
+              "name": "qa-f04-skill",
+              "content": "Answer briefly."
+            }
+          ]
+        }
+      }
+    },
+    "files": []
+  },
+  "response": {
+    "status": 422,
+    "headers": {
+      "content-length": "325",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": [
+        {
+          "type": "value_error",
+          "loc": [],
+          "msg": "Value error, Observability span name exceeds maximum length of 128 characters",
+          "input": "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+          "url": "https://errors.pydantic.dev/2.14/v/value_error"
+        }
+      ]
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 76
+}

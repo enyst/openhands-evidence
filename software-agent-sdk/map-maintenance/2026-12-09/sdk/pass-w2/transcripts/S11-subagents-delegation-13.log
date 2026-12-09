@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/41_task_tool_set.py
+{
+  "exit": 0,
+  "seconds": 18.2,
+  "result": null,
+  "stdout_tail": " juvenile features.\n- **D) Ecdysis** \u2014 the shedding of an outer cuticle or skin (molting), as in \ninsects and snakes. Axolotls don't molt this way, and it has no bearing on \nlarval feature retention.\n\nNeoteny describes exactly the situation: somatic development slows while the \nanimal reaches sexual maturity still looking like a larva.\n\nMessage from Quiz Host Agent to User \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nThe animal expert confirmed my answer.\n\n**Result: \u2705 Correct \u2014 A) Neoteny**\n\n**Summary of the exchange:**\n\n| Step | Detail |\n|---|---|\n| Animal chosen | Axolotl (*Ambystoma mexicanum*) |\n| Question topic | Retention of larval features into adulthood |\n| My pick | **A) Neoteny** |\n| Verdict | **Correct** |\n\n**Why the others were wrong (per the expert):**\n- **B) Paedophagy** \u2014 means *eating* young/offspring, unrelated to development.\n- **C) Ontogeny** \u2014 the general process of an organism's development, not the \nspecific retention of juvenile traits.\n- **D) Ecdysis** \u2014 molting/shedding of an outer skin or cuticle; irrelevant \nhere.\n\n**Bonus fact it added:** Axolotls stay \"forever young,\" keeping their feathery \nexternal gills and finned tail for life and breeding in that larval form. They \n*can* be pushed to metamorphose with thyroid hormone treatment, but they never \ndo it naturally.\n\nTokens: \u2191 input 5.75K (total 28.9K) \u2022 cache hit 89.11% (total 87.69%) \u2022  \nreasoning 0 (total 178) \u2022 \u2193 output 223 (total 1.62K) \u2022 $ (total 0.0016)\n\n\nEXAMPLE_COST: 0.0015797819999999998\n",
+  "stderr_tail": "[12/09/26 12:47:40] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 18s]

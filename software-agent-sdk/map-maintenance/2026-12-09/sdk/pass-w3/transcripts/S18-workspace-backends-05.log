@@ -1,0 +1,151 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S18/remote_workspace --arg conversation \
+  --check conversation_type eq RemoteConversation --check status eq finished \
+  --check actions eq 2 --check observations eq 2 --check callback_events gt 0 \
+  --check agent_file eq remote-agent --check registered_conversation eq true \
+  --check scoped_prefix eq true --check scoped_exec.0 eq remote-agent \
+  --check scoped_upload eq true --check scoped_outside_upload eq false \
+  --check unscoped_release_error contains "conversation scope" \
+  --check unknown_scope.exit eq -1 --check unknown_scope.stderr contains 404 \
+  --check runtime_key_error eq HTTPStatusError \
+  --check callback.posts eq 1 --check callback.status eq COMPLETED \
+  --check callback.conversation_id_ok eq true --check callback.run_id eq remote-run-1 --check callback.has_cost eq true
+{
+  "ok": true,
+  "mode": "conversation",
+  "conversation_type": "RemoteConversation",
+  "is_remote": true,
+  "status": "finished",
+  "actions": 2,
+  "observations": 2,
+  "callback_events": 14,
+  "llm_requests": 3,
+  "registered_conversation": true,
+  "scoped_prefix": true,
+  "scoped_exec": [
+    "remote-agent",
+    "/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/sdk/pass-w3/work/S18-workspace-backends-05/block1/runs/20261209-125823-b4c769/remote-workspace"
+  ],
+  "scoped_upload": true,
+  "scoped_outside_upload": false,
+  "runtime_key_error": "HTTPStatusError",
+  "unscoped_release_error": "Runtime lifecycle requires a conversation scope",
+  "unknown_scope": {
+    "exit": -1,
+    "stderr": "Remote execution error: Client error '404 Not Found' for url 'http://127.0.0.1:60521/api/conversations/00000000-0000-0000-0000-000000000000/bash/start_bash_command'\nFor more information check: https:/"
+  },
+  "agent_file": "remote-agent",
+  "callback": {
+    "posts": 1,
+    "status": "COMPLETED",
+    "conversation_id_ok": true,
+    "run_id": "remote-run-1",
+    "has_cost": true
+  },
+  "_exit": 0,
+  "_seconds": 20.4,
+  "checks": [
+    {
+      "check": "conversation_type eq RemoteConversation",
+      "ok": true,
+      "actual": "RemoteConversation"
+    },
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "actions eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "observations eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "callback_events gt 0",
+      "ok": true,
+      "actual": "14"
+    },
+    {
+      "check": "agent_file eq remote-agent",
+      "ok": true,
+      "actual": "remote-agent"
+    },
+    {
+      "check": "registered_conversation eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "scoped_prefix eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "scoped_exec.0 eq remote-agent",
+      "ok": true,
+      "actual": "remote-agent"
+    },
+    {
+      "check": "scoped_upload eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "scoped_outside_upload eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "unscoped_release_error contains conversation scope",
+      "ok": true,
+      "actual": "Runtime lifecycle requires a conversation scope"
+    },
+    {
+      "check": "unknown_scope.exit eq -1",
+      "ok": true,
+      "actual": "-1"
+    },
+    {
+      "check": "unknown_scope.stderr contains 404",
+      "ok": true,
+      "actual": "Remote execution error: Client error '404 Not Found' for url 'http://127.0.0.1:60521/api/conversations/00000000-0000-0000-0000-000000000000/bash/start_bash_command'\nFor more information check: https:/"
+    },
+    {
+      "check": "runtime_key_error eq HTTPStatusError",
+      "ok": true,
+      "actual": "HTTPStatusError"
+    },
+    {
+      "check": "callback.posts eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "callback.status eq COMPLETED",
+      "ok": true,
+      "actual": "COMPLETED"
+    },
+    {
+      "check": "callback.conversation_id_ok eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "callback.run_id eq remote-run-1",
+      "ok": true,
+      "actual": "remote-run-1"
+    },
+    {
+      "check": "callback.has_cost eq true",
+      "ok": true,
+      "actual": "true"
+    }
+  ]
+}
+
+[exit 0 after 21s]

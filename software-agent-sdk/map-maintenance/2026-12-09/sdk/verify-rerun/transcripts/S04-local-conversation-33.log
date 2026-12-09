@@ -1,0 +1,63 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+CID=$(control-sdk conversation new --field id)
+control-sdk conversation send "$CID" --run --text "Remember the code word PLUM. Reply with OK only." \
+  --check execution_status eq finished
+control-sdk conversation send "$CID" --run --text "What was the code word? Reply with the word only." \
+  --check execution_status eq finished --check last_agent_message contains PLUM
+{
+  "ok": true,
+  "id": "992d5f21-2a72-4e23-b5fe-6ab8b8fd1240",
+  "execution_status": "finished",
+  "event_count": 3,
+  "kinds": [
+    "MessageEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "OK",
+  "accumulated_cost": 0.00024522599999999997,
+  "tools": [
+    "terminal",
+    "file_editor",
+    "task_tracker"
+  ],
+  "script_left": null,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    }
+  ]
+}
+{
+  "ok": true,
+  "id": "992d5f21-2a72-4e23-b5fe-6ab8b8fd1240",
+  "execution_status": "finished",
+  "event_count": 5,
+  "kinds": [
+    "MessageEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "PLUM",
+  "accumulated_cost": 0.00028692599999999996,
+  "tools": [
+    "terminal",
+    "file_editor",
+    "task_tracker"
+  ],
+  "script_left": null,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "last_agent_message contains PLUM",
+      "ok": true,
+      "actual": "PLUM"
+    }
+  ]
+}
+
+[exit 0 after 17s]

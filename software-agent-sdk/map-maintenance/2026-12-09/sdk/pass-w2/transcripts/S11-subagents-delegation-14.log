@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/25_agent_delegation.py
+{
+  "exit": 0,
+  "seconds": 46.9,
+  "result": null,
+  "stdout_tail": "agent on Covent Garden\n\n**Verdict up front: great location, poor budget bet.** Include it only for a \nshort, centrally-focused trip.\n\n- **Transport/walkability \u2014 excellent.** Covent Garden (Piccadilly), Leicester \nSquare, Charing Cross and Embankment are all 5\u20138 minutes away; the West End, \nNational Gallery and South Bank are walkable. You'd spend almost nothing on \ntravel.\n- **Noise \u2014 the main drawback.** Theatre crowds, street performers and late bars\nmean noise past midnight; pick a side street toward Aldwych or Temple. Very safe\nand heavily policed, though pickpocketing is a real risk in crowds.\n- **Prices \u2014 \u00a335\u201360 hostel dorms, \u00a3150\u2013220+ budget hotels.** That's roughly \n50\u2013100% above Earl's Court or King's Cross, and far above Stratford or \nShepherd's Bush.\n- **Suits:** first-time visitors, 2\u20133 night breaks, theatre-goers, solo \ntravellers wanting walkable evenings.\n- **Doesn't suit:** longer stays, light sleepers, tight budgets, families with \ncars.\n\n**Bottom line:** don't count it as a budget pick \u2014 **Bloomsbury/Russell Square**\ngives the same central, safe, walkable feel for less, or **King's Cross** for \nbetter transport and cheaper rooms.\n\nWant me to append this to `london_trip_report.txt` as a \"Considered and \nrejected: Covent Garden\" note? Say the word and I'll add it.\n\nTokens: \u2191 input 9.55K (total 93.28K) \u2022 cache hit 93.84% (total 81.92%) \u2022  \nreasoning 21 (total 1.89K) \u2022 \u2193 output 348 (total 8.03K) \u2022 $ (total 0.0076)\n\nEXAMPLE_COST: 0.0075787979999999994\nAll done!\n",
+  "stderr_tail": "[12/09/26 12:48:00] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n[12/09/26 12:48:03] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 47s]

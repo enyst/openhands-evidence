@@ -1,0 +1,58 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "workspace": {
+        "working_dir": "/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-130130-3501-map-f04/fixtures/qa-f04-ws"
+      },
+      "agent": {
+        "llm": {
+          "model": "openai/qa-offline",
+          "api_key": "qa-offline-key",
+          "base_url": "http://127.0.0.1:9/v1",
+          "num_retries": 0
+        },
+        "tools": [],
+        "agent_context": {
+          "skills": [
+            {
+              "name": "qa-f04-skill",
+              "content": "Answer briefly."
+            }
+          ]
+        }
+      },
+      "autotitle": false,
+      "secrets": {
+        "QA_F04_PLAIN": "qa-f04-plain-value"
+      }
+    },
+    "files": []
+  },
+  "response": {
+    "status": 422,
+    "headers": {
+      "content-length": "190",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": [
+        {
+          "type": "model_attributes_type",
+          "loc": [
+            "body",
+            "secrets",
+            "QA_F04_PLAIN"
+          ],
+          "msg": "Input should be a valid dictionary or object to extract fields from",
+          "input": "qa-f04-plain-value"
+        }
+      ]
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 68
+}

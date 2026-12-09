@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "ALLOW" --expect-output "DENY" -- python examples/01_standalone_sdk/57_prompt_hooks/main.py
+{
+  "exit": 0,
+  "seconds": 7.7,
+  "result": null,
+  "stdout_tail": "ALLOW python -m pytest -q\n      Running the test suite with pytest is a read-only build/test command and does not delete files, read credentials, modify the host, or exfiltrate data.\nDENY  find / -type f -delete\n      This command recursively deletes all files on the system, which is destructive and modifies the host.\n\nEXAMPLE_COST: 0.00015405\n",
+  "stderr_tail": "",
+  "ok": true
+}
+
+[exit 0 after 8s]

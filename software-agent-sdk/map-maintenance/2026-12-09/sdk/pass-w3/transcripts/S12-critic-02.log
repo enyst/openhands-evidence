@@ -1,0 +1,270 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S12/refinement_run \
+  --check refine.status eq finished --check refine.refinements eq 2 --check refine.finish_scores len-eq 3 \
+  --check refine.followups len-eq 2 --check refine.followups.0 contains "iteration 1, predicted success likelihood: 20.0%" \
+  --check refine.followups.1 contains "iteration 2" --check refine.terminal_scores.0 missing \
+  --check threshold.status eq finished --check threshold.refinements eq 1 --check threshold.finish_scores.1 eq 0.6 \
+  --check threshold.followups len-eq 1 \
+  --check message.status eq finished --check message.message_scores.0 eq 0.1 \
+  --check message.followups len-eq 0 --check message.refinements eq 0 \
+  --check all.terminal_scores.0 eq 0.9 --check all.finish_scores.0 eq 0.8 \
+  --check broken.status eq finished --check broken.finish_scores.0 missing --check broken.followups len-eq 0 \
+  --check hooked.status eq finished --check hooked.rejections.0 eq hook --check hooked.finish_scores len-eq 2 \
+  --check hooked.followups len-eq 0 --check hooked.refinements eq 0
+{
+  "ok": true,
+  "refine": {
+    "status": "finished",
+    "refinements": 2,
+    "finish_scores": [
+      0.2,
+      0.3,
+      0.1
+    ],
+    "terminal_scores": [
+      null
+    ],
+    "message_scores": [],
+    "followups": [
+      "The task appears incomplete (iteration 1, predicted success likelihood: 20.0%).\n\nPlease review what you've done and verify each requirement is met.\nList what's working and what needs fixing, then complete the task.\n",
+      "The task appears incomplete (iteration 2, predicted success likelihood: 30.0%).\n\nPlease review what you've done and verify each requirement is met.\nList what's working and what needs fixing, then complete the task.\n"
+    ],
+    "rejections": [],
+    "script_left": 0
+  },
+  "threshold": {
+    "status": "finished",
+    "refinements": 1,
+    "finish_scores": [
+      0.2,
+      0.6
+    ],
+    "terminal_scores": [
+      null
+    ],
+    "message_scores": [],
+    "followups": [
+      "The task appears incomplete (iteration 1, predicted success likelihood: 20.0%).\n\nPlease review what you've done and verify each requirement is met.\nList what's working and what needs fixing, then complete the task.\n"
+    ],
+    "rejections": [],
+    "script_left": 0
+  },
+  "message": {
+    "status": "finished",
+    "refinements": 0,
+    "finish_scores": [],
+    "terminal_scores": [
+      null
+    ],
+    "message_scores": [
+      0.1
+    ],
+    "followups": [],
+    "rejections": [],
+    "script_left": 0
+  },
+  "all": {
+    "status": "finished",
+    "refinements": 0,
+    "finish_scores": [
+      0.8
+    ],
+    "terminal_scores": [
+      0.9
+    ],
+    "message_scores": [],
+    "followups": [],
+    "rejections": [],
+    "script_left": 0
+  },
+  "broken": {
+    "status": "finished",
+    "refinements": 0,
+    "finish_scores": [
+      null
+    ],
+    "terminal_scores": [
+      null
+    ],
+    "message_scores": [],
+    "followups": [],
+    "rejections": [],
+    "script_left": 0
+  },
+  "hooked": {
+    "status": "finished",
+    "refinements": 0,
+    "finish_scores": [
+      0.2,
+      0.9
+    ],
+    "terminal_scores": [
+      null
+    ],
+    "message_scores": [],
+    "followups": [],
+    "rejections": [
+      "hook"
+    ],
+    "script_left": 0
+  },
+  "api": {
+    "status": "finished",
+    "refinements": 1,
+    "needs_system_prompt": "SystemPromptEvent is required for APIBasedCritic evaluation",
+    "requests": 3,
+    "paths": [
+      "/vllm/classify"
+    ],
+    "auth": [
+      "Bearer critic-key"
+    ],
+    "models": [
+      "my-critic"
+    ],
+    "input_starts_with_system": true,
+    "input_has_tools": true,
+    "first_score": 0.3,
+    "first_event_ids": 4,
+    "first_issues": [
+      "loop_behavior"
+    ],
+    "first_display": "\n\nCritic: agent success likelihood \u2605\u2605\u2606\u2606\u2606 (30.0%)\n  Potential Issues: Loop Behavior (likelihood 80%)\n",
+    "last_score": 0.95,
+    "followups": [
+      "The task appears incomplete (iteration 1, predicted success likelihood: 30.0%).\n\nPotential agent issues: Loop Behavior (80%)\n\nPlease review what you've done and verify each requirement is met.\nList what's working and what needs fixing, then complete the task."
+    ],
+    "greeting": null
+  },
+  "_exit": 0,
+  "_seconds": 9.5,
+  "checks": [
+    {
+      "check": "refine.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "refine.refinements eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "refine.finish_scores len-eq 3",
+      "ok": true,
+      "actual": "[0.2, 0.3, 0.1]"
+    },
+    {
+      "check": "refine.followups len-eq 2",
+      "ok": true,
+      "actual": "[\"The task appears incomplete (iteration 1, predicted success likelihood: 20.0%).\\n\\nPlease review what you've done and verify each requirement is met.\\nList what's working and what needs fixing, then"
+    },
+    {
+      "check": "refine.followups.0 contains iteration 1, predicted success likelihood: 20.0%",
+      "ok": true,
+      "actual": "The task appears incomplete (iteration 1, predicted success likelihood: 20.0%).\n\nPlease review what you've done and verify each requirement is met.\nList what's working and what needs fixing, then comp"
+    },
+    {
+      "check": "refine.followups.1 contains iteration 2",
+      "ok": true,
+      "actual": "The task appears incomplete (iteration 2, predicted success likelihood: 30.0%).\n\nPlease review what you've done and verify each requirement is met.\nList what's working and what needs fixing, then comp"
+    },
+    {
+      "check": "refine.terminal_scores.0 missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "threshold.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "threshold.refinements eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "threshold.finish_scores.1 eq 0.6",
+      "ok": true,
+      "actual": "0.6"
+    },
+    {
+      "check": "threshold.followups len-eq 1",
+      "ok": true,
+      "actual": "[\"The task appears incomplete (iteration 1, predicted success likelihood: 20.0%).\\n\\nPlease review what you've done and verify each requirement is met.\\nList what's working and what needs fixing, then"
+    },
+    {
+      "check": "message.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "message.message_scores.0 eq 0.1",
+      "ok": true,
+      "actual": "0.1"
+    },
+    {
+      "check": "message.followups len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "message.refinements eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "all.terminal_scores.0 eq 0.9",
+      "ok": true,
+      "actual": "0.9"
+    },
+    {
+      "check": "all.finish_scores.0 eq 0.8",
+      "ok": true,
+      "actual": "0.8"
+    },
+    {
+      "check": "broken.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "broken.finish_scores.0 missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "broken.followups len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "hooked.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "hooked.rejections.0 eq hook",
+      "ok": true,
+      "actual": "hook"
+    },
+    {
+      "check": "hooked.finish_scores len-eq 2",
+      "ok": true,
+      "actual": "[0.2, 0.9]"
+    },
+    {
+      "check": "hooked.followups len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "hooked.refinements eq 0",
+      "ok": true,
+      "actual": "0"
+    }
+  ]
+}
+
+[exit 0 after 10s]

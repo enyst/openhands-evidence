@@ -1,0 +1,170 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S21/acp_conversation --arg codex \
+  --check runs.api_key.status eq finished --check runs.api_key.auth_methods_used.0 eq api-key \
+  --check runs.api_key.codex_home_is_ambient eq true --check runs.api_key.env_has_codex_api_key eq true \
+  --check runs.api_key.config_calls.0 eq model=gpt-5.5 --check runs.api_key.config_calls.1 eq reasoning_effort=high \
+  --check runs.api_key.session_modes.0 eq agent-full-access --check runs.api_key.current_model_id eq gpt-5.5 \
+  --check runs.api_key.supports_switch eq true \
+  --check runs.chatgpt_file.status eq finished --check runs.chatgpt_file.auth_methods_used.0 eq chat-gpt \
+  --check runs.chatgpt_file.codex_home_is_ambient eq false --check runs.chatgpt_file.codex_home_under_conversation eq true \
+  --check runs.chatgpt_file.codex_home_files contains auth.json --check runs.chatgpt_file.auth_file_mode eq 0o600 \
+  --check runs.chatgpt_file.env_has_codex_auth_blob eq false --check runs.chatgpt_file.env_has_google_creds_path eq false \
+  --check runs.chatgpt_file.acp_dir.0 eq codex
+{
+  "ok": true,
+  "mode": "codex",
+  "runs": {
+    "api_key": {
+      "error": null,
+      "status": "finished",
+      "auth_methods_used": [
+        "api-key"
+      ],
+      "config_calls": [
+        "model=gpt-5.5",
+        "reasoning_effort=high"
+      ],
+      "session_modes": [
+        "agent-full-access"
+      ],
+      "current_model_id": "gpt-5.5",
+      "supports_switch": true,
+      "codex_home": "/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/sdk/pass-w1/work/S21-acp-agent-10/block1/runs/20261209-130023-0ffb92/acp/codex/ambient-codex-home",
+      "codex_home_is_ambient": true,
+      "codex_home_under_conversation": false,
+      "codex_home_files": null,
+      "env_has_codex_auth_blob": false,
+      "env_has_google_creds_path": false,
+      "env_has_google_creds_blob": false,
+      "env_has_codex_api_key": true,
+      "acp_dir": null,
+      "auth_file_mode": null
+    },
+    "chatgpt_file": {
+      "error": null,
+      "status": "finished",
+      "auth_methods_used": [
+        "chat-gpt"
+      ],
+      "config_calls": [
+        "model=gpt-5.5",
+        "reasoning_effort=high"
+      ],
+      "session_modes": [
+        "agent-full-access"
+      ],
+      "current_model_id": "gpt-5.5",
+      "supports_switch": true,
+      "codex_home": "/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/sdk/pass-w1/work/S21-acp-agent-10/block1/runs/20261209-130023-0ffb92/acp/codex/store-chatgpt_file/46d71b4571bc4d37a6bb944732576b86/acp/codex",
+      "codex_home_is_ambient": false,
+      "codex_home_under_conversation": true,
+      "codex_home_files": [
+        "auth.json"
+      ],
+      "env_has_codex_auth_blob": false,
+      "env_has_google_creds_path": false,
+      "env_has_google_creds_blob": true,
+      "env_has_codex_api_key": true,
+      "acp_dir": [
+        "codex"
+      ],
+      "auth_file_mode": "0o600"
+    }
+  },
+  "_exit": 0,
+  "_seconds": 4.7,
+  "checks": [
+    {
+      "check": "runs.api_key.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "runs.api_key.auth_methods_used.0 eq api-key",
+      "ok": true,
+      "actual": "api-key"
+    },
+    {
+      "check": "runs.api_key.codex_home_is_ambient eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "runs.api_key.env_has_codex_api_key eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "runs.api_key.config_calls.0 eq model=gpt-5.5",
+      "ok": true,
+      "actual": "model=gpt-5.5"
+    },
+    {
+      "check": "runs.api_key.config_calls.1 eq reasoning_effort=high",
+      "ok": true,
+      "actual": "reasoning_effort=high"
+    },
+    {
+      "check": "runs.api_key.session_modes.0 eq agent-full-access",
+      "ok": true,
+      "actual": "agent-full-access"
+    },
+    {
+      "check": "runs.api_key.current_model_id eq gpt-5.5",
+      "ok": true,
+      "actual": "gpt-5.5"
+    },
+    {
+      "check": "runs.api_key.supports_switch eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "runs.chatgpt_file.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "runs.chatgpt_file.auth_methods_used.0 eq chat-gpt",
+      "ok": true,
+      "actual": "chat-gpt"
+    },
+    {
+      "check": "runs.chatgpt_file.codex_home_is_ambient eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "runs.chatgpt_file.codex_home_under_conversation eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "runs.chatgpt_file.codex_home_files contains auth.json",
+      "ok": true,
+      "actual": "[\"auth.json\"]"
+    },
+    {
+      "check": "runs.chatgpt_file.auth_file_mode eq 0o600",
+      "ok": true,
+      "actual": "0o600"
+    },
+    {
+      "check": "runs.chatgpt_file.env_has_codex_auth_blob eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "runs.chatgpt_file.env_has_google_creds_path eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "runs.chatgpt_file.acp_dir.0 eq codex",
+      "ok": true,
+      "actual": "codex"
+    }
+  ]
+}
+
+[exit 0 after 5s]

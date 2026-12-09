@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "Tom agent consultation example completed" -- python examples/01_standalone_sdk/30_tom_agent.py
+{
+  "exit": 0,
+  "seconds": 13.6,
+  "result": null,
+  "stdout_tail": "nd shared mutable state\n- **Boundaries** \u2014 off-by-one, empty/None/null input, encoding, timezone, path \nseparators\n- **Silent failure** \u2014 swallowed exceptions, bare `except: pass`, ignored return\nvalues, async work never awaited\n- **Recent change** \u2014 config, dependency bump, or a \"harmless\" refactor\n\n**6. Verify the fix by explaining the bug**\nIf you can't articulate *why* the fix works, it's probably a symptom patch. Then\nadd a regression test that fails before and passes after, so this exact bug \ncan't come back.\n\n## How I can help most effectively\n\nTell me any of these and I'll dig in directly:\n\n- **The symptom** \u2014 error message/traceback, or \"it does X but should do Y\"\n- **Where the code lives** \u2014 path, repo URL, or which files you suspect\n- **Is it new?** \u2014 did something used to work? (unlocks `git bisect`)\n- **How to reproduce** \u2014 command, test name, or endpoint\n\nIf you'd rather not narrow it down first, just paste the error and point me at \nthe directory \u2014 I can start from step 2 and 3 myself, add instrumentation, and \nwork backwards to the root cause. What are you seeing?\n\nTokens: \u2191 input 7.9K (total 15K) \u2022 cache hit 89.08% (total 80.23%) \u2022  reasoning \n84 (total 140) \u2022 \u2193 output 796 (total 1.09K) \u2022 $ (total 0.0011)\n\n\n================================================================================\nTom agent consultation example completed!\n================================================================================\nEXAMPLE_COST: 0.001136046\nEXAMPLE_COST: 0.001136046\n",
+  "stderr_tail": "",
+  "ok": true
+}
+
+[exit 0 after 14s]

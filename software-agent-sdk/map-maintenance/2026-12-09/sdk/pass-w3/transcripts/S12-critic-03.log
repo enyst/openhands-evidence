@@ -1,0 +1,223 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S12/refinement_run \
+  --check api.status eq finished --check api.refinements eq 1 \
+  --check api.needs_system_prompt contains "SystemPromptEvent is required" \
+  --check api.requests eq 3 --check api.paths.0 eq /vllm/classify --check api.auth.0 eq "Bearer critic-key" \
+  --check api.models.0 eq my-critic --check api.input_starts_with_system eq true --check api.input_has_tools eq true \
+  --check api.first_score eq 0.3 --check api.first_event_ids gt 0 --check api.first_issues.0 eq loop_behavior \
+  --check api.first_display contains "Potential Issues: Loop Behavior" \
+  --check api.last_score eq 0.95 \
+  --check api.followups.0 matches "Potential agent issues: Loop Behavior .80%." \
+  --check api.followups len-eq 1
+{
+  "ok": true,
+  "refine": {
+    "status": "finished",
+    "refinements": 2,
+    "finish_scores": [
+      0.2,
+      0.3,
+      0.1
+    ],
+    "terminal_scores": [
+      null
+    ],
+    "message_scores": [],
+    "followups": [
+      "The task appears incomplete (iteration 1, predicted success likelihood: 20.0%).\n\nPlease review what you've done and verify each requirement is met.\nList what's working and what needs fixing, then complete the task.\n",
+      "The task appears incomplete (iteration 2, predicted success likelihood: 30.0%).\n\nPlease review what you've done and verify each requirement is met.\nList what's working and what needs fixing, then complete the task.\n"
+    ],
+    "rejections": [],
+    "script_left": 0
+  },
+  "threshold": {
+    "status": "finished",
+    "refinements": 1,
+    "finish_scores": [
+      0.2,
+      0.6
+    ],
+    "terminal_scores": [
+      null
+    ],
+    "message_scores": [],
+    "followups": [
+      "The task appears incomplete (iteration 1, predicted success likelihood: 20.0%).\n\nPlease review what you've done and verify each requirement is met.\nList what's working and what needs fixing, then complete the task.\n"
+    ],
+    "rejections": [],
+    "script_left": 0
+  },
+  "message": {
+    "status": "finished",
+    "refinements": 0,
+    "finish_scores": [],
+    "terminal_scores": [
+      null
+    ],
+    "message_scores": [
+      0.1
+    ],
+    "followups": [],
+    "rejections": [],
+    "script_left": 0
+  },
+  "all": {
+    "status": "finished",
+    "refinements": 0,
+    "finish_scores": [
+      0.8
+    ],
+    "terminal_scores": [
+      0.9
+    ],
+    "message_scores": [],
+    "followups": [],
+    "rejections": [],
+    "script_left": 0
+  },
+  "broken": {
+    "status": "finished",
+    "refinements": 0,
+    "finish_scores": [
+      null
+    ],
+    "terminal_scores": [
+      null
+    ],
+    "message_scores": [],
+    "followups": [],
+    "rejections": [],
+    "script_left": 0
+  },
+  "hooked": {
+    "status": "finished",
+    "refinements": 0,
+    "finish_scores": [
+      0.2,
+      0.9
+    ],
+    "terminal_scores": [
+      null
+    ],
+    "message_scores": [],
+    "followups": [],
+    "rejections": [
+      "hook"
+    ],
+    "script_left": 0
+  },
+  "api": {
+    "status": "finished",
+    "refinements": 1,
+    "needs_system_prompt": "SystemPromptEvent is required for APIBasedCritic evaluation",
+    "requests": 3,
+    "paths": [
+      "/vllm/classify"
+    ],
+    "auth": [
+      "Bearer critic-key"
+    ],
+    "models": [
+      "my-critic"
+    ],
+    "input_starts_with_system": true,
+    "input_has_tools": true,
+    "first_score": 0.3,
+    "first_event_ids": 4,
+    "first_issues": [
+      "loop_behavior"
+    ],
+    "first_display": "\n\nCritic: agent success likelihood \u2605\u2605\u2606\u2606\u2606 (30.0%)\n  Potential Issues: Loop Behavior (likelihood 80%)\n",
+    "last_score": 0.95,
+    "followups": [
+      "The task appears incomplete (iteration 1, predicted success likelihood: 30.0%).\n\nPotential agent issues: Loop Behavior (80%)\n\nPlease review what you've done and verify each requirement is met.\nList what's working and what needs fixing, then complete the task."
+    ],
+    "greeting": null
+  },
+  "_exit": 0,
+  "_seconds": 8.9,
+  "checks": [
+    {
+      "check": "api.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "api.refinements eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "api.needs_system_prompt contains SystemPromptEvent is required",
+      "ok": true,
+      "actual": "SystemPromptEvent is required for APIBasedCritic evaluation"
+    },
+    {
+      "check": "api.requests eq 3",
+      "ok": true,
+      "actual": "3"
+    },
+    {
+      "check": "api.paths.0 eq /vllm/classify",
+      "ok": true,
+      "actual": "/vllm/classify"
+    },
+    {
+      "check": "api.auth.0 eq Bearer critic-key",
+      "ok": true,
+      "actual": "Bearer critic-key"
+    },
+    {
+      "check": "api.models.0 eq my-critic",
+      "ok": true,
+      "actual": "my-critic"
+    },
+    {
+      "check": "api.input_starts_with_system eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "api.input_has_tools eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "api.first_score eq 0.3",
+      "ok": true,
+      "actual": "0.3"
+    },
+    {
+      "check": "api.first_event_ids gt 0",
+      "ok": true,
+      "actual": "4"
+    },
+    {
+      "check": "api.first_issues.0 eq loop_behavior",
+      "ok": true,
+      "actual": "loop_behavior"
+    },
+    {
+      "check": "api.first_display contains Potential Issues: Loop Behavior",
+      "ok": true,
+      "actual": "\n\nCritic: agent success likelihood \u2605\u2605\u2606\u2606\u2606 (30.0%)\n  Potential Issues: Loop Behavior (likelihood 80%)\n"
+    },
+    {
+      "check": "api.last_score eq 0.95",
+      "ok": true,
+      "actual": "0.95"
+    },
+    {
+      "check": "api.followups.0 matches Potential agent issues: Loop Behavior .80%.",
+      "ok": true,
+      "actual": "The task appears incomplete (iteration 1, predicted success likelihood: 30.0%).\n\nPotential agent issues: Loop Behavior (80%)\n\nPlease review what you've done and verify each requirement is met.\nList wh"
+    },
+    {
+      "check": "api.followups len-eq 1",
+      "ok": true,
+      "actual": "[\"The task appears incomplete (iteration 1, predicted success likelihood: 30.0%).\\n\\nPotential agent issues: Loop Behavior (80%)\\n\\nPlease review what you've done and verify each requirement is met.\\n"
+    }
+  ]
+}
+
+[exit 0 after 9s]

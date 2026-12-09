@@ -1,0 +1,393 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S13/secrets_run --arg sync \
+  --check sources.static_value eq static-val --check sources.static_dump eq "**********" \
+  --check sources.static_exposed eq static-val --check sources.lookup_value eq val-alpha \
+  --check sources.lookup_auth_sent eq "Bearer svc-key" --check sources.lookup_dump_headers.Authorization eq "**********" \
+  --check sources.lookup_dump_headers.X-Trace eq t1 --check sources.lookup_cipher_hides eq true \
+  --check sources.lookup_cipher_restores eq "Bearer svc-key" --check sources.relative_url eq true \
+  --check sources.relative_value eq val-relative --check sources.local_resolver_value eq local-val \
+  --check sources.local_resolver_http_requests eq 0 --check sources.declined_falls_back eq val-other \
+  --check sources.polymorphic eq LookupSecret \
+  --check registry.find_case_insensitive len-eq 2 --check registry.env_for_command.LATE_TOKEN eq late-val \
+  --check registry.env_for_command.BROKEN missing --check registry.env_without_reference len-eq 0 \
+  --check registry.counter_calls_before_masking eq 0 --check registry.broken_hits_after_remask eq 0 \
+  --check registry.overwrite eq late-val-2 --check registry.stream_split_value eq "start <secret-hidden> end" \
+  --check registry.roundtrip_masks eq "x <secret-hidden> <secret-hidden> y" \
+  --check run.status eq finished --check run.token_file eq tok-abc-s13 \
+  --check run.others_file eq "val-beta ctx-only-val late-val" \
+  --check run.terminal_0 contains "token=<secret-hidden>" --check run.terminal_0 not-contains tok-abc-s13 \
+  --check run.terminal_1 contains "<secret-hidden> <secret-hidden> <secret-hidden>" \
+  --check run.file_view_masked eq true --check run.file_view_leaks eq false \
+  --check run.grep_masked eq true --check run.grep_leaks eq false --check run.glob_masked eq true --check run.glob_leaks eq false \
+  --check run.agent_message eq "I found <secret-hidden> and <secret-hidden>." \
+  --check run.prompt_lists len-eq 4 --check run.prompt_leaks eq false \
+  --check run.persisted_leaks eq false --check run.persisted_masked eq true \
+  --check models.title eq "t <secret-hidden>" --check models.inner_note eq "n <secret-hidden>" \
+  --check models.inner_tags.0 eq "<secret-hidden>" --check models.items.0 eq "i <secret-hidden>" \
+  --check models.mapping.k eq "v <secret-hidden>" --check models.pair.0 eq "p <secret-hidden>" \
+  --check models.pair_is_namedtuple eq true --check models.count eq 7 --check models.key_untouched eq AAAAs13key \
+  --check models.color_untouched eq true --check models.data_url_intact eq true \
+  --check models.https_url eq "https://img.example/?k=<secret-hidden>" --check models.text eq "<secret-hidden>"
+{
+  "ok": true,
+  "sources": {
+    "static_value": "static-val",
+    "static_dump": "**********",
+    "static_exposed": "static-val",
+    "lookup_value": "val-alpha",
+    "lookup_auth_sent": "Bearer svc-key",
+    "lookup_dump_headers": {
+      "Authorization": "**********",
+      "X-Trace": "t1"
+    },
+    "lookup_cipher_hides": true,
+    "lookup_cipher_restores": "Bearer svc-key",
+    "relative_url": true,
+    "relative_value": "val-relative",
+    "local_resolver_value": "local-val",
+    "local_resolver_http_requests": 0,
+    "declined_falls_back": "val-other",
+    "polymorphic": "LookupSecret"
+  },
+  "registry": {
+    "find_case_insensitive": [
+      "API_TOKEN",
+      "LATE_TOKEN"
+    ],
+    "env_for_command": {
+      "LATE_TOKEN": "late-val"
+    },
+    "env_without_reference": {},
+    "counter_calls_before_masking": 0,
+    "broken_hits_after_remask": 0,
+    "overwrite": "late-val-2",
+    "counter_calls": 1,
+    "stream_split_value": "start <secret-hidden> end",
+    "roundtrip_masks": "x <secret-hidden> <secret-hidden> y"
+  },
+  "run": {
+    "status": "finished",
+    "token_file": "tok-abc-s13",
+    "others_file": "val-beta ctx-only-val late-val",
+    "terminal_0": "token=<secret-hidden>\n[The command completed with exit code 0.]\n[Current working directory: /tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/sdk/pass-w3/work/S13-security-confirmation-03/block1/runs/20261209-124731-7c85ec/workspace]\n[Python interpreter: /usr/local/bin/python]\n[Command finished with exit code 0]",
+    "terminal_1": "<secret-hidden> <secret-hidden> <secret-hidden>\n[The command completed with exit code 0.]\n[Current working directory: /tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/sdk/pass-w3/work/S13-security-confirmation-03/block1/runs/20261209-124731-7c85ec/workspace]\n[Python interpreter: /usr/local/bin/python]\n[Command finished with exit code 0]",
+    "env_after_export": "1",
+    "file_view_masked": true,
+    "file_view_leaks": false,
+    "grep_masked": true,
+    "grep_leaks": false,
+    "glob_masked": true,
+    "glob_leaks": false,
+    "agent_message": "I found <secret-hidden> and <secret-hidden>.",
+    "prompt_lists": [
+      "API_TOKEN",
+      "LOOKED_UP",
+      "CTX_ONLY",
+      "LATE_TOKEN"
+    ],
+    "prompt_leaks": false,
+    "persisted_leaks": false,
+    "persisted_masked": true,
+    "action_args_keep_value": true
+  },
+  "models": {
+    "title": "t <secret-hidden>",
+    "inner_note": "n <secret-hidden>",
+    "inner_tags": [
+      "<secret-hidden>"
+    ],
+    "items": [
+      "i <secret-hidden>"
+    ],
+    "mapping": {
+      "k": "v <secret-hidden>"
+    },
+    "pair": [
+      "p <secret-hidden>",
+      1
+    ],
+    "pair_is_namedtuple": true,
+    "count": 7,
+    "key_untouched": "AAAAs13key",
+    "color_untouched": true,
+    "data_url_intact": true,
+    "https_url": "https://img.example/?k=<secret-hidden>",
+    "text": "<secret-hidden>"
+  },
+  "_exit": 0,
+  "_seconds": 7.6,
+  "checks": [
+    {
+      "check": "sources.static_value eq static-val",
+      "ok": true,
+      "actual": "static-val"
+    },
+    {
+      "check": "sources.static_dump eq **********",
+      "ok": true,
+      "actual": "**********"
+    },
+    {
+      "check": "sources.static_exposed eq static-val",
+      "ok": true,
+      "actual": "static-val"
+    },
+    {
+      "check": "sources.lookup_value eq val-alpha",
+      "ok": true,
+      "actual": "val-alpha"
+    },
+    {
+      "check": "sources.lookup_auth_sent eq Bearer svc-key",
+      "ok": true,
+      "actual": "Bearer svc-key"
+    },
+    {
+      "check": "sources.lookup_dump_headers.Authorization eq **********",
+      "ok": true,
+      "actual": "**********"
+    },
+    {
+      "check": "sources.lookup_dump_headers.X-Trace eq t1",
+      "ok": true,
+      "actual": "t1"
+    },
+    {
+      "check": "sources.lookup_cipher_hides eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "sources.lookup_cipher_restores eq Bearer svc-key",
+      "ok": true,
+      "actual": "Bearer svc-key"
+    },
+    {
+      "check": "sources.relative_url eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "sources.relative_value eq val-relative",
+      "ok": true,
+      "actual": "val-relative"
+    },
+    {
+      "check": "sources.local_resolver_value eq local-val",
+      "ok": true,
+      "actual": "local-val"
+    },
+    {
+      "check": "sources.local_resolver_http_requests eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "sources.declined_falls_back eq val-other",
+      "ok": true,
+      "actual": "val-other"
+    },
+    {
+      "check": "sources.polymorphic eq LookupSecret",
+      "ok": true,
+      "actual": "LookupSecret"
+    },
+    {
+      "check": "registry.find_case_insensitive len-eq 2",
+      "ok": true,
+      "actual": "[\"API_TOKEN\", \"LATE_TOKEN\"]"
+    },
+    {
+      "check": "registry.env_for_command.LATE_TOKEN eq late-val",
+      "ok": true,
+      "actual": "late-val"
+    },
+    {
+      "check": "registry.env_for_command.BROKEN missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "registry.env_without_reference len-eq 0",
+      "ok": true,
+      "actual": "{}"
+    },
+    {
+      "check": "registry.counter_calls_before_masking eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "registry.broken_hits_after_remask eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "registry.overwrite eq late-val-2",
+      "ok": true,
+      "actual": "late-val-2"
+    },
+    {
+      "check": "registry.stream_split_value eq start <secret-hidden> end",
+      "ok": true,
+      "actual": "start <secret-hidden> end"
+    },
+    {
+      "check": "registry.roundtrip_masks eq x <secret-hidden> <secret-hidden> y",
+      "ok": true,
+      "actual": "x <secret-hidden> <secret-hidden> y"
+    },
+    {
+      "check": "run.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "run.token_file eq tok-abc-s13",
+      "ok": true,
+      "actual": "tok-abc-s13"
+    },
+    {
+      "check": "run.others_file eq val-beta ctx-only-val late-val",
+      "ok": true,
+      "actual": "val-beta ctx-only-val late-val"
+    },
+    {
+      "check": "run.terminal_0 contains token=<secret-hidden>",
+      "ok": true,
+      "actual": "token=<secret-hidden>\n[The command completed with exit code 0.]\n[Current working directory: /tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/sdk/pass-w3/work/S13-security-confi"
+    },
+    {
+      "check": "run.terminal_0 not-contains tok-abc-s13",
+      "ok": true,
+      "actual": "token=<secret-hidden>\n[The command completed with exit code 0.]\n[Current working directory: /tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/sdk/pass-w3/work/S13-security-confi"
+    },
+    {
+      "check": "run.terminal_1 contains <secret-hidden> <secret-hidden> <secret-hidden>",
+      "ok": true,
+      "actual": "<secret-hidden> <secret-hidden> <secret-hidden>\n[The command completed with exit code 0.]\n[Current working directory: /tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/sdk/pass-"
+    },
+    {
+      "check": "run.file_view_masked eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "run.file_view_leaks eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "run.grep_masked eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "run.grep_leaks eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "run.glob_masked eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "run.glob_leaks eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "run.agent_message eq I found <secret-hidden> and <secret-hidden>.",
+      "ok": true,
+      "actual": "I found <secret-hidden> and <secret-hidden>."
+    },
+    {
+      "check": "run.prompt_lists len-eq 4",
+      "ok": true,
+      "actual": "[\"API_TOKEN\", \"LOOKED_UP\", \"CTX_ONLY\", \"LATE_TOKEN\"]"
+    },
+    {
+      "check": "run.prompt_leaks eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "run.persisted_leaks eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "run.persisted_masked eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "models.title eq t <secret-hidden>",
+      "ok": true,
+      "actual": "t <secret-hidden>"
+    },
+    {
+      "check": "models.inner_note eq n <secret-hidden>",
+      "ok": true,
+      "actual": "n <secret-hidden>"
+    },
+    {
+      "check": "models.inner_tags.0 eq <secret-hidden>",
+      "ok": true,
+      "actual": "<secret-hidden>"
+    },
+    {
+      "check": "models.items.0 eq i <secret-hidden>",
+      "ok": true,
+      "actual": "i <secret-hidden>"
+    },
+    {
+      "check": "models.mapping.k eq v <secret-hidden>",
+      "ok": true,
+      "actual": "v <secret-hidden>"
+    },
+    {
+      "check": "models.pair.0 eq p <secret-hidden>",
+      "ok": true,
+      "actual": "p <secret-hidden>"
+    },
+    {
+      "check": "models.pair_is_namedtuple eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "models.count eq 7",
+      "ok": true,
+      "actual": "7"
+    },
+    {
+      "check": "models.key_untouched eq AAAAs13key",
+      "ok": true,
+      "actual": "AAAAs13key"
+    },
+    {
+      "check": "models.color_untouched eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "models.data_url_intact eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "models.https_url eq https://img.example/?k=<secret-hidden>",
+      "ok": true,
+      "actual": "https://img.example/?k=<secret-hidden>"
+    },
+    {
+      "check": "models.text eq <secret-hidden>",
+      "ok": true,
+      "actual": "<secret-hidden>"
+    }
+  ]
+}
+
+[exit 0 after 8s]

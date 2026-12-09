@@ -1,0 +1,305 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S17/client_tools --arg conversation \
+  --check status eq finished \
+  --check tools_map eq '["finish", "navigate_to", "set_filter", "show_notification", "terminal"]' \
+  --check results.1.kind eq ClientToolObservation --check results.1.text eq "Tool call dispatched to client." \
+  --check results.1.is_error eq false \
+  --check intercepted len-eq 4 --check intercepted.0.action_type eq ClientAction_show_notification \
+  --check intercepted.0.raw_arguments.level eq info --check intercepted.1.raw_arguments.route eq /files \
+  --check intercepted.2.raw_arguments.kind eq python --check intercepted.2.args.mcp_arg_kind eq python \
+  --check kind_arg_round_trip eq true \
+  --check notify_properties eq '["security_risk", "summary", "message", "level"]' \
+  --check notify_required eq '["message", "level"]' --check notify_level_enum eq '["info", "warning", "error"]' \
+  --check navigate_properties eq '["summary", "route"]' --check mcp_schema_is_original eq true
+control-sdk program S17/client_tools --arg resume \
+  --check resumed_same_id eq true \
+  --check tools_before_run eq '["navigate_to", "set_filter", "show_notification", "terminal"]' \
+  --check status eq finished --check last_result.tool eq navigate_to \
+  --check last_result.text eq "Tool call dispatched to client." --check intercepted.0.raw_arguments.route eq /home
+{
+  "ok": true,
+  "mode": "conversation",
+  "status": "finished",
+  "tools_map": [
+    "finish",
+    "navigate_to",
+    "set_filter",
+    "show_notification",
+    "terminal"
+  ],
+  "agent_spec_names": [
+    "terminal",
+    "show_notification",
+    "navigate_to",
+    "set_filter"
+  ],
+  "results": [
+    {
+      "tool": "terminal",
+      "kind": "TerminalObservation",
+      "is_error": false,
+      "text": "3 files\n[The command completed with exit code 0.]\n[Current working directory: /tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/sdk/pass-w3/work/S17-custom-and-client-tools-07/block1/runs/20261209-125618-f21446/workspace]\n[Python interpreter: /usr/local/bin/python]\n[Command fi"
+    },
+    {
+      "tool": "show_notification",
+      "kind": "ClientToolObservation",
+      "is_error": false,
+      "text": "Tool call dispatched to client."
+    },
+    {
+      "tool": "navigate_to",
+      "kind": "ClientToolObservation",
+      "is_error": false,
+      "text": "Tool call dispatched to client."
+    },
+    {
+      "tool": "set_filter",
+      "kind": "ClientToolObservation",
+      "is_error": false,
+      "text": "Tool call dispatched to client."
+    },
+    {
+      "tool": "show_notification",
+      "kind": "ClientToolObservation",
+      "is_error": false,
+      "text": "Tool call dispatched to client."
+    }
+  ],
+  "intercepted": [
+    {
+      "tool": "show_notification",
+      "args": {
+        "message": "3 files",
+        "level": "info",
+        "kind": "ClientAction_show_notification"
+      },
+      "raw_arguments": {
+        "message": "3 files",
+        "level": "info"
+      },
+      "action_type": "ClientAction_show_notification"
+    },
+    {
+      "tool": "navigate_to",
+      "args": {
+        "route": "/files",
+        "kind": "ClientAction_navigate_to"
+      },
+      "raw_arguments": {
+        "route": "/files"
+      },
+      "action_type": "ClientAction_navigate_to"
+    },
+    {
+      "tool": "set_filter",
+      "args": {
+        "mcp_arg_kind": "python",
+        "value": "test_",
+        "kind": "ClientAction_set_filter"
+      },
+      "raw_arguments": {
+        "kind": "python",
+        "value": "test_"
+      },
+      "action_type": "ClientAction_set_filter"
+    },
+    {
+      "tool": "show_notification",
+      "args": {
+        "message": "x",
+        "level": "critical",
+        "kind": "ClientAction_show_notification"
+      },
+      "raw_arguments": {
+        "message": "x",
+        "level": "critical"
+      },
+      "action_type": "ClientAction_show_notification"
+    }
+  ],
+  "kind_arg_round_trip": true,
+  "kind_arg_value": "ClientAction_set_filter",
+  "notify_properties": [
+    "security_risk",
+    "summary",
+    "message",
+    "level"
+  ],
+  "notify_required": [
+    "message",
+    "level"
+  ],
+  "notify_level_enum": [
+    "info",
+    "warning",
+    "error"
+  ],
+  "navigate_properties": [
+    "summary",
+    "route"
+  ],
+  "mcp_schema_is_original": true,
+  "_exit": 0,
+  "_seconds": 5.4,
+  "checks": [
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "tools_map eq [\"finish\", \"navigate_to\", \"set_filter\", \"show_notification\", \"terminal\"]",
+      "ok": true,
+      "actual": "[\"finish\", \"navigate_to\", \"set_filter\", \"show_notification\", \"terminal\"]"
+    },
+    {
+      "check": "results.1.kind eq ClientToolObservation",
+      "ok": true,
+      "actual": "ClientToolObservation"
+    },
+    {
+      "check": "results.1.text eq Tool call dispatched to client.",
+      "ok": true,
+      "actual": "Tool call dispatched to client."
+    },
+    {
+      "check": "results.1.is_error eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "intercepted len-eq 4",
+      "ok": true,
+      "actual": "[{\"tool\": \"show_notification\", \"args\": {\"message\": \"3 files\", \"level\": \"info\", \"kind\": \"ClientAction_show_notification\"}, \"raw_arguments\": {\"message\": \"3 files\", \"level\": \"info\"}, \"action_type\": \"Clie"
+    },
+    {
+      "check": "intercepted.0.action_type eq ClientAction_show_notification",
+      "ok": true,
+      "actual": "ClientAction_show_notification"
+    },
+    {
+      "check": "intercepted.0.raw_arguments.level eq info",
+      "ok": true,
+      "actual": "info"
+    },
+    {
+      "check": "intercepted.1.raw_arguments.route eq /files",
+      "ok": true,
+      "actual": "/files"
+    },
+    {
+      "check": "intercepted.2.raw_arguments.kind eq python",
+      "ok": true,
+      "actual": "python"
+    },
+    {
+      "check": "intercepted.2.args.mcp_arg_kind eq python",
+      "ok": true,
+      "actual": "python"
+    },
+    {
+      "check": "kind_arg_round_trip eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "notify_properties eq [\"security_risk\", \"summary\", \"message\", \"level\"]",
+      "ok": true,
+      "actual": "[\"security_risk\", \"summary\", \"message\", \"level\"]"
+    },
+    {
+      "check": "notify_required eq [\"message\", \"level\"]",
+      "ok": true,
+      "actual": "[\"message\", \"level\"]"
+    },
+    {
+      "check": "notify_level_enum eq [\"info\", \"warning\", \"error\"]",
+      "ok": true,
+      "actual": "[\"info\", \"warning\", \"error\"]"
+    },
+    {
+      "check": "navigate_properties eq [\"summary\", \"route\"]",
+      "ok": true,
+      "actual": "[\"summary\", \"route\"]"
+    },
+    {
+      "check": "mcp_schema_is_original eq true",
+      "ok": true,
+      "actual": "true"
+    }
+  ]
+}
+{
+  "ok": true,
+  "mode": "resume",
+  "resumed_same_id": true,
+  "tools_before_run": [
+    "navigate_to",
+    "set_filter",
+    "show_notification",
+    "terminal"
+  ],
+  "status": "finished",
+  "tools_map": [
+    "finish",
+    "navigate_to",
+    "set_filter",
+    "show_notification",
+    "terminal"
+  ],
+  "last_result": {
+    "tool": "navigate_to",
+    "kind": "ClientToolObservation",
+    "is_error": false,
+    "text": "Tool call dispatched to client."
+  },
+  "intercepted": [
+    {
+      "tool": "navigate_to",
+      "args": {
+        "route": "/home",
+        "kind": "ClientAction_navigate_to"
+      },
+      "raw_arguments": {
+        "route": "/home"
+      },
+      "action_type": "ClientAction_navigate_to"
+    }
+  ],
+  "_exit": 0,
+  "_seconds": 5.2,
+  "checks": [
+    {
+      "check": "resumed_same_id eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "tools_before_run eq [\"navigate_to\", \"set_filter\", \"show_notification\", \"terminal\"]",
+      "ok": true,
+      "actual": "[\"navigate_to\", \"set_filter\", \"show_notification\", \"terminal\"]"
+    },
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "last_result.tool eq navigate_to",
+      "ok": true,
+      "actual": "navigate_to"
+    },
+    {
+      "check": "last_result.text eq Tool call dispatched to client.",
+      "ok": true,
+      "actual": "Tool call dispatched to client."
+    },
+    {
+      "check": "intercepted.0.raw_arguments.route eq /home",
+      "ok": true,
+      "actual": "/home"
+    }
+  ]
+}
+
+[exit 0 after 11s]

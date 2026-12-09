@@ -1,0 +1,39 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec -- git init -q .
+control-sdk exec --model-env -- python examples/04_llm_specific_tools/01_gpt5_apply_patch_preset.py
+control-sdk exec --expect-output GPT5 -- ls
+control-sdk exec --model-env -- python examples/04_llm_specific_tools/02_gemini_file_tools.py
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 17.0,
+  "result": null,
+  "stdout_tail": "&& wc -l GPT5_DEMO.txt\n\nTokens: \u2191 input 9.88K (total 37.9K) \u2022 cache hit 97.16% (total 96.92%) \u2022  \nreasoning 199 (total 316) \u2022 \u2193 output 339 (total 784) \u2022 $ (total 0.0008)\n\nObservation \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nTool: terminal\nResult:\nThis repository is currently empty (no commits or tracked files yet).\nIt is a Git working directory intended for OpenHands agent task runs.\n2 GPT5_DEMO.txt\n\n\ud83d\udcc1 Working directory: \n/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/sdk/pas\ns-w3/work/S14-core-tools-23/block1/runs/20261209-125342-84a126/workspace\n\ud83d\udc0d Python interpreter: /usr/local/bin/python\n\u2705 Exit code: 0\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nCreated `/\u2026/workspace/GPT5_DEMO.txt` at the repo root with exactly two lines:\n\n```\nThis repository is currently empty (no commits or tracked files yet).\nIt is a Git working directory intended for OpenHands agent task runs.\n```\n\nA note on the content: the repository has no commits, no remotes, and no files \nother than `.git/`, so there was no actual project to describe. I described \nwhat's genuinely there rather than inventing specifics (language, purpose, \nframework). If you point me at the real repo or tell me what it's for, I'll \nrewrite those two lines to match it.\n\nTokens: \u2191 input 10.17K (total 48.08K) \u2022 cache hit 96.88% (total 96.91%) \u2022  \nreasoning 0 (total 316) \u2022 \u2193 output 132 (total 916) \u2022 $ (total 0.0009)\n\nEXAMPLE_COST: 0.000912126\n",
+  "stderr_tail": "[12/09/26 12:53:46] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n[12/09/26 12:53:48] WARNING  Running as root - disabling Chromium    impl.py:514\n                             sandbox (required for root). This                  \n                             reduces security isolation.                        \n",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "GPT5_DEMO.txt\n",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 18.4,
+  "result": null,
+  "stdout_tail": "you just created.\n\nTokens: \u2191 input (total 44.93K) \u2022 cache hit (total 91.16%) \u2022  reasoning (total \n20) \u2022 \u2193 output (total 709) \u2022 $ (total 0.0011)\n\nAgent Action \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: Delete FACTS.txt and list directory\n\nReasoning:\nJust delete the file. Note: git has no commits, and FACTS.txt is untracked, so a\nplain rm is fine.\n\n$ rm FACTS.txt && ls -la\n\nTokens: \u2191 input 8.33K (total 53.26K) \u2022 cache hit 98.37% (total 92.29%) \u2022  \nreasoning 28 (total 48) \u2022 \u2193 output 113 (total 822) \u2022 $ (total 0.0013)\n\nObservation \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nTool: terminal\nResult:\ntotal 20\ndrwxr-xr-x 4 root root 4096 Dec  9 12:54 .\ndrwxr-xr-x 7 root root 4096 Dec  9 12:53 ..\ndrwxr-xr-x 7 root root 4096 Dec  9 12:54 .git\n-rw-r--r-- 1 root root  140 Dec  9 12:53 GPT5_DEMO.txt\ndrwxr-xr-x 3 root root 4096 Dec  9 12:54 logs\n\n\ud83d\udcc1 Working directory: \n/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/sdk/pas\ns-w3/work/S14-core-tools-23/block1/runs/20261209-125342-84a126/workspace\n\ud83d\udc0d Python interpreter: /usr/local/bin/python\n\u2705 Exit code: 0\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nDeleted `FACTS.txt`. The workspace is back to its original state: `.git/`, \n`GPT5_DEMO.txt`, and `logs/`.\n\nTokens: \u2191 input 8.65K (total 61.91K) \u2022 cache hit 96.23% (total 92.84%) \u2022  \nreasoning 0 (total 48) \u2022 \u2193 output 34 (total 856) \u2022 $ (total 0.0014)\n\nEXAMPLE_COST: 0.001351116\n",
+  "stderr_tail": "[12/09/26 12:54:03] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 36s]

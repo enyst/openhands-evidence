@@ -1,0 +1,17 @@
+{
+  "file": "F34-typescript-client.md",
+  "bullet": "Batch events by POST (`F34.events-batch-post`).",
+  "ids": [
+    "F34.events-batch-post"
+  ],
+  "line": 1418,
+  "script": "cat > \"$F34/typed-batch.mjs\" <<'JS'\nimport { writeFileSync } from 'node:fs';\nimport { m, c, host, apiKey, F34, NOPE, assert } from './lib.mjs';\nconst scid = process.argv[2];\nconst conversations = new c.ConversationClient({ host, apiKey });\nconst { items } = await conversations.searchEvents(scid, { limit: 2 });\nassert.equal(items.length, 2);\nconst [e0, e1] = items.map((e) => e.id);\nconst batch = await conversations.batchGetEvents(scid, [e1, NOPE, e0]);\nassert.deepEqual(batch.map((e) => e && e.id), [e1, null, e0]);\nassert.deepEqual(await new c.AgentServerClient({ host, apiKey }).conversations.batchGetEvents(scid, []), []);\nawait assert.rejects(conversations.batchGetEvents(NOPE, [e0]), (e) => m.isHttpError(e) && e.status === 404);\nawait assert.rejects(new c.ConversationClient({ host }).batchGetEvents(scid, [e0]), (e) => m.isHttpError(e) && e.status === 401);\nwriteFileSync(`${F34}/typed-batch.json`, JSON.stringify(batch));\nwriteFileSync(`${F34}/typed-batch-ids.json`, JSON.stringify([e1, NOPE, e0]));\nconsole.log('QA_F34_TYPED_BATCH_OK');\nJS\ncontrol-agent-server exec --timeout 60 --expect-output QA_F34_TYPED_BATCH_OK --save F34.events-batch-post/program -- node \"$F34/typed-batch.mjs\" \"$SCID\"\ncontrol-agent-server api GET \"/api/conversations/$SCID/events\" --json \"$(cat \"$F34/typed-batch-ids.json\")\" --expect 200 --quiet \\\n  --check . len-eq 3 --check 1 missing --raw-out \"$F34/rest-batch.json\" --save F34.events-batch-post/rest-get\ndiff <(jq -S . \"$F34/rest-batch.json\") <(jq -S . \"$F34/typed-batch.json\")\n",
+  "exit_code": 0,
+  "elapsed_ms": 1483,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"exit_code\": 0,\n  \"elapsed_ms\": 761,\n  \"stdout_tail\": \"QA_F34_TYPED_BATCH_OK\\n\",\n  \"stderr_tail\": \"\",\n  \"saved\": \"/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-134435-07c2-map-f34/evidence/F34.events-batch-post/program.json\"\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/a03f4dac-58d3-4ef9-aea4-008b2f30543d/events\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"18502\",\n      \"content-type\": \"application/json\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 70,\n  \"checks\": [\n    {\n      \"check\": \". len-eq 3\",\n      \"ok\": true,\n      \"actual\": \"[{\\\"id\\\": \\\"fe88d5a4-00da-41b1-a9fb-70adbf950cb0\\\", \\\"timestamp\\\": \\\"2026-12-09T13:44:48.167156\\\", \\\"source\\\": \\\"user\\\", \\\"parent_id\\\": \\\"9784c889-4ece-4bac-8459-540935f542d3\\\", \\\"llm_message\\\": {\\\"role\\\": \\\"user\\\", \\\"conte\\u2026\"\n    },\n    {\n      \"check\": \"1 missing\",\n      \"ok\": true,\n      \"actual\": \"null\"\n    }\n  ],\n  \"raw_out\": \"/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-134435-07c2-map-f34/fixtures/qa-f34/rest-batch.json\",\n  \"saved\": \"/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-134435-07c2-map-f34/evidence/F34.events-batch-post/rest-get.json\"\n}\n",
+  "stderr": ""
+}

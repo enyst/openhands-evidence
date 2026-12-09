@@ -1,0 +1,87 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S08/store --arg plugins \
+  --check update_requested_ref eq null --check update_version eq 2.0.0 \
+  --check update_resolved_is_v2 eq true --check installed_file_version eq 2.0.0
+{
+  "ok": true,
+  "mode": "plugins",
+  "store_under_persistence": true,
+  "install_name": "gitplug",
+  "install_version": "1.0.0",
+  "install_requested_ref": "v1",
+  "install_resolved_is_v1": true,
+  "install_path_in_store": true,
+  "listed": [
+    "gitplug",
+    "localplug"
+  ],
+  "metadata_keys": [
+    "extensions"
+  ],
+  "metadata_names": [
+    "gitplug",
+    "localplug"
+  ],
+  "loaded": [
+    "gitplug",
+    "localplug"
+  ],
+  "skills_enabled": [
+    "git-skill",
+    "local-skill"
+  ],
+  "reinstall_error": "FileExistsError",
+  "disable": true,
+  "disabled_flag": false,
+  "loaded_after_disable": [
+    "gitplug"
+  ],
+  "skills_disabled": [
+    "git-skill"
+  ],
+  "force_keeps_disabled": true,
+  "enable": true,
+  "enabled_flag": true,
+  "track_update_version": "2.0.0",
+  "track_update_resolved_is_new": true,
+  "track_installed_file_version": "2.0.0",
+  "update_version": "2.0.0",
+  "update_resolved_is_v2": true,
+  "update_resolved_is_v1": false,
+  "update_requested_ref": null,
+  "installed_file_version": "2.0.0",
+  "update_missing": null,
+  "uninstall": true,
+  "uninstall_again": false,
+  "dir_removed": true,
+  "listed_end": [
+    "localplug"
+  ],
+  "get_missing": null,
+  "_exit": 0,
+  "_seconds": 5.4,
+  "checks": [
+    {
+      "check": "update_requested_ref eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "update_version eq 2.0.0",
+      "ok": true,
+      "actual": "2.0.0"
+    },
+    {
+      "check": "update_resolved_is_v2 eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "installed_file_version eq 2.0.0",
+      "ok": true,
+      "actual": "2.0.0"
+    }
+  ]
+}
+
+[exit 0 after 6s]

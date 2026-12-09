@@ -1,0 +1,516 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S21/acp_effort --timeout 180 \
+  --check start_error missing --check start.config_calls.0 eq model=m1 --check start.config_calls.1 eq effort=high \
+  --check start.current_effort eq high --check start.available_efforts len-eq 3 --check start.hint_effort eq high \
+  --check switched.config_calls.0 eq effort=low --check switched.current_effort eq low --check switched.acp_effort eq low \
+  --check switched.same_session eq true --check switched.persisted.acp_effort eq low --check switched.persisted.hint_effort eq low \
+  --check unoffered_error contains "Reasoning effort 'ultra' is not offered for the current model" \
+  --check blank_error contains "effort must be a non-empty string" \
+  --check after_refused.config_calls len-eq 0 --check after_refused.current_effort eq low --check after_refused.acp_effort eq low \
+  --check on_m2.current_model_id eq m2 --check on_m2.current_effort eq null --check on_m2.available_efforts len-eq 0 \
+  --check on_m2.acp_effort eq low --check on_m2_error contains "offers no reasoning effort setting" \
+  --check back_on_m1.config_calls.0 eq model=m1 --check back_on_m1.config_calls.1 eq effort=low --check back_on_m1.current_effort eq low \
+  --check next_turn_error missing --check next_turn.status eq finished --check next_turn.prompts eq 1 --check next_turn.same_session eq true \
+  --check skipped_error missing --check skipped.status eq finished --check skipped.config_calls len-eq 1 \
+  --check skipped.current_effort eq medium --check skipped.acp_effort eq ultra --check skipped.warned eq true \
+  --check deferred.processes_started eq 0 --check deferred.acp_effort eq high --check deferred.hint_effort eq high \
+  --check deferred.session_id eq null --check deferred.persisted.acp_effort eq high --check deferred.blank_error contains "non-empty" \
+  --check deferred_error missing --check deferred_started.config_calls.0 eq effort=high --check deferred_started.current_effort eq high \
+  --check legacy.suffix.current_model_id eq gpt-5.5 --check legacy.suffix.config_calls.1 eq reasoning_effort=high --check legacy.suffix.current_effort eq high \
+  --check legacy.explicit.current_model_id eq gpt-5.5 --check legacy.explicit.config_calls.1 eq reasoning_effort=low --check legacy.explicit.current_effort eq low \
+  --check native_error eq "ValueError: switch_acp_effort is only supported for ACP conversations." \
+  --check discovery.error eq null --check discovery.current_model_id eq m1 --check discovery.current_effort eq medium \
+  --check discovery.available_efforts len-eq 3 --check discovery.efforts_by_model.m1 len-eq 3 --check discovery.efforts_by_model.m2 len-eq 0 \
+  --check settings_agent_effort eq low --check settings_roundtrip_effort eq low
+{
+  "ok": true,
+  "start_error": null,
+  "start": {
+    "acp_effort": "high",
+    "current_model_id": "m1",
+    "current_effort": "high",
+    "available_efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "hint_effort": "high",
+    "session_id": "sess-86cf683c3c6a",
+    "config_calls": [
+      "model=m1",
+      "effort=high"
+    ]
+  },
+  "switched": {
+    "acp_effort": "low",
+    "current_model_id": "m1",
+    "current_effort": "low",
+    "available_efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "hint_effort": "low",
+    "session_id": "sess-86cf683c3c6a",
+    "config_calls": [
+      "effort=low"
+    ],
+    "same_session": true,
+    "persisted": {
+      "acp_effort": "low",
+      "hint_effort": "low"
+    }
+  },
+  "unoffered_error": "ValueError: Reasoning effort 'ultra' is not offered for the current model; choose one of: low, medium, high.",
+  "blank_error": "ValueError: effort must be a non-empty string",
+  "after_refused": {
+    "acp_effort": "low",
+    "current_model_id": "m1",
+    "current_effort": "low",
+    "available_efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "hint_effort": "low",
+    "session_id": "sess-86cf683c3c6a",
+    "config_calls": []
+  },
+  "on_m2": {
+    "acp_effort": "low",
+    "current_model_id": "m2",
+    "current_effort": null,
+    "available_efforts": [],
+    "hint_effort": null,
+    "session_id": "sess-86cf683c3c6a"
+  },
+  "on_m2_error": "ValueError: The current model offers no reasoning effort setting.",
+  "back_on_m1": {
+    "acp_effort": "low",
+    "current_model_id": "m1",
+    "current_effort": "low",
+    "available_efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "hint_effort": "low",
+    "session_id": "sess-86cf683c3c6a",
+    "config_calls": [
+      "model=m1",
+      "effort=low"
+    ]
+  },
+  "next_turn_error": null,
+  "next_turn": {
+    "status": "finished",
+    "prompts": 1,
+    "same_session": true
+  },
+  "skipped_error": null,
+  "skipped": {
+    "acp_effort": "ultra",
+    "current_model_id": "m1",
+    "current_effort": "medium",
+    "available_efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "hint_effort": "medium",
+    "session_id": "sess-98a89199a248",
+    "status": "finished",
+    "config_calls": [
+      "model=m1"
+    ],
+    "warned": true
+  },
+  "deferred": {
+    "acp_effort": "high",
+    "current_model_id": null,
+    "current_effort": null,
+    "available_efforts": [],
+    "hint_effort": "high",
+    "session_id": null,
+    "processes_started": 0,
+    "persisted": {
+      "acp_effort": "high",
+      "hint_effort": "high"
+    },
+    "blank_error": "ValueError: effort must be a non-empty string"
+  },
+  "deferred_error": null,
+  "deferred_started": {
+    "acp_effort": "high",
+    "current_model_id": "m1",
+    "current_effort": "high",
+    "available_efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "hint_effort": "high",
+    "session_id": "sess-5ccd258d313e",
+    "config_calls": [
+      "effort=high"
+    ]
+  },
+  "legacy": {
+    "suffix": {
+      "acp_effort": null,
+      "current_model_id": "gpt-5.5",
+      "current_effort": "high",
+      "available_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "hint_effort": "high",
+      "session_id": "sess-a51da6dab9d6",
+      "error": null,
+      "config_calls": [
+        "model=gpt-5.5",
+        "reasoning_effort=high"
+      ]
+    },
+    "explicit": {
+      "acp_effort": "low",
+      "current_model_id": "gpt-5.5",
+      "current_effort": "low",
+      "available_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "hint_effort": "low",
+      "session_id": "sess-1d2d982ae360",
+      "error": null,
+      "config_calls": [
+        "model=gpt-5.5",
+        "reasoning_effort=low"
+      ]
+    }
+  },
+  "native_error": "ValueError: switch_acp_effort is only supported for ACP conversations.",
+  "discovery": {
+    "error": null,
+    "current_model_id": "m1",
+    "current_effort": "medium",
+    "available_efforts": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "efforts_by_model": {
+      "m1": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "m2": []
+    }
+  },
+  "settings_agent_effort": "low",
+  "settings_roundtrip_effort": "low",
+  "_exit": 0,
+  "_seconds": 5.0,
+  "checks": [
+    {
+      "check": "start_error missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "start.config_calls.0 eq model=m1",
+      "ok": true,
+      "actual": "model=m1"
+    },
+    {
+      "check": "start.config_calls.1 eq effort=high",
+      "ok": true,
+      "actual": "effort=high"
+    },
+    {
+      "check": "start.current_effort eq high",
+      "ok": true,
+      "actual": "high"
+    },
+    {
+      "check": "start.available_efforts len-eq 3",
+      "ok": true,
+      "actual": "[\"low\", \"medium\", \"high\"]"
+    },
+    {
+      "check": "start.hint_effort eq high",
+      "ok": true,
+      "actual": "high"
+    },
+    {
+      "check": "switched.config_calls.0 eq effort=low",
+      "ok": true,
+      "actual": "effort=low"
+    },
+    {
+      "check": "switched.current_effort eq low",
+      "ok": true,
+      "actual": "low"
+    },
+    {
+      "check": "switched.acp_effort eq low",
+      "ok": true,
+      "actual": "low"
+    },
+    {
+      "check": "switched.same_session eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "switched.persisted.acp_effort eq low",
+      "ok": true,
+      "actual": "low"
+    },
+    {
+      "check": "switched.persisted.hint_effort eq low",
+      "ok": true,
+      "actual": "low"
+    },
+    {
+      "check": "unoffered_error contains Reasoning effort 'ultra' is not offered for the current model",
+      "ok": true,
+      "actual": "ValueError: Reasoning effort 'ultra' is not offered for the current model; choose one of: low, medium, high."
+    },
+    {
+      "check": "blank_error contains effort must be a non-empty string",
+      "ok": true,
+      "actual": "ValueError: effort must be a non-empty string"
+    },
+    {
+      "check": "after_refused.config_calls len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "after_refused.current_effort eq low",
+      "ok": true,
+      "actual": "low"
+    },
+    {
+      "check": "after_refused.acp_effort eq low",
+      "ok": true,
+      "actual": "low"
+    },
+    {
+      "check": "on_m2.current_model_id eq m2",
+      "ok": true,
+      "actual": "m2"
+    },
+    {
+      "check": "on_m2.current_effort eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "on_m2.available_efforts len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "on_m2.acp_effort eq low",
+      "ok": true,
+      "actual": "low"
+    },
+    {
+      "check": "on_m2_error contains offers no reasoning effort setting",
+      "ok": true,
+      "actual": "ValueError: The current model offers no reasoning effort setting."
+    },
+    {
+      "check": "back_on_m1.config_calls.0 eq model=m1",
+      "ok": true,
+      "actual": "model=m1"
+    },
+    {
+      "check": "back_on_m1.config_calls.1 eq effort=low",
+      "ok": true,
+      "actual": "effort=low"
+    },
+    {
+      "check": "back_on_m1.current_effort eq low",
+      "ok": true,
+      "actual": "low"
+    },
+    {
+      "check": "next_turn_error missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "next_turn.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "next_turn.prompts eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "next_turn.same_session eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "skipped_error missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "skipped.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "skipped.config_calls len-eq 1",
+      "ok": true,
+      "actual": "[\"model=m1\"]"
+    },
+    {
+      "check": "skipped.current_effort eq medium",
+      "ok": true,
+      "actual": "medium"
+    },
+    {
+      "check": "skipped.acp_effort eq ultra",
+      "ok": true,
+      "actual": "ultra"
+    },
+    {
+      "check": "skipped.warned eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "deferred.processes_started eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "deferred.acp_effort eq high",
+      "ok": true,
+      "actual": "high"
+    },
+    {
+      "check": "deferred.hint_effort eq high",
+      "ok": true,
+      "actual": "high"
+    },
+    {
+      "check": "deferred.session_id eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "deferred.persisted.acp_effort eq high",
+      "ok": true,
+      "actual": "high"
+    },
+    {
+      "check": "deferred.blank_error contains non-empty",
+      "ok": true,
+      "actual": "ValueError: effort must be a non-empty string"
+    },
+    {
+      "check": "deferred_error missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "deferred_started.config_calls.0 eq effort=high",
+      "ok": true,
+      "actual": "effort=high"
+    },
+    {
+      "check": "deferred_started.current_effort eq high",
+      "ok": true,
+      "actual": "high"
+    },
+    {
+      "check": "legacy.suffix.current_model_id eq gpt-5.5",
+      "ok": true,
+      "actual": "gpt-5.5"
+    },
+    {
+      "check": "legacy.suffix.config_calls.1 eq reasoning_effort=high",
+      "ok": true,
+      "actual": "reasoning_effort=high"
+    },
+    {
+      "check": "legacy.suffix.current_effort eq high",
+      "ok": true,
+      "actual": "high"
+    },
+    {
+      "check": "legacy.explicit.current_model_id eq gpt-5.5",
+      "ok": true,
+      "actual": "gpt-5.5"
+    },
+    {
+      "check": "legacy.explicit.config_calls.1 eq reasoning_effort=low",
+      "ok": true,
+      "actual": "reasoning_effort=low"
+    },
+    {
+      "check": "legacy.explicit.current_effort eq low",
+      "ok": true,
+      "actual": "low"
+    },
+    {
+      "check": "native_error eq ValueError: switch_acp_effort is only supported for ACP conversations.",
+      "ok": true,
+      "actual": "ValueError: switch_acp_effort is only supported for ACP conversations."
+    },
+    {
+      "check": "discovery.error eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "discovery.current_model_id eq m1",
+      "ok": true,
+      "actual": "m1"
+    },
+    {
+      "check": "discovery.current_effort eq medium",
+      "ok": true,
+      "actual": "medium"
+    },
+    {
+      "check": "discovery.available_efforts len-eq 3",
+      "ok": true,
+      "actual": "[\"low\", \"medium\", \"high\"]"
+    },
+    {
+      "check": "discovery.efforts_by_model.m1 len-eq 3",
+      "ok": true,
+      "actual": "[\"low\", \"medium\", \"high\"]"
+    },
+    {
+      "check": "discovery.efforts_by_model.m2 len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "settings_agent_effort eq low",
+      "ok": true,
+      "actual": "low"
+    },
+    {
+      "check": "settings_roundtrip_effort eq low",
+      "ok": true,
+      "actual": "low"
+    }
+  ]
+}
+
+[exit 0 after 5s]

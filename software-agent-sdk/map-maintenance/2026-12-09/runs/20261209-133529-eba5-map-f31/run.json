@@ -1,0 +1,86 @@
+{
+  "id": "20261209-133529-eba5-map-f31",
+  "mode": "launch",
+  "host": "127.0.0.1",
+  "port": 50119,
+  "url": "http://127.0.0.1:50119",
+  "vscode_port": 41285,
+  "vscode": false,
+  "preload_tools": false,
+  "deferred_init": false,
+  "auth": true,
+  "checkout": "/home/user/software-agent-sdk",
+  "checkout_sha": "27364e29b50c66ed2fe9eee4f1b3ecfcb9d10051",
+  "checkout_ref": "cloud/dreamy-albattani-d52au3",
+  "extra_env": {},
+  "pass_env": [],
+  "created_at": "2026-12-09T13:35:29Z",
+  "processes": [
+    {
+      "name": "qa-f31-tool",
+      "kind": "llm-stub",
+      "pid": 26341,
+      "pgid": 26341,
+      "url": "http://127.0.0.1:37715",
+      "out": "/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-133529-eba5-map-f31/fixtures/qa-f31-tool.jsonl",
+      "started_at": "2026-12-09T13:35:41Z",
+      "stopped_at": "2026-12-09T13:44:34Z"
+    },
+    {
+      "name": "qa-f31-hang",
+      "kind": "llm-stub",
+      "pid": 26347,
+      "pgid": 26347,
+      "url": "http://127.0.0.1:53541",
+      "out": "/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-133529-eba5-map-f31/fixtures/qa-f31-hang.jsonl",
+      "started_at": "2026-12-09T13:35:42Z",
+      "stopped_at": "2026-12-09T13:44:34Z"
+    },
+    {
+      "name": "qa-f31-zombie-parent",
+      "kind": "helper",
+      "pid": 26524,
+      "pgid": 26524,
+      "command": "python3 -c 'import ctypes, subprocess, sys, time; ctypes.CDLL(None).prctl(36, 1, 0, 0, 0); subprocess.run(sys.argv[1:], check=True); time.sleep(900)' control-agent-server launch --new --name f31-zombie --print-run",
+      "log": "/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-133529-eba5-map-f31/fixtures/qa-f31-zombie-parent.log",
+      "started_at": "2026-12-09T13:36:12Z",
+      "stopped_at": "2026-12-09T13:36:31Z"
+    },
+    {
+      "name": "qa-f31-batch",
+      "kind": "llm-stub",
+      "pid": 26794,
+      "pgid": 26794,
+      "url": "http://127.0.0.1:48015",
+      "out": "/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-133529-eba5-map-f31/fixtures/qa-f31-batch.jsonl",
+      "started_at": "2026-12-09T13:36:45Z",
+      "stopped_at": "2026-12-09T13:44:34Z"
+    },
+    {
+      "name": "f31-subscribed",
+      "kind": "ws-capture",
+      "pid": 27883,
+      "pgid": 27883,
+      "out": "/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-133529-eba5-map-f31/captures/f31-subscribed.jsonl",
+      "path": "/sockets/events/a5659875-82ac-4bf8-a649-10f8f783f7f0",
+      "started_at": "2026-12-09T13:39:44Z",
+      "stopped_at": "2026-12-09T13:40:46Z"
+    }
+  ],
+  "config_overrides": {},
+  "tmux_dir": "/tmp/ohv-4f9151",
+  "pid": 28893,
+  "pgid": 28893,
+  "started_at": "2026-12-09T13:44:22Z",
+  "stopped_at": "2026-12-09T13:44:34Z",
+  "command": [
+    "/home/user/software-agent-sdk/.venv/bin/python",
+    "-m",
+    "openhands.agent_server",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "50119"
+  ],
+  "keep_previous_secret_key": false
+}

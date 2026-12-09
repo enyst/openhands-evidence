@@ -1,0 +1,36 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S13/secret_overlap --check status eq finished --check observations eq 1 \
+  --check observation contains "<secret-hidden>" --check unmasked eq "a= b="
+{
+  "status": "finished",
+  "observations": 1,
+  "observation": "a=<secret-hidden> b=<secret-hidden>",
+  "unmasked": "a= b=",
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 5.9,
+  "checks": [
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "observations eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "observation contains <secret-hidden>",
+      "ok": true,
+      "actual": "a=<secret-hidden> b=<secret-hidden>"
+    },
+    {
+      "check": "unmasked eq a= b=",
+      "ok": true,
+      "actual": "a= b="
+    }
+  ]
+}
+
+[exit 0 after 6s]

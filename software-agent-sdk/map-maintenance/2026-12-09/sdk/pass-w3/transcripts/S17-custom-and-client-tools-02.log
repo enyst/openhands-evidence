@@ -1,0 +1,385 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S17/custom_tools --arg registry \
+  --check callable_factory contains "TypeError: register_tool" --check callable_factory contains "only accepts" \
+  --check empty_name eq "ValueError: ToolDefinition name must be a non-empty string" \
+  --check instance_same_object eq true --check instance_with_params contains "is a fixed instance" \
+  --check duplicate_warning eq '["Duplicate tool name registered: word_count"]' \
+  --check unregistered contains "ToolDefinition 'no_such_tool' is not registered" \
+  --check unregistered matches "^KeyError" \
+  --check builtin_finish eq '["FinishTool"]' \
+  --check tool_set_names eq '["add_note", "list_notes"]' --check tool_set_shares_notebook eq true \
+  --check params_reached_create eq true --check word_count_root_is_workspace eq true \
+  --check create_rejects_unknown_param contains "word_count takes no params" \
+  --check response_schema_fields eq '["path", "summary", "verdict"]' \
+  --check response_schema_on_set contains "requires a spec that resolves to exactly one tool" \
+  --check names.WordCountTool eq word_count --check names.NotebookToolSet eq notebook_tool_set \
+  --check names.ShoutTool eq yell --check names.AddNoteTool eq add_note \
+  --check glob_before_import eq false --check glob_after_import eq true --check glob_resolves eq '["glob"]' \
+  --check spec_round_trip eq true --check spec_params_copied eq true \
+  --check spec_empty_name contains "Tool name cannot be empty" \
+  --check gated_usable_off eq false --check gated_listed_off eq false --check gated_usable_on eq true \
+  --check broken_usable eq false --check broken_warning.0 contains "Failed to determine usability for tool 'broken_check'" \
+  --check available.finish eq true --check available.gated eq false \
+  --check available.gated_unchecked eq true --check available.no_such_tool eq false \
+  --check catalog_word_count.user_selectable eq true --check catalog_word_count.usable eq true \
+  --check catalog_word_count.in_default_set eq false --check catalog_gated_usable eq false \
+  --check catalog_switch_llm_count eq 1 --check catalog_has_class_names eq false \
+  --check catalog_router.user_selectable eq false --check catalog_unchecked_all_usable eq true \
+  --check catalog_default_set contains terminal --check catalog_default_set contains file_editor \
+  --check late_while_sealed eq false --check late_resolves_while_sealed eq '["word_count"]' \
+  --check late_after_unseal eq true \
+  --check qualname_word_count eq S17.mytools --check qualname_glob eq openhands.tools.glob.definition \
+  --check qualnames_is_copy eq true
+{
+  "ok": true,
+  "mode": "registry",
+  "callable_factory": "TypeError: register_tool(...) only accepts: (1) a ToolDefinition instance with .executor, or (2) a ToolDefinition subclass with .create(**params)",
+  "empty_name": "ValueError: ToolDefinition name must be a non-empty string",
+  "instance_same_object": true,
+  "instance_with_params": "ValueError: ToolDefinition 'wc_instance' is a fixed instance; params not supported",
+  "duplicate_warning": [
+    "Duplicate tool name registered: word_count"
+  ],
+  "unregistered": "KeyError: \"ToolDefinition 'no_such_tool' is not registered\"",
+  "builtin_finish": [
+    "FinishTool"
+  ],
+  "tool_set_names": [
+    "add_note",
+    "list_notes"
+  ],
+  "tool_set_shares_notebook": true,
+  "params_reached_create": true,
+  "word_count_root_is_workspace": true,
+  "create_rejects_unknown_param": "ValueError: word_count takes no params, got ['colour']",
+  "response_schema_fields": [
+    "path",
+    "summary",
+    "verdict"
+  ],
+  "response_schema_on_set": "ValueError: response_schema requires a spec that resolves to exactly one tool",
+  "names": {
+    "WordCountTool": "word_count",
+    "NotebookToolSet": "notebook_tool_set",
+    "ShoutTool": "yell",
+    "AddNoteTool": "add_note",
+    "GatedTool": "gated"
+  },
+  "glob_before_import": false,
+  "glob_after_import": true,
+  "glob_resolves": [
+    "glob"
+  ],
+  "spec_json": "{\"name\":\"notebook_tool_set\",\"params\":{\"name\":\"x\",\"delay\":0.5}}",
+  "spec_round_trip": true,
+  "spec_params_copied": true,
+  "spec_reassign": "no error",
+  "spec_empty_name": "ValidationError: 1 validation error for Tool\nname\n  Value error, Tool name cannot be empty [type=value_error, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+  "gated_usable_off": false,
+  "gated_listed_off": false,
+  "gated_usable_on": true,
+  "broken_usable": false,
+  "broken_warning": [
+    "Failed to determine usability for tool 'broken_check'"
+  ],
+  "available": {
+    "finish": true,
+    "gated": false,
+    "gated_unchecked": true,
+    "no_such_tool": false
+  },
+  "catalog_word_count": {
+    "name": "word_count",
+    "user_selectable": true,
+    "usable": true,
+    "description": "",
+    "in_default_set": false
+  },
+  "catalog_gated_usable": false,
+  "catalog_switch_llm_count": 1,
+  "catalog_has_class_names": false,
+  "catalog_finish": null,
+  "catalog_router": {
+    "name": "route_task_to_model",
+    "user_selectable": false,
+    "usable": true,
+    "description": "",
+    "in_default_set": false
+  },
+  "catalog_unchecked_all_usable": true,
+  "catalog_default_set": [
+    "file_editor",
+    "switch_llm",
+    "task_tracker",
+    "terminal"
+  ],
+  "late_while_sealed": false,
+  "late_resolves_while_sealed": [
+    "word_count"
+  ],
+  "late_after_unseal": true,
+  "qualname_word_count": "S17.mytools",
+  "qualname_glob": "openhands.tools.glob.definition",
+  "qualnames_is_copy": true,
+  "_exit": 0,
+  "_seconds": 5.8,
+  "checks": [
+    {
+      "check": "callable_factory contains TypeError: register_tool",
+      "ok": true,
+      "actual": "TypeError: register_tool(...) only accepts: (1) a ToolDefinition instance with .executor, or (2) a ToolDefinition subclass with .create(**params)"
+    },
+    {
+      "check": "callable_factory contains only accepts",
+      "ok": true,
+      "actual": "TypeError: register_tool(...) only accepts: (1) a ToolDefinition instance with .executor, or (2) a ToolDefinition subclass with .create(**params)"
+    },
+    {
+      "check": "empty_name eq ValueError: ToolDefinition name must be a non-empty string",
+      "ok": true,
+      "actual": "ValueError: ToolDefinition name must be a non-empty string"
+    },
+    {
+      "check": "instance_same_object eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "instance_with_params contains is a fixed instance",
+      "ok": true,
+      "actual": "ValueError: ToolDefinition 'wc_instance' is a fixed instance; params not supported"
+    },
+    {
+      "check": "duplicate_warning eq [\"Duplicate tool name registered: word_count\"]",
+      "ok": true,
+      "actual": "[\"Duplicate tool name registered: word_count\"]"
+    },
+    {
+      "check": "unregistered contains ToolDefinition 'no_such_tool' is not registered",
+      "ok": true,
+      "actual": "KeyError: \"ToolDefinition 'no_such_tool' is not registered\""
+    },
+    {
+      "check": "unregistered matches ^KeyError",
+      "ok": true,
+      "actual": "KeyError: \"ToolDefinition 'no_such_tool' is not registered\""
+    },
+    {
+      "check": "builtin_finish eq [\"FinishTool\"]",
+      "ok": true,
+      "actual": "[\"FinishTool\"]"
+    },
+    {
+      "check": "tool_set_names eq [\"add_note\", \"list_notes\"]",
+      "ok": true,
+      "actual": "[\"add_note\", \"list_notes\"]"
+    },
+    {
+      "check": "tool_set_shares_notebook eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "params_reached_create eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "word_count_root_is_workspace eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "create_rejects_unknown_param contains word_count takes no params",
+      "ok": true,
+      "actual": "ValueError: word_count takes no params, got ['colour']"
+    },
+    {
+      "check": "response_schema_fields eq [\"path\", \"summary\", \"verdict\"]",
+      "ok": true,
+      "actual": "[\"path\", \"summary\", \"verdict\"]"
+    },
+    {
+      "check": "response_schema_on_set contains requires a spec that resolves to exactly one tool",
+      "ok": true,
+      "actual": "ValueError: response_schema requires a spec that resolves to exactly one tool"
+    },
+    {
+      "check": "names.WordCountTool eq word_count",
+      "ok": true,
+      "actual": "word_count"
+    },
+    {
+      "check": "names.NotebookToolSet eq notebook_tool_set",
+      "ok": true,
+      "actual": "notebook_tool_set"
+    },
+    {
+      "check": "names.ShoutTool eq yell",
+      "ok": true,
+      "actual": "yell"
+    },
+    {
+      "check": "names.AddNoteTool eq add_note",
+      "ok": true,
+      "actual": "add_note"
+    },
+    {
+      "check": "glob_before_import eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "glob_after_import eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "glob_resolves eq [\"glob\"]",
+      "ok": true,
+      "actual": "[\"glob\"]"
+    },
+    {
+      "check": "spec_round_trip eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "spec_params_copied eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "spec_empty_name contains Tool name cannot be empty",
+      "ok": true,
+      "actual": "ValidationError: 1 validation error for Tool\nname\n  Value error, Tool name cannot be empty [type=value_error, input_value='', input_type=str]\n    For further information visit https://errors.pydantic."
+    },
+    {
+      "check": "gated_usable_off eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "gated_listed_off eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "gated_usable_on eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "broken_usable eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "broken_warning.0 contains Failed to determine usability for tool 'broken_check'",
+      "ok": true,
+      "actual": "Failed to determine usability for tool 'broken_check'"
+    },
+    {
+      "check": "available.finish eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "available.gated eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "available.gated_unchecked eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "available.no_such_tool eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "catalog_word_count.user_selectable eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "catalog_word_count.usable eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "catalog_word_count.in_default_set eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "catalog_gated_usable eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "catalog_switch_llm_count eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "catalog_has_class_names eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "catalog_router.user_selectable eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "catalog_unchecked_all_usable eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "catalog_default_set contains terminal",
+      "ok": true,
+      "actual": "[\"file_editor\", \"switch_llm\", \"task_tracker\", \"terminal\"]"
+    },
+    {
+      "check": "catalog_default_set contains file_editor",
+      "ok": true,
+      "actual": "[\"file_editor\", \"switch_llm\", \"task_tracker\", \"terminal\"]"
+    },
+    {
+      "check": "late_while_sealed eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "late_resolves_while_sealed eq [\"word_count\"]",
+      "ok": true,
+      "actual": "[\"word_count\"]"
+    },
+    {
+      "check": "late_after_unseal eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "qualname_word_count eq S17.mytools",
+      "ok": true,
+      "actual": "S17.mytools"
+    },
+    {
+      "check": "qualname_glob eq openhands.tools.glob.definition",
+      "ok": true,
+      "actual": "openhands.tools.glob.definition"
+    },
+    {
+      "check": "qualnames_is_copy eq true",
+      "ok": true,
+      "actual": "true"
+    }
+  ]
+}
+
+[exit 0 after 6s]

@@ -1,0 +1,57 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S08/market --arg imports \
+  --check plugin_Marketplace eq AttributeError --check plugin_MarketplaceRegistry eq AttributeError \
+  --check types_MarketplaceOwner eq AttributeError --check types_MarketplacePluginEntry eq AttributeError \
+  --check from_import eq ImportError \
+  --check canonical eq '["Marketplace", "MarketplaceOwner", "MarketplaceRegistration", "MarketplaceRegistry"]'
+{
+  "ok": true,
+  "mode": "imports",
+  "plugin_Marketplace": "AttributeError",
+  "plugin_MarketplaceRegistry": "AttributeError",
+  "types_MarketplaceOwner": "AttributeError",
+  "types_MarketplacePluginEntry": "AttributeError",
+  "from_import": "ImportError",
+  "canonical": [
+    "Marketplace",
+    "MarketplaceOwner",
+    "MarketplaceRegistration",
+    "MarketplaceRegistry"
+  ],
+  "_exit": 0,
+  "_seconds": 5.8,
+  "checks": [
+    {
+      "check": "plugin_Marketplace eq AttributeError",
+      "ok": true,
+      "actual": "AttributeError"
+    },
+    {
+      "check": "plugin_MarketplaceRegistry eq AttributeError",
+      "ok": true,
+      "actual": "AttributeError"
+    },
+    {
+      "check": "types_MarketplaceOwner eq AttributeError",
+      "ok": true,
+      "actual": "AttributeError"
+    },
+    {
+      "check": "types_MarketplacePluginEntry eq AttributeError",
+      "ok": true,
+      "actual": "AttributeError"
+    },
+    {
+      "check": "from_import eq ImportError",
+      "ok": true,
+      "actual": "ImportError"
+    },
+    {
+      "check": "canonical eq [\"Marketplace\", \"MarketplaceOwner\", \"MarketplaceRegistration\", \"MarketplaceRegistry\"]",
+      "ok": true,
+      "actual": "[\"Marketplace\", \"MarketplaceOwner\", \"MarketplaceRegistration\", \"MarketplaceRegistry\"]"
+    }
+  ]
+}
+
+[exit 0 after 6s]

@@ -1,0 +1,223 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S04/turn_pickup --arg turns \
+  --check first_run_signals eq 3 --check ops len-eq 5 \
+  --check ops.0 eq turn_pickup --check ops.1 eq turn_pickup --check ops.2 eq turn_finished \
+  --check ops.3 eq turn_pickup --check ops.4 eq turn_finished \
+  --check pickup_texts.0 len-eq 2 --check pickup_texts.0.0 eq QA_S04_FIRST --check pickup_texts.0.1 eq QA_S04_SECOND \
+  --check pickup_texts.1 len-eq 1 --check pickup_texts.1.0 eq QA_S04_SENT_MID_CALL \
+  --check pickup_texts.2 len-eq 1 --check pickup_texts.2.0 eq QA_S04_NEXT_TURN \
+  --check all_conversation_ids_match eq true --check pickup_ids_hex32_unique eq true \
+  --check pickup_times_in_window eq true \
+  --check pickup_keys eq '["conversation_id", "message_ids", "op", "pickup_id", "pickup_realtime_ns"]' \
+  --check finished_keys eq '["conversation_id", "op"]'
+control-sdk program S04/turn_pickup --arg error \
+  --check run_error eq ConversationRunError --check ops len-eq 2 \
+  --check ops.0 eq turn_pickup --check ops.1 eq turn_finished --check pickup_texts.0.0 eq QA_S04_WILL_FAIL
+control-sdk program S04/turn_pickup --arg absent \
+  --check socket_exists eq false --check execution_status eq finished --check run_seconds lt 1
+{
+  "first_run_signals": 3,
+  "ops": [
+    "turn_pickup",
+    "turn_pickup",
+    "turn_finished",
+    "turn_pickup",
+    "turn_finished"
+  ],
+  "pickup_texts": [
+    [
+      "QA_S04_FIRST",
+      "QA_S04_SECOND"
+    ],
+    [
+      "QA_S04_SENT_MID_CALL"
+    ],
+    [
+      "QA_S04_NEXT_TURN"
+    ]
+  ],
+  "all_conversation_ids_match": true,
+  "pickup_keys": [
+    "conversation_id",
+    "message_ids",
+    "op",
+    "pickup_id",
+    "pickup_realtime_ns"
+  ],
+  "pickup_ids_hex32_unique": true,
+  "pickup_times_in_window": true,
+  "finished_keys": [
+    "conversation_id",
+    "op"
+  ],
+  "first_run_done": true,
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 5.1,
+  "checks": [
+    {
+      "check": "first_run_signals eq 3",
+      "ok": true,
+      "actual": "3"
+    },
+    {
+      "check": "ops len-eq 5",
+      "ok": true,
+      "actual": "[\"turn_pickup\", \"turn_pickup\", \"turn_finished\", \"turn_pickup\", \"turn_finished\"]"
+    },
+    {
+      "check": "ops.0 eq turn_pickup",
+      "ok": true,
+      "actual": "turn_pickup"
+    },
+    {
+      "check": "ops.1 eq turn_pickup",
+      "ok": true,
+      "actual": "turn_pickup"
+    },
+    {
+      "check": "ops.2 eq turn_finished",
+      "ok": true,
+      "actual": "turn_finished"
+    },
+    {
+      "check": "ops.3 eq turn_pickup",
+      "ok": true,
+      "actual": "turn_pickup"
+    },
+    {
+      "check": "ops.4 eq turn_finished",
+      "ok": true,
+      "actual": "turn_finished"
+    },
+    {
+      "check": "pickup_texts.0 len-eq 2",
+      "ok": true,
+      "actual": "[\"QA_S04_FIRST\", \"QA_S04_SECOND\"]"
+    },
+    {
+      "check": "pickup_texts.0.0 eq QA_S04_FIRST",
+      "ok": true,
+      "actual": "QA_S04_FIRST"
+    },
+    {
+      "check": "pickup_texts.0.1 eq QA_S04_SECOND",
+      "ok": true,
+      "actual": "QA_S04_SECOND"
+    },
+    {
+      "check": "pickup_texts.1 len-eq 1",
+      "ok": true,
+      "actual": "[\"QA_S04_SENT_MID_CALL\"]"
+    },
+    {
+      "check": "pickup_texts.1.0 eq QA_S04_SENT_MID_CALL",
+      "ok": true,
+      "actual": "QA_S04_SENT_MID_CALL"
+    },
+    {
+      "check": "pickup_texts.2 len-eq 1",
+      "ok": true,
+      "actual": "[\"QA_S04_NEXT_TURN\"]"
+    },
+    {
+      "check": "pickup_texts.2.0 eq QA_S04_NEXT_TURN",
+      "ok": true,
+      "actual": "QA_S04_NEXT_TURN"
+    },
+    {
+      "check": "all_conversation_ids_match eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "pickup_ids_hex32_unique eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "pickup_times_in_window eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "pickup_keys eq [\"conversation_id\", \"message_ids\", \"op\", \"pickup_id\", \"pickup_realtime_ns\"]",
+      "ok": true,
+      "actual": "[\"conversation_id\", \"message_ids\", \"op\", \"pickup_id\", \"pickup_realtime_ns\"]"
+    },
+    {
+      "check": "finished_keys eq [\"conversation_id\", \"op\"]",
+      "ok": true,
+      "actual": "[\"conversation_id\", \"op\"]"
+    }
+  ]
+}
+{
+  "run_error": "ConversationRunError",
+  "ops": [
+    "turn_pickup",
+    "turn_finished"
+  ],
+  "pickup_texts": [
+    [
+      "QA_S04_WILL_FAIL"
+    ]
+  ],
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 5.0,
+  "checks": [
+    {
+      "check": "run_error eq ConversationRunError",
+      "ok": true,
+      "actual": "ConversationRunError"
+    },
+    {
+      "check": "ops len-eq 2",
+      "ok": true,
+      "actual": "[\"turn_pickup\", \"turn_finished\"]"
+    },
+    {
+      "check": "ops.0 eq turn_pickup",
+      "ok": true,
+      "actual": "turn_pickup"
+    },
+    {
+      "check": "ops.1 eq turn_finished",
+      "ok": true,
+      "actual": "turn_finished"
+    },
+    {
+      "check": "pickup_texts.0.0 eq QA_S04_WILL_FAIL",
+      "ok": true,
+      "actual": "QA_S04_WILL_FAIL"
+    }
+  ]
+}
+{
+  "socket_exists": false,
+  "execution_status": "finished",
+  "run_seconds": 0.009,
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 4.8,
+  "checks": [
+    {
+      "check": "socket_exists eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "run_seconds lt 1",
+      "ok": true,
+      "actual": "0.009"
+    }
+  ]
+}
+
+[exit 0 after 15s]

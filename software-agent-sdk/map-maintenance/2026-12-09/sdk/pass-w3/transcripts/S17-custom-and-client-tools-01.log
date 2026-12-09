@@ -1,0 +1,240 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S17/custom_tools --arg conversation \
+  --check status eq finished \
+  --check tools_map eq '["add_note", "finish", "list_notes", "word_count"]' \
+  --check results.0.kind eq WordCountObservation --check results.0.text eq "doc.txt has 5 words" \
+  --check results.1.is_error eq true --check results.1.text contains "No such file: missing.txt" \
+  --check results.2.kind eq AgentErrorEvent --check results.2.text contains "Error validating tool 'word_count'" \
+  --check results.2.text contains "Field required" \
+  --check results.3.kind eq AgentErrorEvent --check results.3.text contains "Tool 'no_such_tool' not found" \
+  --check results.6.text contains "3 note" --check results.6.text contains "[high] second #a #b" \
+  --check results.6.text contains "outline: root/1" \
+  --check results.9.kind eq NotesObservation \
+  --check adds_overlapped eq false --check lists_overlapped eq true \
+  --check direct_kind eq NotesObservation --check direct_text contains "[high] second" \
+  --check direct_count_words eq 5 \
+  --check action_kinds eq '["AddNoteAction", "FinishAction", "ListNotesAction", "WordCountAction"]' \
+  --check agent_tool_specs.1.params.name eq conv --check agent_tool_specs.1.params.delay eq 1
+{
+  "ok": true,
+  "mode": "conversation",
+  "status": "finished",
+  "tools_map": [
+    "add_note",
+    "finish",
+    "list_notes",
+    "word_count"
+  ],
+  "results": [
+    {
+      "tool": "word_count",
+      "kind": "WordCountObservation",
+      "is_error": false,
+      "text": "doc.txt has 5 words"
+    },
+    {
+      "tool": "word_count",
+      "kind": "WordCountObservation",
+      "is_error": true,
+      "text": "[An error occurred during execution.]\n\nNo such file: missing.txt"
+    },
+    {
+      "tool": "word_count",
+      "kind": "AgentErrorEvent",
+      "is_error": true,
+      "text": "Error validating tool 'word_count': 2 validation errors for WordCountAction\npath\n  Field required [type=missing, input_value={'file': 'doc.txt'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nfile\n  Extra inputs are not permitted [type=extra_forbidden,"
+    },
+    {
+      "tool": "no_such_tool",
+      "kind": "AgentErrorEvent",
+      "is_error": true,
+      "text": "Tool 'no_such_tool' not found. Available: ['word_count', 'add_note', 'list_notes', 'finish']"
+    },
+    {
+      "tool": "add_note",
+      "kind": "NotesObservation",
+      "is_error": false,
+      "text": "1 note(s): [low] first"
+    },
+    {
+      "tool": "add_note",
+      "kind": "NotesObservation",
+      "is_error": false,
+      "text": "2 note(s): [low] first | [high] second #a #b"
+    },
+    {
+      "tool": "add_note",
+      "kind": "NotesObservation",
+      "is_error": false,
+      "text": "3 note(s): [low] first | [high] second #a #b | [low] third (outline: root/1)"
+    },
+    {
+      "tool": "list_notes",
+      "kind": "NotesObservation",
+      "is_error": false,
+      "text": "3 note(s): [low] first | [high] second #a #b | [low] third (outline: root/1)"
+    },
+    {
+      "tool": "list_notes",
+      "kind": "NotesObservation",
+      "is_error": false,
+      "text": "3 note(s): [low] first | [high] second #a #b | [low] third (outline: root/1)"
+    },
+    {
+      "tool": "list_notes",
+      "kind": "NotesObservation",
+      "is_error": false,
+      "text": "3 note(s): [low] first | [high] second #a #b | [low] third (outline: root/1)"
+    }
+  ],
+  "adds_overlapped": false,
+  "lists_overlapped": true,
+  "notes": [
+    "[low] first",
+    "[high] second #a #b",
+    "[low] third (outline: root/1)"
+  ],
+  "direct_text": "1 note(s): [high] second #a #b",
+  "direct_kind": "NotesObservation",
+  "direct_count_words": 5,
+  "action_kinds": [
+    "AddNoteAction",
+    "FinishAction",
+    "ListNotesAction",
+    "WordCountAction"
+  ],
+  "agent_tool_specs": [
+    {
+      "name": "word_count",
+      "params": {}
+    },
+    {
+      "name": "notebook_tool_set",
+      "params": {
+        "name": "conv",
+        "delay": 1
+      }
+    }
+  ],
+  "_exit": 0,
+  "_seconds": 10.5,
+  "checks": [
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "tools_map eq [\"add_note\", \"finish\", \"list_notes\", \"word_count\"]",
+      "ok": true,
+      "actual": "[\"add_note\", \"finish\", \"list_notes\", \"word_count\"]"
+    },
+    {
+      "check": "results.0.kind eq WordCountObservation",
+      "ok": true,
+      "actual": "WordCountObservation"
+    },
+    {
+      "check": "results.0.text eq doc.txt has 5 words",
+      "ok": true,
+      "actual": "doc.txt has 5 words"
+    },
+    {
+      "check": "results.1.is_error eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "results.1.text contains No such file: missing.txt",
+      "ok": true,
+      "actual": "[An error occurred during execution.]\n\nNo such file: missing.txt"
+    },
+    {
+      "check": "results.2.kind eq AgentErrorEvent",
+      "ok": true,
+      "actual": "AgentErrorEvent"
+    },
+    {
+      "check": "results.2.text contains Error validating tool 'word_count'",
+      "ok": true,
+      "actual": "Error validating tool 'word_count': 2 validation errors for WordCountAction\npath\n  Field required [type=missing, input_value={'file': 'doc.txt'}, input_type=dict]\n    For further information visit htt"
+    },
+    {
+      "check": "results.2.text contains Field required",
+      "ok": true,
+      "actual": "Error validating tool 'word_count': 2 validation errors for WordCountAction\npath\n  Field required [type=missing, input_value={'file': 'doc.txt'}, input_type=dict]\n    For further information visit htt"
+    },
+    {
+      "check": "results.3.kind eq AgentErrorEvent",
+      "ok": true,
+      "actual": "AgentErrorEvent"
+    },
+    {
+      "check": "results.3.text contains Tool 'no_such_tool' not found",
+      "ok": true,
+      "actual": "Tool 'no_such_tool' not found. Available: ['word_count', 'add_note', 'list_notes', 'finish']"
+    },
+    {
+      "check": "results.6.text contains 3 note",
+      "ok": true,
+      "actual": "3 note(s): [low] first | [high] second #a #b | [low] third (outline: root/1)"
+    },
+    {
+      "check": "results.6.text contains [high] second #a #b",
+      "ok": true,
+      "actual": "3 note(s): [low] first | [high] second #a #b | [low] third (outline: root/1)"
+    },
+    {
+      "check": "results.6.text contains outline: root/1",
+      "ok": true,
+      "actual": "3 note(s): [low] first | [high] second #a #b | [low] third (outline: root/1)"
+    },
+    {
+      "check": "results.9.kind eq NotesObservation",
+      "ok": true,
+      "actual": "NotesObservation"
+    },
+    {
+      "check": "adds_overlapped eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "lists_overlapped eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "direct_kind eq NotesObservation",
+      "ok": true,
+      "actual": "NotesObservation"
+    },
+    {
+      "check": "direct_text contains [high] second",
+      "ok": true,
+      "actual": "1 note(s): [high] second #a #b"
+    },
+    {
+      "check": "direct_count_words eq 5",
+      "ok": true,
+      "actual": "5"
+    },
+    {
+      "check": "action_kinds eq [\"AddNoteAction\", \"FinishAction\", \"ListNotesAction\", \"WordCountAction\"]",
+      "ok": true,
+      "actual": "[\"AddNoteAction\", \"FinishAction\", \"ListNotesAction\", \"WordCountAction\"]"
+    },
+    {
+      "check": "agent_tool_specs.1.params.name eq conv",
+      "ok": true,
+      "actual": "conv"
+    },
+    {
+      "check": "agent_tool_specs.1.params.delay eq 1",
+      "ok": true,
+      "actual": "1"
+    }
+  ]
+}
+
+[exit 0 after 11s]

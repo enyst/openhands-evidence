@@ -1,0 +1,238 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S18/remote_workspace --arg ops \
+  --check type eq RemoteWorkspace --check host_normalized eq true --check client_lazy eq true \
+  --check client_base_url eq true --check sends_session_key eq true --check reset_client_cleared eq true \
+  --check wrong_key.exit eq -1 --check wrong_key.stderr contains 401 \
+  --check exec.exit eq 0 --check exec.lines.0 eq hi --check exec_pwd_ok eq true \
+  --check failing_exit eq 4 --check failing_output eq bad \
+  --check long_lines eq 40 --check long_unique_in_order eq true --check concurrent_isolated eq true \
+  --check timeout_occurred eq true \
+  --check upload_ok eq true --check upload_bytes_ok eq true --check download_ok eq true \
+  --check missing_download_success eq false \
+  --check git_changes contains ADDED:new.txt --check git_changes contains UPDATED:f.txt \
+  --check git_diff_modified matches 'one\ntwo' \
+  --check alive eq true --check alive_wrong_port eq false --check alive_after_stop eq false \
+  --check async.exec eq async-hi --check async.exit eq 0 --check async.upload eq true \
+  --check async.download eq true --check async.git_changes eq 2 --check async.alive eq true
+{
+  "ok": true,
+  "mode": "ops",
+  "path_working_dir_error": null,
+  "type": "RemoteWorkspace",
+  "host_normalized": true,
+  "client_lazy": true,
+  "client_base_url": true,
+  "sends_session_key": true,
+  "reset_client_cleared": true,
+  "wrong_key": {
+    "exit": -1,
+    "stderr": "Remote execution error: Client error '401 Unauthorized' for url 'http://127.0.0.1:51551/api/bash/start_bash_command'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Statu"
+  },
+  "wrong_key_alive": true,
+  "exec": {
+    "exit": 0,
+    "lines": [
+      "hi",
+      "/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/sdk/pass-w3/work/S18-workspace-backends-02/block1/runs/20261209-125734-4f8671/remote-workspace"
+    ]
+  },
+  "exec_pwd_ok": true,
+  "failing_exit": 4,
+  "failing_output": "bad",
+  "long_lines": 40,
+  "long_unique_in_order": true,
+  "concurrent_isolated": true,
+  "timeout_occurred": true,
+  "upload_ok": true,
+  "upload_bytes_ok": true,
+  "download_ok": true,
+  "missing_download_success": false,
+  "git_changes": [
+    "ADDED:new.txt",
+    "UPDATED:f.txt"
+  ],
+  "git_diff_modified": "one\ntwo",
+  "alive": true,
+  "alive_wrong_port": false,
+  "async": {
+    "exec": "async-hi",
+    "exit": 0,
+    "upload": true,
+    "download": true,
+    "git_changes": 2,
+    "git_diff_modified": "one\ntwo",
+    "alive": true
+  },
+  "alive_after_stop": false,
+  "_exit": 0,
+  "_seconds": 17.6,
+  "checks": [
+    {
+      "check": "type eq RemoteWorkspace",
+      "ok": true,
+      "actual": "RemoteWorkspace"
+    },
+    {
+      "check": "host_normalized eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "client_lazy eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "client_base_url eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "sends_session_key eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "reset_client_cleared eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "wrong_key.exit eq -1",
+      "ok": true,
+      "actual": "-1"
+    },
+    {
+      "check": "wrong_key.stderr contains 401",
+      "ok": true,
+      "actual": "Remote execution error: Client error '401 Unauthorized' for url 'http://127.0.0.1:51551/api/bash/start_bash_command'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Statu"
+    },
+    {
+      "check": "exec.exit eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "exec.lines.0 eq hi",
+      "ok": true,
+      "actual": "hi"
+    },
+    {
+      "check": "exec_pwd_ok eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "failing_exit eq 4",
+      "ok": true,
+      "actual": "4"
+    },
+    {
+      "check": "failing_output eq bad",
+      "ok": true,
+      "actual": "bad"
+    },
+    {
+      "check": "long_lines eq 40",
+      "ok": true,
+      "actual": "40"
+    },
+    {
+      "check": "long_unique_in_order eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "concurrent_isolated eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "timeout_occurred eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "upload_ok eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "upload_bytes_ok eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "download_ok eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "missing_download_success eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "git_changes contains ADDED:new.txt",
+      "ok": true,
+      "actual": "[\"ADDED:new.txt\", \"UPDATED:f.txt\"]"
+    },
+    {
+      "check": "git_changes contains UPDATED:f.txt",
+      "ok": true,
+      "actual": "[\"ADDED:new.txt\", \"UPDATED:f.txt\"]"
+    },
+    {
+      "check": "git_diff_modified matches one\\ntwo",
+      "ok": true,
+      "actual": "one\ntwo"
+    },
+    {
+      "check": "alive eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "alive_wrong_port eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "alive_after_stop eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "async.exec eq async-hi",
+      "ok": true,
+      "actual": "async-hi"
+    },
+    {
+      "check": "async.exit eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "async.upload eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "async.download eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "async.git_changes eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "async.alive eq true",
+      "ok": true,
+      "actual": "true"
+    }
+  ]
+}
+
+[exit 0 after 18s]

@@ -1,0 +1,17 @@
+{
+  "file": "F31-persistence-and-limits.md",
+  "bullet": "Dead tmux sockets removed at startup (`F31.tmux-stale-sockets`).",
+  "ids": [
+    "F31.tmux-stale-sockets"
+  ],
+  "line": 780,
+  "script": "QA_SD=\"$(jq -r .tmux_dir \"$AGENT_SERVER_VERIFY_RUN/run.json\")/tmux-$(id -u)\"\nmkdir -p \"$QA_SD\"\nQA_LIVE=\"$QA_SD/openhands-$(printf 'a%.0s' $(seq 32))\"\nQA_ORPHAN=\"$QA_SD/openhands-$(printf 'b%.0s' $(seq 32))\"\nQA_KILLED=\"$QA_SD/openhands-$(printf 'c%.0s' $(seq 32))\"\nQA_DEAD=\"$QA_SD/openhands-$(printf 'd%.0s' $(seq 32))\"\nQA_LEGACY=\"$QA_SD/openhands\"\nQA_OTHER=\"$QA_SD/openhands-qa-f31-not-hex\"\ntrap 'for s in \"$QA_LIVE\" \"$QA_ORPHAN\"; do tmux -S \"$s\" kill-server 2>/dev/null || true; done; rm -f \"$QA_OTHER\"' EXIT\ntmux_alive() { [ -e \"/proc/$1\" ] && ! grep -q '^State:[[:space:]]*Z' \"/proc/$1/status\"; }\nsleep 0 & QA_DEAD_PID=$!; wait \"$QA_DEAD_PID\"\ntmux -S \"$QA_LIVE\" new-session -d -s qa-f31-live\ntmux -S \"$QA_LIVE\" set-option -g @openhands_socket_owner_pid \"$$\"\ntmux -S \"$QA_ORPHAN\" new-session -d -s qa-f31-orphan\ntmux -S \"$QA_ORPHAN\" set-option -g @openhands_socket_owner_pid \"$QA_DEAD_PID\"\nQA_ORPHAN_PID=$(tmux -S \"$QA_ORPHAN\" display-message -p '#{pid}')\ntmux -S \"$QA_KILLED\" new-session -d -s qa-f31-killed\nkill -9 \"$(tmux -S \"$QA_KILLED\" display-message -p '#{pid}')\"\npython3 -c 'import socket, sys; [socket.socket(socket.AF_UNIX).bind(p) for p in sys.argv[1:]]' \"$QA_DEAD\" \"$QA_LEGACY\" \"$QA_OTHER\"\nfor s in \"$QA_LIVE\" \"$QA_ORPHAN\" \"$QA_KILLED\" \"$QA_DEAD\" \"$QA_LEGACY\" \"$QA_OTHER\"; do test -S \"$s\"; done\ntmux_alive \"$QA_ORPHAN_PID\"\ncontrol-agent-server restart\ntest -S \"$QA_LIVE\"\ntmux -S \"$QA_LIVE\" has-session -t qa-f31-live\ntest -S \"$QA_OTHER\"\nfor s in \"$QA_ORPHAN\" \"$QA_KILLED\" \"$QA_DEAD\" \"$QA_LEGACY\"; do test ! -e \"$s\"; done\nfor _ in $(seq 20); do tmux_alive \"$QA_ORPHAN_PID\" || break; sleep 0.5; done\nif tmux_alive \"$QA_ORPHAN_PID\"; then false; fi\ncontrol-agent-server api GET /health --auth none --expect 200\n",
+  "exit_code": 0,
+  "elapsed_ms": 8628,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"run\": \"/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-133529-eba5-map-f31\",\n  \"url\": \"http://127.0.0.1:50119\",\n  \"rotated_key\": false,\n  \"hard\": false,\n  \"rotated_secret_key\": false,\n  \"kept_previous_secret_key\": false,\n  \"ready_ms\": 7603,\n  \"ready_path\": \"/ready\"\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/health\",\n    \"query\": [],\n    \"auth\": \"none\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"15\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"status\": \"ok\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 63\n}\n",
+  "stderr": ""
+}

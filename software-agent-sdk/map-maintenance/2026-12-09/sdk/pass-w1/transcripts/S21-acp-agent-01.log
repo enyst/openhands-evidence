@@ -1,0 +1,532 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S21/acp_conversation --arg turn \
+  --check before_start.tools eq 0 --check before_start.llm_model eq m2 --check before_start.current_model_id missing \
+  --check status eq finished --check after_first.status eq finished \
+  --check finish_messages.0 eq "Done: listed 2 files." --check finish_reasoning.0 eq null --check agent_reasoning.0 eq "Thinking about turn 1." \
+  --check after_first.tokens_streamed eq "Done: listed 2 files." \
+  --check tool_events len-eq 6 --check tool_events contains t1-list:pending --check tool_events contains t1-list:completed \
+  --check tool_events contains t1-read:completed --check tool_list_events_turn1 eq 2 \
+  --check tool_list_final_output contains file_b --check tool_before_finish eq true \
+  --check permission_answers len-eq 2 --check permission_answers.0.outcome.optionId eq allow_once \
+  --check prompt_count eq 2 --check prompt1_types.1 eq image --check prompt1_image_mime eq image/png \
+  --check prompt1_has_skill eq true --check prompt1_names_secret eq true --check prompt1_leaks_secret_value eq false \
+  --check prompt2_blocks eq 1 --check prompt2_has_skill eq false \
+  --check system_prompt_events eq 1 --check system_prompt_has_skill eq true --check system_prompt_names_secret eq true \
+  --check session_new.0.mcp_servers.0.name eq files --check session_new.0.mcp_servers.0.command eq uvx \
+  --check session_new.0.mcp_servers.0.env.0.name eq ROOT --check session_new.0.mcp_servers.1.type eq http \
+  --check session_new.0.mcp_servers.1.headers.0.value eq verify \
+  --check env_seen.FAKE_TOKEN eq tok-s3cret-4417 --check env_seen.EMPTY_SECRET missing \
+  --check env_seen.npm_config_verify_marker missing --check env_seen.CLAUDECODE missing \
+  --check secret_in_events eq false --check secret_in_tokens eq false --check secret_masked_in_finish eq true \
+  --check agent_reasoning.1 contains secret-hidden \
+  --check after_first.cost eq 0.25 --check cost_after_turns eq 0.5 --check prompt_tokens_after_turns eq 200 \
+  --check completion_tokens eq 150 --check cache_read_tokens eq 30 --check context_window eq 200000 --check latencies eq 3 \
+  --check after_first.current_model_id eq m2 --check after_first.available_models len-eq 2 \
+  --check config_calls.0 eq model=m2 --check set_mode_calls eq 0 --check after_first.supports_switch eq false \
+  --check switched_model eq m1 --check switched_current eq m1 --check switched_llm_model eq m1 \
+  --check bad_switch contains "rejected set_config_option" \
+  --check deferred.acp_model eq m2 --check deferred.current_model_id eq m2 --check deferred.config_calls.0 eq model=m2 \
+  --check persisted_session_id eq true \
+  --check alive_before_close eq true --check alive_after_close eq false --check second_close eq ok
+{
+  "ok": true,
+  "mode": "turn",
+  "before_start": {
+    "current_model_id": null,
+    "supports_switch": false,
+    "tools": 0,
+    "llm_model": "m2"
+  },
+  "agent_ask_before_start": "RuntimeError",
+  "cost_after_turns": 0.5,
+  "prompt_tokens_after_turns": 200,
+  "ask_seconds": 0.01,
+  "ask_cost_delta": 0.05,
+  "ask_prompt_tokens_delta": 100,
+  "ask_warnings": [],
+  "fork_usage_updates_sent": 1,
+  "after_first": {
+    "status": "finished",
+    "error": null,
+    "current_model_id": "m2",
+    "available_models": [
+      "m1",
+      "m2"
+    ],
+    "supports_switch": false,
+    "cost": 0.25,
+    "tokens_streamed": "Done: listed 2 files."
+  },
+  "status": "finished",
+  "second_error": null,
+  "finish_messages": [
+    "Done: listed 2 files.",
+    "Done: listed 2 files. <secret-hidden>"
+  ],
+  "finish_reasoning": [
+    null,
+    null
+  ],
+  "agent_reasoning": [
+    "Thinking about turn 1.",
+    "Thinking about turn 2. <secret-hidden>"
+  ],
+  "tool_events": [
+    "t1-list:pending",
+    "t1-list:completed",
+    "t1-read:completed",
+    "t2-list:pending",
+    "t2-list:completed",
+    "t2-read:completed"
+  ],
+  "tool_event_errors": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "tool_titles": [
+    "List files",
+    "Read README"
+  ],
+  "tool_list_events_turn1": 2,
+  "tool_list_final_output": "file_a\nfile_b",
+  "tool_before_finish": true,
+  "permission_answers": [
+    {
+      "outcome": {
+        "optionId": "allow_once",
+        "outcome": "selected"
+      }
+    },
+    {
+      "outcome": {
+        "optionId": "allow_once",
+        "outcome": "selected"
+      }
+    }
+  ],
+  "system_prompt_events": 1,
+  "system_prompt_names_secret": true,
+  "system_prompt_has_skill": true,
+  "prompt_count": 2,
+  "prompt1_types": [
+    "text",
+    "image",
+    "text"
+  ],
+  "prompt1_image_mime": "image/png",
+  "prompt1_has_skill": true,
+  "prompt1_names_secret": true,
+  "prompt1_leaks_secret_value": false,
+  "prompt2_blocks": 1,
+  "prompt2_has_skill": false,
+  "env_seen": {
+    "FAKE_TOKEN": "tok-s3cret-4417"
+  },
+  "session_new": [
+    {
+      "kind": "session_new",
+      "pid": 20720,
+      "t": 1796821150.4884849,
+      "cwd": "/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/sdk/pass-w1/work/S21-acp-agent-01/block1/runs/20261209-125906-c2fea0/workspace",
+      "mcp_servers": [
+        {
+          "name": "files",
+          "command": "uvx",
+          "args": [
+            "mcp-server-files"
+          ],
+          "env": [
+            {
+              "name": "ROOT",
+              "value": "/tmp"
+            }
+          ]
+        },
+        {
+          "name": "search",
+          "url": "https://mcp.example.test/mcp",
+          "headers": [
+            {
+              "name": "X-Team",
+              "value": "verify"
+            }
+          ],
+          "type": "http"
+        }
+      ],
+      "meta": null
+    }
+  ],
+  "config_calls": [
+    "model=m2",
+    "model=m1",
+    "model=no-such-model"
+  ],
+  "set_mode_calls": 0,
+  "forks": 1,
+  "fork_parent_is_main": true,
+  "main_prompts_after_ask": 2,
+  "ask_answer": "Fork answer: Which files did you list?",
+  "cost": 0.55,
+  "cost_after_ask": 0.55,
+  "combined_cost": 0.55,
+  "prompt_tokens": 300,
+  "completion_tokens": 150,
+  "cache_read_tokens": 30,
+  "context_window": 200000,
+  "latencies": 3,
+  "switched_model": "m1",
+  "switched_current": "m1",
+  "switched_llm_model": "m1",
+  "bad_switch": "ValueError: ACP server rejected set_config_option(model)(model='no-such-model'): Unknown model no-such-model",
+  "secret_in_events": false,
+  "secret_masked_in_finish": true,
+  "secret_in_tokens": false,
+  "alive_before_close": true,
+  "alive_after_close": false,
+  "second_close": "ok",
+  "persisted_session_id": true,
+  "deferred": {
+    "acp_model": "m2",
+    "error": null,
+    "current_model_id": "m2",
+    "config_calls": [
+      "model=m2"
+    ]
+  },
+  "_exit": 0,
+  "_seconds": 6.1,
+  "checks": [
+    {
+      "check": "before_start.tools eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "before_start.llm_model eq m2",
+      "ok": true,
+      "actual": "m2"
+    },
+    {
+      "check": "before_start.current_model_id missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "after_first.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "finish_messages.0 eq Done: listed 2 files.",
+      "ok": true,
+      "actual": "Done: listed 2 files."
+    },
+    {
+      "check": "finish_reasoning.0 eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "agent_reasoning.0 eq Thinking about turn 1.",
+      "ok": true,
+      "actual": "Thinking about turn 1."
+    },
+    {
+      "check": "after_first.tokens_streamed eq Done: listed 2 files.",
+      "ok": true,
+      "actual": "Done: listed 2 files."
+    },
+    {
+      "check": "tool_events len-eq 6",
+      "ok": true,
+      "actual": "[\"t1-list:pending\", \"t1-list:completed\", \"t1-read:completed\", \"t2-list:pending\", \"t2-list:completed\", \"t2-read:completed\"]"
+    },
+    {
+      "check": "tool_events contains t1-list:pending",
+      "ok": true,
+      "actual": "[\"t1-list:pending\", \"t1-list:completed\", \"t1-read:completed\", \"t2-list:pending\", \"t2-list:completed\", \"t2-read:completed\"]"
+    },
+    {
+      "check": "tool_events contains t1-list:completed",
+      "ok": true,
+      "actual": "[\"t1-list:pending\", \"t1-list:completed\", \"t1-read:completed\", \"t2-list:pending\", \"t2-list:completed\", \"t2-read:completed\"]"
+    },
+    {
+      "check": "tool_events contains t1-read:completed",
+      "ok": true,
+      "actual": "[\"t1-list:pending\", \"t1-list:completed\", \"t1-read:completed\", \"t2-list:pending\", \"t2-list:completed\", \"t2-read:completed\"]"
+    },
+    {
+      "check": "tool_list_events_turn1 eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "tool_list_final_output contains file_b",
+      "ok": true,
+      "actual": "file_a\nfile_b"
+    },
+    {
+      "check": "tool_before_finish eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "permission_answers len-eq 2",
+      "ok": true,
+      "actual": "[{\"outcome\": {\"optionId\": \"allow_once\", \"outcome\": \"selected\"}}, {\"outcome\": {\"optionId\": \"allow_once\", \"outcome\": \"selected\"}}]"
+    },
+    {
+      "check": "permission_answers.0.outcome.optionId eq allow_once",
+      "ok": true,
+      "actual": "allow_once"
+    },
+    {
+      "check": "prompt_count eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "prompt1_types.1 eq image",
+      "ok": true,
+      "actual": "image"
+    },
+    {
+      "check": "prompt1_image_mime eq image/png",
+      "ok": true,
+      "actual": "image/png"
+    },
+    {
+      "check": "prompt1_has_skill eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "prompt1_names_secret eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "prompt1_leaks_secret_value eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "prompt2_blocks eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "prompt2_has_skill eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "system_prompt_events eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "system_prompt_has_skill eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "system_prompt_names_secret eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "session_new.0.mcp_servers.0.name eq files",
+      "ok": true,
+      "actual": "files"
+    },
+    {
+      "check": "session_new.0.mcp_servers.0.command eq uvx",
+      "ok": true,
+      "actual": "uvx"
+    },
+    {
+      "check": "session_new.0.mcp_servers.0.env.0.name eq ROOT",
+      "ok": true,
+      "actual": "ROOT"
+    },
+    {
+      "check": "session_new.0.mcp_servers.1.type eq http",
+      "ok": true,
+      "actual": "http"
+    },
+    {
+      "check": "session_new.0.mcp_servers.1.headers.0.value eq verify",
+      "ok": true,
+      "actual": "verify"
+    },
+    {
+      "check": "env_seen.FAKE_TOKEN eq tok-s3cret-4417",
+      "ok": true,
+      "actual": "tok-s3cret-4417"
+    },
+    {
+      "check": "env_seen.EMPTY_SECRET missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "env_seen.npm_config_verify_marker missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "env_seen.CLAUDECODE missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "secret_in_events eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "secret_in_tokens eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "secret_masked_in_finish eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "agent_reasoning.1 contains secret-hidden",
+      "ok": true,
+      "actual": "Thinking about turn 2. <secret-hidden>"
+    },
+    {
+      "check": "after_first.cost eq 0.25",
+      "ok": true,
+      "actual": "0.25"
+    },
+    {
+      "check": "cost_after_turns eq 0.5",
+      "ok": true,
+      "actual": "0.5"
+    },
+    {
+      "check": "prompt_tokens_after_turns eq 200",
+      "ok": true,
+      "actual": "200"
+    },
+    {
+      "check": "completion_tokens eq 150",
+      "ok": true,
+      "actual": "150"
+    },
+    {
+      "check": "cache_read_tokens eq 30",
+      "ok": true,
+      "actual": "30"
+    },
+    {
+      "check": "context_window eq 200000",
+      "ok": true,
+      "actual": "200000"
+    },
+    {
+      "check": "latencies eq 3",
+      "ok": true,
+      "actual": "3"
+    },
+    {
+      "check": "after_first.current_model_id eq m2",
+      "ok": true,
+      "actual": "m2"
+    },
+    {
+      "check": "after_first.available_models len-eq 2",
+      "ok": true,
+      "actual": "[\"m1\", \"m2\"]"
+    },
+    {
+      "check": "config_calls.0 eq model=m2",
+      "ok": true,
+      "actual": "model=m2"
+    },
+    {
+      "check": "set_mode_calls eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "after_first.supports_switch eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "switched_model eq m1",
+      "ok": true,
+      "actual": "m1"
+    },
+    {
+      "check": "switched_current eq m1",
+      "ok": true,
+      "actual": "m1"
+    },
+    {
+      "check": "switched_llm_model eq m1",
+      "ok": true,
+      "actual": "m1"
+    },
+    {
+      "check": "bad_switch contains rejected set_config_option",
+      "ok": true,
+      "actual": "ValueError: ACP server rejected set_config_option(model)(model='no-such-model'): Unknown model no-such-model"
+    },
+    {
+      "check": "deferred.acp_model eq m2",
+      "ok": true,
+      "actual": "m2"
+    },
+    {
+      "check": "deferred.current_model_id eq m2",
+      "ok": true,
+      "actual": "m2"
+    },
+    {
+      "check": "deferred.config_calls.0 eq model=m2",
+      "ok": true,
+      "actual": "model=m2"
+    },
+    {
+      "check": "persisted_session_id eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "alive_before_close eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "alive_after_close eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "second_close eq ok",
+      "ok": true,
+      "actual": "ok"
+    }
+  ]
+}
+
+[exit 0 after 6s]

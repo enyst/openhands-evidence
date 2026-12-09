@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output EXAMPLE_COST -- python examples/01_standalone_sdk/02_custom_tools.py
+{
+  "exit": 0,
+  "seconds": 37.3,
+  "result": null,
+  "stdout_tail": "t' content=[TextContent(cache_prompt=False, type='text', text='')] tool_calls=[MessageToolCall(id='call_00_NXdtSEbTsEplyVVHjxBx1744', responses_item_id=None, name='finish', arguments='{\"\nMessage 27: role='tool' content=[TextContent(cache_prompt=False, type='text', text='**Done \u2014 but with an important caveat: there was nothing to search.**\\n\\n**What I did**\\n1. Ran the `grep` tool with pattern `cl\nMessage 28: role='user' content=[TextContent(cache_prompt=False, type='text', text='Great! Now delete that file.')] tool_calls=None tool_call_id=None name=None reasoning_content=None thinking_blocks=[] responses_\nMessage 29: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='Deleting the file and verifying.')] tool_calls=[MessageToolCall(id='call_00_1oqKcVWtMW5YgYAlgKJl4735', responses_item_id=No\nMessage 30: role='tool' content=[TextContent(cache_prompt=False, type='text', text=\"removed 'class_search_summary.md'\\n=== after ===\\nfile count: 0\\n[The command completed with exit code 0.]\\n[Current working dir\nMessage 31: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='')] tool_calls=[MessageToolCall(id='call_00_ET_Hvkc38RR9UJNh5pI1Y5H2183', responses_item_id=None, name='finish', arguments=\nMessage 32: role='tool' content=[TextContent(cache_prompt=False, type='text', text='Deleted `class_search_summary.md` from the workspace and verified: the directory is now back to 0 files, exactly as it was befor\nEXAMPLE_COST: 0.004955663999999999\n",
+  "stderr_tail": "[12/09/26 12:56:38] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 37s]

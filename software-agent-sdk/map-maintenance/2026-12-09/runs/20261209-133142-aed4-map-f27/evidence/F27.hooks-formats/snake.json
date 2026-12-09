@@ -1,0 +1,67 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/hooks",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "project_dir": "/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-133142-aed4-map-f27/fixtures/qa-f27/snake"
+    },
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "519",
+      "content-type": "application/json"
+    },
+    "body": {
+      "hook_config": {
+        "pre_tool_use": [
+          {
+            "matcher": "terminal|file_editor",
+            "hooks": [
+              {
+                "type": "command",
+                "name": null,
+                "command": "echo QA_SNAKE",
+                "prompt": null,
+                "system_prompt": null,
+                "tools": [],
+                "timeout": 7,
+                "max_iterations": 3,
+                "async": true,
+                "plugin_root": null
+              }
+            ]
+          }
+        ],
+        "post_tool_use": [],
+        "user_prompt_submit": [],
+        "session_start": [],
+        "session_end": [],
+        "stop": [
+          {
+            "matcher": "*",
+            "hooks": [
+              {
+                "type": "prompt",
+                "name": null,
+                "command": "",
+                "prompt": "QA done?",
+                "system_prompt": null,
+                "tools": [],
+                "timeout": 60,
+                "max_iterations": 3,
+                "async": false,
+                "plugin_root": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 63
+}

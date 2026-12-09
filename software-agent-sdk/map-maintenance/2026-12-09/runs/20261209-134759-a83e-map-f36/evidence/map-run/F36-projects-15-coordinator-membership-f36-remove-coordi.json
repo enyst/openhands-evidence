@@ -1,0 +1,17 @@
+{
+  "file": "F36-projects.md",
+  "bullet": "Coordinator membership (`F36.remove-coordinator`).",
+  "ids": [
+    "F36.remove-coordinator"
+  ],
+  "line": 411,
+  "script": "control-agent-server api DELETE \"/api/projects/$P2/conversations/$CAT\" --expect 409 \\\n  --check detail eq \"Conversation is the project's coordinator\" --save F36.remove-coordinator/delete\ncontrol-agent-server api GET \"/api/projects/$P2/conversations\" --check coordinator.title eq qa-f36-cat\n",
+  "exit_code": 0,
+  "elapsed_ms": 763,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 409,\n  \"request\": {\n    \"method\": \"DELETE\",\n    \"path\": \"/api/projects/8a39dda6598947dc8bc002910088c231/conversations/9101e701-be6f-46c2-b290-9559a3de4493\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 409,\n    \"headers\": {\n      \"content-length\": \"54\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": \"Conversation is the project's coordinator\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 81,\n  \"checks\": [\n    {\n      \"check\": \"detail eq Conversation is the project's coordinator\",\n      \"ok\": true,\n      \"actual\": \"Conversation is the project's coordinator\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-134759-a83e-map-f36/evidence/F36.remove-coordinator/delete.json\"\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/projects/8a39dda6598947dc8bc002910088c231/conversations\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"819\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"project_id\": \"8a39dda6598947dc8bc002910088c231\",\n      \"coordinator\": {\n        \"conversation_id\": \"9101e701be6f46c2b2909559a3de4493\",\n        \"title\": \"qa-f36-cat\",\n        \"execution_status\": \"finished\",\n        \"attention\": \"idle\",\n        \"resolved\": null,\n        \"resolve_note\": null,\n        \"turn\": \"finished\",\n        \"ask\": null,\n        \"pull_requests\": [],\n        \"automation_id\": null,\n        \"parent_conversation_id\": null,\n        \"created_at\": \"2026-12-09T13:48:24.156784Z\",\n        \"updated_at\": \"2026-12-09T13:48:51.941049Z\"\n      },\n      \"conversations\": [\n        {\n          \"conversation_id\": \"f9fe3fb952164d3fb852ca636e6c7184\",\n          \"title\": \"qa-f36-asks\",\n          \"execution_status\": \"waiting_for_confirmation\",\n          \"attention\": \"needs_you\",\n          \"resolved\": null,\n          \"resolve_note\": null,\n          \"turn\": null,\n          \"ask\": null,\n          \"pull_requests\": [],\n          \"automation_id\": null,\n          \"parent_conversation_id\": \"9101e701be6f46c2b2909559a3de4493\",\n          \"created_at\": \"2026-12-09T13:48:46.912590Z\",\n          \"updated_at\": \"2026-12-09T13:48:50.625675Z\"\n        }\n      ]\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 66,\n  \"checks\": [\n    {\n      \"check\": \"coordinator.title eq qa-f36-cat\",\n      \"ok\": true,\n      \"actual\": \"qa-f36-cat\"\n    }\n  ]\n}\n",
+  "stderr": ""
+}

@@ -1,0 +1,116 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S21/live_handshake --timeout 900 \
+  --check all_ok eq true --check failed len-eq 0 \
+  --check probes.claude-code.current_in_models eq true --check probes.codex.current_in_models eq true \
+  --check probes.gemini-cli.current_in_models eq true --check probes.pi.current_in_models eq true
+{
+  "ok": true,
+  "providers": [
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "kimi-code",
+    "opencode",
+    "pi"
+  ],
+  "probes": {
+    "claude-code": {
+      "agent_name": "@agentclientprotocol/claude-agent-acp",
+      "version": "0.99.1",
+      "error": null,
+      "error_detail": "",
+      "models": 14,
+      "current_in_models": true,
+      "ok": true,
+      "seconds": 17.9
+    },
+    "codex": {
+      "agent_name": "@agentclientprotocol/codex-acp",
+      "version": "2.2.2",
+      "error": null,
+      "error_detail": "",
+      "models": 8,
+      "current_in_models": true,
+      "ok": true,
+      "seconds": 8.3
+    },
+    "gemini-cli": {
+      "agent_name": "gemini-cli",
+      "version": "0.46.0",
+      "error": null,
+      "error_detail": "",
+      "models": 6,
+      "current_in_models": true,
+      "ok": true,
+      "seconds": 12.9
+    },
+    "kimi-code": {
+      "agent_name": "Kimi Code CLI",
+      "version": "0.38.0",
+      "error": null,
+      "error_detail": "",
+      "models": 1,
+      "current_in_models": true,
+      "ok": true,
+      "seconds": 9.8
+    },
+    "opencode": {
+      "agent_name": "OpenCode",
+      "version": "1.18.23",
+      "error": null,
+      "error_detail": "",
+      "models": 303,
+      "current_in_models": true,
+      "ok": true,
+      "seconds": 13.1
+    },
+    "pi": {
+      "agent_name": "pi-acp",
+      "version": "0.0.33",
+      "error": null,
+      "error_detail": "",
+      "models": 131,
+      "current_in_models": true,
+      "ok": true,
+      "seconds": 11.0
+    }
+  },
+  "all_ok": true,
+  "failed": [],
+  "_exit": 0,
+  "_seconds": 77.8,
+  "checks": [
+    {
+      "check": "all_ok eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "failed len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "probes.claude-code.current_in_models eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "probes.codex.current_in_models eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "probes.gemini-cli.current_in_models eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "probes.pi.current_in_models eq true",
+      "ok": true,
+      "actual": "true"
+    }
+  ]
+}
+
+[exit 0 after 78s]

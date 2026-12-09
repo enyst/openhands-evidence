@@ -1,0 +1,15 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "Conversation finished with LLM Summarizing Condenser." -- python examples/01_standalone_sdk/14_context_condenser.py
+{
+  "exit": 124,
+  "seconds": 600.1,
+  "result": null,
+  "stdout_tail": "s = []\nif not raises(lambda: m.divide(1,0), ValueError): err_fails.append(\"divide(1,0) \nno ValueError\")\nif not raises(lambda: m.divide(1,0.0), ValueError): \nerr_fails.append(\"divide(1,0.0) no ValueError\")\nif not raises(lambda: m.factorial(-1), ValueError): \nerr_fails.append(\"factorial(-1) no ValueError\")\nif not raises(lambda: m.gcd(1.5,2), TypeError): err_fails.append(\"gcd(1.5,2) no \nTypeError\")\nif not raises(lambda: m.factorial(True), TypeError): \nerr_fails.append(\"factorial(True) no TypeError\")\n\nprint(f\"checks executed: {checks}\")\nprint(f\"mismatches: {len(fails)}\")\nfor f in fails[:20]: print(\"  \", f)\nprint(f\"error-handling fails: {len(err_fails)}\")\nfor e in err_fails: print(\"  \", e)\n\n# regression: type edge behavior worth reporting\nprint(\"\\n--- notable behaviors ---\")\nprint(\"divide(7,2)      =\", m.divide(7,2), \"(true division -> float)\")\nprint(\"divide(10**20,1) =\", m.divide(10**20,1))\nprint(\"factorial(1000) digits =\", len(str(m.factorial(1000))))\nprint(\"gcd(-12,18) =\", m.gcd(-12,18), \" (positive, matches math.gcd)\")\nprint(\"is_prime(True) raises:\", raises(lambda: m.is_prime(True), TypeError))\nprint(\"add('a','b') =\", repr(m.add('a','b')), \"(no type guard -> concat)\")\nprint(\"divides float: divide(1.0,0) raises:\", raises(lambda: m.divide(1.0,0), \nValueError))\nEOF\necho \"=== EXIT: $? ===\"; cat verify_out.txt [timeout: 620.0s]\n\nTokens: \u2191 input 10.11K (total 291.32K) \u2022 cache hit 88.60% (total 85.46%) \u2022  \nreasoning 86 (total 6.35K) \u2022 \u2193 output 1.5K (total 25.13K) \u2022 $ (total 0.0222)\n\n",
+  "stderr_tail": "timed out",
+  "missing_output": [
+    "Conversation finished with LLM Summarizing Condenser."
+  ],
+  "ok": false
+}
+
+[exit 1 after 600s]

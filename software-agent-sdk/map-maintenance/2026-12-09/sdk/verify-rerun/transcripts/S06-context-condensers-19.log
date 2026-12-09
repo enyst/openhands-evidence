@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "Conversation finished with LLM Summarizing Condenser." -- python examples/01_standalone_sdk/14_context_condenser.py
+{
+  "exit": 0,
+  "seconds": 505.7,
+  "result": null,
+  "stdout_tail": "leting logs or\nreference files).\n   Notes: Removed math_utils.py and test_math_utils.py only; run.json, state/, \nconversations/, workspace/ etc. preserved.\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nCleanup complete.\n\n**Deleted exactly two files:**\n- `math_utils.py` \u2014 the arithmetic module I created (`factorial`, `is_prime`, \n`gcd`, `lcm`)\n- `test_math_utils.py` \u2014 the pytest file verifying all four functions\n\n**Preserved (not touched):** `run.json`, `state/`, `conversations/`, \n`workspace/`, `openhands/`, `home/`, `.pytest_cache/`, `__pycache__/` \u2014 these \nare harness/log/reference artifacts, not part of the requested deliverables.\n\nNote: `.pytest_cache/` and `__pycache__/` are leftover bytecode/cache from the \ntest run. I left them in place since deleting them wasn't requested and \n`__pycache__` may hold unrelated cached modules; say the word if you'd like \nthose removed too.\n\nTokens: \u2191 input 7.64K (total 1.1M) \u2022 cache hit 95.55% (total 77.46%) \u2022  \nreasoning 5 (total 29.11K) \u2022 \u2193 output 190 (total 68.17K) \u2022 $ (total 0.0808)\n\n====================================================================================================\nConversation finished with LLM Summarizing Condenser.\nTotal LLM messages collected: 267\n\nThe condenser automatically summarized older conversation history\nwhen the conversation exceeded the configured max_size threshold.\nThis helps manage context length while preserving important information.\nEXAMPLE_COST: 0.08076165\n",
+  "stderr_tail": "",
+  "ok": true
+}
+
+[exit 0 after 506s]

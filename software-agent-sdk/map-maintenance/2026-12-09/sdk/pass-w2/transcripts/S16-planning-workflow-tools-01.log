@@ -1,0 +1,224 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+CID=$(control-sdk conversation new --tools task_tracker --script S16/task_tracker.json --field id)
+control-sdk conversation send "$CID" --text "Plan the parser work." --run \
+  --check execution_status eq finished --check last_agent_message eq "Planned three tasks."
+control-sdk conversation send "$CID" --text "The parser is done, update the list." --run \
+  --check execution_status eq finished --check last_agent_message eq "Parser done, tests in progress."
+control-sdk conversation events "$CID" --kind ObservationEvent \
+  --check events.0.text contains "No task list found" \
+  --check events.1.text contains "updated with 3 item" \
+  --check events.3.text contains "# Task List" --check events.3.text contains "Read the spec" \
+  --check events.3.text contains "docs/spec.md" --check events.3.text contains "Add tests"
+control-sdk conversation events "$CID" --kind AgentErrorEvent \
+  --check count eq 1 --check events.0.error contains "Input should be 'todo', 'in_progress' or 'done'"
+HEX=$(echo "$CID" | tr -d -)
+control-sdk exec --expect-output '"status": "in_progress"' -- cat "$SDK_VERIFY_RUN/conversations/$HEX/TASKS.json"
+control-sdk exec --expect-output 2 -- grep -c '"status": "done"' "$SDK_VERIFY_RUN/conversations/$HEX/TASKS.json"
+{
+  "ok": true,
+  "id": "b513c7c1-a842-46cd-a18d-596fe338714c",
+  "execution_status": "finished",
+  "event_count": 8,
+  "kinds": [
+    "ActionEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "Planned three tasks.",
+  "accumulated_cost": 0.0,
+  "tools": [
+    "task_tracker"
+  ],
+  "script_left": 4,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "last_agent_message eq Planned three tasks.",
+      "ok": true,
+      "actual": "Planned three tasks."
+    }
+  ]
+}
+{
+  "ok": true,
+  "id": "b513c7c1-a842-46cd-a18d-596fe338714c",
+  "execution_status": "finished",
+  "event_count": 17,
+  "kinds": [
+    "ActionEvent",
+    "AgentErrorEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "Parser done, tests in progress.",
+  "accumulated_cost": 0.0,
+  "tools": [
+    "task_tracker"
+  ],
+  "script_left": 0,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "last_agent_message eq Parser done, tests in progress.",
+      "ok": true,
+      "actual": "Parser done, tests in progress."
+    }
+  ]
+}
+{
+  "ok": true,
+  "count": 6,
+  "kinds": [
+    "ObservationEvent",
+    "ObservationEvent",
+    "ObservationEvent",
+    "ObservationEvent",
+    "ObservationEvent",
+    "ObservationEvent"
+  ],
+  "events": [
+    {
+      "index": 3,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "2c0b2209-90b1-4320-bf74-bff35b9651ad",
+      "tool": "task_tracker",
+      "text": "No task list found. Use the \"plan\" command to create one.",
+      "is_error": false
+    },
+    {
+      "index": 5,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "2f5a2eb3-d3b7-4e21-aa39-a108ec694627",
+      "tool": "task_tracker",
+      "text": "Task list has been updated with 3 item(s).",
+      "is_error": false
+    },
+    {
+      "index": 7,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "c0f247e0-0f2e-413f-8f16-bd5198c12a6c",
+      "tool": "finish",
+      "text": "Planned three tasks.",
+      "is_error": false
+    },
+    {
+      "index": 10,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "8c11ba16-235a-4fa9-8505-7f8e8b55f69e",
+      "tool": "task_tracker",
+      "text": "# Task List\n\n1. \u2705 Read the spec\n   docs/spec.md\n\n2. \ud83d\udd04 Write the parser\n\n3. \u23f3 Add tests\n   cover the edge cases",
+      "is_error": false
+    },
+    {
+      "index": 12,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "a4dfddc7-bec3-421d-a890-5301c6d79048",
+      "tool": "task_tracker",
+      "text": "Task list has been updated with 3 item(s).",
+      "is_error": false
+    },
+    {
+      "index": 16,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "8983f95b-1b4e-4820-9ee1-2b942e937a1b",
+      "tool": "finish",
+      "text": "Parser done, tests in progress.",
+      "is_error": false
+    }
+  ],
+  "checks": [
+    {
+      "check": "events.0.text contains No task list found",
+      "ok": true,
+      "actual": "No task list found. Use the \"plan\" command to create one."
+    },
+    {
+      "check": "events.1.text contains updated with 3 item",
+      "ok": true,
+      "actual": "Task list has been updated with 3 item(s)."
+    },
+    {
+      "check": "events.3.text contains # Task List",
+      "ok": true,
+      "actual": "# Task List\n\n1. \u2705 Read the spec\n   docs/spec.md\n\n2. \ud83d\udd04 Write the parser\n\n3. \u23f3 Add tests\n   cover the edge cases"
+    },
+    {
+      "check": "events.3.text contains Read the spec",
+      "ok": true,
+      "actual": "# Task List\n\n1. \u2705 Read the spec\n   docs/spec.md\n\n2. \ud83d\udd04 Write the parser\n\n3. \u23f3 Add tests\n   cover the edge cases"
+    },
+    {
+      "check": "events.3.text contains docs/spec.md",
+      "ok": true,
+      "actual": "# Task List\n\n1. \u2705 Read the spec\n   docs/spec.md\n\n2. \ud83d\udd04 Write the parser\n\n3. \u23f3 Add tests\n   cover the edge cases"
+    },
+    {
+      "check": "events.3.text contains Add tests",
+      "ok": true,
+      "actual": "# Task List\n\n1. \u2705 Read the spec\n   docs/spec.md\n\n2. \ud83d\udd04 Write the parser\n\n3. \u23f3 Add tests\n   cover the edge cases"
+    }
+  ]
+}
+{
+  "ok": true,
+  "count": 1,
+  "kinds": [
+    "AgentErrorEvent"
+  ],
+  "events": [
+    {
+      "index": 14,
+      "kind": "AgentErrorEvent",
+      "source": "agent",
+      "id": "d0ddb1ad-6a64-4642-9537-d79f0f1275a0",
+      "failure_kind": "agent_action",
+      "error": "Error validating tool 'task_tracker': 1 validation error for TaskTrackerAction\ntask_list.0.status\n  Input should be 'todo', 'in_progress' or 'done' [type=literal_error, input_value='finished', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error. Parameters provided: ['command', 'task_list']"
+    }
+  ],
+  "checks": [
+    {
+      "check": "count eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "events.0.error contains Input should be 'todo', 'in_progress' or 'done'",
+      "ok": true,
+      "actual": "Error validating tool 'task_tracker': 1 validation error for TaskTrackerAction\ntask_list.0.status\n  Input should be 'todo', 'in_progress' or 'done' [type=literal_error, input_value='finished', input_t"
+    }
+  ]
+}
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "[\n  {\n    \"title\": \"Read the spec\",\n    \"notes\": \"docs/spec.md\",\n    \"status\": \"done\"\n  },\n  {\n    \"title\": \"Write the parser\",\n    \"notes\": \"\",\n    \"status\": \"done\"\n  },\n  {\n    \"title\": \"Add tests\",\n    \"notes\": \"cover the edge cases\",\n    \"status\": \"in_progress\"\n  }\n]",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "2\n",
+  "stderr_tail": "",
+  "ok": true
+}
+
+[exit 0 after 28s]

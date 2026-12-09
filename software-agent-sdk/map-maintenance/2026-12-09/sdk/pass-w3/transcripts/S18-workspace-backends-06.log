@@ -1,0 +1,135 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S18/remote_workspace --arg repos \
+  --check clone.success_count eq 3 --check clone.failed len-eq 0 \
+  --check clone.dirs contains alpha --check clone.dirs contains beta --check clone.dirs contains gamma \
+  --check cloned_files_exist eq true --check short_url_without_provider eq rejected \
+  --check short_url_with_provider eq github --check context_mentions len-eq 3 --check empty_context eq "" \
+  --check skills contains alpha-notes --check skills contains beta-notes \
+  --check skills len-eq 3 --check context_skills len-eq 3 --check context_load_public eq false \
+  --check fallback_skills eq 0 --check fallback_load_public eq true
+{
+  "ok": true,
+  "mode": "repos",
+  "clone": {
+    "success_count": 3,
+    "failed": [],
+    "dirs": [
+      "alpha",
+      "beta",
+      "gamma"
+    ]
+  },
+  "cloned_files_exist": true,
+  "short_url_without_provider": "rejected",
+  "short_url_with_provider": "github",
+  "context_mentions": [
+    "alpha",
+    "beta",
+    "gamma"
+  ],
+  "empty_context": "",
+  "skills": [
+    "alpha-notes",
+    "beta-notes",
+    "gamma-notes"
+  ],
+  "context_skills": [
+    "alpha-notes",
+    "beta-notes",
+    "gamma-notes"
+  ],
+  "context_load_public": false,
+  "fallback_skills": 0,
+  "fallback_load_public": true,
+  "_exit": 0,
+  "_seconds": 17.5,
+  "checks": [
+    {
+      "check": "clone.success_count eq 3",
+      "ok": true,
+      "actual": "3"
+    },
+    {
+      "check": "clone.failed len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "clone.dirs contains alpha",
+      "ok": true,
+      "actual": "[\"alpha\", \"beta\", \"gamma\"]"
+    },
+    {
+      "check": "clone.dirs contains beta",
+      "ok": true,
+      "actual": "[\"alpha\", \"beta\", \"gamma\"]"
+    },
+    {
+      "check": "clone.dirs contains gamma",
+      "ok": true,
+      "actual": "[\"alpha\", \"beta\", \"gamma\"]"
+    },
+    {
+      "check": "cloned_files_exist eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "short_url_without_provider eq rejected",
+      "ok": true,
+      "actual": "rejected"
+    },
+    {
+      "check": "short_url_with_provider eq github",
+      "ok": true,
+      "actual": "github"
+    },
+    {
+      "check": "context_mentions len-eq 3",
+      "ok": true,
+      "actual": "[\"alpha\", \"beta\", \"gamma\"]"
+    },
+    {
+      "check": "empty_context eq ",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "check": "skills contains alpha-notes",
+      "ok": true,
+      "actual": "[\"alpha-notes\", \"beta-notes\", \"gamma-notes\"]"
+    },
+    {
+      "check": "skills contains beta-notes",
+      "ok": true,
+      "actual": "[\"alpha-notes\", \"beta-notes\", \"gamma-notes\"]"
+    },
+    {
+      "check": "skills len-eq 3",
+      "ok": true,
+      "actual": "[\"alpha-notes\", \"beta-notes\", \"gamma-notes\"]"
+    },
+    {
+      "check": "context_skills len-eq 3",
+      "ok": true,
+      "actual": "[\"alpha-notes\", \"beta-notes\", \"gamma-notes\"]"
+    },
+    {
+      "check": "context_load_public eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "fallback_skills eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "fallback_load_public eq true",
+      "ok": true,
+      "actual": "true"
+    }
+  ]
+}
+
+[exit 0 after 18s]

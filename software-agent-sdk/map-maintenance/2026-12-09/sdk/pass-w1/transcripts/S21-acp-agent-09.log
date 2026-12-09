@@ -1,0 +1,99 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S21/acp_conversation --arg close \
+  --check agent_close.turn_error missing --check agent_close.leader_own_group eq true \
+  --check agent_close.leader_group_is_programs eq false --check agent_close.child_in_leader_group eq true \
+  --check agent_close.alive_before eq '[true, true]' --check agent_close.alive_after eq '[false, false]' \
+  --check agent_close.close_seconds lt 5 \
+  --check conversation_close.alive_before eq '[true, true]' --check conversation_close.alive_after eq '[false, false]' \
+  --check program_survived eq true
+{
+  "ok": true,
+  "mode": "close",
+  "agent_close": {
+    "turn_error": null,
+    "leader_own_group": true,
+    "leader_group_is_programs": false,
+    "child_in_leader_group": true,
+    "alive_before": [
+      true,
+      true
+    ],
+    "close_seconds": 0.01,
+    "alive_after": [
+      false,
+      false
+    ]
+  },
+  "conversation_close": {
+    "turn_error": null,
+    "leader_own_group": true,
+    "leader_group_is_programs": false,
+    "child_in_leader_group": true,
+    "alive_before": [
+      true,
+      true
+    ],
+    "close_seconds": 0.0,
+    "alive_after": [
+      false,
+      false
+    ]
+  },
+  "program_survived": true,
+  "_exit": 0,
+  "_seconds": 6.0,
+  "checks": [
+    {
+      "check": "agent_close.turn_error missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "agent_close.leader_own_group eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "agent_close.leader_group_is_programs eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "agent_close.child_in_leader_group eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "agent_close.alive_before eq [true, true]",
+      "ok": true,
+      "actual": "[true, true]"
+    },
+    {
+      "check": "agent_close.alive_after eq [false, false]",
+      "ok": true,
+      "actual": "[false, false]"
+    },
+    {
+      "check": "agent_close.close_seconds lt 5",
+      "ok": true,
+      "actual": "0.01"
+    },
+    {
+      "check": "conversation_close.alive_before eq [true, true]",
+      "ok": true,
+      "actual": "[true, true]"
+    },
+    {
+      "check": "conversation_close.alive_after eq [false, false]",
+      "ok": true,
+      "actual": "[false, false]"
+    },
+    {
+      "check": "program_survived eq true",
+      "ok": true,
+      "actual": "true"
+    }
+  ]
+}
+
+[exit 0 after 6s]

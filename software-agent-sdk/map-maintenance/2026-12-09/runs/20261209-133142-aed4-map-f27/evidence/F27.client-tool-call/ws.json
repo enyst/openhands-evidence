@@ -1,0 +1,657 @@
+{
+  "capture": "qa-f27-client",
+  "frames": [
+    {
+      "direction": "opened",
+      "at": "2026-12-09T13:33:02Z"
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-09T13:33:02Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "87474721-a147-472a-afac-3ee9397826ca",
+        "timestamp": "2026-12-09T13:33:02.260663",
+        "source": "environment",
+        "key": "full_state",
+        "value": {
+          "id": "5f2965ef-261c-4946-ab3a-57e999e593b8",
+          "agent": {
+            "llm": {
+              "model": "deepseek/deepseek-flash",
+              "api_key": "**********",
+              "auth_type": "api_key",
+              "openrouter_site_url": "https://docs.all-hands.dev/",
+              "openrouter_app_name": "OpenHands",
+              "num_retries": 5,
+              "retry_multiplier": 8.0,
+              "retry_min_wait": 8,
+              "retry_max_wait": 64,
+              "timeout": 300,
+              "stream_idle_timeout": 300.0,
+              "max_message_chars": 30000,
+              "api_mode": "auto",
+              "capability_overrides": {},
+              "stream": false,
+              "drop_params": true,
+              "disable_stop_word": false,
+              "caching_prompt": true,
+              "log_completions_to_file": false,
+              "log_completions": false,
+              "log_completions_folder": "logs/completions",
+              "native_tool_calling": true,
+              "reasoning_effort": "high",
+              "enable_encrypted_reasoning": true,
+              "prompt_cache_retention": "24h",
+              "extended_thinking_budget": 200000,
+              "usage_id": "default",
+              "litellm_extra_body": {},
+              "is_subscription": false
+            },
+            "tools": [
+              {
+                "name": "qa_f27_call_tool",
+                "params": {
+                  "spec": {
+                    "name": "qa_f27_call_tool",
+                    "description": "Record a QA marker in the client. Call it exactly once when asked.",
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "marker": {
+                          "type": "string",
+                          "description": "The marker text."
+                        }
+                      },
+                      "required": [
+                        "marker"
+                      ]
+                    },
+                    "annotations": null
+                  }
+                }
+              }
+            ],
+            "mcp_config": {},
+            "include_default_tools": [
+              "FinishTool"
+            ],
+            "agent_context": {
+              "skills": [],
+              "load_user_skills": false,
+              "load_public_skills": false,
+              "marketplace_path": "marketplaces/default.json",
+              "registered_marketplaces": [],
+              "load_project_skills": false,
+              "load_memory": false,
+              "disabled_skills": [],
+              "current_datetime": "2026-12-09T13:33:01.638651Z"
+            },
+            "system_prompt_filename": "system_prompt.j2",
+            "security_policy_filename": "security_policy.j2",
+            "system_prompt_kwargs": {
+              "llm_security_analyzer": true
+            },
+            "condenser": {
+              "llm": {
+                "model": "deepseek/deepseek-flash",
+                "api_key": "**********",
+                "auth_type": "api_key",
+                "openrouter_site_url": "https://docs.all-hands.dev/",
+                "openrouter_app_name": "OpenHands",
+                "num_retries": 5,
+                "retry_multiplier": 8.0,
+                "retry_min_wait": 8,
+                "retry_max_wait": 64,
+                "timeout": 300,
+                "stream_idle_timeout": 300.0,
+                "max_message_chars": 30000,
+                "api_mode": "auto",
+                "capability_overrides": {},
+                "stream": false,
+                "drop_params": true,
+                "disable_stop_word": false,
+                "caching_prompt": true,
+                "log_completions_to_file": false,
+                "log_completions": false,
+                "log_completions_folder": "logs/completions",
+                "native_tool_calling": true,
+                "reasoning_effort": "high",
+                "enable_encrypted_reasoning": true,
+                "prompt_cache_retention": "24h",
+                "extended_thinking_budget": 200000,
+                "usage_id": "condenser",
+                "litellm_extra_body": {},
+                "is_subscription": false
+              },
+              "max_size": 240,
+              "keep_first": 2,
+              "minimum_progress": 0.1,
+              "hard_context_reset_max_retries": 5,
+              "hard_context_reset_context_scaling": 0.8,
+              "kind": "LLMSummarizingCondenser"
+            },
+            "tool_concurrency_limit": 1,
+            "kind": "Agent"
+          },
+          "workspace": {
+            "working_dir": "/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-133142-aed4-map-f27/fixtures/qa-f27/clienttool",
+            "kind": "LocalWorkspace"
+          },
+          "persistence_dir": "/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-133142-aed4-map-f27/server/workspace/conversations/5f2965ef261c4946ab3a57e999e593b8",
+          "max_iterations": 500,
+          "stuck_detection": true,
+          "execution_status": "idle",
+          "confirmation_policy": {
+            "kind": "NeverConfirm"
+          },
+          "activated_knowledge_skills": [],
+          "activated_path_rules": [],
+          "invoked_skills": [],
+          "ambient_plugin_skills": [],
+          "ambient_plugin_mcp_servers": [],
+          "runtime_mcp_servers": [],
+          "blocked_actions": {},
+          "blocked_messages": {},
+          "last_user_message_id": "e2ffcf74-c433-4dbf-8cc5-03c858962aff",
+          "leaf_event_id": "e2ffcf74-c433-4dbf-8cc5-03c858962aff",
+          "head_is_empty": false,
+          "stats": {
+            "usage_to_metrics": {
+              "default": {
+                "model_name": "deepseek/deepseek-flash",
+                "accumulated_cost": 0.0,
+                "max_budget_per_task": null,
+                "accumulated_token_usage": {
+                  "model": "deepseek/deepseek-flash",
+                  "prompt_tokens": 0,
+                  "completion_tokens": 0,
+                  "cache_read_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "context_window": 0,
+                  "per_turn_token": 0,
+                  "response_id": ""
+                }
+              },
+              "condenser": {
+                "model_name": "deepseek/deepseek-flash",
+                "accumulated_cost": 0.0,
+                "max_budget_per_task": null,
+                "accumulated_token_usage": {
+                  "model": "deepseek/deepseek-flash",
+                  "prompt_tokens": 0,
+                  "completion_tokens": 0,
+                  "cache_read_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "context_window": 0,
+                  "per_turn_token": 0,
+                  "response_id": ""
+                }
+              }
+            }
+          },
+          "secret_registry": {
+            "secret_sources": {}
+          },
+          "tags": {},
+          "agent_state": {}
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-09T13:33:03Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "a3d93f85-829c-4285-89fc-9481f06fcf3e",
+        "timestamp": "2026-12-09T13:33:03.350657",
+        "source": "environment",
+        "parent_id": "e2ffcf74-c433-4dbf-8cc5-03c858962aff",
+        "key": "execution_status",
+        "value": "running",
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-09T13:33:04Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "66f584af-25f1-4247-8169-f5f9e5b2a0ea",
+        "timestamp": "2026-12-09T13:33:04.681115",
+        "source": "environment",
+        "parent_id": "e2ffcf74-c433-4dbf-8cc5-03c858962aff",
+        "key": "stats",
+        "value": {
+          "usage_to_metrics": {
+            "default": {
+              "model_name": "deepseek/deepseek-flash",
+              "accumulated_cost": 0.000204534,
+              "max_budget_per_task": null,
+              "accumulated_token_usage": {
+                "model": "deepseek/deepseek-flash",
+                "prompt_tokens": 4105,
+                "completion_tokens": 130,
+                "cache_read_tokens": 3328,
+                "cache_write_tokens": 0,
+                "reasoning_tokens": 39,
+                "context_window": 1000000,
+                "per_turn_token": 4235,
+                "response_id": ""
+              }
+            },
+            "condenser": {
+              "model_name": "deepseek/deepseek-flash",
+              "accumulated_cost": 0.0,
+              "max_budget_per_task": null,
+              "accumulated_token_usage": {
+                "model": "deepseek/deepseek-flash",
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "reasoning_tokens": 0,
+                "context_window": 0,
+                "per_turn_token": 0,
+                "response_id": ""
+              }
+            }
+          }
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-09T13:33:04Z",
+      "kind": "ActionEvent",
+      "frame": {
+        "id": "a0100d45-f599-4f24-a76e-176f1715995c",
+        "timestamp": "2026-12-09T13:33:04.685708",
+        "source": "agent",
+        "parent_id": "e2ffcf74-c433-4dbf-8cc5-03c858962aff",
+        "thought": [
+          {
+            "cache_prompt": false,
+            "type": "text",
+            "text": ""
+          }
+        ],
+        "reasoning_content": "We need comply exactly once call qa tool marker QA_F27_CALL, then finish. Need two tool calls sequentially? User says call exactly once then finish. Use qa then finish.",
+        "thinking_blocks": [],
+        "action": {
+          "marker": "QA_F27_CALL",
+          "kind": "ClientAction_qa_f27_call_tool"
+        },
+        "tool_name": "qa_f27_call_tool",
+        "tool_call_id": "call_00_ISrpCQWhxuL8qHde41GZ1969",
+        "tool_call": {
+          "id": "call_00_ISrpCQWhxuL8qHde41GZ1969",
+          "name": "qa_f27_call_tool",
+          "arguments": "{\"marker\": \"QA_F27_CALL\", \"summary\": \"Record QA marker QA_F27_CALL in client\", \"security_risk\": \"LOW\"}",
+          "origin": "completion"
+        },
+        "llm_response_id": "e1317fba-b906-4f02-9c8c-3d223435d3bb",
+        "security_risk": "UNKNOWN",
+        "summary": "Record QA marker QA_F27_CALL in client",
+        "kind": "ActionEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-09T13:33:04Z",
+      "kind": "ObservationEvent",
+      "frame": {
+        "id": "6c68994d-fe18-4661-9469-3aff2670aaa2",
+        "timestamp": "2026-12-09T13:33:04.689689",
+        "source": "environment",
+        "parent_id": "a0100d45-f599-4f24-a76e-176f1715995c",
+        "tool_name": "qa_f27_call_tool",
+        "tool_call_id": "call_00_ISrpCQWhxuL8qHde41GZ1969",
+        "observation": {
+          "content": [
+            {
+              "cache_prompt": false,
+              "type": "text",
+              "text": "Tool call dispatched to client."
+            }
+          ],
+          "is_error": false,
+          "kind": "ClientToolObservation"
+        },
+        "action_id": "a0100d45-f599-4f24-a76e-176f1715995c",
+        "extended_content": [],
+        "kind": "ObservationEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-09T13:33:06Z",
+      "kind": "ActionEvent",
+      "frame": {
+        "id": "3191cbde-7c71-4e74-9faf-be5a4d43cf26",
+        "timestamp": "2026-12-09T13:33:06.203106",
+        "source": "agent",
+        "parent_id": "6c68994d-fe18-4661-9469-3aff2670aaa2",
+        "thought": [
+          {
+            "cache_prompt": false,
+            "type": "text",
+            "text": ""
+          }
+        ],
+        "reasoning_content": "Now finish.",
+        "thinking_blocks": [],
+        "action": {
+          "message": "Called qa_f27_call_tool exactly once with marker QA_F27_CALL, then finished.",
+          "kind": "FinishAction"
+        },
+        "tool_name": "finish",
+        "tool_call_id": "call_00_epdONNj6yDqJZ6wdJBlf3707",
+        "tool_call": {
+          "id": "call_00_epdONNj6yDqJZ6wdJBlf3707",
+          "name": "finish",
+          "arguments": "{\"summary\": \"Record QA marker and report completion\", \"message\": \"Called qa_f27_call_tool exactly once with marker QA_F27_CALL, then finished.\"}",
+          "origin": "completion"
+        },
+        "llm_response_id": "b624e31f-f251-442e-a4fa-5e73f6746749",
+        "security_risk": "UNKNOWN",
+        "summary": "Record QA marker and report completion",
+        "kind": "ActionEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-09T13:33:06Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "01bfa842-e8fe-4d15-9d84-5a784d39d782",
+        "timestamp": "2026-12-09T13:33:06.207285",
+        "source": "environment",
+        "parent_id": "3191cbde-7c71-4e74-9faf-be5a4d43cf26",
+        "key": "stats",
+        "value": {
+          "usage_to_metrics": {
+            "default": {
+              "model_name": "deepseek/deepseek-flash",
+              "accumulated_cost": 0.00030193799999999997,
+              "max_budget_per_task": null,
+              "accumulated_token_usage": {
+                "model": "deepseek/deepseek-flash",
+                "prompt_tokens": 8319,
+                "completion_tokens": 211,
+                "cache_read_tokens": 7296,
+                "cache_write_tokens": 0,
+                "reasoning_tokens": 42,
+                "context_window": 1000000,
+                "per_turn_token": 4295,
+                "response_id": ""
+              }
+            },
+            "condenser": {
+              "model_name": "deepseek/deepseek-flash",
+              "accumulated_cost": 0.0,
+              "max_budget_per_task": null,
+              "accumulated_token_usage": {
+                "model": "deepseek/deepseek-flash",
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "reasoning_tokens": 0,
+                "context_window": 0,
+                "per_turn_token": 0,
+                "response_id": ""
+              }
+            }
+          }
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-09T13:33:06Z",
+      "kind": "ObservationEvent",
+      "frame": {
+        "id": "47498c48-1d8a-4c31-bd18-4b78e5b07f51",
+        "timestamp": "2026-12-09T13:33:06.213234",
+        "source": "environment",
+        "parent_id": "3191cbde-7c71-4e74-9faf-be5a4d43cf26",
+        "tool_name": "finish",
+        "tool_call_id": "call_00_epdONNj6yDqJZ6wdJBlf3707",
+        "observation": {
+          "content": [
+            {
+              "cache_prompt": false,
+              "type": "text",
+              "text": "Called qa_f27_call_tool exactly once with marker QA_F27_CALL, then finished."
+            }
+          ],
+          "is_error": false,
+          "kind": "FinishObservation"
+        },
+        "action_id": "3191cbde-7c71-4e74-9faf-be5a4d43cf26",
+        "extended_content": [],
+        "kind": "ObservationEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-09T13:33:06Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "047a0262-748a-4afc-a752-9a764cc8a3ae",
+        "timestamp": "2026-12-09T13:33:06.216657",
+        "source": "environment",
+        "parent_id": "47498c48-1d8a-4c31-bd18-4b78e5b07f51",
+        "key": "execution_status",
+        "value": "finished",
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-09T13:33:06Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "fa22cdfe-c9c5-4b34-992a-b16d379ef6b1",
+        "timestamp": "2026-12-09T13:33:06.221823",
+        "source": "environment",
+        "key": "full_state",
+        "value": {
+          "id": "5f2965ef-261c-4946-ab3a-57e999e593b8",
+          "agent": {
+            "llm": {
+              "model": "deepseek/deepseek-flash",
+              "api_key": "**********",
+              "auth_type": "api_key",
+              "openrouter_site_url": "https://docs.all-hands.dev/",
+              "openrouter_app_name": "OpenHands",
+              "num_retries": 5,
+              "retry_multiplier": 8.0,
+              "retry_min_wait": 8,
+              "retry_max_wait": 64,
+              "timeout": 300,
+              "stream_idle_timeout": 300.0,
+              "max_message_chars": 30000,
+              "api_mode": "auto",
+              "capability_overrides": {},
+              "stream": false,
+              "drop_params": true,
+              "disable_stop_word": false,
+              "caching_prompt": true,
+              "log_completions_to_file": false,
+              "log_completions": false,
+              "log_completions_folder": "logs/completions",
+              "native_tool_calling": true,
+              "reasoning_effort": "high",
+              "enable_encrypted_reasoning": true,
+              "prompt_cache_retention": "24h",
+              "extended_thinking_budget": 200000,
+              "usage_id": "default",
+              "litellm_extra_body": {},
+              "is_subscription": false
+            },
+            "tools": [
+              {
+                "name": "qa_f27_call_tool",
+                "params": {
+                  "spec": {
+                    "name": "qa_f27_call_tool",
+                    "description": "Record a QA marker in the client. Call it exactly once when asked.",
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "marker": {
+                          "type": "string",
+                          "description": "The marker text."
+                        }
+                      },
+                      "required": [
+                        "marker"
+                      ]
+                    },
+                    "annotations": null
+                  }
+                }
+              }
+            ],
+            "mcp_config": {},
+            "include_default_tools": [
+              "FinishTool"
+            ],
+            "agent_context": {
+              "skills": [],
+              "load_user_skills": false,
+              "load_public_skills": false,
+              "marketplace_path": "marketplaces/default.json",
+              "registered_marketplaces": [],
+              "load_project_skills": false,
+              "load_memory": false,
+              "disabled_skills": [],
+              "current_datetime": "2026-12-09T13:33:01.638651Z"
+            },
+            "system_prompt_filename": "system_prompt.j2",
+            "security_policy_filename": "security_policy.j2",
+            "system_prompt_kwargs": {
+              "llm_security_analyzer": true
+            },
+            "condenser": {
+              "llm": {
+                "model": "deepseek/deepseek-flash",
+                "api_key": "**********",
+                "auth_type": "api_key",
+                "openrouter_site_url": "https://docs.all-hands.dev/",
+                "openrouter_app_name": "OpenHands",
+                "num_retries": 5,
+                "retry_multiplier": 8.0,
+                "retry_min_wait": 8,
+                "retry_max_wait": 64,
+                "timeout": 300,
+                "stream_idle_timeout": 300.0,
+                "max_message_chars": 30000,
+                "api_mode": "auto",
+                "capability_overrides": {},
+                "stream": false,
+                "drop_params": true,
+                "disable_stop_word": false,
+                "caching_prompt": true,
+                "log_completions_to_file": false,
+                "log_completions": false,
+                "log_completions_folder": "logs/completions",
+                "native_tool_calling": true,
+                "reasoning_effort": "high",
+                "enable_encrypted_reasoning": true,
+                "prompt_cache_retention": "24h",
+                "extended_thinking_budget": 200000,
+                "usage_id": "condenser",
+                "litellm_extra_body": {},
+                "is_subscription": false
+              },
+              "max_size": 240,
+              "keep_first": 2,
+              "minimum_progress": 0.1,
+              "hard_context_reset_max_retries": 5,
+              "hard_context_reset_context_scaling": 0.8,
+              "kind": "LLMSummarizingCondenser"
+            },
+            "tool_concurrency_limit": 1,
+            "kind": "Agent"
+          },
+          "workspace": {
+            "working_dir": "/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-133142-aed4-map-f27/fixtures/qa-f27/clienttool",
+            "kind": "LocalWorkspace"
+          },
+          "persistence_dir": "/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-133142-aed4-map-f27/server/workspace/conversations/5f2965ef261c4946ab3a57e999e593b8",
+          "max_iterations": 500,
+          "stuck_detection": true,
+          "execution_status": "finished",
+          "confirmation_policy": {
+            "kind": "NeverConfirm"
+          },
+          "activated_knowledge_skills": [],
+          "activated_path_rules": [],
+          "invoked_skills": [],
+          "ambient_plugin_skills": [],
+          "ambient_plugin_mcp_servers": [],
+          "runtime_mcp_servers": [],
+          "blocked_actions": {},
+          "blocked_messages": {},
+          "last_user_message_id": "e2ffcf74-c433-4dbf-8cc5-03c858962aff",
+          "leaf_event_id": "47498c48-1d8a-4c31-bd18-4b78e5b07f51",
+          "head_is_empty": false,
+          "stats": {
+            "usage_to_metrics": {
+              "default": {
+                "model_name": "deepseek/deepseek-flash",
+                "accumulated_cost": 0.00030193799999999997,
+                "max_budget_per_task": null,
+                "accumulated_token_usage": {
+                  "model": "deepseek/deepseek-flash",
+                  "prompt_tokens": 8319,
+                  "completion_tokens": 211,
+                  "cache_read_tokens": 7296,
+                  "cache_write_tokens": 0,
+                  "reasoning_tokens": 42,
+                  "context_window": 1000000,
+                  "per_turn_token": 4295,
+                  "response_id": ""
+                }
+              },
+              "condenser": {
+                "model_name": "deepseek/deepseek-flash",
+                "accumulated_cost": 0.0,
+                "max_budget_per_task": null,
+                "accumulated_token_usage": {
+                  "model": "deepseek/deepseek-flash",
+                  "prompt_tokens": 0,
+                  "completion_tokens": 0,
+                  "cache_read_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "context_window": 0,
+                  "per_turn_token": 0,
+                  "response_id": ""
+                }
+              }
+            }
+          },
+          "secret_registry": {
+            "secret_sources": {}
+          },
+          "tags": {},
+          "agent_state": {}
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "stopped",
+      "at": "2026-12-09T13:33:07Z"
+    }
+  ]
+}

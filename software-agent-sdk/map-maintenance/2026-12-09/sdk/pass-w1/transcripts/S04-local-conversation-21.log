@@ -1,0 +1,111 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S04/views --arg fork-secrets --env VERIFY_CIPHER_KEY=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa \
+  --check cipher_key_chars eq 64 --check standard_b64_has_plus_or_slash eq true \
+  --check source_on_disk.api_key eq encrypted --check source_on_disk.VERIFY_TOKEN eq encrypted \
+  --check fork_on_disk.api_key eq encrypted --check fork_on_disk.LATER_TOKEN eq encrypted \
+  --check reloaded_api_key_is_real eq true --check reloaded_registry.VERIFY_TOKEN eq true \
+  --check reloaded_registry.LATER_TOKEN eq true --check reloaded_status eq finished --check authorization.1 eq true
+{
+  "ok": true,
+  "mode": "fork-secrets",
+  "cipher_key_chars": 64,
+  "standard_b64_has_plus_or_slash": true,
+  "source_on_disk": {
+    "api_key": "encrypted",
+    "VERIFY_TOKEN": "encrypted",
+    "LATER_TOKEN": "encrypted"
+  },
+  "fork_on_disk": {
+    "api_key": "encrypted",
+    "VERIFY_TOKEN": "encrypted",
+    "LATER_TOKEN": "encrypted"
+  },
+  "fork_registry_has": [
+    "LATER_TOKEN",
+    "VERIFY_TOKEN"
+  ],
+  "reloaded_api_key_is_real": true,
+  "reloaded_registry": {
+    "VERIFY_TOKEN": true,
+    "LATER_TOKEN": true
+  },
+  "reloaded_status": "finished",
+  "requests": 2,
+  "authorization": [
+    true,
+    true
+  ],
+  "command_output": [
+    "v=<secret-hidden> l=<secret-hidden>",
+    "12",
+    "16"
+  ],
+  "values_in_output": false,
+  "fork_on_disk_after_run": {
+    "api_key": "encrypted",
+    "VERIFY_TOKEN": "encrypted",
+    "LATER_TOKEN": "encrypted"
+  },
+  "no_cipher_fork_api_key": "redacted",
+  "_exit": 0,
+  "_seconds": 7.6,
+  "checks": [
+    {
+      "check": "cipher_key_chars eq 64",
+      "ok": true,
+      "actual": "64"
+    },
+    {
+      "check": "standard_b64_has_plus_or_slash eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "source_on_disk.api_key eq encrypted",
+      "ok": true,
+      "actual": "encrypted"
+    },
+    {
+      "check": "source_on_disk.VERIFY_TOKEN eq encrypted",
+      "ok": true,
+      "actual": "encrypted"
+    },
+    {
+      "check": "fork_on_disk.api_key eq encrypted",
+      "ok": true,
+      "actual": "encrypted"
+    },
+    {
+      "check": "fork_on_disk.LATER_TOKEN eq encrypted",
+      "ok": true,
+      "actual": "encrypted"
+    },
+    {
+      "check": "reloaded_api_key_is_real eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "reloaded_registry.VERIFY_TOKEN eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "reloaded_registry.LATER_TOKEN eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "reloaded_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "authorization.1 eq true",
+      "ok": true,
+      "actual": "true"
+    }
+  ]
+}
+
+[exit 0 after 8s]

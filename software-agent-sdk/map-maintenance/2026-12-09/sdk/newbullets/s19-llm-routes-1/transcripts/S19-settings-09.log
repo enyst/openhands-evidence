@@ -1,0 +1,308 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S19/profile_llm_routes \
+  --check normalized_refs eq '["fast", "smart"]' \
+  --check default.type eq RouterLLM --check default.routes eq '["fast", "smart"]' \
+  --check default.route_models.smart eq openai/smart-model --check default.routes_stream len-eq 2 \
+  --check default.routes_with_key len-eq 2 --check default.mode eq manual --check default.manual_route eq fast \
+  --check selected_smart.type eq RouterLLM --check selected_smart.manual_route eq smart \
+  --check selected_cheap.error contains "AgentLaunchError: LLM profile 'cheap' is not available to agent profile 'router'" \
+  --check selected_disagree.error contains "AgentLaunchError" --check selected_disagree.error contains disagree \
+  --check single_refs eq null --check single.type eq LLM --check single.model eq openai/fast-model \
+  --check all.type eq RouterLLM --check all.routes eq '["cheap", "fast", "smart"]' --check all.manual_route eq smart \
+  --check all_without_names.error contains LaunchStoreError \
+  --check dangling.type eq UnresolvedProfileReferences --check dangling.llm_profile_refs eq '["ghost"]' \
+  --check dangling_preview.valid eq false --check dangling_preview.dangling_llm_profile_refs eq '["ghost"]' \
+  --check referrers_of_smart eq '["router"]' --check delete_smart_refused eq true --check rename_error eq null \
+  --check after_rename.llm_profile_ref eq fast --check after_rename.available_llm_profile_refs eq '["fast", "brainy"]' \
+  --check launched.agent_llm_type eq RouterLLM --check launched.status eq finished \
+  --check launched.final eq "answered by fast" --check launched.last_route_name eq fast
+{
+  "ok": true,
+  "normalized_refs": [
+    "fast",
+    "smart"
+  ],
+  "default": {
+    "type": "RouterLLM",
+    "routes": [
+      "fast",
+      "smart"
+    ],
+    "route_models": {
+      "fast": "openai/fast-model",
+      "smart": "openai/smart-model"
+    },
+    "routes_stream": [
+      "fast",
+      "smart"
+    ],
+    "routes_with_key": [
+      "fast",
+      "smart"
+    ],
+    "mode": "manual",
+    "manual_route": "fast"
+  },
+  "selected_smart": {
+    "type": "RouterLLM",
+    "routes": [
+      "fast",
+      "smart"
+    ],
+    "route_models": {
+      "fast": "openai/fast-model",
+      "smart": "openai/smart-model"
+    },
+    "routes_stream": [
+      "fast",
+      "smart"
+    ],
+    "routes_with_key": [
+      "fast",
+      "smart"
+    ],
+    "mode": "manual",
+    "manual_route": "smart"
+  },
+  "selected_cheap": {
+    "error": "AgentLaunchError: LLM profile 'cheap' is not available to agent profile 'router'"
+  },
+  "selected_disagree": {
+    "error": "AgentLaunchError: agent_launch_additions.selected_llm_profile_ref and agent_launch_additions.llm_profile_ref disagree"
+  },
+  "single_refs": null,
+  "single": {
+    "type": "LLM",
+    "model": "openai/fast-model"
+  },
+  "all": {
+    "type": "RouterLLM",
+    "routes": [
+      "cheap",
+      "fast",
+      "smart"
+    ],
+    "route_models": {
+      "cheap": "openai/cheap-model",
+      "fast": "openai/fast-model",
+      "smart": "openai/smart-model"
+    },
+    "routes_stream": [
+      "cheap",
+      "fast",
+      "smart"
+    ],
+    "routes_with_key": [
+      "cheap",
+      "fast",
+      "smart"
+    ],
+    "mode": "manual",
+    "manual_route": "smart"
+  },
+  "all_without_names": {
+    "error": "LaunchStoreError: Could not list LLM profiles for `available_llm_profile_refs='all'`"
+  },
+  "dangling": {
+    "type": "UnresolvedProfileReferences",
+    "llm_profile_refs": [
+      "ghost"
+    ]
+  },
+  "dangling_preview": {
+    "valid": false,
+    "dangling_llm_profile_refs": [
+      "ghost"
+    ]
+  },
+  "referrers_of_smart": [
+    "router"
+  ],
+  "delete_smart_error": "ProfileReferenced: LLM profile is referenced by 1 agent profile(s): router",
+  "delete_smart_refused": true,
+  "rename_error": null,
+  "after_rename": {
+    "llm_profile_ref": "fast",
+    "available_llm_profile_refs": [
+      "fast",
+      "brainy"
+    ]
+  },
+  "launched": {
+    "agent_llm_type": "RouterLLM",
+    "status": "finished",
+    "final": "answered by fast",
+    "last_route_name": "fast"
+  },
+  "_exit": 0,
+  "_seconds": 10.1,
+  "checks": [
+    {
+      "check": "normalized_refs eq [\"fast\", \"smart\"]",
+      "ok": true,
+      "actual": "[\"fast\", \"smart\"]"
+    },
+    {
+      "check": "default.type eq RouterLLM",
+      "ok": true,
+      "actual": "RouterLLM"
+    },
+    {
+      "check": "default.routes eq [\"fast\", \"smart\"]",
+      "ok": true,
+      "actual": "[\"fast\", \"smart\"]"
+    },
+    {
+      "check": "default.route_models.smart eq openai/smart-model",
+      "ok": true,
+      "actual": "openai/smart-model"
+    },
+    {
+      "check": "default.routes_stream len-eq 2",
+      "ok": true,
+      "actual": "[\"fast\", \"smart\"]"
+    },
+    {
+      "check": "default.routes_with_key len-eq 2",
+      "ok": true,
+      "actual": "[\"fast\", \"smart\"]"
+    },
+    {
+      "check": "default.mode eq manual",
+      "ok": true,
+      "actual": "manual"
+    },
+    {
+      "check": "default.manual_route eq fast",
+      "ok": true,
+      "actual": "fast"
+    },
+    {
+      "check": "selected_smart.type eq RouterLLM",
+      "ok": true,
+      "actual": "RouterLLM"
+    },
+    {
+      "check": "selected_smart.manual_route eq smart",
+      "ok": true,
+      "actual": "smart"
+    },
+    {
+      "check": "selected_cheap.error contains AgentLaunchError: LLM profile 'cheap' is not available to agent profile 'router'",
+      "ok": true,
+      "actual": "AgentLaunchError: LLM profile 'cheap' is not available to agent profile 'router'"
+    },
+    {
+      "check": "selected_disagree.error contains AgentLaunchError",
+      "ok": true,
+      "actual": "AgentLaunchError: agent_launch_additions.selected_llm_profile_ref and agent_launch_additions.llm_profile_ref disagree"
+    },
+    {
+      "check": "selected_disagree.error contains disagree",
+      "ok": true,
+      "actual": "AgentLaunchError: agent_launch_additions.selected_llm_profile_ref and agent_launch_additions.llm_profile_ref disagree"
+    },
+    {
+      "check": "single_refs eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "single.type eq LLM",
+      "ok": true,
+      "actual": "LLM"
+    },
+    {
+      "check": "single.model eq openai/fast-model",
+      "ok": true,
+      "actual": "openai/fast-model"
+    },
+    {
+      "check": "all.type eq RouterLLM",
+      "ok": true,
+      "actual": "RouterLLM"
+    },
+    {
+      "check": "all.routes eq [\"cheap\", \"fast\", \"smart\"]",
+      "ok": true,
+      "actual": "[\"cheap\", \"fast\", \"smart\"]"
+    },
+    {
+      "check": "all.manual_route eq smart",
+      "ok": true,
+      "actual": "smart"
+    },
+    {
+      "check": "all_without_names.error contains LaunchStoreError",
+      "ok": true,
+      "actual": "LaunchStoreError: Could not list LLM profiles for `available_llm_profile_refs='all'`"
+    },
+    {
+      "check": "dangling.type eq UnresolvedProfileReferences",
+      "ok": true,
+      "actual": "UnresolvedProfileReferences"
+    },
+    {
+      "check": "dangling.llm_profile_refs eq [\"ghost\"]",
+      "ok": true,
+      "actual": "[\"ghost\"]"
+    },
+    {
+      "check": "dangling_preview.valid eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "dangling_preview.dangling_llm_profile_refs eq [\"ghost\"]",
+      "ok": true,
+      "actual": "[\"ghost\"]"
+    },
+    {
+      "check": "referrers_of_smart eq [\"router\"]",
+      "ok": true,
+      "actual": "[\"router\"]"
+    },
+    {
+      "check": "delete_smart_refused eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "rename_error eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "after_rename.llm_profile_ref eq fast",
+      "ok": true,
+      "actual": "fast"
+    },
+    {
+      "check": "after_rename.available_llm_profile_refs eq [\"fast\", \"brainy\"]",
+      "ok": true,
+      "actual": "[\"fast\", \"brainy\"]"
+    },
+    {
+      "check": "launched.agent_llm_type eq RouterLLM",
+      "ok": true,
+      "actual": "RouterLLM"
+    },
+    {
+      "check": "launched.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "launched.final eq answered by fast",
+      "ok": true,
+      "actual": "answered by fast"
+    },
+    {
+      "check": "launched.last_route_name eq fast",
+      "ok": true,
+      "actual": "fast"
+    }
+  ]
+}
+
+[exit 0 after 10s]

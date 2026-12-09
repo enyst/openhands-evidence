@@ -1,0 +1,420 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S12/critic_objects \
+  --check success_at_half eq true --check success_below_half eq false \
+  --check score_above_one_rejected eq true --check score_below_zero_rejected eq true \
+  --check display_scored contains "★★★☆☆" --check display_scored contains 62.0% \
+  --check display_scored matches "Potential Issues: Insufficient Testing .likelihood 80%. · Loop Behavior" \
+  --check display_scored not-contains "Scope Creep" --check display_scored contains "Likely Follow-up: Correction" \
+  --check display_plain contains "★☆☆☆☆" --check display_plain contains loop_behavior \
+  --check pass eq 1.0 --check empty_patch_none eq 0.0 --check empty_patch_blank eq 0.0 --check empty_patch_with_patch eq 1.0 \
+  --check finished_with_patch eq 1.0 --check finished_no_patch eq 0.0 --check unfinished_with_patch eq 0.0 \
+  --check critic_base_abstract eq true \
+  --check config_defaults.success_threshold eq 0.6 --check config_defaults.max_iterations eq 3 \
+  --check threshold_above_one_rejected eq true --check threshold_below_zero_rejected eq true --check zero_iterations_rejected eq true \
+  --check api_refines_low_score eq true --check api_stops_at_threshold eq false \
+  --check api_issue_below_threshold eq false --check api_issue_above_threshold eq true --check api_issue_threshold_default eq 0.75 \
+  --check no_config_never_refines eq false --check subclass_refines eq true --check subclass_prompt eq "Round 2: try again." \
+  --check api_followup contains "Potential agent issues: Insufficient Testing" \
+  --check api_followup contains "Predicted user follow-up needs: Correction" \
+  --check api_followup contains "Infrastructure issues: Infrastructure External Issue" \
+  --check base_followup contains "iteration 3, predicted success likelihood: 20.0%" \
+  --check key_str_is_secret eq true --check key_secretstr eq sk-b \
+  --check key_empty_is_none eq true --check key_blank_is_none eq true --check key_redacted_is_none eq true \
+  --check no_key_inference_error eq "api_key must be non-empty" \
+  --check repr_hides_key eq true --check dump_hides_key eq true --check expose_shows_key eq sk-x \
+  --check agent_dump_hides_key eq true --check agent_expose_shows_key eq true \
+  --check agent_cipher_hides_key eq true --check agent_cipher_restores_key eq sk-nested \
+  --check template_user_exact eq true --check template_system_first eq true --check template_tools eq true --check template_generation_prompt eq true \
+  --check settings_critic eq APIBasedCritic --check settings_mode eq all_actions \
+  --check settings_threshold eq 0.7 --check settings_max_iterations eq 4 \
+  --check settings_server_url eq http://127.0.0.1:9/vllm --check settings_model_name eq my-critic \
+  --check settings_key eq critic-key --check fallback_key eq llm-key --check fallback_refinement missing \
+  --check no_key_critic missing --check disabled_critic missing
+{
+  "ok": true,
+  "success_at_half": true,
+  "success_below_half": false,
+  "score_above_one_rejected": true,
+  "score_below_zero_rejected": true,
+  "display_scored": "\n\nCritic: agent success likelihood \u2605\u2605\u2605\u2606\u2606 (62.0%)\n  Potential Issues: Insufficient Testing (likelihood 80%) \u00b7 Loop Behavior (likelihood 30%)\n  Likely Follow-up: Correction (likelihood 40%)\n  Infrastructure: Infrastructure External Issue (likelihood 30%)\n\n",
+  "display_plain": "\n\nCritic: agent success likelihood \u2605\u2606\u2606\u2606\u2606 (20.0%)\n  {\"success\": 0.2, \"loop_behavior\": 0.7}\n\n",
+  "pass": 1.0,
+  "empty_patch_none": 0.0,
+  "empty_patch_blank": 0.0,
+  "empty_patch_with_patch": 1.0,
+  "finished_with_patch": 1.0,
+  "finished_no_patch": 0.0,
+  "unfinished_with_patch": 0.0,
+  "critic_base_abstract": true,
+  "config_defaults": {
+    "success_threshold": 0.6,
+    "max_iterations": 3
+  },
+  "threshold_above_one_rejected": true,
+  "threshold_below_zero_rejected": true,
+  "zero_iterations_rejected": true,
+  "api_refines_low_score": true,
+  "api_stops_at_threshold": false,
+  "api_issue_below_threshold": false,
+  "api_issue_above_threshold": true,
+  "api_issue_threshold_default": 0.75,
+  "no_config_never_refines": false,
+  "subclass_refines": true,
+  "subclass_prompt": "Round 2: try again.",
+  "api_followup": "The task appears incomplete (iteration 1, predicted success likelihood: 62.0%).\n\nPotential agent issues: Insufficient Testing (80%), Loop Behavior (30%)\nPredicted user follow-up needs: Correction (40%)\nInfrastructure issues: Infrastructure External Issue (30%)\n\nPlease review what you've done and verify each requirement is met.\nList what's working and what needs fixing, then complete the task.",
+  "base_followup": "The task appears incomplete (iteration 3, predicted success likelihood: 20.0%).\n\nPlease review what you've done and verify each requirement is met.\nList what's working and what needs fixing, then complete the task.\n",
+  "key_str_is_secret": true,
+  "key_secretstr": "sk-b",
+  "key_empty_is_none": true,
+  "key_blank_is_none": true,
+  "key_redacted_is_none": true,
+  "no_key_inference_error": "api_key must be non-empty",
+  "repr_hides_key": true,
+  "dump_hides_key": true,
+  "expose_shows_key": "sk-x",
+  "agent_dump_hides_key": true,
+  "agent_expose_shows_key": true,
+  "agent_cipher_hides_key": true,
+  "agent_cipher_restores_key": "sk-nested",
+  "template_user_exact": true,
+  "template_system_first": true,
+  "template_tools": true,
+  "template_generation_prompt": true,
+  "settings_critic": "APIBasedCritic",
+  "settings_mode": "all_actions",
+  "settings_threshold": 0.7,
+  "settings_max_iterations": 4,
+  "settings_server_url": "http://127.0.0.1:9/vllm",
+  "settings_model_name": "my-critic",
+  "settings_key": "critic-key",
+  "fallback_key": "llm-key",
+  "fallback_refinement": null,
+  "no_key_critic": null,
+  "disabled_critic": null,
+  "_exit": 0,
+  "_seconds": 6.1,
+  "checks": [
+    {
+      "check": "success_at_half eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "success_below_half eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "score_above_one_rejected eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "score_below_zero_rejected eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "display_scored contains \u2605\u2605\u2605\u2606\u2606",
+      "ok": true,
+      "actual": "\n\nCritic: agent success likelihood \u2605\u2605\u2605\u2606\u2606 (62.0%)\n  Potential Issues: Insufficient Testing (likelihood 80%) \u00b7 Loop Behavior (likelihood 30%)\n  Likely Follow-up: Correction (likelihood 40%)\n  Infrastruc"
+    },
+    {
+      "check": "display_scored contains 62.0%",
+      "ok": true,
+      "actual": "\n\nCritic: agent success likelihood \u2605\u2605\u2605\u2606\u2606 (62.0%)\n  Potential Issues: Insufficient Testing (likelihood 80%) \u00b7 Loop Behavior (likelihood 30%)\n  Likely Follow-up: Correction (likelihood 40%)\n  Infrastruc"
+    },
+    {
+      "check": "display_scored matches Potential Issues: Insufficient Testing .likelihood 80%. \u00b7 Loop Behavior",
+      "ok": true,
+      "actual": "\n\nCritic: agent success likelihood \u2605\u2605\u2605\u2606\u2606 (62.0%)\n  Potential Issues: Insufficient Testing (likelihood 80%) \u00b7 Loop Behavior (likelihood 30%)\n  Likely Follow-up: Correction (likelihood 40%)\n  Infrastruc"
+    },
+    {
+      "check": "display_scored not-contains Scope Creep",
+      "ok": true,
+      "actual": "\n\nCritic: agent success likelihood \u2605\u2605\u2605\u2606\u2606 (62.0%)\n  Potential Issues: Insufficient Testing (likelihood 80%) \u00b7 Loop Behavior (likelihood 30%)\n  Likely Follow-up: Correction (likelihood 40%)\n  Infrastruc"
+    },
+    {
+      "check": "display_scored contains Likely Follow-up: Correction",
+      "ok": true,
+      "actual": "\n\nCritic: agent success likelihood \u2605\u2605\u2605\u2606\u2606 (62.0%)\n  Potential Issues: Insufficient Testing (likelihood 80%) \u00b7 Loop Behavior (likelihood 30%)\n  Likely Follow-up: Correction (likelihood 40%)\n  Infrastruc"
+    },
+    {
+      "check": "display_plain contains \u2605\u2606\u2606\u2606\u2606",
+      "ok": true,
+      "actual": "\n\nCritic: agent success likelihood \u2605\u2606\u2606\u2606\u2606 (20.0%)\n  {\"success\": 0.2, \"loop_behavior\": 0.7}\n\n"
+    },
+    {
+      "check": "display_plain contains loop_behavior",
+      "ok": true,
+      "actual": "\n\nCritic: agent success likelihood \u2605\u2606\u2606\u2606\u2606 (20.0%)\n  {\"success\": 0.2, \"loop_behavior\": 0.7}\n\n"
+    },
+    {
+      "check": "pass eq 1.0",
+      "ok": true,
+      "actual": "1.0"
+    },
+    {
+      "check": "empty_patch_none eq 0.0",
+      "ok": true,
+      "actual": "0.0"
+    },
+    {
+      "check": "empty_patch_blank eq 0.0",
+      "ok": true,
+      "actual": "0.0"
+    },
+    {
+      "check": "empty_patch_with_patch eq 1.0",
+      "ok": true,
+      "actual": "1.0"
+    },
+    {
+      "check": "finished_with_patch eq 1.0",
+      "ok": true,
+      "actual": "1.0"
+    },
+    {
+      "check": "finished_no_patch eq 0.0",
+      "ok": true,
+      "actual": "0.0"
+    },
+    {
+      "check": "unfinished_with_patch eq 0.0",
+      "ok": true,
+      "actual": "0.0"
+    },
+    {
+      "check": "critic_base_abstract eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "config_defaults.success_threshold eq 0.6",
+      "ok": true,
+      "actual": "0.6"
+    },
+    {
+      "check": "config_defaults.max_iterations eq 3",
+      "ok": true,
+      "actual": "3"
+    },
+    {
+      "check": "threshold_above_one_rejected eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "threshold_below_zero_rejected eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "zero_iterations_rejected eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "api_refines_low_score eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "api_stops_at_threshold eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "api_issue_below_threshold eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "api_issue_above_threshold eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "api_issue_threshold_default eq 0.75",
+      "ok": true,
+      "actual": "0.75"
+    },
+    {
+      "check": "no_config_never_refines eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "subclass_refines eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "subclass_prompt eq Round 2: try again.",
+      "ok": true,
+      "actual": "Round 2: try again."
+    },
+    {
+      "check": "api_followup contains Potential agent issues: Insufficient Testing",
+      "ok": true,
+      "actual": "The task appears incomplete (iteration 1, predicted success likelihood: 62.0%).\n\nPotential agent issues: Insufficient Testing (80%), Loop Behavior (30%)\nPredicted user follow-up needs: Correction (40%"
+    },
+    {
+      "check": "api_followup contains Predicted user follow-up needs: Correction",
+      "ok": true,
+      "actual": "The task appears incomplete (iteration 1, predicted success likelihood: 62.0%).\n\nPotential agent issues: Insufficient Testing (80%), Loop Behavior (30%)\nPredicted user follow-up needs: Correction (40%"
+    },
+    {
+      "check": "api_followup contains Infrastructure issues: Infrastructure External Issue",
+      "ok": true,
+      "actual": "The task appears incomplete (iteration 1, predicted success likelihood: 62.0%).\n\nPotential agent issues: Insufficient Testing (80%), Loop Behavior (30%)\nPredicted user follow-up needs: Correction (40%"
+    },
+    {
+      "check": "base_followup contains iteration 3, predicted success likelihood: 20.0%",
+      "ok": true,
+      "actual": "The task appears incomplete (iteration 3, predicted success likelihood: 20.0%).\n\nPlease review what you've done and verify each requirement is met.\nList what's working and what needs fixing, then comp"
+    },
+    {
+      "check": "key_str_is_secret eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "key_secretstr eq sk-b",
+      "ok": true,
+      "actual": "sk-b"
+    },
+    {
+      "check": "key_empty_is_none eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "key_blank_is_none eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "key_redacted_is_none eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "no_key_inference_error eq api_key must be non-empty",
+      "ok": true,
+      "actual": "api_key must be non-empty"
+    },
+    {
+      "check": "repr_hides_key eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "dump_hides_key eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "expose_shows_key eq sk-x",
+      "ok": true,
+      "actual": "sk-x"
+    },
+    {
+      "check": "agent_dump_hides_key eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "agent_expose_shows_key eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "agent_cipher_hides_key eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "agent_cipher_restores_key eq sk-nested",
+      "ok": true,
+      "actual": "sk-nested"
+    },
+    {
+      "check": "template_user_exact eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "template_system_first eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "template_tools eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "template_generation_prompt eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "settings_critic eq APIBasedCritic",
+      "ok": true,
+      "actual": "APIBasedCritic"
+    },
+    {
+      "check": "settings_mode eq all_actions",
+      "ok": true,
+      "actual": "all_actions"
+    },
+    {
+      "check": "settings_threshold eq 0.7",
+      "ok": true,
+      "actual": "0.7"
+    },
+    {
+      "check": "settings_max_iterations eq 4",
+      "ok": true,
+      "actual": "4"
+    },
+    {
+      "check": "settings_server_url eq http://127.0.0.1:9/vllm",
+      "ok": true,
+      "actual": "http://127.0.0.1:9/vllm"
+    },
+    {
+      "check": "settings_model_name eq my-critic",
+      "ok": true,
+      "actual": "my-critic"
+    },
+    {
+      "check": "settings_key eq critic-key",
+      "ok": true,
+      "actual": "critic-key"
+    },
+    {
+      "check": "fallback_key eq llm-key",
+      "ok": true,
+      "actual": "llm-key"
+    },
+    {
+      "check": "fallback_refinement missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "no_key_critic missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "disabled_critic missing",
+      "ok": true,
+      "actual": "null"
+    }
+  ]
+}
+
+[exit 0 after 6s]

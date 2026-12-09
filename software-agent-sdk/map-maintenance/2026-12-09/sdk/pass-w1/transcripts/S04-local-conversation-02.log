@@ -1,0 +1,163 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+CID=$(control-sdk conversation new --script S01/run_to_finish.json --field id)
+control-sdk conversation send "$CID" --text "Write result.txt" --run --check execution_status eq finished
+control-sdk conversation state "$CID" --check event_count eq 5 --check event_files eq 5 \
+  --check last_agent_message eq "result.txt now says done."
+control-sdk exec --expect-output event-00000- --expect-output event-00004- -- find ../conversations -name "event-*.json"
+control-sdk exec --expect-output base_state.json -- find ../conversations -name base_state.json
+control-sdk program S04/lifecycle --arg persist \
+  --check folder_is_id_hex eq true --check base_state eq true --check event_files eq 6 --check events_in_state eq 6 \
+  --check names_match eq true --check numbered_in_order eq true --check files_follow_event_ids eq true \
+  --check callback_saw_file_every_time eq true --check files_grew_one_by_one eq true --check status eq finished
+{
+  "ok": true,
+  "id": "9dfb4806-2f8e-43e8-9ec1-3bd4bdcf3bbc",
+  "execution_status": "finished",
+  "event_count": 5,
+  "kinds": [
+    "ActionEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "result.txt now says done.",
+  "accumulated_cost": 0.0,
+  "tools": [
+    "terminal",
+    "file_editor",
+    "task_tracker"
+  ],
+  "script_left": 0,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    }
+  ]
+}
+{
+  "ok": true,
+  "id": "9dfb4806-2f8e-43e8-9ec1-3bd4bdcf3bbc",
+  "execution_status": "finished",
+  "event_count": 5,
+  "kinds": [
+    "ActionEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "result.txt now says done.",
+  "accumulated_cost": 0.0,
+  "tools": [
+    "terminal",
+    "file_editor",
+    "task_tracker"
+  ],
+  "script_left": 0,
+  "event_files": 5,
+  "checks": [
+    {
+      "check": "event_count eq 5",
+      "ok": true,
+      "actual": "5"
+    },
+    {
+      "check": "event_files eq 5",
+      "ok": true,
+      "actual": "5"
+    },
+    {
+      "check": "last_agent_message eq result.txt now says done.",
+      "ok": true,
+      "actual": "result.txt now says done."
+    }
+  ]
+}
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "../conversations/9dfb48062f8e43e89ec13bd4bdcf3bbc/events/event-00002-a4adeca9-bd17-4ddd-bcc7-26a78c0e2006.json\n../conversations/9dfb48062f8e43e89ec13bd4bdcf3bbc/events/event-00004-c16a24a6-0b9b-4e68-8400-643141afe02e.json\n../conversations/9dfb48062f8e43e89ec13bd4bdcf3bbc/events/event-00000-965a01cd-0cf5-4b16-a83d-04387388a884.json\n../conversations/9dfb48062f8e43e89ec13bd4bdcf3bbc/events/event-00003-31cca212-17a7-44a8-89d5-2b874d94b457.json\n../conversations/9dfb48062f8e43e89ec13bd4bdcf3bbc/events/event-00001-04284bec-38ac-43ab-ba8a-2fe872965545.json\n",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "../conversations/9dfb48062f8e43e89ec13bd4bdcf3bbc/base_state.json\n",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "ok": true,
+  "mode": "persist",
+  "folder_is_id_hex": true,
+  "base_state": true,
+  "event_files": 6,
+  "events_in_state": 6,
+  "names_match": true,
+  "numbered_in_order": true,
+  "files_follow_event_ids": true,
+  "callback_saw_file_every_time": true,
+  "files_grew_one_by_one": true,
+  "callback_events": 6,
+  "status": "finished",
+  "_exit": 0,
+  "_seconds": 6.0,
+  "checks": [
+    {
+      "check": "folder_is_id_hex eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "base_state eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "event_files eq 6",
+      "ok": true,
+      "actual": "6"
+    },
+    {
+      "check": "events_in_state eq 6",
+      "ok": true,
+      "actual": "6"
+    },
+    {
+      "check": "names_match eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "numbered_in_order eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "files_follow_event_ids eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "callback_saw_file_every_time eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "files_grew_one_by_one eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    }
+  ]
+}
+
+[exit 0 after 25s]

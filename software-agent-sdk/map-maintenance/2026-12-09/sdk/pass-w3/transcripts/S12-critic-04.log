@@ -1,0 +1,61 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk program S12/refinement_run --arg live \
+  --check api.status eq finished --check api.refinements eq 1 --check api.first_score eq 0.3 \
+  --check api.greeting contains hello
+{
+  "ok": true,
+  "api": {
+    "status": "finished",
+    "refinements": 1,
+    "needs_system_prompt": "SystemPromptEvent is required for APIBasedCritic evaluation",
+    "requests": 3,
+    "paths": [
+      "/vllm/classify"
+    ],
+    "auth": [
+      "Bearer critic-key"
+    ],
+    "models": [
+      "my-critic"
+    ],
+    "input_starts_with_system": true,
+    "input_has_tools": true,
+    "first_score": 0.3,
+    "first_event_ids": 4,
+    "first_issues": [
+      "loop_behavior"
+    ],
+    "first_display": "\n\nCritic: agent success likelihood \u2605\u2605\u2606\u2606\u2606 (30.0%)\n  Potential Issues: Loop Behavior (likelihood 80%)\n",
+    "last_score": 0.95,
+    "followups": [
+      "The task appears incomplete (iteration 1, predicted success likelihood: 30.0%).\n\nPotential agent issues: Loop Behavior (80%)\n\nPlease review what you've done and verify each requirement is met.\nList what's working and what needs fixing, then complete the task."
+    ],
+    "greeting": "hello\n"
+  },
+  "_exit": 0,
+  "_seconds": 16.7,
+  "checks": [
+    {
+      "check": "api.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "api.refinements eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "api.first_score eq 0.3",
+      "ok": true,
+      "actual": "0.3"
+    },
+    {
+      "check": "api.greeting contains hello",
+      "ok": true,
+      "actual": "hello\n"
+    }
+  ]
+}
+
+[exit 0 after 17s]

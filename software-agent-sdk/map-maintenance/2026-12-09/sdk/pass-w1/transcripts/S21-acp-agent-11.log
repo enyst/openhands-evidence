@@ -1,0 +1,174 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S21/acp_conversation --arg discovery \
+  --check config_options.agent_name eq fake-acp --check config_options.current_model_id eq m1 \
+  --check config_options.models len-eq 2 --check legacy.models len-eq 2 --check legacy.current_model_id eq m1 \
+  --check needs_key.error.code eq ACPAuthRequired --check with_key_secret.models contains premium \
+  --check with_key_secret.error missing --check missing_binary.code eq ACPSpawnError \
+  --check probe_dirs_left len-eq 0 --check leftover_processes eq 0 \
+  --check custom_without_command contains "acp_command must be set" --check claude_default_command.0 eq npx \
+  --check created.type eq ACPAgent --check created.acp_model eq m2 --check created.isolate eq true \
+  --check created_status eq finished --check created_current_model eq m2
+{
+  "ok": true,
+  "mode": "discovery",
+  "config_options": {
+    "agent_name": "fake-acp",
+    "agent_version": "9.9.9",
+    "current_model_id": "m1",
+    "models": [
+      "m1",
+      "m2"
+    ],
+    "error": null
+  },
+  "legacy": {
+    "agent_name": "fake-acp",
+    "agent_version": "9.9.9",
+    "current_model_id": "m1",
+    "models": [
+      "m1",
+      "m2"
+    ],
+    "error": null
+  },
+  "needs_key": {
+    "agent_name": null,
+    "agent_version": null,
+    "current_model_id": null,
+    "models": [],
+    "error": {
+      "code": "ACPAuthRequired",
+      "detail": "[-32000] Authentication required"
+    }
+  },
+  "with_key_secret": {
+    "agent_name": "fake-acp",
+    "agent_version": "9.9.9",
+    "current_model_id": "m1",
+    "models": [
+      "m1",
+      "m2",
+      "premium"
+    ],
+    "error": null
+  },
+  "missing_binary": {
+    "code": "ACPSpawnError",
+    "detail": "[Errno 2] No such file or directory: '/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/sdk/pass-w1/work/S21-acp-agent-11/block1/runs/20261209-130028-af6b88/acp/discovery/nope'"
+  },
+  "probe_dirs_left": [],
+  "leftover_processes": 0,
+  "custom_without_command": "ValueError: ACPAgentSettings.acp_command must be set when acp_server='custom' \u2014 there is no default to fall back to",
+  "claude_default_command": [
+    "npx",
+    "-y",
+    "--prefer-offline",
+    "@agentclientprotocol/claude-agent-acp@0.99.1"
+  ],
+  "created": {
+    "type": "ACPAgent",
+    "acp_model": "m2",
+    "acp_server": "custom",
+    "isolate": true,
+    "command_is_fake": true
+  },
+  "created_turn_error": null,
+  "created_status": "finished",
+  "created_current_model": "m2",
+  "_exit": 0,
+  "_seconds": 5.1,
+  "checks": [
+    {
+      "check": "config_options.agent_name eq fake-acp",
+      "ok": true,
+      "actual": "fake-acp"
+    },
+    {
+      "check": "config_options.current_model_id eq m1",
+      "ok": true,
+      "actual": "m1"
+    },
+    {
+      "check": "config_options.models len-eq 2",
+      "ok": true,
+      "actual": "[\"m1\", \"m2\"]"
+    },
+    {
+      "check": "legacy.models len-eq 2",
+      "ok": true,
+      "actual": "[\"m1\", \"m2\"]"
+    },
+    {
+      "check": "legacy.current_model_id eq m1",
+      "ok": true,
+      "actual": "m1"
+    },
+    {
+      "check": "needs_key.error.code eq ACPAuthRequired",
+      "ok": true,
+      "actual": "ACPAuthRequired"
+    },
+    {
+      "check": "with_key_secret.models contains premium",
+      "ok": true,
+      "actual": "[\"m1\", \"m2\", \"premium\"]"
+    },
+    {
+      "check": "with_key_secret.error missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "missing_binary.code eq ACPSpawnError",
+      "ok": true,
+      "actual": "ACPSpawnError"
+    },
+    {
+      "check": "probe_dirs_left len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "leftover_processes eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "custom_without_command contains acp_command must be set",
+      "ok": true,
+      "actual": "ValueError: ACPAgentSettings.acp_command must be set when acp_server='custom' \u2014 there is no default to fall back to"
+    },
+    {
+      "check": "claude_default_command.0 eq npx",
+      "ok": true,
+      "actual": "npx"
+    },
+    {
+      "check": "created.type eq ACPAgent",
+      "ok": true,
+      "actual": "ACPAgent"
+    },
+    {
+      "check": "created.acp_model eq m2",
+      "ok": true,
+      "actual": "m2"
+    },
+    {
+      "check": "created.isolate eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "created_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "created_current_model eq m2",
+      "ok": true,
+      "actual": "m2"
+    }
+  ]
+}
+
+[exit 0 after 5s]

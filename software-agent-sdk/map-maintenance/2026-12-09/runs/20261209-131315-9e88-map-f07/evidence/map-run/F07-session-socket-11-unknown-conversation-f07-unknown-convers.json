@@ -1,0 +1,17 @@
+{
+  "file": "F07-session-socket.md",
+  "bullet": "Unknown conversation (`F07.unknown-conversation`).",
+  "ids": [
+    "F07.unknown-conversation"
+  ],
+  "line": 278,
+  "script": "control-agent-server ws listen /sockets/session/00000000-0000-4000-8000-0000000000f7 --query after_seq=-1 --expect-close 4004 --expect-frames 0 \\\n  --save \"F07.unknown-conversation/unknown-$CID\"\ncontrol-agent-server state cat \"evidence/F07.unknown-conversation/unknown-$CID.json\" --check summary.close.reason eq 'Conversation not found'\n",
+  "exit_code": 0,
+  "elapsed_ms": 609,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"path\": \"/sockets/session/00000000-0000-4000-8000-0000000000f7\",\n  \"opened\": true,\n  \"frames\": 0,\n  \"kinds\": {},\n  \"stopped\": \"closed\",\n  \"close\": {\n    \"code\": 4004,\n    \"reason\": \"Conversation not found\"\n  },\n  \"saved\": \"/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/agent-server/20261209-131315-9e88-map-f07/evidence/F07.unknown-conversation/unknown-51a0c1ea-a8a8-4783-a924-4e4b5e72ae8b.json\",\n  \"first_frames\": []\n}\n{\n  \"ok\": true,\n  \"path\": \"evidence/F07.unknown-conversation/unknown-51a0c1ea-a8a8-4783-a924-4e4b5e72ae8b.json\",\n  \"bytes\": 474,\n  \"mode\": \"0o644\",\n  \"content\": {\n    \"summary\": {\n      \"opened\": true,\n      \"frames\": 0,\n      \"kinds\": {},\n      \"stopped\": \"closed\",\n      \"close\": {\n        \"code\": 4004,\n        \"reason\": \"Conversation not found\"\n      }\n    },\n    \"frames\": [\n      {\n        \"direction\": \"opened\",\n        \"at\": \"2026-12-09T13:14:10Z\"\n      },\n      {\n        \"direction\": \"closed\",\n        \"at\": \"2026-12-09T13:14:10Z\",\n        \"stopped\": \"closed\",\n        \"close\": {\n          \"code\": 4004,\n          \"reason\": \"Conversation not found\"\n        }\n      }\n    ]\n  },\n  \"checks\": [\n    {\n      \"check\": \"summary.close.reason eq Conversation not found\",\n      \"ok\": true,\n      \"actual\": \"Conversation not found\"\n    }\n  ]\n}\n",
+  "stderr": ""
+}

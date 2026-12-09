@@ -1,0 +1,61 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+CID=$(control-sdk conversation new --field id)
+control-sdk conversation send "$CID" --run \
+  --text "Using the terminal, create facts.txt containing the line 'loop ok', then finish." \
+  --check execution_status eq finished
+control-sdk exec --expect-output "loop ok" -- cat facts.txt
+control-sdk exec --model-env --expect-output "All done" -- python examples/01_standalone_sdk/01_hello_world.py
+control-sdk exec --model-env --expect-output EXAMPLE_COST -- python examples/01_standalone_sdk/28_ask_agent_example.py
+{
+  "ok": true,
+  "id": "be771224-02bf-4966-bf1c-488e4f1a9b78",
+  "execution_status": "finished",
+  "event_count": 6,
+  "kinds": [
+    "ActionEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "Created `facts.txt` in the workspace containing the single line `loop ok`, verified via `cat`.",
+  "accumulated_cost": 0.0004950899999999999,
+  "tools": [
+    "terminal",
+    "file_editor",
+    "task_tracker"
+  ],
+  "script_left": null,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    }
+  ]
+}
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "loop ok\n",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 16.2,
+  "result": null,
+  "stdout_tail": "or git repository\npresent.\n3. It runs on Linux in a container as root, with Python 3.13.18 available at \n/usr/local/bin/python.\nEOF\n\n\ncat facts.txt\n1. The workspace is essentially empty: before this edit its only file was \nfacts.txt, containing the single line \"loop ok\".\n2. There is no build system, dependency manifest, source code, or git repository\npresent.\n3. It runs on Linux in a container as root, with Python 3.13.18 available at \n/usr/local/bin/python.\n\n\ud83d\udcc1 Working directory: \n/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/sdk/pas\ns/work/S01-agent-loop-22/block1/runs/20261209-115537-4139fd/workspace\n\ud83d\udc0d Python interpreter: /usr/local/bin/python\n\u2705 Exit code: 0\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nDone. I inspected the workspace and wrote three facts to `facts.txt` (replacing \nthe previous single line \"loop ok\"):\n\n1. The workspace is essentially empty \u2014 its only file was `facts.txt`.\n2. No build system, dependency manifest, source code, or git repository exists.\n3. Runs on Linux as root in a container with Python 3.13.18 at \n`/usr/local/bin/python`.\n\nNote: the file was named lowercase `facts.txt`; I used that existing file rather\nthan creating a separate `FACTS.txt`. Let me know if you'd prefer the uppercase \nfilename on case-sensitive filesystems.\n\nTokens: \u2191 input 8.27K (total 43.94K) \u2022 cache hit 94.38% (total 94.68%) \u2022  \nreasoning 0 (total 383) \u2022 \u2193 output 130 (total 1.24K) \u2022 $ (total 0.0012)\n\nAll done!\n",
+  "stderr_tail": "[12/09/26 11:55:58] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 18.8,
+  "result": null,
+  "stdout_tail": "nside a run-harness layout (`runs/<timestamp>/workspace`) alongside `conversations/`, `state/`, `openhands/`, and `run.json` \u2014 consistent with an agent execution sandbox rather than a codebase.\n\n**What I concluded:** There was **no architecture to describe** \u2014 the directory contains no source code, modules, dependency manifests, build system, or version control. I reported these findings in a table and noted that if a specific project was expected, it may not have been checked out or the path may have been wrong, offering to explore the correct repository/path if provided.\n\n**Net result:** This was an exploratory/investigative task \u2014 no files were created or modified, and no changes were made to the environment.\n\n============================================================\nSUMMARY OF ASK_AGENT DEMONSTRATION\n============================================================\n\nQuestions and Responses:\n\n1. Q: Summarize the activity so far in 1 sentence.\n   A: No exploration has been performed yet \u2014 the session so far consists only of receiving the request to...\n\n2. Q: How's the progress?\n   A: Exploration is done \u2014 here's where things stand.\n\n**What I found**\n\nThe workspace contains exactly o...\n\n3. Q: Have you finished running?\n   A: Yes \u2014 I've finished running. My exploration is complete: I inspected the working directory, read the...\n\nFinal Question Response: ## Summary of this conversation\n\n**What I was asked to do:** Explore the current directory and descr...\nEXAMPLE_COST: 0.0007\n",
+  "stderr_tail": "[12/09/26 11:56:13] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n[12/09/26 11:56:16] WARNING  Property <class                          view.py:93\n                             'openhands.sdk.context.view.properties.t           \n                             ool_call_matching.ToolCallMatchingProper           \n                             ty'> enforced, 1 events dropped.                   \n",
+  "ok": true
+}
+
+[exit 0 after 51s]
