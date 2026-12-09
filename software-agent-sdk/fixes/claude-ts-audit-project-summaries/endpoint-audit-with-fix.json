@@ -1,0 +1,361 @@
+{
+  "agentServer": 187,
+  "client": 146,
+  "contractSources": [
+    "/tmp/claude-0/-home-user/d53304d8-4128-5464-a65e-6f01a5385070/scratchpad/audit3/openapi-9bab95e.json"
+  ],
+  "excludedClientFiles": [
+    "src/client/cloud-client.ts",
+    "src/client/shared-client.ts"
+  ],
+  "clientOnly": [],
+  "serverOnly": [
+    "DELETE /api/canvas-extensions/installed/{}",
+    "DELETE /api/canvas-extensions/installed/{}/backend/data",
+    "DELETE /api/canvas-extensions/installed/{}/backend/secret-grant",
+    "DELETE /api/conversations/{}/bash/bash_events",
+    "DELETE /api/llm/provider-connections/{}",
+    "DELETE /api/marketplaces/{}",
+    "GET /api/canvas-extensions/installed",
+    "GET /api/canvas-extensions/installed/{}",
+    "GET /api/canvas-extensions/installed/{}/backend",
+    "GET /api/canvas-extensions/installed/{}/backend/logs",
+    "GET /api/canvas-extensions/installed/{}/bundle",
+    "GET /api/canvas-extensions/installed/{}/icon",
+    "GET /api/conversations/{}/bash/bash_events",
+    "GET /api/conversations/{}/bash/bash_events/search",
+    "GET /api/conversations/{}/bash/bash_events/{}",
+    "GET /api/conversations/{}/file/archive",
+    "GET /api/conversations/{}/file/download",
+    "GET /api/conversations/{}/file/download-trajectory/{}",
+    "GET /api/conversations/{}/git/changes",
+    "GET /api/conversations/{}/git/commits",
+    "GET /api/conversations/{}/git/commits/{}/changes",
+    "GET /api/conversations/{}/git/diff",
+    "GET /api/conversations/{}/vscode/status",
+    "GET /api/conversations/{}/vscode/url",
+    "GET /api/git/repositories/{}/{}/pull-requests/{}",
+    "GET /api/llm/provider-connections",
+    "GET /api/skills/catalog",
+    "PATCH /api/llm/provider-connections/{}",
+    "PATCH /api/marketplaces/{}",
+    "POST /api/canvas-extensions/install",
+    "POST /api/canvas-extensions/installed/{}/backend/prepare",
+    "POST /api/canvas-extensions/installed/{}/backend/secret-grant",
+    "POST /api/canvas-extensions/installed/{}/backend/start",
+    "POST /api/canvas-extensions/installed/{}/backend/stop",
+    "POST /api/conversations/{}/bash/bash_commands/{}/stop",
+    "POST /api/conversations/{}/bash/execute_bash_command",
+    "POST /api/conversations/{}/bash/start_bash_command",
+    "POST /api/conversations/{}/children",
+    "POST /api/conversations/{}/file/create_directory",
+    "POST /api/conversations/{}/file/upload",
+    "POST /api/conversations/{}/mcp",
+    "POST /api/file/create_directory",
+    "POST /api/llm/provider-connections",
+    "POST /api/marketplaces/{}/install",
+    "POST /api/marketplaces/{}/refresh",
+    "POST /api/plugins/fetch"
+  ],
+  "allowedClientOnly": [
+    {
+      "endpoint": "GET /",
+      "reason": "Operational Agent Server endpoints intentionally excluded from the filtered public release artifact.",
+      "owner": "OpenHands runtime maintainers"
+    },
+    {
+      "endpoint": "GET /alive",
+      "reason": "Operational Agent Server endpoints intentionally excluded from the filtered public release artifact.",
+      "owner": "OpenHands runtime maintainers"
+    },
+    {
+      "endpoint": "GET /health",
+      "reason": "Operational Agent Server endpoints intentionally excluded from the filtered public release artifact.",
+      "owner": "OpenHands runtime maintainers"
+    },
+    {
+      "endpoint": "GET /ready",
+      "reason": "Operational Agent Server endpoints intentionally excluded from the filtered public release artifact.",
+      "owner": "OpenHands runtime maintainers"
+    },
+    {
+      "endpoint": "GET /server_info",
+      "reason": "Operational Agent Server endpoints intentionally excluded from the filtered public release artifact.",
+      "owner": "OpenHands runtime maintainers"
+    },
+    {
+      "endpoint": "DELETE /api/meta-profiles/{}",
+      "reason": "Client-ahead API stacked on the pending Agent Server meta-profiles implementation.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/3744"
+    },
+    {
+      "endpoint": "GET /api/meta-profiles",
+      "reason": "Client-ahead API stacked on the pending Agent Server meta-profiles implementation.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/3744"
+    },
+    {
+      "endpoint": "GET /api/meta-profiles/{}",
+      "reason": "Client-ahead API stacked on the pending Agent Server meta-profiles implementation.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/3744"
+    },
+    {
+      "endpoint": "POST /api/meta-profiles/{}",
+      "reason": "Client-ahead API stacked on the pending Agent Server meta-profiles implementation.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/3744"
+    },
+    {
+      "endpoint": "POST /api/meta-profiles/{}/activate",
+      "reason": "Client-ahead API stacked on the pending Agent Server meta-profiles implementation.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/3744"
+    },
+    {
+      "endpoint": "GET /api/settings/experimental",
+      "reason": "Client-ahead API for experimental features, added with the Agent Server endpoints in the same PR.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/issues/6758"
+    },
+    {
+      "endpoint": "PATCH /api/settings/experimental/{}",
+      "reason": "Client-ahead API for experimental features, added with the Agent Server endpoints in the same PR.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/issues/6758"
+    },
+    {
+      "endpoint": "POST /api/conversations/{}/reactions",
+      "reason": "Client-ahead API for conversation reactions, added with the Agent Server endpoint in the same PR.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6609"
+    },
+    {
+      "endpoint": "DELETE /api/projects/{}",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "DELETE /api/projects/{}/artifacts/{}",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "DELETE /api/projects/{}/conversations/{}",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "DELETE /api/projects/{}/memory/{}",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "GET /api/projects",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "GET /api/projects/summaries",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "GET /api/projects/{}",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "GET /api/projects/{}/artifacts",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "GET /api/projects/{}/artifacts/{}",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "GET /api/projects/{}/conversations",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "GET /api/projects/{}/conversations/{}/messages",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "GET /api/projects/{}/memory",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "GET /api/projects/{}/memory/{}",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "PATCH /api/projects/{}",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "POST /api/projects",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "POST /api/projects/{}/conversations/{}/reopen",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "POST /api/projects/{}/conversations/{}/resolve",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "POST /api/projects/{}/artifacts",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "POST /api/projects/{}/artifacts/from-conversation",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "PUT /api/projects/{}/conversations/{}",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "PUT /api/projects/{}/memory/{}",
+      "reason": "Experimental Projects routes, left out of the OpenAPI schema (include_in_schema=False) until Projects leaves experimental.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/6602"
+    },
+    {
+      "endpoint": "POST /api/conversations/{}/ask_user/answer",
+      "reason": "Client-ahead API for decision cards (ask_user), added with the Agent Server endpoint in the same PR.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/issues/5570"
+    },
+    {
+      "endpoint": "POST /api/acp/models",
+      "reason": "Client-ahead API stacked on the pending Agent Server ACP model discovery endpoint.",
+      "owner": "OpenHands SDK maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/5579"
+    },
+    {
+      "endpoint": "POST /api/conversations/{}/switch_acp_effort",
+      "reason": "Client-ahead API for the ACP reasoning-effort switch, until the pinned Agent Server release includes it.",
+      "owner": "OpenHands SDK maintainers"
+    },
+    {
+      "endpoint": "POST /api/profiles/{}/validate",
+      "reason": "Client-ahead API stacked on the pending Agent Server pre-flight LLM validation endpoint.",
+      "owner": "OpenHands TypeScript client maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/pull/4422"
+    },
+    {
+      "endpoint": "POST /api/conversations/{}/events/batch",
+      "reason": "Browser-safe batch-events route added with its typed client in the same change; the pinned Agent Server release predates it. The canonical GET batch operation requires a GET body that fetch/browsers reject.",
+      "owner": "OpenHands TypeScript client maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/issues/4756"
+    }
+  ],
+  "explicitlyCoveredServerOperations": [
+    {
+      "endpoint": "GET /api/conversations/{}/workspace",
+      "reason": "RemoteWorkspace.startWorkspaceSession exposes these authenticated URLs for browser iframe and file requests; they are not HttpClient method calls.",
+      "owner": "OpenHands TypeScript client maintainers"
+    },
+    {
+      "endpoint": "GET /api/conversations/{}/workspace/{}",
+      "reason": "RemoteWorkspace.startWorkspaceSession exposes these authenticated URLs for browser iframe and file requests; they are not HttpClient method calls.",
+      "owner": "OpenHands TypeScript client maintainers"
+    },
+    {
+      "endpoint": "GET /api/conversations/{}/events",
+      "reason": "ConversationClient.batchGetEvents covers this operation's request/response contract through the browser-safe POST /api/conversations/{}/events/batch alias added in the same change, because the canonical GET form requires a GET body that fetch/browsers reject. Handwritten signatures are derived from this GET operation's generated types.",
+      "owner": "OpenHands TypeScript client maintainers",
+      "tracking": "https://github.com/OpenHands/software-agent-sdk/issues/4756"
+    }
+  ],
+  "mismatch": [],
+  "missingApi": [
+    "DELETE /api/canvas-extensions/installed/{}",
+    "DELETE /api/canvas-extensions/installed/{}/backend/data",
+    "DELETE /api/canvas-extensions/installed/{}/backend/secret-grant",
+    "DELETE /api/conversations/{}/bash/bash_events",
+    "DELETE /api/llm/provider-connections/{}",
+    "DELETE /api/marketplaces/{}",
+    "GET /api/canvas-extensions/installed",
+    "GET /api/canvas-extensions/installed/{}",
+    "GET /api/canvas-extensions/installed/{}/backend",
+    "GET /api/canvas-extensions/installed/{}/backend/logs",
+    "GET /api/canvas-extensions/installed/{}/bundle",
+    "GET /api/canvas-extensions/installed/{}/icon",
+    "GET /api/conversations/{}/bash/bash_events",
+    "GET /api/conversations/{}/bash/bash_events/search",
+    "GET /api/conversations/{}/bash/bash_events/{}",
+    "GET /api/conversations/{}/file/archive",
+    "GET /api/conversations/{}/file/download",
+    "GET /api/conversations/{}/file/download-trajectory/{}",
+    "GET /api/conversations/{}/git/changes",
+    "GET /api/conversations/{}/git/commits",
+    "GET /api/conversations/{}/git/commits/{}/changes",
+    "GET /api/conversations/{}/git/diff",
+    "GET /api/conversations/{}/vscode/status",
+    "GET /api/conversations/{}/vscode/url",
+    "GET /api/git/repositories/{}/{}/pull-requests/{}",
+    "GET /api/llm/provider-connections",
+    "GET /api/skills/catalog",
+    "PATCH /api/llm/provider-connections/{}",
+    "PATCH /api/marketplaces/{}",
+    "POST /api/canvas-extensions/install",
+    "POST /api/canvas-extensions/installed/{}/backend/prepare",
+    "POST /api/canvas-extensions/installed/{}/backend/secret-grant",
+    "POST /api/canvas-extensions/installed/{}/backend/start",
+    "POST /api/canvas-extensions/installed/{}/backend/stop",
+    "POST /api/conversations/{}/bash/bash_commands/{}/stop",
+    "POST /api/conversations/{}/bash/execute_bash_command",
+    "POST /api/conversations/{}/bash/start_bash_command",
+    "POST /api/conversations/{}/children",
+    "POST /api/conversations/{}/file/create_directory",
+    "POST /api/conversations/{}/file/upload",
+    "POST /api/conversations/{}/mcp",
+    "POST /api/file/create_directory",
+    "POST /api/llm/provider-connections",
+    "POST /api/marketplaces/{}/install",
+    "POST /api/marketplaces/{}/refresh",
+    "POST /api/plugins/fetch"
+  ],
+  "gate": {
+    "clientOnly": false,
+    "serverOnly": false
+  }
+}
