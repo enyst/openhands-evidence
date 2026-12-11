@@ -1,0 +1,137 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk program S20/trajectory --arg live \
+  --check status eq finished --check journals eq 1 --check summary.last eq capture_end \
+  --check summary.seq_contiguous eq true --check attempt_starts ge 1 --check attempt_ids_pair eq true \
+  --check attempt_end_status eq '["completed"]' --check attempt_usage_ids eq '["agent"]' \
+  --check attempt_adapters eq '["chat"]' --check usage_recorded eq true \
+  --check api_key_omitted eq true --check secret_in_journal eq false --check secret_in_sqlite eq false
+{
+  "ok": true,
+  "mode": "live",
+  "status": "finished",
+  "journals": 1,
+  "export_exit": 0,
+  "summary": {
+    "rows": 20,
+    "seq_contiguous": true,
+    "v1": true,
+    "first": "capture_start",
+    "last": "capture_end",
+    "reason": "new",
+    "capture_start_conversation": "7b5106e4af9547018d3b3308bd5a5d36",
+    "kinds": [
+      "attempt_end",
+      "attempt_response",
+      "attempt_start",
+      "capture_end",
+      "capture_start",
+      "event",
+      "run_end",
+      "run_start",
+      "tool_result",
+      "tool_start"
+    ],
+    "events": 6,
+    "event_row_ids_ok": true,
+    "event_bodies_resolved": true,
+    "run_end_status": [
+      "finished"
+    ],
+    "tool_names": [
+      "terminal",
+      "finish"
+    ],
+    "tool_result_status": [
+      "completed",
+      "completed"
+    ],
+    "run_ids_on_tools": true
+  },
+  "attempt_starts": 2,
+  "attempt_ends": 2,
+  "attempt_end_status": [
+    "completed"
+  ],
+  "attempt_usage_ids": [
+    "agent"
+  ],
+  "attempt_adapters": [
+    "chat"
+  ],
+  "api_key_omitted": true,
+  "usage_recorded": true,
+  "attempt_ids_pair": true,
+  "secret_in_journal": false,
+  "secret_in_sqlite": false,
+  "_exit": 0,
+  "_seconds": 38.9,
+  "checks": [
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "journals eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "summary.last eq capture_end",
+      "ok": true,
+      "actual": "capture_end"
+    },
+    {
+      "check": "summary.seq_contiguous eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "attempt_starts ge 1",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "attempt_ids_pair eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "attempt_end_status eq [\"completed\"]",
+      "ok": true,
+      "actual": "[\"completed\"]"
+    },
+    {
+      "check": "attempt_usage_ids eq [\"agent\"]",
+      "ok": true,
+      "actual": "[\"agent\"]"
+    },
+    {
+      "check": "attempt_adapters eq [\"chat\"]",
+      "ok": true,
+      "actual": "[\"chat\"]"
+    },
+    {
+      "check": "usage_recorded eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "api_key_omitted eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "secret_in_journal eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "secret_in_sqlite eq false",
+      "ok": true,
+      "actual": "false"
+    }
+  ]
+}
+
+[exit 0 after 39s]

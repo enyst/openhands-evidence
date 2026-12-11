@@ -1,0 +1,71 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/conversations/92332082-5766-4ef5-8c8c-a0efb28c640a/events/search",
+    "query": [
+      [
+        "kind",
+        "ActionEvent"
+      ]
+    ],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "1292",
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "id": "cd9e0c24-8a9e-446b-8d91-a45445d1633d",
+          "timestamp": "2026-12-11T09:23:30.954923",
+          "source": "agent",
+          "parent_id": "e172d403-b395-418a-821a-3e2c0b17bae1",
+          "thought": [
+            {
+              "cache_prompt": false,
+              "type": "text",
+              "text": ""
+            }
+          ],
+          "reasoning_content": "The user wants me to ask whether to name the demo file qa-a.txt or qa-b.txt, then stop. Use ask_user tool.",
+          "thinking_blocks": [],
+          "action": {
+            "question": "Name the demo file qa-a.txt or qa-b.txt?",
+            "options": [
+              {
+                "label": "qa-a.txt",
+                "consequence": "Create the demo file as qa-a.txt."
+              },
+              {
+                "label": "qa-b.txt",
+                "consequence": "Create the demo file as qa-b.txt."
+              }
+            ],
+            "recommended": 0,
+            "kind": "AskUserAction"
+          },
+          "tool_name": "ask_user",
+          "tool_call_id": "call_00_VRw1cZGMP7OShiFs2Wkd1165",
+          "tool_call": {
+            "id": "call_00_VRw1cZGMP7OShiFs2Wkd1165",
+            "name": "ask_user",
+            "arguments": "{\"question\": \"Name the demo file qa-a.txt or qa-b.txt?\", \"options\": [{\"label\": \"qa-a.txt\", \"consequence\": \"Create the demo file as qa-a.txt.\"}, {\"label\": \"qa-b.txt\", \"consequence\": \"Create the demo file as qa-b.txt.\"}], \"summary\": \"Ask which demo filename to use\", \"recommended\": 0}",
+            "origin": "completion"
+          },
+          "llm_response_id": "a8c5a89a-b87d-4169-b77b-a627d9ea0848",
+          "security_risk": "UNKNOWN",
+          "summary": "Ask which demo filename to use",
+          "kind": "ActionEvent"
+        }
+      ],
+      "next_page_id": null
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 82
+}

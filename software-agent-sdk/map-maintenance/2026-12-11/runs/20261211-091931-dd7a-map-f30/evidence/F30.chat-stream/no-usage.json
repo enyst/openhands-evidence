@@ -1,0 +1,74 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "query": [],
+    "auth": "bearer",
+    "body": {
+      "model": "openhands_deepseek-flash",
+      "messages": [
+        {
+          "role": "user",
+          "content": "QA_F30_STREAM_2: reply with one short word and use no tools."
+        }
+      ],
+      "stream": true
+    },
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "x-openhands-serverconversation-id": "b1e79a09-dd6c-4611-a71e-9da58ba41d39",
+      "content-type": "text/event-stream; charset=utf-8"
+    },
+    "body": {
+      "frames": [
+        {
+          "id": "chatcmpl-640857d665cd459988c1dd92cf02ff9b",
+          "choices": [
+            {
+              "delta": {
+                "role": "assistant"
+              },
+              "index": 0
+            }
+          ],
+          "created": 1796980850,
+          "model": "openhands_deepseek-flash",
+          "object": "chat.completion.chunk"
+        },
+        {
+          "id": "chatcmpl-640857d665cd459988c1dd92cf02ff9b",
+          "choices": [
+            {
+              "delta": {
+                "content": "Acknowledged."
+              },
+              "index": 0
+            }
+          ],
+          "created": 1796980850,
+          "model": "openhands_deepseek-flash",
+          "object": "chat.completion.chunk"
+        },
+        {
+          "id": "chatcmpl-640857d665cd459988c1dd92cf02ff9b",
+          "choices": [
+            {
+              "delta": {},
+              "finish_reason": "stop",
+              "index": 0
+            }
+          ],
+          "created": 1796980850,
+          "model": "openhands_deepseek-flash",
+          "object": "chat.completion.chunk"
+        },
+        "[DONE]"
+      ]
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 1672
+}

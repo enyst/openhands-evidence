@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output EXAMPLE_COST -- python examples/01_standalone_sdk/02_custom_tools.py
+{
+  "exit": 0,
+  "seconds": 20.3,
+  "result": null,
+  "stdout_tail": "le='assistant' content=[TextContent(cache_prompt=False, type='text', text='The workspace is completely empty \u2014 there are no files at all in it, so the `grep` result of \"No matches found\" is correct \nMessage 7: role='user' content=[TextContent(cache_prompt=False, type='text', text='Great! Now delete that file.')] tool_calls=None tool_call_id=None name=None reasoning_content=None thinking_blocks=[] responses_\nMessage 8: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='')] tool_calls=[MessageToolCall(id='call_00_eZOin8ub7hcUMrC098Zb0768', responses_item_id=None, name='terminal', arguments='\nMessage 9: role='tool' content=[TextContent(cache_prompt=False, type='text', text='total 8\\ndrwxr-xr-x 2 root root 4096 Dec 11 08:42 .\\ndrwxr-xr-x 7 root root 4096 Dec 11 08:42 ..\\n[The command completed with ex\nMessage 10: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='')] tool_calls=[MessageToolCall(id='call_00_HTobvlAkwdvPrGT7w7H56755', responses_item_id=None, name='terminal', arguments='\nMessage 11: role='tool' content=[TextContent(cache_prompt=False, type='text', text='/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s2/S17/work/S17-custom-and-client-tools-09/blo\nMessage 12: role='assistant' content=[TextContent(cache_prompt=False, type='text', text=\"There's nothing to delete \u2014 no summary file was ever created.\\n\\nTo be clear about what happened: in my previous turn I exp\nEXAMPLE_COST: 0.003406068\n",
+  "stderr_tail": "[12/11/26 08:42:55] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 21s]

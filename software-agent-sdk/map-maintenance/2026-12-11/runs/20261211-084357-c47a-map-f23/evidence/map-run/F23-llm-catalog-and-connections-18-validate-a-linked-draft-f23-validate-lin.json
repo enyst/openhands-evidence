@@ -1,0 +1,64 @@
+{
+  "file": "F23-llm-catalog-and-connections.md",
+  "bullet": "Validate a linked draft (`F23.validate-linked-draft`).",
+  "ids": [
+    "F23.validate-linked-draft"
+  ],
+  "line": 505,
+  "script": "printf '{\"llm\": {\"model\": \"deepseek/deepseek-flash\", \"api_key\": \"%s\", \"num_retries\": 0}}' \"$DEEPSEEK_API_KEY\" \\\n  | control-agent-server api POST /api/profiles/qa-f23-draft/validate --stdin --timeout 120 --expect 200 --check valid eq true\ncontrol-agent-server api POST /api/profiles/qa-f23-draft/validate --timeout 120 --expect 200 \\\n  --json \"{\\\"llm\\\": {\\\"model\\\": \\\"deepseek/deepseek-flash\\\", \\\"provider_connection_id\\\": \\\"$CONN\\\", \\\"num_retries\\\": 0}}\" \\\n  --save F23.validate-linked-draft/linked --check valid eq true --check error eq null\n",
+  "exit_code": 1,
+  "elapsed_ms": 2219,
+  "failed_line": 3,
+  "failed_command": "control-agent-server api POST /api/profiles/qa-f23-draft/validate --timeout 120 --expect 200 --json \"{\\\"llm\\\": {\\\"model\\\": \\\"deepseek/deepseek-flash\\\", \\\"provider_connection_id\\\": \\\"$CONN\\\", \\\"num_retries\\\": 0}}\" --save F23.validate-linked-draft/linked --check valid eq true --check error eq null",
+  "failed_status": 1,
+  "observation": {
+    "ok": false,
+    "status": 200,
+    "request": {
+      "method": "POST",
+      "path": "/api/profiles/qa-f23-draft/validate",
+      "query": [],
+      "auth": "header",
+      "body": {
+        "llm": {
+          "model": "deepseek/deepseek-flash",
+          "provider_connection_id": "5c8764a45531455688e3e09d6bec33d7",
+          "num_retries": 0
+        }
+      },
+      "files": []
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-length": "359",
+        "content-type": "application/json"
+      },
+      "body": {
+        "valid": false,
+        "error": {
+          "type": "LLMAuthenticationError",
+          "message": "litellm.AuthenticationError: AuthenticationError: DeepseekException - {\"error\":{\"message\":\"Authentication Fails, Your api key: ****QA23 is invalid (request_id: 0c003df8-1cac-4614-ab69-ef91878d7b3b)\",\"type\":\"authentication_error\",\"param\":null,\"code\":\"authentication_error\"}}"
+        }
+      },
+      "truncated": false
+    },
+    "elapsed_ms": 441,
+    "checks": [
+      {
+        "check": "valid eq true",
+        "ok": false,
+        "actual": "false"
+      },
+      {
+        "check": "error eq null",
+        "ok": false,
+        "actual": "{\"type\": \"LLMAuthenticationError\", \"message\": \"litellm.AuthenticationError: AuthenticationError: DeepseekException - {\\\"error\\\":{\\\"message\\\":\\\"Authentication Fails, Your api key: ****QA23 is invalid (\u2026"
+      }
+    ],
+    "saved": "/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-084357-c47a-map-f23/evidence/F23.validate-linked-draft/linked.json",
+    "hint": "failed check: valid eq true; error eq null"
+  },
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/profiles/qa-f23-draft/validate\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"llm\": {\n        \"model\": \"deepseek/deepseek-flash\",\n        \"api_key\": \"<redacted:DEEPSEEK_API_KEY>\",\n        \"num_retries\": 0\n      }\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"27\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"valid\": true,\n      \"error\": null\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 566,\n  \"checks\": [\n    {\n      \"check\": \"valid eq true\",\n      \"ok\": true,\n      \"actual\": \"true\"\n    }\n  ]\n}\n{\n  \"ok\": false,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/profiles/qa-f23-draft/validate\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"llm\": {\n        \"model\": \"deepseek/deepseek-flash\",\n        \"provider_connection_id\": \"5c8764a45531455688e3e09d6bec33d7\",\n        \"num_retries\": 0\n      }\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"359\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"valid\": false,\n      \"error\": {\n        \"type\": \"LLMAuthenticationError\",\n        \"message\": \"litellm.AuthenticationError: AuthenticationError: DeepseekException - {\\\"error\\\":{\\\"message\\\":\\\"Authentication Fails, Your api key: ****QA23 is invalid (request_id: 0c003df8-1cac-4614-ab69-ef91878d7b3b)\\\",\\\"type\\\":\\\"authentication_error\\\",\\\"param\\\":null,\\\"code\\\":\\\"authentication_error\\\"}}\"\n      }\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 441,\n  \"checks\": [\n    {\n      \"check\": \"valid eq true\",\n      \"ok\": false,\n      \"actual\": \"false\"\n    },\n    {\n      \"check\": \"error eq null\",\n      \"ok\": false,\n      \"actual\": \"{\\\"type\\\": \\\"LLMAuthenticationError\\\", \\\"message\\\": \\\"litellm.AuthenticationError: AuthenticationError: DeepseekException - {\\\\\\\"error\\\\\\\":{\\\\\\\"message\\\\\\\":\\\\\\\"Authentication Fails, Your api key: ****QA23 is invalid (\\u2026\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-084357-c47a-map-f23/evidence/F23.validate-linked-draft/linked.json\",\n  \"hint\": \"failed check: valid eq true; error eq null\"\n}\n",
+  "stderr": ""
+}

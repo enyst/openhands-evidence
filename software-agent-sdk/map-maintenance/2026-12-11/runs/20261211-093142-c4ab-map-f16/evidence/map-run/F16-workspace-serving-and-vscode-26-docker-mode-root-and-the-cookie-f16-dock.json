@@ -1,0 +1,55 @@
+{
+  "file": "F16-workspace-serving-and-vscode.md",
+  "bullet": "Docker-mode root and the cookie (`F16.docker-root-cookie`), known bug.",
+  "ids": [
+    "F16.docker-root-cookie"
+  ],
+  "line": 585,
+  "script": "DK=$(control-agent-server launch --new --name f16-docker --env OH_CONVERSATION_RUNTIME=docker --print-run)\ntrap 'control-agent-server stop --run \"$DK\" >/dev/null' EXIT\nZ=00000000-0000-4000-8000-0000000000f6\ncontrol-agent-server api GET \"/api/conversations/$Z/workspace/\" --run \"$DK\" --expect 404 --check detail eq 'Conversation not found'\ncontrol-agent-server api GET \"/api/conversations/$Z/workspace\" --run \"$DK\" --expect 404 --check detail eq 'Conversation not found'\ncontrol-agent-server api GET \"/api/conversations/$Z/workspace/\" --run \"$DK\" --auth none --expect 401\ncontrol-agent-server api POST /api/auth/workspace-session --run \"$DK\" --jar qa-f16-docker --expect 204\ncontrol-agent-server api GET \"/api/conversations/$Z/workspace/\" --run \"$DK\" --auth none --jar qa-f16-docker --expect 404 --save F16.docker-root-cookie/slash\ncontrol-agent-server api GET \"/api/conversations/$Z/workspace\" --run \"$DK\" --auth none --jar qa-f16-docker --expect 404 --save F16.docker-root-cookie/slashless  # bug: status eq 401\ncontrol-agent-server stop --run \"$DK\"\n",
+  "exit_code": 1,
+  "elapsed_ms": 10999,
+  "failed_line": 9,
+  "failed_command": "control-agent-server api GET \"/api/conversations/$Z/workspace\" --run \"$DK\" --auth none --jar qa-f16-docker --expect 404 --save F16.docker-root-cookie/slashless",
+  "failed_status": 1,
+  "observation": {
+    "ok": false,
+    "status": 401,
+    "request": {
+      "method": "GET",
+      "path": "/api/conversations/00000000-0000-4000-8000-0000000000f6/workspace",
+      "query": [],
+      "auth": "none",
+      "body": null,
+      "files": []
+    },
+    "response": {
+      "status": 401,
+      "headers": {
+        "content-length": "25",
+        "content-type": "application/json"
+      },
+      "body": {
+        "detail": "Unauthorized"
+      },
+      "truncated": false
+    },
+    "elapsed_ms": 72,
+    "jar": {
+      "oh_workspace_session_key": {
+        "path": "/api/conversations",
+        "attributes": [
+          "httponly",
+          "max-age",
+          "partitioned",
+          "path",
+          "samesite",
+          "secure"
+        ]
+      }
+    },
+    "saved": "/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-093347-0d0f-f16-docker/evidence/F16.docker-root-cookie/slashless.json",
+    "hint": "expected 404, got 401"
+  },
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 404,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/00000000-0000-4000-8000-0000000000f6/workspace/\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 404,\n    \"headers\": {\n      \"content-length\": \"35\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": \"Conversation not found\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 77,\n  \"checks\": [\n    {\n      \"check\": \"detail eq Conversation not found\",\n      \"ok\": true,\n      \"actual\": \"Conversation not found\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"status\": 404,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/00000000-0000-4000-8000-0000000000f6/workspace\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 404,\n    \"headers\": {\n      \"content-length\": \"35\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": \"Conversation not found\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 73,\n  \"checks\": [\n    {\n      \"check\": \"detail eq Conversation not found\",\n      \"ok\": true,\n      \"actual\": \"Conversation not found\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"status\": 401,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/00000000-0000-4000-8000-0000000000f6/workspace/\",\n    \"query\": [],\n    \"auth\": \"none\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 401,\n    \"headers\": {\n      \"content-length\": \"25\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": \"Unauthorized\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 69\n}\n{\n  \"ok\": true,\n  \"status\": 204,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/auth/workspace-session\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 204,\n    \"headers\": {\n      \"set-cookie\": \"oh_workspace_session_key=5XeQRMNXxTQFxVPIZG87pWMRMvnYSgrmXAwPuD859ls; HttpOnly; Max-Age=315360000; Path=/api/conversations; SameSite=none; Secure; Partitioned\"\n    },\n    \"body\": \"\",\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 68,\n  \"jar\": {\n    \"oh_workspace_session_key\": {\n      \"path\": \"/api/conversations\",\n      \"attributes\": [\n        \"httponly\",\n        \"max-age\",\n        \"partitioned\",\n        \"path\",\n        \"samesite\",\n        \"secure\"\n      ]\n    }\n  }\n}\n{\n  \"ok\": true,\n  \"status\": 404,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/00000000-0000-4000-8000-0000000000f6/workspace/\",\n    \"query\": [],\n    \"auth\": \"none\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 404,\n    \"headers\": {\n      \"content-length\": \"35\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": \"Conversation not found\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 74,\n  \"jar\": {\n    \"oh_workspace_session_key\": {\n      \"path\": \"/api/conversations\",\n      \"attributes\": [\n        \"httponly\",\n        \"max-age\",\n        \"partitioned\",\n        \"path\",\n        \"samesite\",\n        \"secure\"\n      ]\n    }\n  },\n  \"saved\": \"/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-093347-0d0f-f16-docker/evidence/F16.docker-root-cookie/slash.json\"\n}\n{\n  \"ok\": false,\n  \"status\": 401,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/00000000-0000-4000-8000-0000000000f6/workspace\",\n    \"query\": [],\n    \"auth\": \"none\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 401,\n    \"headers\": {\n      \"content-length\": \"25\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": \"Unauthorized\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 72,\n  \"jar\": {\n    \"oh_workspace_session_key\": {\n      \"path\": \"/api/conversations\",\n      \"attributes\": [\n        \"httponly\",\n        \"max-age\",\n        \"partitioned\",\n        \"path\",\n        \"samesite\",\n        \"secure\"\n      ]\n    }\n  },\n  \"saved\": \"/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-093347-0d0f-f16-docker/evidence/F16.docker-root-cookie/slashless.json\",\n  \"hint\": \"expected 404, got 401\"\n}\n",
+  "stderr": ""
+}

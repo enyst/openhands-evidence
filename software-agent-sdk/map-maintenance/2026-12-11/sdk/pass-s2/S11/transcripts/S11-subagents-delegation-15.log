@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/42_file_based_subagents.py
+{
+  "exit": 0,
+  "seconds": 214.0,
+  "result": null,
+  "stdout_tail": " \"agents can either use\u2026 or run\u2026\")\n- Article usage (line 30 \"the OpenHands Software Agent SDK\", line 117 \"a minimal\nexample\")\n- Punctuation (no comma splices, run-ons, or mismatched punctuation)\n- Sentence structure (line 87's `SDK/Agent Server \u2192 OpenAPI contract \u2192 \nclients/typescript \u2192 Agent Canvas` is an intentional diagram fragment)\n- Spelling in prose (code identifiers in backticks are as intended)\n\n### Minor style observations (not grammatical errors \u2014 no edits made)\n| Line | Text | Note |\n|---|---|---|\n| 5 | `OpenHands Software Agent SDK </h1>` | Stray space before closing tag \n(markup hygiene) |\n| 37 | \"can either use\u2026, or run\u2026\" | Comma before \"or\" is optional with \n\"either\u2026or\" |\n| 105\u2013108 | `- **Standalone SDK**\u2026` | Hyphen used as list dash; en/em dash \ntypographically nicer |\n| 134 | `title={\u2026 Production Agents}, ` | Trailing space in BibTeX (formatting \nonly) |\n| 20 | \"fran\u00e7ais\" | Lowercase while other language labels are capitalized |\n\n### Next step needed from you\nNo `README.md` exists in the run's workspace root, so if you intended a specific\ndifferent file, let me know which one and I'll have the agent review it. Other \ncandidates present on this machine include `/home/user/OpenHands/README.md`, \n`/home/user/automation/README.md`, and `/home/user/extensions/README.md`.\n\nTokens: \u2191 input 5.47K (total 947.2K) \u2022 cache hit 79.50% (total 88.66%) \u2022  \nreasoning 69 (total 36.74K) \u2022 \u2193 output 541 (total 46.87K) \u2022 $ (total 0.0935)\n\n\nTotal cost: $0.0935\nEXAMPLE_COST: 0.0935\n",
+  "stderr_tail": "[12/11/26 08:31:13] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 215s]

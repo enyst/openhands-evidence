@@ -1,0 +1,51 @@
+{
+  "file": "F02-auth-and-sessions.md",
+  "bullet": "JWTs reach only the header-authenticated API (`F02.jwt-http-only`).",
+  "ids": [
+    "F02.jwt-http-only"
+  ],
+  "line": 687,
+  "script": "TOK=$(\"$QA_F02_PYTHON\" -I -W ignore \"$F02/jwt.py\" token \"$F02/jwt-keys\" ok)\ncontrol-agent-server api GET /api/conversations/count --auth none --header \"Authorization: Bearer $TOK\" --expect 200\ncontrol-agent-server api POST /api/auth/workspace-session --auth none --header \"Authorization: Bearer $TOK\" --expect 401 --check detail eq Unauthorized \\\n  --check-header set-cookie missing --save F02.jwt-http-only/mint\ncontrol-agent-server api POST /api/auth/workspace-session --expect 204 --check-header set-cookie contains oh_workspace_session_key=\ncontrol-agent-server api GET \"/api/conversations/$CID/workspace/qa-f02.html\" --auth none --header \"Authorization: Bearer $TOK\" --expect 401 --save F02.jwt-http-only/workspace-file\ncontrol-agent-server api GET \"/api/conversations/$CID/workspace/qa-f02.html\" --expect 200\ncontrol-agent-server api GET /v1/models --auth none --header \"Authorization: Bearer $TOK\" --expect 401 --save F02.jwt-http-only/v1-models\ncontrol-agent-server api GET /v1/models --auth bearer --expect 200\ncontrol-agent-server ws listen \"/sockets/events/$CID\" --auth none --send '{\"type\":\"auth\",\"session_api_key\":\"'\"$TOK\"'\"}' --expect-close 4001 --duration 10 --save F02.jwt-http-only/ws-first-frame\ncontrol-agent-server ws listen \"/sockets/events/$CID\" --until-kind ConversationStateUpdateEvent --duration 15\nunset TOK\n",
+  "exit_code": 1,
+  "elapsed_ms": 1523,
+  "failed_line": 3,
+  "failed_command": "control-agent-server api POST /api/auth/workspace-session --auth none --header \"Authorization: Bearer $TOK\" --expect 401 --check detail eq Unauthorized --check-header set-cookie missing --save F02.jwt-http-only/mint",
+  "failed_status": 1,
+  "observation": {
+    "ok": false,
+    "status": 204,
+    "request": {
+      "method": "POST",
+      "path": "/api/auth/workspace-session",
+      "query": [],
+      "auth": "none",
+      "body": null,
+      "files": []
+    },
+    "response": {
+      "status": 204,
+      "headers": {
+        "set-cookie": "oh_workspace_session_key=lV-b_52fZKGPHuccG0dqrNPp8QJba6PqWmKlh_EOMlI; HttpOnly; Max-Age=298; Path=/api/conversations; SameSite=none; Secure; Partitioned"
+      },
+      "body": "",
+      "truncated": false
+    },
+    "elapsed_ms": 146,
+    "checks": [
+      {
+        "check": "detail eq Unauthorized",
+        "ok": false,
+        "actual": "null"
+      },
+      {
+        "check": "header set-cookie missing",
+        "ok": false,
+        "actual": "oh_workspace_session_key=lV-b_52fZKGPHuccG0dqrNPp8QJba6PqWmKlh_EOMlI; HttpOnly; Max-Age=298; Path=/api/conversations; SameSite=none; Secure; Partitioned"
+      }
+    ],
+    "saved": "/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-083330-b59b-map-f02/evidence/F02.jwt-http-only/mint.json",
+    "hint": "expected 401, got 204"
+  },
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/count\",\n    \"query\": [],\n    \"auth\": \"none\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"1\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": 1,\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 126\n}\n{\n  \"ok\": false,\n  \"status\": 204,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/auth/workspace-session\",\n    \"query\": [],\n    \"auth\": \"none\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 204,\n    \"headers\": {\n      \"set-cookie\": \"oh_workspace_session_key=lV-b_52fZKGPHuccG0dqrNPp8QJba6PqWmKlh_EOMlI; HttpOnly; Max-Age=298; Path=/api/conversations; SameSite=none; Secure; Partitioned\"\n    },\n    \"body\": \"\",\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 146,\n  \"checks\": [\n    {\n      \"check\": \"detail eq Unauthorized\",\n      \"ok\": false,\n      \"actual\": \"null\"\n    },\n    {\n      \"check\": \"header set-cookie missing\",\n      \"ok\": false,\n      \"actual\": \"oh_workspace_session_key=lV-b_52fZKGPHuccG0dqrNPp8QJba6PqWmKlh_EOMlI; HttpOnly; Max-Age=298; Path=/api/conversations; SameSite=none; Secure; Partitioned\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-083330-b59b-map-f02/evidence/F02.jwt-http-only/mint.json\",\n  \"hint\": \"expected 401, got 204\"\n}\n",
+  "stderr": ""
+}

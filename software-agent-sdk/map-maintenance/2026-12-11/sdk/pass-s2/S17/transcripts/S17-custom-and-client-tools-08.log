@@ -1,0 +1,149 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S17/client_tools --arg registration \
+  --check array_parameters contains "parameters must be an object JSON Schema" \
+  --check spec_round_trip eq true --check default_parameters.type eq object \
+  --check returned_specs.0.name eq show_notification --check returned_specs.0.params.spec.name eq show_notification \
+  --check same_action_type eq true --check action_type_name eq ClientAction_show_notification \
+  --check executor_reply eq "Tool call dispatched to client." \
+  --check schema_conflict contains "ClientToolSchemaConflictError: Client tool 'show_notification' is already registered with a different parameters schema" \
+  --check duplicate_in_call contains "ClientToolRegistrationError: Duplicate client tool name 'ping'" \
+  --check registered_tool_name contains "ClientToolRegistrationError: Client tool name 'terminal' collides with an existing non-client tool" \
+  --check finish_attached eq "ValueError: Duplicate tool names found: {'finish'}" \
+  --check think_client_status eq finished --check think_client_results.0.kind eq ClientToolObservation
+{
+  "ok": true,
+  "mode": "registration",
+  "array_parameters": "ValidationError: 1 validation error for ClientToolSpec\nparameters\n  Value error, ClientToolSpec.parameters must be an object JSON Schema (got type='array'). Example: {\"type\": \"object\", \"properties\": {...}} [type=value_error, input_value={'type': 'array'}, input_type=dict]\n    For further information",
+  "spec_round_trip": true,
+  "default_parameters": {
+    "type": "object",
+    "properties": {}
+  },
+  "returned_specs": [
+    {
+      "name": "show_notification",
+      "params": {
+        "spec": {
+          "name": "show_notification",
+          "description": "Display a notification banner in the UI.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "Text to display"
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "description": "Severity"
+              }
+            },
+            "required": [
+              "message",
+              "level"
+            ]
+          },
+          "annotations": null
+        }
+      }
+    }
+  ],
+  "same_action_type": true,
+  "action_type_name": "ClientAction_show_notification",
+  "executor_reply": "Tool call dispatched to client.",
+  "schema_conflict": "ClientToolSchemaConflictError: Client tool 'show_notification' is already registered with a different parameters schema. Client tool names must map to a single, stable schema within a process.",
+  "schema_conflict_type": "ClientToolSchemaConflictError",
+  "duplicate_in_call": "ClientToolRegistrationError: Duplicate client tool name 'ping' in one registration request. Client tool names must be unique.",
+  "registered_tool_name": "ClientToolRegistrationError: Client tool name 'terminal' collides with an existing non-client tool. Choose a unique client tool name.",
+  "registration_error_type": "ClientToolRegistrationError",
+  "finish_attached": "ValueError: Duplicate tool names found: {'finish'}",
+  "think_client_status": "finished",
+  "think_client_results": [
+    {
+      "tool": "think",
+      "kind": "ClientToolObservation",
+      "text": "Tool call dispatched to client."
+    }
+  ],
+  "_exit": 0,
+  "_seconds": 9.5,
+  "checks": [
+    {
+      "check": "array_parameters contains parameters must be an object JSON Schema",
+      "ok": true,
+      "actual": "ValidationError: 1 validation error for ClientToolSpec\nparameters\n  Value error, ClientToolSpec.parameters must be an object JSON Schema (got type='array'). Example: {\"type\": \"object\", \"properties\": {"
+    },
+    {
+      "check": "spec_round_trip eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "default_parameters.type eq object",
+      "ok": true,
+      "actual": "object"
+    },
+    {
+      "check": "returned_specs.0.name eq show_notification",
+      "ok": true,
+      "actual": "show_notification"
+    },
+    {
+      "check": "returned_specs.0.params.spec.name eq show_notification",
+      "ok": true,
+      "actual": "show_notification"
+    },
+    {
+      "check": "same_action_type eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "action_type_name eq ClientAction_show_notification",
+      "ok": true,
+      "actual": "ClientAction_show_notification"
+    },
+    {
+      "check": "executor_reply eq Tool call dispatched to client.",
+      "ok": true,
+      "actual": "Tool call dispatched to client."
+    },
+    {
+      "check": "schema_conflict contains ClientToolSchemaConflictError: Client tool 'show_notification' is already registered with a different parameters schema",
+      "ok": true,
+      "actual": "ClientToolSchemaConflictError: Client tool 'show_notification' is already registered with a different parameters schema. Client tool names must map to a single, stable schema within a process."
+    },
+    {
+      "check": "duplicate_in_call contains ClientToolRegistrationError: Duplicate client tool name 'ping'",
+      "ok": true,
+      "actual": "ClientToolRegistrationError: Duplicate client tool name 'ping' in one registration request. Client tool names must be unique."
+    },
+    {
+      "check": "registered_tool_name contains ClientToolRegistrationError: Client tool name 'terminal' collides with an existing non-client tool",
+      "ok": true,
+      "actual": "ClientToolRegistrationError: Client tool name 'terminal' collides with an existing non-client tool. Choose a unique client tool name."
+    },
+    {
+      "check": "finish_attached eq ValueError: Duplicate tool names found: {'finish'}",
+      "ok": true,
+      "actual": "ValueError: Duplicate tool names found: {'finish'}"
+    },
+    {
+      "check": "think_client_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "think_client_results.0.kind eq ClientToolObservation",
+      "ok": true,
+      "actual": "ClientToolObservation"
+    }
+  ]
+}
+
+[exit 0 after 10s]

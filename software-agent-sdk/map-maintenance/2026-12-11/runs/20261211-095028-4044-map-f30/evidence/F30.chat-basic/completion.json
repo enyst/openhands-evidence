@@ -1,0 +1,67 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "query": [],
+    "auth": "bearer",
+    "body": {
+      "model": "openhands_deepseek-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "QA_F30_SYS: answer in one short sentence and never use tools."
+        },
+        {
+          "role": "developer",
+          "content": "QA_F30_DEV: plain text only."
+        },
+        {
+          "role": "user",
+          "content": "QA_F30_OLD_TURN: remember the word apple."
+        },
+        {
+          "role": "assistant",
+          "content": "QA_F30_OLD_ANSWER"
+        },
+        {
+          "role": "user",
+          "content": "QA_F30_NEW_TURN: say hello."
+        }
+      ],
+      "temperature": 0,
+      "user": "qa-f30"
+    },
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "306",
+      "content-type": "application/json",
+      "x-openhands-serverconversation-id": "ec4d3a14-c39b-499f-a7d2-465155eee6cd"
+    },
+    "body": {
+      "id": "chatcmpl-4134e2f54bb94e4196450910cb6dd9d2",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "Hello!",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1796982676,
+      "model": "openhands_deepseek-flash",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 16602,
+        "total_tokens": 16682
+      }
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 4110
+}

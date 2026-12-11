@@ -1,0 +1,73 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S10/arun_stop_hook \
+  --check status eq finished --check hook_runs eq 2 --check run_seconds ge 6 \
+  --check max_tick_gap_s lt 1 --check lock_wait_s lt 1 \
+  --check stop_blocked.0 eq true --check stop_blocked.1 eq false \
+  --check stop_feedback.0 eq "[Stop hook feedback] Write a summary first." --check llm_calls eq 2
+{
+  "ok": true,
+  "run_seconds": 6.1,
+  "max_tick_gap_s": 0.07,
+  "status": "finished",
+  "hook_runs": 2,
+  "lock_wait_s": 0.0,
+  "stop_blocked": [
+    true,
+    false
+  ],
+  "stop_feedback": [
+    "[Stop hook feedback] Write a summary first."
+  ],
+  "llm_calls": 2,
+  "_exit": 0,
+  "_seconds": 14.2,
+  "checks": [
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "hook_runs eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "run_seconds ge 6",
+      "ok": true,
+      "actual": "6.1"
+    },
+    {
+      "check": "max_tick_gap_s lt 1",
+      "ok": true,
+      "actual": "0.07"
+    },
+    {
+      "check": "lock_wait_s lt 1",
+      "ok": true,
+      "actual": "0.0"
+    },
+    {
+      "check": "stop_blocked.0 eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "stop_blocked.1 eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "stop_feedback.0 eq [Stop hook feedback] Write a summary first.",
+      "ok": true,
+      "actual": "[Stop hook feedback] Write a summary first."
+    },
+    {
+      "check": "llm_calls eq 2",
+      "ok": true,
+      "actual": "2"
+    }
+  ]
+}
+
+[exit 0 after 14s]

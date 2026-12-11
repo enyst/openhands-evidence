@@ -1,0 +1,20 @@
+{
+  "command": [
+    "unshare",
+    "-rn",
+    "env",
+    "-i",
+    "PATH=/home/user/software-agent-sdk/.agents/skills/verify-agent-server/scripts:/home/user/software-agent-sdk/.agents/skills/verify-agent-server/scripts:/home/user/software-agent-sdk/.agents/skills/verify-sdk/scripts:/root/.claude/rm-guard/9fa9f7ab1944667dfa3850c9d2273d46/refuse:/nix/var/nix/profiles/default/bin:/root/.local/bin:/root/.cargo/bin:/usr/local/go/bin:/opt/node22/bin:/opt/maven/bin:/opt/gradle/bin:/opt/rbenv/bin:/root/.bun/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "QA_F02_PYTHON=/home/user/software-agent-sdk/.venv/bin/python",
+    "bash",
+    "-c",
+    "bash \"$1/bind.sh\" \"$1/bind-wildcard\" --host 0.0.0.0 2>&1; echo \"bind.sh exit $?\"",
+    "_",
+    "/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-091958-afa5-map-f02/fixtures/qa-f02"
+  ],
+  "cwd": "/home/user/software-agent-sdk",
+  "exit_code": 0,
+  "elapsed_ms": 6151,
+  "stdout": "+----------------------------------------------------------------------+\n|  OpenHands SDK v1.68.0                                               |\n|                                                                      |\n|  Report a bug: github.com/OpenHands/software-agent-sdk/issues        |\n|  Get help: openhands.dev/joinslack                                   |\n|  Scale up: openhands.dev/product/sdk                                 |\n|                                                                      |\n|  Set OPENHANDS_SUPPRESS_BANNER=1 to hide this message                |\n+----------------------------------------------------------------------+\n\nRefusing to start on 0.0.0.0 without a credential: the agent server would be unauthenticated and reachable from the network. Set SESSION_API_KEY (or OH_SESSION_API_KEYS_0), bind to a loopback address with --host, or set OH_AUTH_DISABLED=true to run unauthenticated deliberately.\n[12/11/26 09:22:23] INFO     Process exiting via atexit handler                                                                                                                                                                                                                                                                                                                                  __main__.py:246\nFAIL: no listening socket on port 8000 (none)\nbind.sh exit 1\n",
+  "stderr": ""
+}

@@ -1,0 +1,592 @@
+{
+  "capture": "qa-f30-reuse",
+  "frames": [
+    {
+      "direction": "opened",
+      "at": "2026-12-11T09:20:51Z"
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:20:51Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "36d94f26-d4d0-4d00-b973-47356c4e9a57",
+        "timestamp": "2026-12-11T09:20:51.561256",
+        "source": "environment",
+        "key": "full_state",
+        "value": {
+          "id": "0e5ad399-1eba-47dc-9db4-d0ec1db4ff23",
+          "agent": {
+            "llm": {
+              "model": "deepseek/deepseek-flash",
+              "api_key": "**********",
+              "auth_type": "api_key",
+              "openrouter_site_url": "https://docs.all-hands.dev/",
+              "openrouter_app_name": "OpenHands",
+              "num_retries": 5,
+              "retry_multiplier": 8.0,
+              "retry_min_wait": 8,
+              "retry_max_wait": 64,
+              "timeout": 300,
+              "stream_idle_timeout": 300.0,
+              "max_message_chars": 30000,
+              "api_mode": "auto",
+              "capability_overrides": {},
+              "stream": true,
+              "drop_params": true,
+              "disable_stop_word": false,
+              "caching_prompt": true,
+              "log_completions_to_file": false,
+              "log_completions_folder": "logs/completions",
+              "native_tool_calling": true,
+              "reasoning_effort": "high",
+              "enable_encrypted_reasoning": true,
+              "prompt_cache_retention": "24h",
+              "extended_thinking_budget": 200000,
+              "usage_id": "default",
+              "litellm_extra_body": {},
+              "is_subscription": false
+            },
+            "tools": [
+              {
+                "name": "terminal",
+                "params": {}
+              },
+              {
+                "name": "file_editor",
+                "params": {}
+              },
+              {
+                "name": "task_tracker",
+                "params": {}
+              },
+              {
+                "name": "browser_tool_set",
+                "params": {}
+              }
+            ],
+            "mcp_config": {},
+            "include_default_tools": [
+              "FinishTool",
+              "SwitchLLMTool"
+            ],
+            "agent_context": {
+              "skills": [],
+              "system_message_suffix": "QA_F30_SYS: answer in one short sentence and never use tools.\n\nQA_F30_DEV: plain text only.",
+              "load_user_skills": false,
+              "load_public_skills": false,
+              "marketplace_path": "marketplaces/default.json",
+              "registered_marketplaces": [],
+              "load_project_skills": true,
+              "load_memory": false,
+              "disabled_skills": [],
+              "current_datetime": "2026-12-11T09:20:23.898365Z"
+            },
+            "system_prompt_filename": "system_prompt.j2",
+            "security_policy_filename": "security_policy.j2",
+            "system_prompt_kwargs": {
+              "llm_security_analyzer": true
+            },
+            "condenser": {
+              "llm": {
+                "model": "deepseek/deepseek-flash",
+                "api_key": "**********",
+                "auth_type": "api_key",
+                "openrouter_site_url": "https://docs.all-hands.dev/",
+                "openrouter_app_name": "OpenHands",
+                "num_retries": 5,
+                "retry_multiplier": 8.0,
+                "retry_min_wait": 8,
+                "retry_max_wait": 64,
+                "timeout": 300,
+                "stream_idle_timeout": 300.0,
+                "max_message_chars": 30000,
+                "api_mode": "auto",
+                "capability_overrides": {},
+                "stream": false,
+                "drop_params": true,
+                "disable_stop_word": false,
+                "caching_prompt": true,
+                "log_completions_to_file": false,
+                "log_completions_folder": "logs/completions",
+                "native_tool_calling": true,
+                "reasoning_effort": "high",
+                "enable_encrypted_reasoning": true,
+                "prompt_cache_retention": "24h",
+                "extended_thinking_budget": 200000,
+                "usage_id": "condenser",
+                "litellm_extra_body": {},
+                "is_subscription": false
+              },
+              "max_size": 240,
+              "keep_first": 2,
+              "minimum_progress": 0.1,
+              "hard_context_reset_max_retries": 5,
+              "hard_context_reset_context_scaling": 0.8,
+              "kind": "LLMSummarizingCondenser"
+            },
+            "tool_concurrency_limit": 1,
+            "kind": "Agent"
+          },
+          "workspace": {
+            "working_dir": "/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-091931-dd7a-map-f30/server/workspace/project",
+            "kind": "LocalWorkspace"
+          },
+          "persistence_dir": "/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-091931-dd7a-map-f30/server/workspace/conversations/0e5ad3991eba47dc9db4d0ec1db4ff23",
+          "max_iterations": 500,
+          "stuck_detection": true,
+          "execution_status": "finished",
+          "confirmation_policy": {
+            "kind": "NeverConfirm"
+          },
+          "security_analyzer": {
+            "kind": "LLMSecurityAnalyzer"
+          },
+          "activated_knowledge_skills": [],
+          "activated_path_rules": [],
+          "invoked_skills": [],
+          "ambient_plugin_skills": [],
+          "ambient_plugin_mcp_servers": [],
+          "runtime_mcp_servers": [],
+          "blocked_actions": {},
+          "blocked_messages": {},
+          "last_user_message_id": "59e3784a-ba3f-452d-9dee-c49d80460dc9",
+          "leaf_event_id": "0ad4f75e-ca46-4a45-a69f-cbd25a5085d4",
+          "head_is_empty": false,
+          "stats": {
+            "usage_to_metrics": {
+              "default": {
+                "model_name": "deepseek/deepseek-flash",
+                "accumulated_cost": 0.0021846,
+                "max_budget_per_task": null,
+                "accumulated_token_usage": {
+                  "model": "deepseek/deepseek-flash",
+                  "prompt_tokens": 16602,
+                  "completion_tokens": 22,
+                  "cache_read_tokens": 9600,
+                  "cache_write_tokens": 0,
+                  "reasoning_tokens": 19,
+                  "context_window": 1000000,
+                  "per_turn_token": 16624,
+                  "response_id": ""
+                }
+              },
+              "condenser": {
+                "model_name": "deepseek/deepseek-flash",
+                "accumulated_cost": 0.0,
+                "max_budget_per_task": null,
+                "accumulated_token_usage": {
+                  "model": "deepseek/deepseek-flash",
+                  "prompt_tokens": 0,
+                  "completion_tokens": 0,
+                  "cache_read_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "context_window": 0,
+                  "per_turn_token": 0,
+                  "response_id": ""
+                }
+              }
+            }
+          },
+          "secret_registry": {
+            "secret_sources": {}
+          },
+          "tags": {},
+          "agent_state": {}
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:20:52Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "1feda127-a491-4c31-81e0-63717ece30a7",
+        "timestamp": "2026-12-11T09:20:52.669785",
+        "source": "environment",
+        "parent_id": "0ad4f75e-ca46-4a45-a69f-cbd25a5085d4",
+        "key": "execution_status",
+        "value": "idle",
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:20:52Z",
+      "kind": "MessageEvent",
+      "frame": {
+        "id": "91ecf3d0-c9be-4808-99da-088da6543bc1",
+        "timestamp": "2026-12-11T09:20:52.673144",
+        "source": "user",
+        "parent_id": "0ad4f75e-ca46-4a45-a69f-cbd25a5085d4",
+        "llm_message": {
+          "role": "user",
+          "content": [
+            {
+              "cache_prompt": false,
+              "type": "text",
+              "text": "QA_F30_SECOND: reply with one short word and use no tools."
+            }
+          ],
+          "thinking_blocks": []
+        },
+        "activated_skills": [],
+        "extended_content": [],
+        "kind": "MessageEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:20:52Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "0b40a1c5-3040-4a2e-949a-0517f50ccade",
+        "timestamp": "2026-12-11T09:20:52.677350",
+        "source": "environment",
+        "parent_id": "91ecf3d0-c9be-4808-99da-088da6543bc1",
+        "key": "last_user_message_id",
+        "value": "91ecf3d0-c9be-4808-99da-088da6543bc1",
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:20:52Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "1053bdbc-f1bc-480d-8cb6-994cbe54ce7a",
+        "timestamp": "2026-12-11T09:20:52.688059",
+        "source": "environment",
+        "parent_id": "91ecf3d0-c9be-4808-99da-088da6543bc1",
+        "key": "execution_status",
+        "value": "running",
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:20:53Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "b65f33b1-e2c2-48ff-b7a3-60dd1a0f84bc",
+        "timestamp": "2026-12-11T09:20:53.241505",
+        "source": "agent",
+        "reasoning_content": "",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:20:54Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "4736d7d7-cd4b-413e-9439-82b3a4224806",
+        "timestamp": "2026-12-11T09:20:54.188420",
+        "source": "agent",
+        "content": "Hi",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:20:54Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "e21bd201-18b3-4299-be64-cc35e2c3b26b",
+        "timestamp": "2026-12-11T09:20:54.202974",
+        "source": "agent",
+        "content": ".",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:20:54Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "13e81af2-2a70-4f3a-b8c9-05623bac02a1",
+        "timestamp": "2026-12-11T09:20:54.210489",
+        "source": "environment",
+        "parent_id": "91ecf3d0-c9be-4808-99da-088da6543bc1",
+        "key": "stats",
+        "value": {
+          "usage_to_metrics": {
+            "default": {
+              "model_name": "deepseek/deepseek-flash",
+              "accumulated_cost": 0.002359104,
+              "max_budget_per_task": null,
+              "accumulated_token_usage": {
+                "model": "deepseek/deepseek-flash",
+                "prompt_tokens": 33228,
+                "completion_tokens": 25,
+                "cache_read_tokens": 25984,
+                "cache_write_tokens": 0,
+                "reasoning_tokens": 19,
+                "context_window": 1000000,
+                "per_turn_token": 16629,
+                "response_id": ""
+              }
+            },
+            "condenser": {
+              "model_name": "deepseek/deepseek-flash",
+              "accumulated_cost": 0.0,
+              "max_budget_per_task": null,
+              "accumulated_token_usage": {
+                "model": "deepseek/deepseek-flash",
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "reasoning_tokens": 0,
+                "context_window": 0,
+                "per_turn_token": 0,
+                "response_id": ""
+              }
+            }
+          }
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:20:54Z",
+      "kind": "MessageEvent",
+      "frame": {
+        "id": "80511f5e-a7e5-452c-81b1-d6558dc33ff5",
+        "timestamp": "2026-12-11T09:20:54.213140",
+        "source": "agent",
+        "parent_id": "91ecf3d0-c9be-4808-99da-088da6543bc1",
+        "llm_message": {
+          "role": "assistant",
+          "content": [
+            {
+              "cache_prompt": false,
+              "type": "text",
+              "text": "Hi."
+            }
+          ],
+          "reasoning_content": "",
+          "thinking_blocks": []
+        },
+        "llm_response_id": "362d51f1-144e-4ace-ac99-08f03dac4638",
+        "activated_skills": [],
+        "extended_content": [],
+        "kind": "MessageEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:20:54Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "9ea6b04e-0fef-4571-8f6b-f200b38adc47",
+        "timestamp": "2026-12-11T09:20:54.215042",
+        "source": "environment",
+        "parent_id": "80511f5e-a7e5-452c-81b1-d6558dc33ff5",
+        "key": "execution_status",
+        "value": "finished",
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:20:54Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "ff59ae1a-43a3-4d6f-912b-40b1584137dd",
+        "timestamp": "2026-12-11T09:20:54.226001",
+        "source": "environment",
+        "key": "full_state",
+        "value": {
+          "id": "0e5ad399-1eba-47dc-9db4-d0ec1db4ff23",
+          "agent": {
+            "llm": {
+              "model": "deepseek/deepseek-flash",
+              "api_key": "**********",
+              "auth_type": "api_key",
+              "openrouter_site_url": "https://docs.all-hands.dev/",
+              "openrouter_app_name": "OpenHands",
+              "num_retries": 5,
+              "retry_multiplier": 8.0,
+              "retry_min_wait": 8,
+              "retry_max_wait": 64,
+              "timeout": 300,
+              "stream_idle_timeout": 300.0,
+              "max_message_chars": 30000,
+              "api_mode": "auto",
+              "capability_overrides": {},
+              "stream": true,
+              "drop_params": true,
+              "disable_stop_word": false,
+              "caching_prompt": true,
+              "log_completions_to_file": false,
+              "log_completions_folder": "logs/completions",
+              "native_tool_calling": true,
+              "reasoning_effort": "high",
+              "enable_encrypted_reasoning": true,
+              "prompt_cache_retention": "24h",
+              "extended_thinking_budget": 200000,
+              "usage_id": "default",
+              "litellm_extra_body": {},
+              "is_subscription": false
+            },
+            "tools": [
+              {
+                "name": "terminal",
+                "params": {}
+              },
+              {
+                "name": "file_editor",
+                "params": {}
+              },
+              {
+                "name": "task_tracker",
+                "params": {}
+              },
+              {
+                "name": "browser_tool_set",
+                "params": {}
+              }
+            ],
+            "mcp_config": {},
+            "include_default_tools": [
+              "FinishTool",
+              "SwitchLLMTool"
+            ],
+            "agent_context": {
+              "skills": [],
+              "system_message_suffix": "QA_F30_SYS: answer in one short sentence and never use tools.\n\nQA_F30_DEV: plain text only.",
+              "load_user_skills": false,
+              "load_public_skills": false,
+              "marketplace_path": "marketplaces/default.json",
+              "registered_marketplaces": [],
+              "load_project_skills": true,
+              "load_memory": false,
+              "disabled_skills": [],
+              "current_datetime": "2026-12-11T09:20:23.898365Z"
+            },
+            "system_prompt_filename": "system_prompt.j2",
+            "security_policy_filename": "security_policy.j2",
+            "system_prompt_kwargs": {
+              "llm_security_analyzer": true
+            },
+            "condenser": {
+              "llm": {
+                "model": "deepseek/deepseek-flash",
+                "api_key": "**********",
+                "auth_type": "api_key",
+                "openrouter_site_url": "https://docs.all-hands.dev/",
+                "openrouter_app_name": "OpenHands",
+                "num_retries": 5,
+                "retry_multiplier": 8.0,
+                "retry_min_wait": 8,
+                "retry_max_wait": 64,
+                "timeout": 300,
+                "stream_idle_timeout": 300.0,
+                "max_message_chars": 30000,
+                "api_mode": "auto",
+                "capability_overrides": {},
+                "stream": false,
+                "drop_params": true,
+                "disable_stop_word": false,
+                "caching_prompt": true,
+                "log_completions_to_file": false,
+                "log_completions_folder": "logs/completions",
+                "native_tool_calling": true,
+                "reasoning_effort": "high",
+                "enable_encrypted_reasoning": true,
+                "prompt_cache_retention": "24h",
+                "extended_thinking_budget": 200000,
+                "usage_id": "condenser",
+                "litellm_extra_body": {},
+                "is_subscription": false
+              },
+              "max_size": 240,
+              "keep_first": 2,
+              "minimum_progress": 0.1,
+              "hard_context_reset_max_retries": 5,
+              "hard_context_reset_context_scaling": 0.8,
+              "kind": "LLMSummarizingCondenser"
+            },
+            "tool_concurrency_limit": 1,
+            "kind": "Agent"
+          },
+          "workspace": {
+            "working_dir": "/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-091931-dd7a-map-f30/server/workspace/project",
+            "kind": "LocalWorkspace"
+          },
+          "persistence_dir": "/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-091931-dd7a-map-f30/server/workspace/conversations/0e5ad3991eba47dc9db4d0ec1db4ff23",
+          "max_iterations": 500,
+          "stuck_detection": true,
+          "execution_status": "finished",
+          "confirmation_policy": {
+            "kind": "NeverConfirm"
+          },
+          "security_analyzer": {
+            "kind": "LLMSecurityAnalyzer"
+          },
+          "activated_knowledge_skills": [],
+          "activated_path_rules": [],
+          "invoked_skills": [],
+          "ambient_plugin_skills": [],
+          "ambient_plugin_mcp_servers": [],
+          "runtime_mcp_servers": [],
+          "blocked_actions": {},
+          "blocked_messages": {},
+          "last_user_message_id": "91ecf3d0-c9be-4808-99da-088da6543bc1",
+          "leaf_event_id": "80511f5e-a7e5-452c-81b1-d6558dc33ff5",
+          "head_is_empty": false,
+          "stats": {
+            "usage_to_metrics": {
+              "default": {
+                "model_name": "deepseek/deepseek-flash",
+                "accumulated_cost": 0.002359104,
+                "max_budget_per_task": null,
+                "accumulated_token_usage": {
+                  "model": "deepseek/deepseek-flash",
+                  "prompt_tokens": 33228,
+                  "completion_tokens": 25,
+                  "cache_read_tokens": 25984,
+                  "cache_write_tokens": 0,
+                  "reasoning_tokens": 19,
+                  "context_window": 1000000,
+                  "per_turn_token": 16629,
+                  "response_id": ""
+                }
+              },
+              "condenser": {
+                "model_name": "deepseek/deepseek-flash",
+                "accumulated_cost": 0.0,
+                "max_budget_per_task": null,
+                "accumulated_token_usage": {
+                  "model": "deepseek/deepseek-flash",
+                  "prompt_tokens": 0,
+                  "completion_tokens": 0,
+                  "cache_read_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "context_window": 0,
+                  "per_turn_token": 0,
+                  "response_id": ""
+                }
+              }
+            }
+          },
+          "secret_registry": {
+            "secret_sources": {}
+          },
+          "tags": {},
+          "agent_state": {}
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "stopped",
+      "at": "2026-12-11T09:20:55Z"
+    }
+  ]
+}

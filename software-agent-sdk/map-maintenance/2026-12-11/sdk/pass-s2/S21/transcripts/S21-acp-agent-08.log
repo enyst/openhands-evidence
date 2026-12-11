@@ -1,0 +1,84 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S21/acp_conversation --arg cancel \
+  --check status_after_cancel eq paused --check cancel_sent eq 1 --check long_tool_statuses contains failed \
+  --check long_tool_failed eq true --check errors len-eq 0 --check event_kinds contains InterruptEvent \
+  --check next_error missing --check next_status eq finished --check next_finishes eq 1 --check sessions_used eq 1
+{
+  "ok": true,
+  "mode": "cancel",
+  "outcome": "completed",
+  "status_after_cancel": "paused",
+  "cancel_sent": 1,
+  "long_tool_statuses": [
+    "in_progress",
+    "failed"
+  ],
+  "long_tool_failed": true,
+  "errors": [],
+  "event_kinds": [
+    "ACPToolCallEvent",
+    "InterruptEvent",
+    "MessageEvent",
+    "SystemPromptEvent"
+  ],
+  "next_error": null,
+  "next_status": "finished",
+  "next_finishes": 1,
+  "sessions_used": 1,
+  "_exit": 0,
+  "_seconds": 11.0,
+  "checks": [
+    {
+      "check": "status_after_cancel eq paused",
+      "ok": true,
+      "actual": "paused"
+    },
+    {
+      "check": "cancel_sent eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "long_tool_statuses contains failed",
+      "ok": true,
+      "actual": "[\"in_progress\", \"failed\"]"
+    },
+    {
+      "check": "long_tool_failed eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "errors len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "event_kinds contains InterruptEvent",
+      "ok": true,
+      "actual": "[\"ACPToolCallEvent\", \"InterruptEvent\", \"MessageEvent\", \"SystemPromptEvent\"]"
+    },
+    {
+      "check": "next_error missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "next_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "next_finishes eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "sessions_used eq 1",
+      "ok": true,
+      "actual": "1"
+    }
+  ]
+}
+
+[exit 0 after 11s]

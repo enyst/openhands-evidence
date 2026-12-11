@@ -1,0 +1,17 @@
+{
+  "file": "F23-llm-catalog-and-connections.md",
+  "bullet": "Validate a linked draft (`F23.validate-linked-draft`).",
+  "ids": [
+    "F23.validate-linked-draft"
+  ],
+  "line": 508,
+  "script": "printf '{\"llm\": {\"model\": \"deepseek/deepseek-flash\", \"api_key\": \"%s\", \"num_retries\": 0}}' \"$DEEPSEEK_API_KEY\" \\\n  | control-agent-server api POST /api/profiles/qa-f23-draft/validate --stdin --timeout 120 --expect 200 --check valid eq true\ncontrol-agent-server api POST /api/profiles/qa-f23-draft/validate --timeout 120 --expect 200 \\\n  --json \"{\\\"llm\\\": {\\\"model\\\": \\\"deepseek/deepseek-flash\\\", \\\"provider_connection_id\\\": \\\"$CONN\\\", \\\"num_retries\\\": 0}}\" \\\n  --save F23.validate-linked-draft/linked --check valid eq true --check error eq null\n",
+  "exit_code": 0,
+  "elapsed_ms": 1958,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/profiles/qa-f23-draft/validate\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"llm\": {\n        \"model\": \"deepseek/deepseek-flash\",\n        \"api_key\": \"<redacted:DEEPSEEK_API_KEY>\",\n        \"num_retries\": 0\n      }\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"27\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"valid\": true,\n      \"error\": null\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 769,\n  \"checks\": [\n    {\n      \"check\": \"valid eq true\",\n      \"ok\": true,\n      \"actual\": \"true\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/profiles/qa-f23-draft/validate\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"llm\": {\n        \"model\": \"deepseek/deepseek-flash\",\n        \"provider_connection_id\": \"23890d36134544d69dc612a6e8e6e7da\",\n        \"num_retries\": 0\n      }\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"27\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"valid\": true,\n      \"error\": null\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 572,\n  \"checks\": [\n    {\n      \"check\": \"valid eq true\",\n      \"ok\": true,\n      \"actual\": \"true\"\n    },\n    {\n      \"check\": \"error eq null\",\n      \"ok\": true,\n      \"actual\": \"null\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-093911-f310-map-f23/evidence/F23.validate-linked-draft/linked.json\"\n}\n",
+  "stderr": ""
+}

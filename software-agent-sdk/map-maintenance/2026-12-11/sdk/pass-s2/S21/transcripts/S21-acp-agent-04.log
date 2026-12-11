@@ -1,0 +1,127 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S21/acp_conversation --arg errors \
+  --check cases.auth_required.errors.0.code eq ACPAuthRequired --check cases.auth_required.status eq error \
+  --check cases.auth_required.raised contains "Authentication required" \
+  --check cases.auth_required.retry_error missing --check cases.auth_required.retry_status eq finished \
+  --check cases.missing_binary.errors.0.code eq ACPSpawnError --check cases.missing_binary.raised contains FileNotFoundError \
+  --check cases.startup_timeout.errors.0.code eq ACPStartupTimeout --check cases.startup_timeout.seconds lt 10 \
+  --check cases.startup_timeout.leftover_processes eq 0 --check cases.auth_required.leftover_processes eq 0 \
+  --check cases.custom_tools.raised contains NotImplementedError
+{
+  "ok": true,
+  "mode": "errors",
+  "cases": {
+    "auth_required": {
+      "raised": "RequestError: Authentication required",
+      "errors": [
+        {
+          "code": "ACPAuthRequired",
+          "detail": "[-32000] Authentication required"
+        }
+      ],
+      "seconds": 0.1,
+      "status": "error",
+      "retry_error": null,
+      "retry_status": "finished",
+      "retry_finishes": 1,
+      "leftover_processes": 0
+    },
+    "missing_binary": {
+      "raised": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s2/S21/work/S21-acp-agent-04/block1/runs/20261211-084615-f55609/acp/errors/no-su",
+      "errors": [
+        {
+          "code": "ACPSpawnError",
+          "detail": "[Errno 2] No such file or directory: '/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s2/S21/work/S21-acp-agent-04/block1/runs/20261211-084615-f55609/acp/errors/no-such-acp-binary'"
+        }
+      ],
+      "seconds": 0.0,
+      "status": "error",
+      "leftover_processes": 0
+    },
+    "startup_timeout": {
+      "raised": "TimeoutError: ACP startup timed out after 2s waiting for the ACP server to spawn, authenticate, and create/load a session",
+      "errors": [
+        {
+          "code": "ACPStartupTimeout",
+          "detail": "ACP startup timed out after 2s waiting for the ACP server to spawn, authenticate, and create/load a session"
+        }
+      ],
+      "seconds": 2.0,
+      "status": "error",
+      "leftover_processes": 0
+    },
+    "custom_tools": {
+      "raised": "NotImplementedError: ACPAgent does not support custom tools; the ACP server manages its own tools",
+      "errors": [],
+      "seconds": 0.0,
+      "status": "idle",
+      "leftover_processes": 0
+    }
+  },
+  "_exit": 0,
+  "_seconds": 12.2,
+  "checks": [
+    {
+      "check": "cases.auth_required.errors.0.code eq ACPAuthRequired",
+      "ok": true,
+      "actual": "ACPAuthRequired"
+    },
+    {
+      "check": "cases.auth_required.status eq error",
+      "ok": true,
+      "actual": "error"
+    },
+    {
+      "check": "cases.auth_required.raised contains Authentication required",
+      "ok": true,
+      "actual": "RequestError: Authentication required"
+    },
+    {
+      "check": "cases.auth_required.retry_error missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "cases.auth_required.retry_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "cases.missing_binary.errors.0.code eq ACPSpawnError",
+      "ok": true,
+      "actual": "ACPSpawnError"
+    },
+    {
+      "check": "cases.missing_binary.raised contains FileNotFoundError",
+      "ok": true,
+      "actual": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s2/S21/work/S21-acp-agent-04/block1/runs/20261211-084615-f556"
+    },
+    {
+      "check": "cases.startup_timeout.errors.0.code eq ACPStartupTimeout",
+      "ok": true,
+      "actual": "ACPStartupTimeout"
+    },
+    {
+      "check": "cases.startup_timeout.seconds lt 10",
+      "ok": true,
+      "actual": "2.0"
+    },
+    {
+      "check": "cases.startup_timeout.leftover_processes eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "cases.auth_required.leftover_processes eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "cases.custom_tools.raised contains NotImplementedError",
+      "ok": true,
+      "actual": "NotImplementedError: ACPAgent does not support custom tools; the ACP server manages its own tools"
+    }
+  ]
+}
+
+[exit 0 after 13s]

@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/41_task_tool_set.py
+{
+  "exit": 0,
+  "seconds": 29.0,
+  "result": null,
+  "stdout_tail": "ody. A fun twist: the systemic heart stops beating when the octopus \nswims, which is partly why they prefer crawling.\n\nOther options:\n- **A) One** \u2014 wrong; that's the mammalian pattern.\n- **B) Two** \u2014 wrong; two describes only the gill (branchial) hearts, not the \ntotal.\n- **D) Eight** \u2014 wrong; eight refers to the arms, not hearts.\n\nNone of the alternatives are defensible as the total count; only C is correct.\n\nMessage from Quiz Host Agent to User \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n**Verified by the animal expert \u2014 my pick was right.** \u2705\n\nThe agent confirmed **C) Three** is correct: an octopus has two **branchial \nhearts** that pump deoxygenated blood through the gills, plus one **systemic \nheart** that circulates oxygenated blood to the rest of the body.\n\nIt also walked through why the other options fail:\n\n- **A) One** \u2014 wrong; that's the mammalian pattern.\n- **B) Two** \u2014 wrong, but the most plausible-sounding distractor: two counts \nonly the gill (branchial) hearts, not the total.\n- **D) Eight** \u2014 wrong; eight refers to the arms, not hearts.\n\nNone of the alternatives are defensible as a total count. It also shared a fun \nbonus fact I didn't know: **the systemic heart stops beating while the octopus \nswims**, which is part of why they strongly prefer crawling along the seafloor \nto swimming.\n\nTokens: \u2191 input 5.43K (total 28.25K) \u2022 cache hit 91.97% (total 91.52%) \u2022  \nreasoning 0 (total 384) \u2022 \u2193 output 197 (total 1.54K) \u2022 $ (total 0.0027)\n\n\nEXAMPLE_COST: 0.002725836\n",
+  "stderr_tail": "[12/11/26 08:29:54] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 30s]

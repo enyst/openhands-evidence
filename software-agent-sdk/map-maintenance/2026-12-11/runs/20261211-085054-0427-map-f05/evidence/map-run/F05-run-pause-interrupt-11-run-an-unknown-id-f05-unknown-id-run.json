@@ -1,0 +1,17 @@
+{
+  "file": "F05-run-pause-interrupt.md",
+  "bullet": "Run an unknown id (`F05.unknown-id-run`).",
+  "ids": [
+    "F05.unknown-id-run"
+  ],
+  "line": 352,
+  "script": "control-agent-server api POST \"/api/conversations/$NOPE/run\" --expect 404 --check detail eq 'Not Found' --save F05.unknown-id-run/run\n",
+  "exit_code": 0,
+  "elapsed_ms": 778,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 404,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/conversations/82b025a2-e90a-43a3-a413-e8e433ab7d0f/run\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 404,\n    \"headers\": {\n      \"content-length\": \"22\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": \"Not Found\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 124,\n  \"checks\": [\n    {\n      \"check\": \"detail eq Not Found\",\n      \"ok\": true,\n      \"actual\": \"Not Found\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-085054-0427-map-f05/evidence/F05.unknown-id-run/run.json\"\n}\n",
+  "stderr": ""
+}

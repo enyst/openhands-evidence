@@ -1,0 +1,128 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S08/strict \
+  --check preflight.resolved_is_head eq true --check preflight.manifest_name eq strictplug \
+  --check preflight.skills eq '["strictplug-skill"]' --check preflight.checkout_removed eq true \
+  --check fetch_resolved_is_head eq true \
+  --check file_not_allowed.code eq source_not_allowed --check file_not_allowed.status eq 422 \
+  --check missing_tag.code eq ref_not_found --check missing_tag.status eq 422 \
+  --check missing_secret.code eq missing_secret --check missing_secret.message eq "Missing secret: GIT_TOKEN" \
+  --check closed_port_pinned.code eq source_unavailable --check closed_port_pinned.status eq 502
+{
+  "ok": true,
+  "preflight": {
+    "resolved_is_head": true,
+    "manifest_name": "strictplug",
+    "skills": [
+      "strictplug-skill"
+    ],
+    "source": "file:///tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s1/S08/work/S08-plugins-marketplace-17/block1/runs/20261211-090316-7f2530/strict/plug",
+    "checkout_removed": true
+  },
+  "fetch_resolved_is_head": true,
+  "file_not_allowed": {
+    "code": "source_not_allowed",
+    "status": 422,
+    "message": "file:// plugin sources are not allowed for this operation."
+  },
+  "missing_tag": {
+    "code": "ref_not_found",
+    "status": 422,
+    "message": "fatal: couldn't find remote ref v9"
+  },
+  "missing_secret": {
+    "code": "missing_secret",
+    "status": 422,
+    "message": "Missing secret: GIT_TOKEN"
+  },
+  "closed_port_pinned": {
+    "code": "source_unavailable",
+    "status": 502,
+    "message": "fatal: unable to access 'http://127.0.0.1:48101/p.git/': Failed to connect to 127.0.0.1 port 48101 after 0 ms: Couldn't connect to server"
+  },
+  "bad_gateway_unpinned": {
+    "code": "source_unavailable",
+    "status": 502,
+    "message": "fatal: unable to access 'http://127.0.0.1:44877/p.git/': The requested URL returned error: 502"
+  },
+  "bad_gateway_pinned": {
+    "code": "ref_not_found",
+    "status": 422,
+    "message": "fatal: unable to access 'http://127.0.0.1:44877/p.git/': The requested URL returned error: 502"
+  },
+  "bad_gateway_pinned_preflight": {
+    "code": "ref_not_found",
+    "status": 422,
+    "message": "fatal: unable to access 'http://127.0.0.1:44877/p.git/': The requested URL returned error: 502"
+  },
+  "_exit": 0,
+  "_seconds": 12.9,
+  "checks": [
+    {
+      "check": "preflight.resolved_is_head eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "preflight.manifest_name eq strictplug",
+      "ok": true,
+      "actual": "strictplug"
+    },
+    {
+      "check": "preflight.skills eq [\"strictplug-skill\"]",
+      "ok": true,
+      "actual": "[\"strictplug-skill\"]"
+    },
+    {
+      "check": "preflight.checkout_removed eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "fetch_resolved_is_head eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "file_not_allowed.code eq source_not_allowed",
+      "ok": true,
+      "actual": "source_not_allowed"
+    },
+    {
+      "check": "file_not_allowed.status eq 422",
+      "ok": true,
+      "actual": "422"
+    },
+    {
+      "check": "missing_tag.code eq ref_not_found",
+      "ok": true,
+      "actual": "ref_not_found"
+    },
+    {
+      "check": "missing_tag.status eq 422",
+      "ok": true,
+      "actual": "422"
+    },
+    {
+      "check": "missing_secret.code eq missing_secret",
+      "ok": true,
+      "actual": "missing_secret"
+    },
+    {
+      "check": "missing_secret.message eq Missing secret: GIT_TOKEN",
+      "ok": true,
+      "actual": "Missing secret: GIT_TOKEN"
+    },
+    {
+      "check": "closed_port_pinned.code eq source_unavailable",
+      "ok": true,
+      "actual": "source_unavailable"
+    },
+    {
+      "check": "closed_port_pinned.status eq 502",
+      "ok": true,
+      "actual": "502"
+    }
+  ]
+}
+
+[exit 0 after 13s]

@@ -1,0 +1,72 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/0d21dc85-170f-4574-a27b-20810d32fd23/events",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "content": [
+        {
+          "type": "image"
+        }
+      ]
+    },
+    "files": []
+  },
+  "response": {
+    "status": 422,
+    "headers": {
+      "content-length": "397",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": [
+        {
+          "type": "literal_error",
+          "loc": [
+            "body",
+            "content",
+            0,
+            "TextContent",
+            "type"
+          ],
+          "msg": "Input should be 'text'",
+          "input": "image",
+          "ctx": {
+            "expected": "'text'"
+          }
+        },
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "content",
+            0,
+            "TextContent",
+            "text"
+          ],
+          "msg": "Field required",
+          "input": {
+            "type": "image"
+          }
+        },
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "content",
+            0,
+            "ImageContent",
+            "image_urls"
+          ],
+          "msg": "Field required",
+          "input": {
+            "type": "image"
+          }
+        }
+      ]
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 74
+}

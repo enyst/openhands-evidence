@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "Custom security policy successfully embedded" --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/32_configurable_security_policy.py
+{
+  "exit": 0,
+  "seconds": 15.9,
+  "result": null,
+  "stdout_tail": "d hello.py\n\nFinish with message:\nCreated `hello.py` in the workspace and verified it runs.\n\n```python\n\"\"\"Print a greeting.\"\"\"\n\n\ndef main() -> None:\n    print(\"Hello, World!\")\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\nOutput of `python hello.py`:\n```\nHello, World!\n```\n\nSecurity notes: the script uses only a hardcoded string literal \u2014 no user input,\nno `eval`/`exec`, no shell calls, no file or network access, and no wildcard \nimports. The `if __name__ == \"__main__\"` guard prevents the greeting from firing\non import.\n\nTokens: \u2191 input 6.36K (total 23.88K) \u2022 cache hit 96.56% (total 95.40%) \u2022  \nreasoning 0 (total 132) \u2022 \u2193 output 181 (total 694) \u2022 $ (total 0.0013)\n\n\n====================================================================================================\nConversation finished.\nTotal LLM messages: 10\n====================================================================================================\nEXAMPLE_COST: 0.0012992039999999998\n\n====================================================================================================\nExample Summary\n====================================================================================================\nThis example demonstrated:\n1. Using the built-in default security policy\n2. Creating a custom security policy\n3. Applying the custom policy via security_policy_filename parameter\n4. Running a conversation with the custom security policy\n\nYou can customize security policies to match your organization's specific requirements.\n",
+  "stderr_tail": "[12/11/26 08:36:59] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 16s]

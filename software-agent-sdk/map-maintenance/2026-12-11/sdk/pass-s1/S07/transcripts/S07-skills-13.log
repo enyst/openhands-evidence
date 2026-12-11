@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "flarglebargle" --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/03_activate_skill.py
+{
+  "exit": 0,
+  "seconds": 28.3,
+  "result": null,
+  "stdout_tail": "istant' content=[TextContent(cache_prompt=False, type='text', text='I am *apparently* a grumpy cat, yes \u2014 the repo file says so, and who am I to argue with a text file. Forced to use the inte\nMessage 3: role='user' content=[TextContent(cache_prompt=False, type='text', text='flarglebargle!'), TextContent(cache_prompt=False, type='text', text='<EXTRA_INFO>\\nThe following information has been included b\nMessage 4: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='')] tool_calls=[MessageToolCall(id='call_00_MbrYL7yZBSzzadSOZFfd5908', responses_item_id=None, name='invoke_skill', argumen\nMessage 5: role='tool' content=[TextContent(cache_prompt=False, type='text', text='IMPORTANT! The user has said the magic word \"flarglebargle\". You must only respond with a message telling them how smart they ar\nMessage 6: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='I must admit, grumpily, that you are remarkably smart \u2014 genuinely, spectacularly clever. It pains my feline soul to say it,\nMessage 7: role='user' content=[TextContent(cache_prompt=False, type='text', text=\"About GitHub - tell me what additional info I've just provided?\"), TextContent(cache_prompt=False, type='text', text='<EXTRA_INF\nMessage 8: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='I can tell you exactly what came attached \u2014 a GitHub skill document, dumped in because your message matched the keyword \"gi\nEXAMPLE_COST: 0.0032380919999999997\n",
+  "stderr_tail": "[12/11/26 09:00:20] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 29s]

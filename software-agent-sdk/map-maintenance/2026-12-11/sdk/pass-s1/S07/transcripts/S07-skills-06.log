@@ -1,0 +1,136 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S07/disabled_plugin_skill \
+  --check explicit_with_project_skill.skills eq '["qa-benign-project-skill"]' --check explicit_with_project_skill.dropped eq true \
+  --check ambient_with_project_skill.skills eq '["qa-benign-project-skill"]' --check ambient_with_project_skill.dropped eq true \
+  --check explicit_no_project.status eq finished --check explicit_no_project.skills len-eq 0 --check explicit_no_project.dropped eq true \
+  --check explicit_load_project_false.skills len-eq 0 --check explicit_load_project_false.dropped eq true \
+  --check ambient_no_project.skills len-eq 0 --check ambient_no_project.dropped eq true \
+  --check ambient_load_project_false.skills len-eq 0 --check ambient_load_project_false.dropped eq true
+{
+  "explicit_no_project": {
+    "status": "finished",
+    "skills": [
+      "qa_forbidden_skill"
+    ],
+    "in_available_skills": true,
+    "sent_to_model": true,
+    "dropped": false
+  },
+  "explicit_load_project_false": {
+    "status": "finished",
+    "skills": [
+      "qa_forbidden_skill"
+    ],
+    "in_available_skills": true,
+    "sent_to_model": true,
+    "dropped": false
+  },
+  "explicit_with_project_skill": {
+    "status": "finished",
+    "skills": [
+      "qa-benign-project-skill"
+    ],
+    "in_available_skills": false,
+    "sent_to_model": false,
+    "dropped": true
+  },
+  "ambient_no_project": {
+    "status": "finished",
+    "skills": [
+      "qa_forbidden_skill"
+    ],
+    "in_available_skills": true,
+    "sent_to_model": true,
+    "dropped": false
+  },
+  "ambient_load_project_false": {
+    "status": "finished",
+    "skills": [
+      "qa_forbidden_skill"
+    ],
+    "in_available_skills": true,
+    "sent_to_model": true,
+    "dropped": false
+  },
+  "ambient_with_project_skill": {
+    "status": "finished",
+    "skills": [
+      "qa-benign-project-skill"
+    ],
+    "in_available_skills": false,
+    "sent_to_model": false,
+    "dropped": true
+  },
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 11.0,
+  "checks": [
+    {
+      "check": "explicit_with_project_skill.skills eq [\"qa-benign-project-skill\"]",
+      "ok": true,
+      "actual": "[\"qa-benign-project-skill\"]"
+    },
+    {
+      "check": "explicit_with_project_skill.dropped eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "ambient_with_project_skill.skills eq [\"qa-benign-project-skill\"]",
+      "ok": true,
+      "actual": "[\"qa-benign-project-skill\"]"
+    },
+    {
+      "check": "ambient_with_project_skill.dropped eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "explicit_no_project.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "explicit_no_project.skills len-eq 0",
+      "ok": false,
+      "actual": "[\"qa_forbidden_skill\"]"
+    },
+    {
+      "check": "explicit_no_project.dropped eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "explicit_load_project_false.skills len-eq 0",
+      "ok": false,
+      "actual": "[\"qa_forbidden_skill\"]"
+    },
+    {
+      "check": "explicit_load_project_false.dropped eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "ambient_no_project.skills len-eq 0",
+      "ok": false,
+      "actual": "[\"qa_forbidden_skill\"]"
+    },
+    {
+      "check": "ambient_no_project.dropped eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "ambient_load_project_false.skills len-eq 0",
+      "ok": false,
+      "actual": "[\"qa_forbidden_skill\"]"
+    },
+    {
+      "check": "ambient_load_project_false.dropped eq true",
+      "ok": false,
+      "actual": "false"
+    }
+  ]
+}
+
+[exit 1 after 11s]

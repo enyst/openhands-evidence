@@ -1,0 +1,15 @@
+{
+  "file": "F03-deferred-init.md",
+  "bullet": "Preconditions",
+  "ids": [],
+  "line": 116,
+  "script": "SK=\"$(cat \"$AGENT_SERVER_VERIFY_RUN/private/secret_key\")\"\ntest -n \"$SK\"\nmkdir -p \"$AGENT_SERVER_VERIFY_RUN/fixtures/conv\" \"$AGENT_SERVER_VERIFY_RUN/fixtures/bash\" \"$AGENT_SERVER_VERIFY_RUN/fixtures/qa-f03-workspace\" \"$AGENT_SERVER_VERIFY_RUN/fixtures/qa-f03-worktrees\"\nF03_REPO=$(control-agent-server fixture git-repo --name qa-f03-repo --print-path)\ntest -d \"$F03_REPO/.git\"\nF03_HANG=$(control-agent-server fixture llm-stub --name qa-f03-hang --step hang:300 --print-path)\nF03_HOOKS=$(control-agent-server fixture http-sink --name qa-f03-hooks --print-path)\nF03_JWT=\"$AGENT_SERVER_VERIFY_RUN/fixtures/qa-f03-jwt\"\nmkdir -p \"$F03_JWT\"\ncat > \"$F03_JWT/jwt.py\" <<'EOF'\n# jwt.py keygen DIR NAME... | jwt.py token DIR NAME KID AUDIENCE SCOPE\nimport json, sys, time\nfrom pathlib import Path\nfrom joserfc import jwk, jwt\ncmd, d = sys.argv[1], Path(sys.argv[2])\nif cmd == \"keygen\":\n    for name in sys.argv[3:]:\n        key = jwk.ECKey.generate_key(\"P-384\")\n        (d / f\"{name}.private.json\").write_text(json.dumps(key.as_dict(private=True)))\n        (d / f\"{name}.public.pem\").write_bytes(key.as_pem(private=False))\n    sys.exit(0)\nname, kid, aud, scope = sys.argv[3:7]\nnow = int(time.time())\nclaims = {\"iss\": \"https://qa-f03-issuer.example\", \"aud\": aud, \"sub\": \"qa-f03\", \"scope\": scope, \"nbf\": now - 5, \"exp\": now + 300}\nkey = jwk.import_key(json.loads((d / f\"{name}.private.json\").read_text()))\nprint(jwt.encode({\"alg\": \"ES384\", \"kid\": kid}, claims, key, algorithms=[\"ES384\"]))\nEOF\nQA_F03_PYTHON=\"$(jq -r .checkout \"$AGENT_SERVER_VERIFY_RUN/run.json\")/.venv/bin/python\"\n\"$QA_F03_PYTHON\" -I -W ignore \"$F03_JWT/jwt.py\" keygen \"$F03_JWT\" pool srv\npython3 - \"$F03_JWT\" <<'EOF'\nimport json, sys\nd = sys.argv[1]\ndef key(kid, f): return {\"kid\": kid, \"public_key\": open(f\"{d}/{f}\").read(), \"issuer\": \"https://qa-f03-issuer.example\", \"audience\": \"qa-f03-server-42\"}\nfor name, keys in ((\"deliver\", [key(\"qa-srv\", \"srv.public.pem\")]),\n                   (\"dup-kid\", [key(\"qa-srv\", \"srv.public.pem\"), key(\"qa-srv\", \"pool.public.pem\")]),\n                   (\"private-key\", [key(\"qa-srv\", \"srv.private.json\")])):\n    open(f\"{d}/{name}.json\", \"w\").write(json.dumps({\"auth_public_keys\": keys}))\nEOF\n",
+  "exit_code": 0,
+  "elapsed_ms": 1861,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "",
+  "stderr": ""
+}

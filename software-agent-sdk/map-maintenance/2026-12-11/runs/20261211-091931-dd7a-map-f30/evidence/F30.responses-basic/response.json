@@ -1,0 +1,80 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/responses",
+    "query": [],
+    "auth": "bearer",
+    "body": {
+      "model": "openhands_deepseek-flash",
+      "input": "QA_F30_RESP: reply with one short word and use no tools.",
+      "instructions": "QA_F30_INSTR: answer in plain text.",
+      "metadata": {
+        "qa": "f30"
+      },
+      "store": false,
+      "tools": [
+        {
+          "type": "function",
+          "name": "qa_f30_client_tool",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "671",
+      "content-type": "application/json",
+      "x-openhands-serverconversation-id": "737f4dc2-2832-418e-8e75-90d9a10f957b"
+    },
+    "body": {
+      "id": "resp_842f0e22dc5b498a843098f8f28b3e50",
+      "created_at": 1796981408.0005615,
+      "completed_at": 1796981411.317044,
+      "instructions": "QA_F30_INSTR: answer in plain text.",
+      "metadata": {
+        "qa": "f30"
+      },
+      "model": "openhands_deepseek-flash",
+      "object": "response",
+      "output": [
+        {
+          "id": "msg_930d12900ad94e769403016e735e493f",
+          "content": [
+            {
+              "annotations": [],
+              "text": "Ready.",
+              "type": "output_text"
+            }
+          ],
+          "role": "assistant",
+          "status": "completed",
+          "type": "message"
+        }
+      ],
+      "parallel_tool_calls": false,
+      "status": "completed",
+      "tool_choice": "none",
+      "tools": [],
+      "usage": {
+        "input_tokens": 16655,
+        "input_tokens_details": {
+          "cached_tokens": 9600
+        },
+        "output_tokens": 44,
+        "output_tokens_details": {
+          "reasoning_tokens": 41
+        },
+        "total_tokens": 16699
+      }
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 3394
+}

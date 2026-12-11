@@ -1,0 +1,135 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S19/profile_grouping \
+  --check old_payload_strategy eq null --check old_payload_sandbox eq null \
+  --check variants.openhands.strategy eq qa-s19-group-by-repo --check variants.openhands.sandbox eq null \
+  --check variants.openhands.dumped_strategy eq qa-s19-group-by-repo --check variants.openhands.round_trip eq true \
+  --check variants.acp.type eq ACPAgentProfile --check variants.acp.strategy eq qa-s19-group-by-repo \
+  --check variants.acp.sandbox eq null --check variants.acp.round_trip eq true \
+  --check refused.empty eq string_too_short --check refused.number eq string_type \
+  --check store.strategy eq qa-s19-group-by-repo --check store.sandbox eq null --check store.on_disk eq 1 \
+  --check resolve.same_settings eq true --check resolve.settings_mention_strategy eq false
+{
+  "ok": true,
+  "old_payload_strategy": null,
+  "old_payload_sandbox": null,
+  "variants": {
+    "openhands": {
+      "type": "OpenHandsAgentProfile",
+      "strategy": "qa-s19-group-by-repo",
+      "sandbox": null,
+      "dumped_strategy": "qa-s19-group-by-repo",
+      "round_trip": true
+    },
+    "acp": {
+      "type": "ACPAgentProfile",
+      "strategy": "qa-s19-group-by-repo",
+      "sandbox": null,
+      "dumped_strategy": "qa-s19-group-by-repo",
+      "round_trip": true
+    }
+  },
+  "refused": {
+    "empty": "string_too_short",
+    "number": "string_type"
+  },
+  "store": {
+    "strategy": "qa-s19-group-by-repo",
+    "sandbox": null,
+    "on_disk": 1
+  },
+  "resolve": {
+    "same_settings": true,
+    "settings_mention_strategy": false
+  },
+  "_exit": 0,
+  "_seconds": 10.2,
+  "checks": [
+    {
+      "check": "old_payload_strategy eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "old_payload_sandbox eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "variants.openhands.strategy eq qa-s19-group-by-repo",
+      "ok": true,
+      "actual": "qa-s19-group-by-repo"
+    },
+    {
+      "check": "variants.openhands.sandbox eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "variants.openhands.dumped_strategy eq qa-s19-group-by-repo",
+      "ok": true,
+      "actual": "qa-s19-group-by-repo"
+    },
+    {
+      "check": "variants.openhands.round_trip eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "variants.acp.type eq ACPAgentProfile",
+      "ok": true,
+      "actual": "ACPAgentProfile"
+    },
+    {
+      "check": "variants.acp.strategy eq qa-s19-group-by-repo",
+      "ok": true,
+      "actual": "qa-s19-group-by-repo"
+    },
+    {
+      "check": "variants.acp.sandbox eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "variants.acp.round_trip eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "refused.empty eq string_too_short",
+      "ok": true,
+      "actual": "string_too_short"
+    },
+    {
+      "check": "refused.number eq string_type",
+      "ok": true,
+      "actual": "string_type"
+    },
+    {
+      "check": "store.strategy eq qa-s19-group-by-repo",
+      "ok": true,
+      "actual": "qa-s19-group-by-repo"
+    },
+    {
+      "check": "store.sandbox eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "store.on_disk eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "resolve.same_settings eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "resolve.settings_mention_strategy eq false",
+      "ok": true,
+      "actual": "false"
+    }
+  ]
+}
+
+[exit 0 after 11s]

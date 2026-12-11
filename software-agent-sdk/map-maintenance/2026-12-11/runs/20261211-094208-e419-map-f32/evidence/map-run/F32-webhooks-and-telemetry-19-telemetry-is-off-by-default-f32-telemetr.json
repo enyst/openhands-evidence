@@ -1,0 +1,17 @@
+{
+  "file": "F32-webhooks-and-telemetry.md",
+  "bullet": "Telemetry is off by default (`F32.telemetry-off-by-default`).",
+  "ids": [
+    "F32.telemetry-off-by-default"
+  ],
+  "line": 530,
+  "script": "TS=$(control-agent-server fixture http-sink --name qa-f32-telemetry --print-path)\ncontrol-agent-server restart --reset-config --env \"OH_TELEMETRY_HTTP_ENDPOINT=$TS/v1/events\" --env OH_TELEMETRY_FLUSH_DELAY=1 --env OH_TELEMETRY_CONSENT=granted\ncontrol-agent-server conversation start --placeholder-agent --no-run --prompt QA_F32_OFF --body-json '{\"user_id\": \"qa-f32-off\"}' --no-autotitle\ncontrol-agent-server restart --env OH_TELEMETRY_EXPORTER=http --env OH_TELEMETRY_CONSENT=\ncontrol-agent-server logs --grep 'enabled=False \\(default\\)' --expect-min 1\ncontrol-agent-server conversation start --placeholder-agent --no-run --prompt QA_F32_OFF --body-json '{\"user_id\": \"qa-f32-off\"}' --no-autotitle\ncontrol-agent-server restart\ncontrol-agent-server sink read --name qa-f32-telemetry --expect-max 0 --save F32.telemetry-off-by-default/nothing\n",
+  "exit_code": 0,
+  "elapsed_ms": 25479,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"run\": \"/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-094208-e419-map-f32\",\n  \"url\": \"http://127.0.0.1:39543\",\n  \"rotated_key\": false,\n  \"hard\": false,\n  \"rotated_secret_key\": false,\n  \"kept_previous_secret_key\": false,\n  \"ready_ms\": 7346,\n  \"ready_path\": \"/ready\"\n}\n{\n  \"ok\": true,\n  \"id\": \"447dc394-d3c4-4d73-ab1d-729f3d86a348\",\n  \"status\": 201,\n  \"execution_status\": \"idle\",\n  \"workspace\": \"/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-094208-e419-map-f32/fixtures/workspaces/094545-146804\"\n}\n{\n  \"ok\": true,\n  \"run\": \"/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-094208-e419-map-f32\",\n  \"url\": \"http://127.0.0.1:39543\",\n  \"rotated_key\": false,\n  \"hard\": false,\n  \"rotated_secret_key\": false,\n  \"kept_previous_secret_key\": false,\n  \"ready_ms\": 7097,\n  \"ready_path\": \"/ready\"\n}\n{\n  \"ok\": true,\n  \"log\": \"/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-094208-e419-map-f32/private/server.log\",\n  \"lines\": [\n    \"                             enabled=False (default)                            \"\n  ],\n  \"total_matching\": 1\n}\n{\n  \"ok\": true,\n  \"id\": \"7711df26-90d0-42bc-810c-698664198e3c\",\n  \"status\": 201,\n  \"execution_status\": \"idle\",\n  \"workspace\": \"/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-094208-e419-map-f32/fixtures/workspaces/094553-510825\"\n}\n{\n  \"ok\": true,\n  \"run\": \"/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-094208-e419-map-f32\",\n  \"url\": \"http://127.0.0.1:39543\",\n  \"rotated_key\": false,\n  \"hard\": false,\n  \"rotated_secret_key\": false,\n  \"kept_previous_secret_key\": false,\n  \"ready_ms\": 7104,\n  \"ready_path\": \"/ready\"\n}\n{\n  \"ok\": true,\n  \"requests\": 0,\n  \"paths\": {},\n  \"last\": [],\n  \"saved\": \"/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-094208-e419-map-f32/evidence/F32.telemetry-off-by-default/nothing.json\"\n}\n",
+  "stderr": ""
+}

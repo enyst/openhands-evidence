@@ -1,0 +1,61 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+CID=$(control-sdk conversation new --field id)
+control-sdk conversation send "$CID" --run \
+  --text "Using the terminal, create facts.txt containing the line 'loop ok', then finish." \
+  --check execution_status eq finished
+control-sdk exec --expect-output "loop ok" -- cat facts.txt
+control-sdk exec --model-env --expect-output "All done" -- python examples/01_standalone_sdk/01_hello_world.py
+control-sdk exec --model-env --expect-output EXAMPLE_COST -- python examples/01_standalone_sdk/28_ask_agent_example.py
+{
+  "ok": true,
+  "id": "85436c6d-ad59-4a54-9002-a106dc388e9b",
+  "execution_status": "finished",
+  "event_count": 6,
+  "kinds": [
+    "ActionEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "Created `facts.txt` in the working directory containing the line `loop ok` (verified via `cat`).",
+  "accumulated_cost": 0.000856452,
+  "tools": [
+    "terminal",
+    "file_editor",
+    "task_tracker"
+  ],
+  "script_left": null,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    }
+  ]
+}
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "loop ok\n",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 20.1,
+  "result": null,
+  "stdout_tail": "profiles and openhands/provider-connections directories.\nEOF\n\n\n\ncat facts.txt\n1. This workspace is not a git repository and contains no source code; its only \nfile is facts.txt itself.\n2. It is a single agent-run sandbox directory (run id 20261211-083735-f67cb4, \nlabel S01-agent-loop-22/block1), created 2026-12-11 08:37:35 UTC.\n3. The run is configured with the deepseek-flash LLM, per ../run.json, with \nempty openhands/profiles and openhands/provider-connections directories.\n\n\ud83d\udcc1 Working directory: \n/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pas\ns-s1/S01/work/S01-agent-loop-22/block1/runs/20261211-083735-f67cb4/workspace\n\ud83d\udc0d Python interpreter: /usr/local/bin/python\n\u2705 Exit code: 0\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nDone. `facts.txt` now contains three facts about this project:\n\n1. **Not a git repo, no source code** \u2014 the workspace's only file is `facts.txt`\nitself.\n2. **Single agent-run sandbox** \u2014 run id `20261211-083735-f67cb4`, label \n`S01-agent-loop-22/block1`, created 2026-12-11 08:37:35 UTC.\n3. **Configured with the `deepseek-flash` LLM** (from `../run.json`), with empty\n`openhands/profiles` and `openhands/provider-connections` directories.\n\nNote: the file previously contained `loop ok`; I replaced it with the three \nfacts as requested.\n\nTokens: \u2191 input 8.68K (total 44.92K) \u2022 cache hit 91.41% (total 93.74%) \u2022  \nreasoning 0 (total 837) \u2022 \u2193 output 155 (total 1.79K) \u2022 $ (total 0.0032)\n\nAll done!\n",
+  "stderr_tail": "[12/11/26 08:37:59] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 23.9,
+  "result": null,
+  "stdout_tail": "ferred:** a harness launches the agent with a configured LLM and tool set inside a `LocalWorkspace`, records every step as an ordered event log, and mirrors agent configuration into `base_state.json` and per-run `state/`. The prior session in this sandbox had only performed a trivial `printf 'loop ok'` and written `facts.txt`.\n\n### Bottom line\nI did no code development \u2014 there was nothing to build or fix. My accomplishment was a **structural reconnaissance** of an OpenHands run sandbox and a description of its storage/event architecture. Worth flagging: the original task (\"explore and describe the architecture\") points at an empty sandbox, so if you expected a real repository here, it may be the wrong directory.\n\n============================================================\nSUMMARY OF ASK_AGENT DEMONSTRATION\n============================================================\n\nQuestions and Responses:\n\n1. Q: Summarize the activity so far in 1 sentence.\n   A: I listed the working directory, which contains only a single `facts.txt` file (399 bytes) with no co...\n\n2. Q: How's the progress?\n   A: Exploration is essentially complete \u2014 here's where things stand:\n\n**What I found:**\n- The workspace ...\n\n3. Q: Have you finished running?\n   A: Yes \u2014 the exploration run is finished. Here's what I found.\n\n## Short answer to \"have you finished r...\n\nFinal Question Response: ## Summary\n\nI explored the directory and found it is **not a software codebase** \u2014 it's a single-age...\nEXAMPLE_COST: 0.0025\n",
+  "stderr_tail": "[12/11/26 08:38:20] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n[12/11/26 08:38:28] WARNING  Property <class                          view.py:93\n                             'openhands.sdk.context.view.properties.t           \n                             ool_call_matching.ToolCallMatchingProper           \n                             ty'> enforced, 1 events dropped.                   \n[12/11/26 08:38:28] ERROR    Agent reached maximum    local_conversation.py:3015\n                             iterations limit (5).                              \n",
+  "ok": true
+}
+
+[exit 0 after 64s]

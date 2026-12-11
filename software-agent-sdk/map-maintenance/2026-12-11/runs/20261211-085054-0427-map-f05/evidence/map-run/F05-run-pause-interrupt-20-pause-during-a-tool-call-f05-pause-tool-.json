@@ -1,0 +1,45 @@
+{
+  "file": "F05-run-pause-interrupt.md",
+  "bullet": "Pause during a tool call (`F05.pause-tool-step`).",
+  "ids": [
+    "F05.pause-tool-step"
+  ],
+  "line": 489,
+  "script": "control-agent-server conversation send \"$W\" --text 'hi' --no-run\ncontrol-agent-server ws start \"/sockets/events/$W\" --name f05-w-step --duration 300\ncontrol-agent-server api POST \"/api/conversations/$W/run\" --expect 200 --check success eq true\ncontrol-agent-server api GET \"/api/conversations/$W/events/count\" --query kind=$ACTION_KIND --check . eq 1 --until-ok 30\ncontrol-agent-server api POST \"/api/conversations/$W/pause\" --expect 200 --check success eq true --timeout 60 --save F05.pause-tool-step/pause\ncontrol-agent-server ws read f05-w-step --contains '\"key\": \"full_state\"' --expect-min 3 --wait 30\ncontrol-agent-server api GET \"/api/conversations/$W\" --check execution_status eq paused --save F05.pause-tool-step/get\ncontrol-agent-server api GET \"/api/conversations/$W/events/search\" --query kind=$OBSERVATION_KIND \\\n  --check items len-eq 1 --check items.0.observation.content.0.text contains QA_F05_STEP_DONE --save F05.pause-tool-step/observation\ncontrol-agent-server api GET \"/api/conversations/$W/events/count\" --query kind=$PAUSE_KIND --check . eq 1\ncontrol-agent-server api GET \"/api/conversations/$W/events/count\" --query kind=$ACTION_KIND --check . eq 1\ncontrol-agent-server sink read --name qa-f05-step --expect-min 1 --expect-max 1\ncontrol-agent-server ws stop f05-w-step --contains '\"key\": \"execution_status\", \"value\": \"paused\"' --save F05.pause-tool-step/frames\n",
+  "exit_code": 1,
+  "elapsed_ms": 35265,
+  "failed_line": 6,
+  "failed_command": "control-agent-server ws read f05-w-step --contains '\"key\": \"full_state\"' --expect-min 3 --wait 30",
+  "failed_status": 1,
+  "observation": {
+    "ok": false,
+    "capture": "f05-w-step",
+    "out": "/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-085054-0427-map-f05/captures/f05-w-step.jsonl",
+    "opened": true,
+    "stopped": null,
+    "frames": 8,
+    "kinds": {
+      "ConversationStateUpdateEvent": 5,
+      "ActionEvent": 1,
+      "ObservationEvent": 1,
+      "PauseEvent": 1
+    },
+    "close": null,
+    "matching": 2,
+    "matching_kinds": [
+      "ConversationStateUpdateEvent"
+    ],
+    "frames_shown": [
+      {
+        "kind": "ConversationStateUpdateEvent",
+        "frame": "{\"id\": \"b2995126-a260-4639-a016-7223fba59325\", \"timestamp\": \"2026-12-11T08:53:30.330398\", \"source\": \"environment\", \"key\": \"full_state\", \"value\": {\"id\": \"646a561f-221d-4d28-8c7c-9acf724bda49\", \"agent\": {\"llm\": {\"model\": \"openai/qa-stub\", \"api_key\": \"**********\", \"auth_type\": \"api_key\", \"base_url\": \"http://127.0.0.1:57929/v1\", \"openrouter_site_url\": \"https://docs.all-hands.dev/\", \"openrouter_app_nam\u2026"
+      },
+      {
+        "kind": "ConversationStateUpdateEvent",
+        "frame": "{\"id\": \"b2cd844a-cb47-4873-8fa1-885781d1c451\", \"timestamp\": \"2026-12-11T08:53:38.144986\", \"source\": \"environment\", \"key\": \"full_state\", \"value\": {\"id\": \"646a561f-221d-4d28-8c7c-9acf724bda49\", \"agent\": {\"llm\": {\"model\": \"openai/qa-stub\", \"api_key\": \"**********\", \"auth_type\": \"api_key\", \"base_url\": \"http://127.0.0.1:57929/v1\", \"openrouter_site_url\": \"https://docs.all-hands.dev/\", \"openrouter_app_nam\u2026"
+      }
+    ]
+  },
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"body\": {\n    \"success\": true\n  }\n}\n{\n  \"ok\": true,\n  \"capture\": \"f05-w-step\",\n  \"out\": \"/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-085054-0427-map-f05/captures/f05-w-step.jsonl\",\n  \"hint\": \"`control-agent-server ws stop f05-w-step` (or `ws read f05-w-step`) after triggering the action\"\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/conversations/646a561f-221d-4d28-8c7c-9acf724bda49/run\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"16\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"success\": true\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 141,\n  \"checks\": [\n    {\n      \"check\": \"success eq true\",\n      \"ok\": true,\n      \"actual\": \"true\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/646a561f-221d-4d28-8c7c-9acf724bda49/events/count\",\n    \"query\": [\n      [\n        \"kind\",\n        \"openhands.sdk.event.llm_convertible.action.ActionEvent\"\n      ]\n    ],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"1\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": 1,\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 105,\n  \"checks\": [\n    {\n      \"check\": \". eq 1\",\n      \"ok\": true,\n      \"actual\": \"1\"\n    }\n  ],\n  \"attempts\": 1\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/conversations/646a561f-221d-4d28-8c7c-9acf724bda49/pause\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"16\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"success\": true\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 100,\n  \"checks\": [\n    {\n      \"check\": \"success eq true\",\n      \"ok\": true,\n      \"actual\": \"true\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-085054-0427-map-f05/evidence/F05.pause-tool-step/pause.json\"\n}\n{\n  \"ok\": false,\n  \"capture\": \"f05-w-step\",\n  \"out\": \"/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-085054-0427-map-f05/captures/f05-w-step.jsonl\",\n  \"opened\": true,\n  \"stopped\": null,\n  \"frames\": 8,\n  \"kinds\": {\n    \"ConversationStateUpdateEvent\": 5,\n    \"ActionEvent\": 1,\n    \"ObservationEvent\": 1,\n    \"PauseEvent\": 1\n  },\n  \"close\": null,\n  \"matching\": 2,\n  \"matching_kinds\": [\n    \"ConversationStateUpdateEvent\"\n  ],\n  \"frames_shown\": [\n    {\n      \"kind\": \"ConversationStateUpdateEvent\",\n      \"frame\": \"{\\\"id\\\": \\\"b2995126-a260-4639-a016-7223fba59325\\\", \\\"timestamp\\\": \\\"2026-12-11T08:53:30.330398\\\", \\\"source\\\": \\\"environment\\\", \\\"key\\\": \\\"full_state\\\", \\\"value\\\": {\\\"id\\\": \\\"646a561f-221d-4d28-8c7c-9acf724bda49\\\", \\\"agent\\\": {\\\"llm\\\": {\\\"model\\\": \\\"openai/qa-stub\\\", \\\"api_key\\\": \\\"**********\\\", \\\"auth_type\\\": \\\"api_key\\\", \\\"base_url\\\": \\\"http://127.0.0.1:57929/v1\\\", \\\"openrouter_site_url\\\": \\\"https://docs.all-hands.dev/\\\", \\\"openrouter_app_nam\\u2026\"\n    },\n    {\n      \"kind\": \"ConversationStateUpdateEvent\",\n      \"frame\": \"{\\\"id\\\": \\\"b2cd844a-cb47-4873-8fa1-885781d1c451\\\", \\\"timestamp\\\": \\\"2026-12-11T08:53:38.144986\\\", \\\"source\\\": \\\"environment\\\", \\\"key\\\": \\\"full_state\\\", \\\"value\\\": {\\\"id\\\": \\\"646a561f-221d-4d28-8c7c-9acf724bda49\\\", \\\"agent\\\": {\\\"llm\\\": {\\\"model\\\": \\\"openai/qa-stub\\\", \\\"api_key\\\": \\\"**********\\\", \\\"auth_type\\\": \\\"api_key\\\", \\\"base_url\\\": \\\"http://127.0.0.1:57929/v1\\\", \\\"openrouter_site_url\\\": \\\"https://docs.all-hands.dev/\\\", \\\"openrouter_app_nam\\u2026\"\n    }\n  ]\n}\n",
+  "stderr": ""
+}

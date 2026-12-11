@@ -1,0 +1,66 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S15/browser_setup --arg preset \
+  --check with_browser_and_subagents eq '["terminal", "file_editor", "task_tracker", "browser_tool_set", "task_tool_set"]' \
+  --check default_agent_tools contains browser_tool_set --check cli_agent_tools not-contains browser_tool_set \
+  --check builtins_without_browser not-contains web-researcher --check added_with_browser eq '["web-researcher"]'
+{
+  "ok": true,
+  "mode": "preset",
+  "with_browser_and_subagents": [
+    "terminal",
+    "file_editor",
+    "task_tracker",
+    "browser_tool_set",
+    "task_tool_set"
+  ],
+  "default_agent_tools": [
+    "terminal",
+    "file_editor",
+    "task_tracker",
+    "browser_tool_set"
+  ],
+  "cli_agent_tools": [
+    "terminal",
+    "file_editor",
+    "task_tracker"
+  ],
+  "builtins_without_browser": [
+    "bash-runner",
+    "code-explorer",
+    "general-purpose"
+  ],
+  "added_with_browser": [
+    "web-researcher"
+  ],
+  "_exit": 0,
+  "_seconds": 14.1,
+  "checks": [
+    {
+      "check": "with_browser_and_subagents eq [\"terminal\", \"file_editor\", \"task_tracker\", \"browser_tool_set\", \"task_tool_set\"]",
+      "ok": true,
+      "actual": "[\"terminal\", \"file_editor\", \"task_tracker\", \"browser_tool_set\", \"task_tool_set\"]"
+    },
+    {
+      "check": "default_agent_tools contains browser_tool_set",
+      "ok": true,
+      "actual": "[\"terminal\", \"file_editor\", \"task_tracker\", \"browser_tool_set\"]"
+    },
+    {
+      "check": "cli_agent_tools not-contains browser_tool_set",
+      "ok": true,
+      "actual": "[\"terminal\", \"file_editor\", \"task_tracker\"]"
+    },
+    {
+      "check": "builtins_without_browser not-contains web-researcher",
+      "ok": true,
+      "actual": "[\"bash-runner\", \"code-explorer\", \"general-purpose\"]"
+    },
+    {
+      "check": "added_with_browser eq [\"web-researcher\"]",
+      "ok": true,
+      "actual": "[\"web-researcher\"]"
+    }
+  ]
+}
+
+[exit 0 after 14s]

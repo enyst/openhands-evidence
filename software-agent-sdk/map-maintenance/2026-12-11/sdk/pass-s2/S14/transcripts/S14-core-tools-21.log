@@ -1,0 +1,115 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S14/presets --arg gemini \
+  --check status eq finished --check files eq '["FACTS.txt"]' \
+  --check results.6.tool eq list_directory --check results.6.is_error eq false \
+  --check results.6.text contains "(1 entries)" --check results.6.text contains FACTS.txt
+{
+  "ok": true,
+  "mode": "gemini",
+  "status": "finished",
+  "agent_tool_specs": [
+    "terminal",
+    "read_file",
+    "write_file",
+    "edit",
+    "list_directory",
+    "task_tracker"
+  ],
+  "tools_map": [
+    "edit",
+    "finish",
+    "list_directory",
+    "read_file",
+    "task_tracker",
+    "terminal",
+    "write_file"
+  ],
+  "condenser": "LLMSummarizingCondenser",
+  "condenser_max_size": 80,
+  "condenser_usage_id": "condenser",
+  "results": [
+    {
+      "tool": "write_file",
+      "is_error": false,
+      "text": "Created file: /tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s2/S14/work/S14-core-tools-21/block1/runs/20261211-083644-6982b8/workspace/FACTS.txt"
+    },
+    {
+      "tool": "read_file",
+      "is_error": false,
+      "text": "Read file: /tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s2/S14/work/S14-core-tools-21/block1/runs/20261211-083644-6982b8/workspace/FACTS.txt (showing lines 6-8 of 21) To read more, use: read_file(file_path='FACTS.txt', offset=8, limit=3)\n\n     6  line 6\n     7  line 7\n     8  line 8\n"
+    },
+    {
+      "tool": "edit",
+      "is_error": false,
+      "text": "Successfully edited /tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s2/S14/work/S14-core-tools-21/block1/runs/20261211-083644-6982b8/workspace/FACTS.txt (2 replacement(s))"
+    },
+    {
+      "tool": "edit",
+      "is_error": true,
+      "text": "[An error occurred during execution.]\n\nError: Expected 5 occurrences but found 1 in /tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s2/S14/work/S14-core-tools-21/block1/runs/20261211-083644-6982b8/workspace/FACTS.txt."
+    },
+    {
+      "tool": "edit",
+      "is_error": false,
+      "text": "Successfully edited /tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s2/S14/work/S14-core-tools-21/block1/runs/20261211-083644-6982b8/workspace/FACTS.txt (1 replacement(s))"
+    },
+    {
+      "tool": "edit",
+      "is_error": false,
+      "text": "Successfully edited /tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s2/S14/work/S14-core-tools-21/block1/runs/20261211-083644-6982b8/workspace/FACTS.txt (1 replacement(s))"
+    },
+    {
+      "tool": "list_directory",
+      "is_error": false,
+      "text": "Listed directory: /tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s2/S14/work/S14-core-tools-21/block1/runs/20261211-083644-6982b8/workspace (1 entries)"
+    },
+    {
+      "tool": "finish",
+      "is_error": false,
+      "text": "done"
+    }
+  ],
+  "errors": [
+    "[An error occurred during execution.]\n\nError: Expected 5 occurrences but found 1 in /tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s2/S14/work/S14-core-tools-21/block1/runs/20261211-083644-6982b8/workspace/FACTS.txt."
+  ],
+  "files": [
+    "FACTS.txt"
+  ],
+  "facts": "line 1\nLINE TWO\nLINE THREE\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nALPHA beta ALPHA\n",
+  "_exit": 0,
+  "_seconds": 9.4,
+  "checks": [
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "files eq [\"FACTS.txt\"]",
+      "ok": true,
+      "actual": "[\"FACTS.txt\"]"
+    },
+    {
+      "check": "results.6.tool eq list_directory",
+      "ok": true,
+      "actual": "list_directory"
+    },
+    {
+      "check": "results.6.is_error eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "results.6.text contains (1 entries)",
+      "ok": true,
+      "actual": "Listed directory: /tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s2/S14/work/S14-core-tools-21/block1/runs/20261211-083644-6982b8/workspace (1 entries)"
+    },
+    {
+      "check": "results.6.text contains FACTS.txt",
+      "ok": false,
+      "actual": "Listed directory: /tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s2/S14/work/S14-core-tools-21/block1/runs/20261211-083644-6982b8/workspace (1 entries)"
+    }
+  ]
+}
+
+[exit 1 after 10s]

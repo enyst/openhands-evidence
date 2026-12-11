@@ -1,0 +1,86 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S04/views --arg interactive \
+  --check repl.status eq finished --check repl.waiting eq true --check repl.reply contains 42 \
+  --check repl.collected_tool_messages eq 5 --check repl.collected_roles contains tool \
+  --check prompt_is_input.waiting eq true --check prompt_is_input.reply contains "hello John 42"
+{
+  "ok": true,
+  "mode": "interactive",
+  "repl": {
+    "status": "finished",
+    "waiting": true,
+    "reply": ">>> print(6 * 7)\n42\n>>>\n[The command has no new output after 3 seconds. You may wait longer to see additional output by sending empty command '', send other commands to interact with the current proce",
+    "collected_roles": [
+      "assistant",
+      "system",
+      "tool",
+      "user"
+    ],
+    "collected_tool_messages": 5
+  },
+  "prompt_is_input": {
+    "status": "finished",
+    "waiting": true,
+    "reply": "hello John 42\n[The command completed with exit code 0.]\n[Current working directory: /tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/verify-rerun/S04/work/S04-local-convers",
+    "collected_roles": [
+      "assistant",
+      "system",
+      "tool",
+      "user"
+    ],
+    "collected_tool_messages": 3
+  },
+  "prompt_plain": {
+    "status": "finished",
+    "waiting": true,
+    "reply": "bash: John: command not found\n[The command completed with exit code 127.]\n[Current working directory: /tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/verify-rerun/S04/work",
+    "collected_roles": [
+      "assistant",
+      "system",
+      "tool",
+      "user"
+    ],
+    "collected_tool_messages": 3
+  },
+  "_exit": 0,
+  "_seconds": 35.0,
+  "checks": [
+    {
+      "check": "repl.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "repl.waiting eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "repl.reply contains 42",
+      "ok": true,
+      "actual": ">>> print(6 * 7)\n42\n>>>\n[The command has no new output after 3 seconds. You may wait longer to see additional output by sending empty command '', send other commands to interact with the current proce"
+    },
+    {
+      "check": "repl.collected_tool_messages eq 5",
+      "ok": true,
+      "actual": "5"
+    },
+    {
+      "check": "repl.collected_roles contains tool",
+      "ok": true,
+      "actual": "[\"assistant\", \"system\", \"tool\", \"user\"]"
+    },
+    {
+      "check": "prompt_is_input.waiting eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "prompt_is_input.reply contains hello John 42",
+      "ok": true,
+      "actual": "hello John 42\n[The command completed with exit code 0.]\n[Current working directory: /tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/verify-rerun/S04/work/S04-local-convers"
+    }
+  ]
+}
+
+[exit 0 after 35s]

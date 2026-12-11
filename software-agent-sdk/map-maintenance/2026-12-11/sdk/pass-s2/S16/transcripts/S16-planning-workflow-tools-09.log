@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "Tom agent consultation example completed" -- python examples/01_standalone_sdk/30_tom_agent.py
+{
+  "exit": 0,
+  "seconds": 20.4,
+  "result": null,
+  "stdout_tail": "hen add a test that fails \nbefore your fix and passes after, so it can't come back silently.\n\n## What to give me so I can do this with you\n\n- **The code** \u2014 drop it into this workspace (or tell me the path if it lives \nelsewhere on the machine), including any relevant tests.\n- **The repro** \u2014 the exact command or steps that trigger it, plus the full \nerror output/stack trace verbatim.\n- **Expected vs. actual** behavior, and whether it's consistent or intermittent.\n- **What changed recently**, if anything \u2014 a dependency bump, an env change, a \nrefactor. Newly-broken code narrows things enormously.\n\nAlso useful to know up front: what language/stack, whether it's a failing test \nvs. wrong runtime behavior vs. a crash, and whether you have a working test \nsuite I can run.\n\nOnce the code is in place, I'd typically start by running the failing case to \nsee the real error, then trace the data flow through the suspect path. If you \njust want to think out loud about the symptom first, that's fine too \u2014 describe \nwhat you're seeing and I'll help you narrow it down.\n\nTokens: \u2191 input 8.29K (total 23.21K) \u2022 cache hit 94.15% (total 85.49%) \u2022  \nreasoning 172 (total 298) \u2022 \u2193 output 917 (total 1.49K) \u2022 $ (total 0.0029)\n\n\n================================================================================\nTom agent consultation example completed!\n================================================================================\nEXAMPLE_COST: 0.0029159399999999997\nEXAMPLE_COST: 0.0029159399999999997\n",
+  "stderr_tail": "",
+  "ok": true
+}
+
+[exit 0 after 21s]

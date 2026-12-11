@@ -1,0 +1,70 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S15/browser_setup --arg config --timeout 300 \
+  --check steps.allowed.is_error eq false --check steps.content.text contains "INJECTED MARKER" \
+  --check steps.blocked_state.text contains about:blank \
+  --check steps.blocked_domain.text not-contains "Navigated to: https://example.com/" \
+  --check steps.blocked_domain.is_error eq true --check steps.blocked_domain.text contains "blocked by security policy"
+{
+  "ok": true,
+  "mode": "config",
+  "steps": {
+    "allowed": {
+      "is_error": false,
+      "text": "Navigated to: http://127.0.0.1:38719/index.html"
+    },
+    "state": {
+      "is_error": false,
+      "text": "{\n  \"url\": \"http://127.0.0.1:38719/index.html\",\n  \"title\": \"127.0.0.1:38719/index.html\",\n  \"tabs\": [\n    {\n      \"url\": \"http://127.0.0.1:38719/index.html\",\n      \"title\": \"127.0.0.1:38719/index.html\"\n    }\n  ],\n  \"interactive_elements\": [\n    {\n      \"index\": 2,\n      \"tag\": \"input\",\n      \"text\": \"\",\n      \"placeholder\": \"your name\"\n    },\n    {\n      \"index\": 5,\n      \"tag\": \"button\",\n      \"te"
+    },
+    "content": {
+      "is_error": false,
+      "text": "<url>\nhttp://127.0.0.1:38719/index.html\n</url>\n<content>\n<content_stats>\nContent processed: 8,693 HTML chars \u2192 7,377 initial markdown \u2192 7,173 filtered markdown (filtered 204 chars of noise)\n</content_stats>\n\n<webpage_content>\nINJECTED MARKER\n# Home Page\nnobody greeted yet\nGreetGo to page two\nFiller paragraph 0 for scrolling.\nFiller paragraph 1 for scrolling.\nFiller paragraph 2 for scrolling.\nFille"
+    },
+    "blocked_domain": {
+      "is_error": true,
+      "text": "[An error occurred during execution.]\n\nBrowser operation failed: Navigation to https://example.com/ blocked by security policy"
+    },
+    "blocked_state": {
+      "is_error": false,
+      "text": "{\n  \"url\": \"about:blank\",\n  \"title\": \"Empty Tab\",\n  \"tabs\": [\n    {\n      \"url\": \"about:blank\",\n      \"title\": \"\"\n    }\n  ],\n  \"interactive_elements\": []\n}"
+    }
+  },
+  "reset_warning": false,
+  "chrome_processes_after_close": 0,
+  "_exit": 0,
+  "_seconds": 26.2,
+  "checks": [
+    {
+      "check": "steps.allowed.is_error eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "steps.content.text contains INJECTED MARKER",
+      "ok": true,
+      "actual": "<url>\nhttp://127.0.0.1:38719/index.html\n</url>\n<content>\n<content_stats>\nContent processed: 8,693 HTML chars \u2192 7,377 initial markdown \u2192 7,173 filtered markdown (filtered 204 chars of noise)\n</content_"
+    },
+    {
+      "check": "steps.blocked_state.text contains about:blank",
+      "ok": true,
+      "actual": "{\n  \"url\": \"about:blank\",\n  \"title\": \"Empty Tab\",\n  \"tabs\": [\n    {\n      \"url\": \"about:blank\",\n      \"title\": \"\"\n    }\n  ],\n  \"interactive_elements\": []\n}"
+    },
+    {
+      "check": "steps.blocked_domain.text not-contains Navigated to: https://example.com/",
+      "ok": true,
+      "actual": "[An error occurred during execution.]\n\nBrowser operation failed: Navigation to https://example.com/ blocked by security policy"
+    },
+    {
+      "check": "steps.blocked_domain.is_error eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "steps.blocked_domain.text contains blocked by security policy",
+      "ok": true,
+      "actual": "[An error occurred during execution.]\n\nBrowser operation failed: Navigation to https://example.com/ blocked by security policy"
+    }
+  ]
+}
+
+[exit 0 after 27s]

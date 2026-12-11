@@ -1,0 +1,133 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S08/store --arg manager \
+  --check traversal_error contains "Invalid extension name" --check escaped_dir_exists eq false \
+  --check caps_error eq ValueError --check uninstall_traversal_error eq ValueError \
+  --check requested_ref eq v1 --check resolved_is_sha eq true \
+  --check listed eq '["manual", "refd"]' --check manual_source eq local \
+  --check manual_tracked_after_list eq true --check mismatch_adopted eq false
+control-sdk program S08/store --arg legacy \
+  --check listed eq '["both", "old-plugin", "old-skillish"]' --check old_plugin_enabled eq false \
+  --check both_source eq github:o/new-both --check loaded eq '["both", "old-skillish"]' \
+  --check keys_after eq '["extensions"]'
+{
+  "ok": true,
+  "mode": "manager",
+  "traversal_error": "Invalid extension name. Expected kebab-case, got '../escaped'.",
+  "escaped_dir_exists": false,
+  "caps_error": "ValueError",
+  "uninstall_traversal_error": "ValueError",
+  "store_still_exists": true,
+  "requested_ref": "v1",
+  "resolved_is_sha": true,
+  "listed": [
+    "manual",
+    "refd"
+  ],
+  "manual_source": "local",
+  "manual_tracked_after_list": true,
+  "mismatch_adopted": false,
+  "_exit": 0,
+  "_seconds": 15.2,
+  "checks": [
+    {
+      "check": "traversal_error contains Invalid extension name",
+      "ok": true,
+      "actual": "Invalid extension name. Expected kebab-case, got '../escaped'."
+    },
+    {
+      "check": "escaped_dir_exists eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "caps_error eq ValueError",
+      "ok": true,
+      "actual": "ValueError"
+    },
+    {
+      "check": "uninstall_traversal_error eq ValueError",
+      "ok": true,
+      "actual": "ValueError"
+    },
+    {
+      "check": "requested_ref eq v1",
+      "ok": true,
+      "actual": "v1"
+    },
+    {
+      "check": "resolved_is_sha eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "listed eq [\"manual\", \"refd\"]",
+      "ok": true,
+      "actual": "[\"manual\", \"refd\"]"
+    },
+    {
+      "check": "manual_source eq local",
+      "ok": true,
+      "actual": "local"
+    },
+    {
+      "check": "manual_tracked_after_list eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "mismatch_adopted eq false",
+      "ok": true,
+      "actual": "false"
+    }
+  ]
+}
+{
+  "ok": true,
+  "mode": "legacy",
+  "listed": [
+    "both",
+    "old-plugin",
+    "old-skillish"
+  ],
+  "old_plugin_enabled": false,
+  "old_plugin_source": "github:o/old-plugin",
+  "both_source": "github:o/new-both",
+  "loaded": [
+    "both",
+    "old-skillish"
+  ],
+  "keys_after": [
+    "extensions"
+  ],
+  "_exit": 0,
+  "_seconds": 10.8,
+  "checks": [
+    {
+      "check": "listed eq [\"both\", \"old-plugin\", \"old-skillish\"]",
+      "ok": true,
+      "actual": "[\"both\", \"old-plugin\", \"old-skillish\"]"
+    },
+    {
+      "check": "old_plugin_enabled eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "both_source eq github:o/new-both",
+      "ok": true,
+      "actual": "github:o/new-both"
+    },
+    {
+      "check": "loaded eq [\"both\", \"old-skillish\"]",
+      "ok": true,
+      "actual": "[\"both\", \"old-skillish\"]"
+    },
+    {
+      "check": "keys_after eq [\"extensions\"]",
+      "ok": true,
+      "actual": "[\"extensions\"]"
+    }
+  ]
+}
+
+[exit 0 after 27s]

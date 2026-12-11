@@ -1,0 +1,17 @@
+{
+  "file": "F03-deferred-init.md",
+  "bullet": "Init env reaches bash (`F03.init-applies-env`).",
+  "ids": [
+    "F03.init-applies-env"
+  ],
+  "line": 350,
+  "script": "control-agent-server api POST /api/bash/execute_bash_command --auth none --header 'X-Session-API-Key: qa-user-key' \\\n  --json '{\"command\":\"echo PROBE=$PROBE_VAR\"}' --expect 200 --check stdout contains 'PROBE=qa-hello' --save F03.init-applies-env/env\ntest -n \"$(ls -A \"$AGENT_SERVER_VERIFY_RUN/fixtures/bash\")\"\n",
+  "exit_code": 0,
+  "elapsed_ms": 394,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/bash/execute_bash_command\",\n    \"query\": [],\n    \"auth\": \"none\",\n    \"body\": {\n      \"command\": \"echo PROBE=$PROBE_VAR\"\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"217\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"id\": \"3552931f972e4cb282fe3c56f833657d\",\n      \"timestamp\": \"2026-12-11T09:24:09.420960Z\",\n      \"command_id\": \"f25d89140c494a0084fe8f2babb25ead\",\n      \"order\": 0,\n      \"exit_code\": 0,\n      \"stdout\": \"PROBE=qa-hello\\n\",\n      \"stderr\": null,\n      \"kind\": \"BashOutput\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 74,\n  \"checks\": [\n    {\n      \"check\": \"stdout contains PROBE=qa-hello\",\n      \"ok\": true,\n      \"actual\": \"PROBE=qa-hello\\n\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-092342-a7ce-map-f03/evidence/F03.init-applies-env/env.json\"\n}\n",
+  "stderr": ""
+}

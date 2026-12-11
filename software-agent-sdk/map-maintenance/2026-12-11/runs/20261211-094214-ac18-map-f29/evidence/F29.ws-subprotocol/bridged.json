@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/home/user/software-agent-sdk/.venv/bin/python",
+    "-c",
+    "import sys; from websockets.sync.client import connect; ws = connect(sys.argv[1], subprotocols=[\"qa.v1\"], origin=sys.argv[2], additional_headers={\"Cookie\": \"oh_app_backend_session=\" + sys.argv[3]}, proxy=None); print(\"subprotocol=\" + str(ws.subprotocol)); ws.send(\"qa-f29-proto\"); print(ws.recv(timeout=10)); ws.close()",
+    "ws://127.0.0.1:39707/app-backends/qa-headers/ws",
+    "http://127.0.0.1:39707",
+    "WEoFcPdwE4iwy6XdCve50mP3SrCTQ8cvkHAbnpQ6S30"
+  ],
+  "cwd": "/home/user/software-agent-sdk",
+  "exit_code": 0,
+  "elapsed_ms": 150,
+  "stdout": "subprotocol=qa.v1\n{\"kind\": \"qa_ws_echo\", \"echo\": \"qa-f29-proto\", \"protocol\": \"qa.v1\", \"cookie\": \"absent\", \"origin\": \"absent\", \"session_key\": \"absent\", \"query\": \"none\"}\n",
+  "stderr": ""
+}

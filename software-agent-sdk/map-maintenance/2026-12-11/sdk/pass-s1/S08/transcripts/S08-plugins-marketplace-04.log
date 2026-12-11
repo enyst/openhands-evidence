@@ -1,0 +1,24 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S08/attach --arg bad-source --check constructed eq true --check send_error eq PluginFetchError
+{
+  "ok": true,
+  "mode": "bad-source",
+  "constructed": true,
+  "send_error": "PluginFetchError",
+  "_exit": 0,
+  "_seconds": 12.5,
+  "checks": [
+    {
+      "check": "constructed eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "send_error eq PluginFetchError",
+      "ok": true,
+      "actual": "PluginFetchError"
+    }
+  ]
+}
+
+[exit 0 after 13s]

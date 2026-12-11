@@ -1,0 +1,115 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S21/acp_traced \
+  --check status eq finished --check turn_spans eq 1 --check turn_type eq LLM --check turn_agent_kind eq acp \
+  --check turn_acp_server eq custom --check turn_acp_model eq m2 --check turn_under_conversation eq true \
+  --check turn_output_has_reply eq true --check turn_input_masked eq true \
+  --check tool_span_names contains "List files" --check tool_span_names contains "Read README" \
+  --check tool_call_ids contains t1-list --check tools_under_turn eq true --check tool_output_recorded eq true \
+  --check secret_in_acp_spans eq false
+{
+  "ok": true,
+  "status": "finished",
+  "turn_spans": 1,
+  "turn_type": "LLM",
+  "turn_agent_kind": "acp",
+  "turn_acp_server": "custom",
+  "turn_acp_model": "m2",
+  "turn_under_conversation": true,
+  "turn_output_has_reply": true,
+  "turn_input_masked": true,
+  "tool_span_names": [
+    "List files",
+    "Read README"
+  ],
+  "tool_call_ids": [
+    "t1-list",
+    "t1-read"
+  ],
+  "tools_under_turn": true,
+  "tool_output_recorded": true,
+  "secret_in_acp_spans": false,
+  "spans_with_secret": [
+    "conversation.send_message:lmnr.span.input"
+  ],
+  "_exit": 0,
+  "_seconds": 12.2,
+  "checks": [
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "turn_spans eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "turn_type eq LLM",
+      "ok": true,
+      "actual": "LLM"
+    },
+    {
+      "check": "turn_agent_kind eq acp",
+      "ok": true,
+      "actual": "acp"
+    },
+    {
+      "check": "turn_acp_server eq custom",
+      "ok": true,
+      "actual": "custom"
+    },
+    {
+      "check": "turn_acp_model eq m2",
+      "ok": true,
+      "actual": "m2"
+    },
+    {
+      "check": "turn_under_conversation eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "turn_output_has_reply eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "turn_input_masked eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "tool_span_names contains List files",
+      "ok": true,
+      "actual": "[\"List files\", \"Read README\"]"
+    },
+    {
+      "check": "tool_span_names contains Read README",
+      "ok": true,
+      "actual": "[\"List files\", \"Read README\"]"
+    },
+    {
+      "check": "tool_call_ids contains t1-list",
+      "ok": true,
+      "actual": "[\"t1-list\", \"t1-read\"]"
+    },
+    {
+      "check": "tools_under_turn eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "tool_output_recorded eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "secret_in_acp_spans eq false",
+      "ok": true,
+      "actual": "false"
+    }
+  ]
+}
+
+[exit 0 after 12s]

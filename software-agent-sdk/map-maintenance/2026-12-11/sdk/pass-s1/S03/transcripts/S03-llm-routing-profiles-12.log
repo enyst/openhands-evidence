@@ -1,0 +1,63 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S03/routing --arg fallback-encrypted \
+  --check at_rest.plaintext_on_disk eq false --check at_rest.fernet_on_disk eq true \
+  --check bound_load_key eq sk-fallback-secret --check unbound_load_key_is_plain eq false \
+  --check in_conversation.status eq finished --check in_conversation.fallback_requests eq 1 \
+  --check in_conversation.fallback_authorization eq "Bearer sk-fallback-secret"
+{
+  "ok": true,
+  "mode": "fallback-encrypted",
+  "at_rest": {
+    "plaintext_on_disk": false,
+    "fernet_on_disk": true
+  },
+  "bound_load_key": "sk-fallback-secret",
+  "unbound_load_key_is_plain": false,
+  "in_conversation": {
+    "status": "finished",
+    "primary_requests": 1,
+    "fallback_requests": 1,
+    "fallback_authorization": "Bearer sk-fallback-secret"
+  },
+  "_exit": 0,
+  "_seconds": 10.2,
+  "checks": [
+    {
+      "check": "at_rest.plaintext_on_disk eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "at_rest.fernet_on_disk eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "bound_load_key eq sk-fallback-secret",
+      "ok": true,
+      "actual": "sk-fallback-secret"
+    },
+    {
+      "check": "unbound_load_key_is_plain eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "in_conversation.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "in_conversation.fallback_requests eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "in_conversation.fallback_authorization eq Bearer sk-fallback-secret",
+      "ok": true,
+      "actual": "Bearer sk-fallback-secret"
+    }
+  ]
+}
+
+[exit 0 after 11s]

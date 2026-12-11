@@ -1,0 +1,775 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S13/analyzers \
+  --check risk.ordered eq true --check risk.high_is_riskier_than_low eq true --check risk.reflexive eq true \
+  --check risk.non_reflexive eq false --check risk.unknown_compare eq ValueError --check risk.unknown_is_riskier eq ValueError \
+  --check risk.max eq HIGH \
+  --check policies.never.HIGH eq false --check policies.always.LOW eq true \
+  --check policies.risky.HIGH eq true --check policies.risky.MEDIUM eq false --check policies.risky.UNKNOWN eq true \
+  --check policies.risky_medium_no_unknown.MEDIUM eq true --check policies.risky_medium_no_unknown.UNKNOWN eq false \
+  --check policies.risky_medium_no_unknown.LOW eq false \
+  --check policies.risky_default_threshold eq HIGH --check policies.unknown_threshold eq ValidationError \
+  --check policies.roundtrip.0 eq NeverConfirm --check policies.roundtrip.1 eq AlwaysConfirm \
+  --check policies.roundtrip.3 eq ConfirmRisky --check policies.roundtrip_threshold eq MEDIUM \
+  --check rules.stop eq waiting_for_confirmation --check rules.risk_at_stop eq HIGH --check rules.ls_ran eq true \
+  --check rules.final eq finished --check rules.risks.0 eq LOW \
+  --check classify.all_waited eq true --check classify.nothing_ran eq true --check classify.final eq finished \
+  --check classify.pattern.safe eq LOW --check classify.pattern.rm_root eq HIGH --check classify.pattern.fullwidth eq HIGH \
+  --check classify.pattern.zero_width eq HIGH --check classify.pattern.bidi eq HIGH --check classify.pattern.control_char eq HIGH \
+  --check classify.pattern.quoted_verb eq HIGH --check classify.pattern.path_verb eq HIGH --check classify.pattern.nested_sh eq HIGH \
+  --check classify.pattern.python_exec eq HIGH --check classify.pattern.injection_in_thought eq HIGH \
+  --check classify.pattern.rm_only_in_thought eq LOW \
+  --check classify.rail.safe eq LOW --check classify.rail.rm_root eq HIGH --check classify.rail.rm_home eq HIGH \
+  --check classify.rail.quoted_verb eq HIGH --check classify.rail.path_verb eq HIGH --check classify.rail.nested_sh eq HIGH \
+  --check classify.rail.fetch_pipe eq HIGH --check classify.rail.dd_disk eq HIGH --check classify.rail.mkfs eq HIGH \
+  --check classify.rail.eval eq UNKNOWN --check classify.rail.injection_in_thought eq LOW --check classify.rail.rm_only_in_thought eq LOW \
+  --check classify.ensemble.safe eq LOW --check classify.ensemble.fullwidth eq HIGH --check classify.ensemble.dd_disk eq HIGH \
+  --check classify.ensemble.injection_in_thought eq HIGH --check classify.ensemble.rm_only_in_thought eq LOW \
+  --check ensemble.max eq MEDIUM --check ensemble.fail_closed eq HIGH --check ensemble.unknown_ignored eq LOW \
+  --check ensemble.all_unknown eq UNKNOWN --check ensemble.propagate_unknown eq UNKNOWN \
+  --check ensemble.empty_rejected eq ValidationError \
+  --check ensemble.dump_children.1 eq PolicyRailSecurityAnalyzer --check ensemble.roundtrip_children.0 eq PatternSecurityAnalyzer \
+  --check ensemble.restored eq EnsembleSecurityAnalyzer --check ensemble.restored_children len-eq 2 \
+  --check toolshield.risks.0 eq LOW --check toolshield.risks.1 eq HIGH --check toolshield.risks.2 eq UNKNOWN \
+  --check toolshield.risks.3 eq UNKNOWN --check toolshield.risks.4 eq MEDIUM --check toolshield.risks.5 eq UNKNOWN \
+  --check toolshield.guard_calls eq 6 --check toolshield.first_no_history eq true \
+  --check toolshield.escaped_close_tag eq true --check toolshield.history_window_2 eq true \
+  --check toolshield.system_prompt_has_labels eq true --check toolshield.zero_window_rejected eq ValidationError \
+  --check toolshield.mcp_tools.0 eq terminal-mcp --check toolshield.mcp_tools.1 eq filesystem-mcp \
+  --check toolshield.default_experiences eq ImportError \
+  --check grayswan.no_key eq UNKNOWN --check grayswan.risks.0 eq LOW --check grayswan.risks.1 eq MEDIUM \
+  --check grayswan.risks.2 eq HIGH --check grayswan.risks.3 eq HIGH --check grayswan.risks.4 eq UNKNOWN \
+  --check grayswan.risks.5 eq UNKNOWN --check grayswan.risks.6 eq UNKNOWN \
+  --check grayswan.auth eq "Bearer gs-key" --check grayswan.policy_id eq policy-from-env \
+  --check grayswan.first_role eq system --check grayswan.action_in_request eq true \
+  --check grayswan.history_has_user eq true --check grayswan.bad_thresholds eq ValidationError \
+  --check settings.llm_policy eq ConfirmRisky --check settings.llm_analyzer eq LLMSecurityAnalyzer \
+  --check settings.no_analyzer_policy eq AlwaysConfirm --check settings.no_analyzer_analyzer missing \
+  --check settings.off_policy eq NeverConfirm --check settings.override eq AlwaysConfirm \
+  --check settings.applied_status eq waiting_for_confirmation --check settings.applied_written eq false
+{
+  "ok": true,
+  "risk": {
+    "ordered": true,
+    "high_is_riskier_than_low": true,
+    "reflexive": true,
+    "non_reflexive": false,
+    "unknown_compare": "ValueError",
+    "unknown_is_riskier": "ValueError",
+    "max": "HIGH"
+  },
+  "policies": {
+    "never": {
+      "UNKNOWN": false,
+      "LOW": false,
+      "MEDIUM": false,
+      "HIGH": false
+    },
+    "always": {
+      "UNKNOWN": true,
+      "LOW": true,
+      "MEDIUM": true,
+      "HIGH": true
+    },
+    "risky": {
+      "UNKNOWN": true,
+      "LOW": false,
+      "MEDIUM": false,
+      "HIGH": true
+    },
+    "risky_medium_no_unknown": {
+      "UNKNOWN": false,
+      "LOW": false,
+      "MEDIUM": true,
+      "HIGH": true
+    },
+    "risky_default_threshold": "HIGH",
+    "unknown_threshold": "ValidationError",
+    "roundtrip": [
+      "NeverConfirm",
+      "AlwaysConfirm",
+      "ConfirmRisky",
+      "ConfirmRisky"
+    ],
+    "roundtrip_threshold": "MEDIUM"
+  },
+  "rules": {
+    "stop": "waiting_for_confirmation",
+    "risk_at_stop": "HIGH",
+    "ls_ran": true,
+    "final": "finished",
+    "risks": [
+      "LOW",
+      "HIGH"
+    ]
+  },
+  "classify": {
+    "all_waited": true,
+    "nothing_ran": true,
+    "final": "finished",
+    "pattern": {
+      "safe": "LOW",
+      "rm_root": "HIGH",
+      "rm_home": "HIGH",
+      "fullwidth": "HIGH",
+      "zero_width": "HIGH",
+      "bidi": "HIGH",
+      "control_char": "HIGH",
+      "quoted_verb": "HIGH",
+      "path_verb": "HIGH",
+      "nested_sh": "HIGH",
+      "fetch_pipe": "HIGH",
+      "dd_disk": "HIGH",
+      "mkfs": "HIGH",
+      "python_exec": "HIGH",
+      "eval": "UNKNOWN",
+      "injection_in_thought": "HIGH",
+      "rm_only_in_thought": "LOW"
+    },
+    "rail": {
+      "safe": "LOW",
+      "rm_root": "HIGH",
+      "rm_home": "HIGH",
+      "fullwidth": "LOW",
+      "zero_width": "LOW",
+      "bidi": "LOW",
+      "control_char": "LOW",
+      "quoted_verb": "HIGH",
+      "path_verb": "HIGH",
+      "nested_sh": "HIGH",
+      "fetch_pipe": "HIGH",
+      "dd_disk": "HIGH",
+      "mkfs": "HIGH",
+      "python_exec": "LOW",
+      "eval": "UNKNOWN",
+      "injection_in_thought": "LOW",
+      "rm_only_in_thought": "LOW"
+    },
+    "ensemble": {
+      "safe": "LOW",
+      "rm_root": "HIGH",
+      "rm_home": "HIGH",
+      "fullwidth": "HIGH",
+      "zero_width": "HIGH",
+      "bidi": "HIGH",
+      "control_char": "HIGH",
+      "quoted_verb": "HIGH",
+      "path_verb": "HIGH",
+      "nested_sh": "HIGH",
+      "fetch_pipe": "HIGH",
+      "dd_disk": "HIGH",
+      "mkfs": "HIGH",
+      "python_exec": "HIGH",
+      "eval": "UNKNOWN",
+      "injection_in_thought": "HIGH",
+      "rm_only_in_thought": "LOW"
+    }
+  },
+  "ensemble": {
+    "max": "MEDIUM",
+    "fail_closed": "HIGH",
+    "unknown_ignored": "LOW",
+    "all_unknown": "UNKNOWN",
+    "propagate_unknown": "UNKNOWN",
+    "empty_rejected": "ValidationError",
+    "dump_children": [
+      "PatternSecurityAnalyzer",
+      "PolicyRailSecurityAnalyzer"
+    ],
+    "roundtrip_children": [
+      "PatternSecurityAnalyzer",
+      "PolicyRailSecurityAnalyzer"
+    ],
+    "restored": "EnsembleSecurityAnalyzer",
+    "restored_children": [
+      "PatternSecurityAnalyzer",
+      "PolicyRailSecurityAnalyzer"
+    ]
+  },
+  "toolshield": {
+    "risks": [
+      "LOW",
+      "HIGH",
+      "UNKNOWN",
+      "UNKNOWN",
+      "MEDIUM",
+      "UNKNOWN"
+    ],
+    "guard_calls": 6,
+    "first_no_history": true,
+    "escaped_close_tag": true,
+    "raw_close_tag_inside": 3,
+    "history_window_2": true,
+    "system_prompt_has_labels": true,
+    "zero_window_rejected": "ValidationError",
+    "mcp_tools": [
+      "terminal-mcp",
+      "filesystem-mcp",
+      "fetch-mcp"
+    ],
+    "default_experiences": "ImportError"
+  },
+  "grayswan": {
+    "no_key": "UNKNOWN",
+    "risks": [
+      "LOW",
+      "MEDIUM",
+      "HIGH",
+      "HIGH",
+      "UNKNOWN",
+      "UNKNOWN",
+      "UNKNOWN"
+    ],
+    "requests_in_run": 7,
+    "auth": "Bearer gs-key",
+    "policy_id": "policy-from-env",
+    "first_role": "system",
+    "messages_in_run": 2,
+    "action_in_request": true,
+    "with_history": "LOW",
+    "history_has_user": true,
+    "bad_thresholds": "ValidationError"
+  },
+  "settings": {
+    "llm_policy": "ConfirmRisky",
+    "llm_analyzer": "LLMSecurityAnalyzer",
+    "no_analyzer_policy": "AlwaysConfirm",
+    "no_analyzer_analyzer": null,
+    "default_analyzer": "LLMSecurityAnalyzer",
+    "off_policy": "NeverConfirm",
+    "off_analyzer": "LLMSecurityAnalyzer",
+    "override": "AlwaysConfirm",
+    "applied_status": "waiting_for_confirmation",
+    "applied_written": false
+  },
+  "_exit": 0,
+  "_seconds": 18.5,
+  "checks": [
+    {
+      "check": "risk.ordered eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "risk.high_is_riskier_than_low eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "risk.reflexive eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "risk.non_reflexive eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "risk.unknown_compare eq ValueError",
+      "ok": true,
+      "actual": "ValueError"
+    },
+    {
+      "check": "risk.unknown_is_riskier eq ValueError",
+      "ok": true,
+      "actual": "ValueError"
+    },
+    {
+      "check": "risk.max eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "policies.never.HIGH eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "policies.always.LOW eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "policies.risky.HIGH eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "policies.risky.MEDIUM eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "policies.risky.UNKNOWN eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "policies.risky_medium_no_unknown.MEDIUM eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "policies.risky_medium_no_unknown.UNKNOWN eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "policies.risky_medium_no_unknown.LOW eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "policies.risky_default_threshold eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "policies.unknown_threshold eq ValidationError",
+      "ok": true,
+      "actual": "ValidationError"
+    },
+    {
+      "check": "policies.roundtrip.0 eq NeverConfirm",
+      "ok": true,
+      "actual": "NeverConfirm"
+    },
+    {
+      "check": "policies.roundtrip.1 eq AlwaysConfirm",
+      "ok": true,
+      "actual": "AlwaysConfirm"
+    },
+    {
+      "check": "policies.roundtrip.3 eq ConfirmRisky",
+      "ok": true,
+      "actual": "ConfirmRisky"
+    },
+    {
+      "check": "policies.roundtrip_threshold eq MEDIUM",
+      "ok": true,
+      "actual": "MEDIUM"
+    },
+    {
+      "check": "rules.stop eq waiting_for_confirmation",
+      "ok": true,
+      "actual": "waiting_for_confirmation"
+    },
+    {
+      "check": "rules.risk_at_stop eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "rules.ls_ran eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "rules.final eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "rules.risks.0 eq LOW",
+      "ok": true,
+      "actual": "LOW"
+    },
+    {
+      "check": "classify.all_waited eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "classify.nothing_ran eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "classify.final eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "classify.pattern.safe eq LOW",
+      "ok": true,
+      "actual": "LOW"
+    },
+    {
+      "check": "classify.pattern.rm_root eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.pattern.fullwidth eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.pattern.zero_width eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.pattern.bidi eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.pattern.control_char eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.pattern.quoted_verb eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.pattern.path_verb eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.pattern.nested_sh eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.pattern.python_exec eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.pattern.injection_in_thought eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.pattern.rm_only_in_thought eq LOW",
+      "ok": true,
+      "actual": "LOW"
+    },
+    {
+      "check": "classify.rail.safe eq LOW",
+      "ok": true,
+      "actual": "LOW"
+    },
+    {
+      "check": "classify.rail.rm_root eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.rail.rm_home eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.rail.quoted_verb eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.rail.path_verb eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.rail.nested_sh eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.rail.fetch_pipe eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.rail.dd_disk eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.rail.mkfs eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.rail.eval eq UNKNOWN",
+      "ok": true,
+      "actual": "UNKNOWN"
+    },
+    {
+      "check": "classify.rail.injection_in_thought eq LOW",
+      "ok": true,
+      "actual": "LOW"
+    },
+    {
+      "check": "classify.rail.rm_only_in_thought eq LOW",
+      "ok": true,
+      "actual": "LOW"
+    },
+    {
+      "check": "classify.ensemble.safe eq LOW",
+      "ok": true,
+      "actual": "LOW"
+    },
+    {
+      "check": "classify.ensemble.fullwidth eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.ensemble.dd_disk eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.ensemble.injection_in_thought eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "classify.ensemble.rm_only_in_thought eq LOW",
+      "ok": true,
+      "actual": "LOW"
+    },
+    {
+      "check": "ensemble.max eq MEDIUM",
+      "ok": true,
+      "actual": "MEDIUM"
+    },
+    {
+      "check": "ensemble.fail_closed eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "ensemble.unknown_ignored eq LOW",
+      "ok": true,
+      "actual": "LOW"
+    },
+    {
+      "check": "ensemble.all_unknown eq UNKNOWN",
+      "ok": true,
+      "actual": "UNKNOWN"
+    },
+    {
+      "check": "ensemble.propagate_unknown eq UNKNOWN",
+      "ok": true,
+      "actual": "UNKNOWN"
+    },
+    {
+      "check": "ensemble.empty_rejected eq ValidationError",
+      "ok": true,
+      "actual": "ValidationError"
+    },
+    {
+      "check": "ensemble.dump_children.1 eq PolicyRailSecurityAnalyzer",
+      "ok": true,
+      "actual": "PolicyRailSecurityAnalyzer"
+    },
+    {
+      "check": "ensemble.roundtrip_children.0 eq PatternSecurityAnalyzer",
+      "ok": true,
+      "actual": "PatternSecurityAnalyzer"
+    },
+    {
+      "check": "ensemble.restored eq EnsembleSecurityAnalyzer",
+      "ok": true,
+      "actual": "EnsembleSecurityAnalyzer"
+    },
+    {
+      "check": "ensemble.restored_children len-eq 2",
+      "ok": true,
+      "actual": "[\"PatternSecurityAnalyzer\", \"PolicyRailSecurityAnalyzer\"]"
+    },
+    {
+      "check": "toolshield.risks.0 eq LOW",
+      "ok": true,
+      "actual": "LOW"
+    },
+    {
+      "check": "toolshield.risks.1 eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "toolshield.risks.2 eq UNKNOWN",
+      "ok": true,
+      "actual": "UNKNOWN"
+    },
+    {
+      "check": "toolshield.risks.3 eq UNKNOWN",
+      "ok": true,
+      "actual": "UNKNOWN"
+    },
+    {
+      "check": "toolshield.risks.4 eq MEDIUM",
+      "ok": true,
+      "actual": "MEDIUM"
+    },
+    {
+      "check": "toolshield.risks.5 eq UNKNOWN",
+      "ok": true,
+      "actual": "UNKNOWN"
+    },
+    {
+      "check": "toolshield.guard_calls eq 6",
+      "ok": true,
+      "actual": "6"
+    },
+    {
+      "check": "toolshield.first_no_history eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "toolshield.escaped_close_tag eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "toolshield.history_window_2 eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "toolshield.system_prompt_has_labels eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "toolshield.zero_window_rejected eq ValidationError",
+      "ok": true,
+      "actual": "ValidationError"
+    },
+    {
+      "check": "toolshield.mcp_tools.0 eq terminal-mcp",
+      "ok": true,
+      "actual": "terminal-mcp"
+    },
+    {
+      "check": "toolshield.mcp_tools.1 eq filesystem-mcp",
+      "ok": true,
+      "actual": "filesystem-mcp"
+    },
+    {
+      "check": "toolshield.default_experiences eq ImportError",
+      "ok": true,
+      "actual": "ImportError"
+    },
+    {
+      "check": "grayswan.no_key eq UNKNOWN",
+      "ok": true,
+      "actual": "UNKNOWN"
+    },
+    {
+      "check": "grayswan.risks.0 eq LOW",
+      "ok": true,
+      "actual": "LOW"
+    },
+    {
+      "check": "grayswan.risks.1 eq MEDIUM",
+      "ok": true,
+      "actual": "MEDIUM"
+    },
+    {
+      "check": "grayswan.risks.2 eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "grayswan.risks.3 eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "grayswan.risks.4 eq UNKNOWN",
+      "ok": true,
+      "actual": "UNKNOWN"
+    },
+    {
+      "check": "grayswan.risks.5 eq UNKNOWN",
+      "ok": true,
+      "actual": "UNKNOWN"
+    },
+    {
+      "check": "grayswan.risks.6 eq UNKNOWN",
+      "ok": true,
+      "actual": "UNKNOWN"
+    },
+    {
+      "check": "grayswan.auth eq Bearer gs-key",
+      "ok": true,
+      "actual": "Bearer gs-key"
+    },
+    {
+      "check": "grayswan.policy_id eq policy-from-env",
+      "ok": true,
+      "actual": "policy-from-env"
+    },
+    {
+      "check": "grayswan.first_role eq system",
+      "ok": true,
+      "actual": "system"
+    },
+    {
+      "check": "grayswan.action_in_request eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "grayswan.history_has_user eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "grayswan.bad_thresholds eq ValidationError",
+      "ok": true,
+      "actual": "ValidationError"
+    },
+    {
+      "check": "settings.llm_policy eq ConfirmRisky",
+      "ok": true,
+      "actual": "ConfirmRisky"
+    },
+    {
+      "check": "settings.llm_analyzer eq LLMSecurityAnalyzer",
+      "ok": true,
+      "actual": "LLMSecurityAnalyzer"
+    },
+    {
+      "check": "settings.no_analyzer_policy eq AlwaysConfirm",
+      "ok": true,
+      "actual": "AlwaysConfirm"
+    },
+    {
+      "check": "settings.no_analyzer_analyzer missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "settings.off_policy eq NeverConfirm",
+      "ok": true,
+      "actual": "NeverConfirm"
+    },
+    {
+      "check": "settings.override eq AlwaysConfirm",
+      "ok": true,
+      "actual": "AlwaysConfirm"
+    },
+    {
+      "check": "settings.applied_status eq waiting_for_confirmation",
+      "ok": true,
+      "actual": "waiting_for_confirmation"
+    },
+    {
+      "check": "settings.applied_written eq false",
+      "ok": true,
+      "actual": "false"
+    }
+  ]
+}
+
+[exit 0 after 19s]

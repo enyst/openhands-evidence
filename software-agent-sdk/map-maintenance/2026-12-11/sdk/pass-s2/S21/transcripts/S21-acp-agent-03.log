@@ -1,0 +1,253 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S21/acp_conversation --arg resume \
+  --check first_error missing --check second_error missing --check new_process eq true \
+  --check load_calls eq 1 --check load_used_persisted_id eq true --check load_known eq true --check session_new_calls eq 1 \
+  --check same_session_after_resume eq true --check both_turns_same_session eq true \
+  --check model_reapplied_after_load.0 eq model=m2 --check second_prompt_blocks eq 1 --check second_status eq finished \
+  --check resume_id_serialized eq "**********" --check resume_id_plaintext_roundtrip eq true \
+  --check explicit_error missing --check explicit_loaded.0 eq true \
+  --check forgotten_error contains "No new session was started" --check forgotten_load_known.0 eq false \
+  --check forgotten_new_sessions eq 0 --check forgotten_status eq error \
+  --check forgotten_errors.0.code eq ACPInitError --check session_id_in_warnings eq false \
+  --check lost.status eq error --check lost.errors.0.code eq ACPInitError --check lost.error contains "No new session was started" \
+  --check lost.session_id_kept eq true --check lost.persisted_id_kept eq true --check lost.new_sessions eq 0 \
+  --check lost_retry.error missing --check lost_retry.status eq finished --check lost_retry.loaded_known.0 eq true \
+  --check lost_retry.prompt_sessions_same eq true --check lost_retry.session_id_kept eq true --check lost_retry.new_sessions eq 0
+{
+  "ok": true,
+  "mode": "resume",
+  "first_error": null,
+  "second_error": null,
+  "first_session_present": true,
+  "new_process": true,
+  "load_calls": 1,
+  "load_used_persisted_id": true,
+  "load_known": true,
+  "session_new_calls": 1,
+  "same_session_after_resume": true,
+  "model_reapplied_after_load": [
+    "model=m2"
+  ],
+  "second_status": "finished",
+  "second_prompt_blocks": 1,
+  "both_turns_same_session": true,
+  "events_after_resume": 2,
+  "resume_id_serialized": "**********",
+  "resume_id_plaintext_roundtrip": true,
+  "explicit_error": null,
+  "explicit_loaded": [
+    true
+  ],
+  "forgotten_error": "RequestError: Could not resume the existing ACP session, so the agent would not see the earlier conversation. No new session was started. Fix the provider error and try again, or start a new conversation. Provider ",
+  "forgotten_load_known": [
+    false
+  ],
+  "forgotten_new_sessions": 0,
+  "forgotten_status": "error",
+  "forgotten_errors": [
+    {
+      "code": "ACPInitError",
+      "detail": "[-32002] Could not resume the existing ACP session, so the agent would not see the earlier conversation. No new session was started. Fix the provider error and try again, or start a new conversation. Provider error: [-32002] Session not found"
+    }
+  ],
+  "session_id_in_warnings": false,
+  "lost": {
+    "error": "RequestError: Could not resume the existing ACP session, so the agent would not see the earlier conversation. No new session was started. Fix the provider error and try again, or start a new conversation. Provider ",
+    "status": "error",
+    "errors": [
+      {
+        "code": "ACPInitError",
+        "detail": "[-32002] Could not resume the existing ACP session, so the agent would not see the earlier conversation. No new session was started. Fix the provider error and try again, or start a new conversation. Provider error: [-32002] Session not found"
+      }
+    ],
+    "session_id_kept": true,
+    "persisted_id_kept": true,
+    "new_sessions": 0
+  },
+  "lost_retry": {
+    "error": null,
+    "status": "finished",
+    "loaded_known": [
+      true
+    ],
+    "prompt_sessions_same": true,
+    "session_id_kept": true,
+    "new_sessions": 0
+  },
+  "_exit": 0,
+  "_seconds": 10.4,
+  "checks": [
+    {
+      "check": "first_error missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "second_error missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "new_process eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "load_calls eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "load_used_persisted_id eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "load_known eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "session_new_calls eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "same_session_after_resume eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "both_turns_same_session eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "model_reapplied_after_load.0 eq model=m2",
+      "ok": true,
+      "actual": "model=m2"
+    },
+    {
+      "check": "second_prompt_blocks eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "second_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "resume_id_serialized eq **********",
+      "ok": true,
+      "actual": "**********"
+    },
+    {
+      "check": "resume_id_plaintext_roundtrip eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "explicit_error missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "explicit_loaded.0 eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "forgotten_error contains No new session was started",
+      "ok": true,
+      "actual": "RequestError: Could not resume the existing ACP session, so the agent would not see the earlier conversation. No new session was started. Fix the provider error and try again, or start a new conversat"
+    },
+    {
+      "check": "forgotten_load_known.0 eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "forgotten_new_sessions eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "forgotten_status eq error",
+      "ok": true,
+      "actual": "error"
+    },
+    {
+      "check": "forgotten_errors.0.code eq ACPInitError",
+      "ok": true,
+      "actual": "ACPInitError"
+    },
+    {
+      "check": "session_id_in_warnings eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "lost.status eq error",
+      "ok": true,
+      "actual": "error"
+    },
+    {
+      "check": "lost.errors.0.code eq ACPInitError",
+      "ok": true,
+      "actual": "ACPInitError"
+    },
+    {
+      "check": "lost.error contains No new session was started",
+      "ok": true,
+      "actual": "RequestError: Could not resume the existing ACP session, so the agent would not see the earlier conversation. No new session was started. Fix the provider error and try again, or start a new conversat"
+    },
+    {
+      "check": "lost.session_id_kept eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "lost.persisted_id_kept eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "lost.new_sessions eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "lost_retry.error missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "lost_retry.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "lost_retry.loaded_known.0 eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "lost_retry.prompt_sessions_same eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "lost_retry.session_id_kept eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "lost_retry.new_sessions eq 0",
+      "ok": true,
+      "actual": "0"
+    }
+  ]
+}
+
+[exit 0 after 11s]

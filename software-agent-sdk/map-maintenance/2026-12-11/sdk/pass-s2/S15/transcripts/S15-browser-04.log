@@ -1,0 +1,57 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S15/browser_setup --arg shared --timeout 300 \
+  --check detected exists \
+  --check same_executor eq true --check second_sees_first_page eq true --check ignored_warning eq true \
+  --check third_new_executor eq true --check third_is_error eq false --check third_text contains page2.html
+{
+  "ok": true,
+  "mode": "shared",
+  "detected": "/usr/bin/google-chrome",
+  "same_executor": true,
+  "second_sees_first_page": true,
+  "ignored_warning": true,
+  "third_new_executor": true,
+  "third_text": "Navigated to: http://127.0.0.1:41875/page2.html",
+  "third_is_error": false,
+  "_exit": 0,
+  "_seconds": 15.6,
+  "checks": [
+    {
+      "check": "detected exists",
+      "ok": true,
+      "actual": "/usr/bin/google-chrome"
+    },
+    {
+      "check": "same_executor eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "second_sees_first_page eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "ignored_warning eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "third_new_executor eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "third_is_error eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "third_text contains page2.html",
+      "ok": true,
+      "actual": "Navigated to: http://127.0.0.1:41875/page2.html"
+    }
+  ]
+}
+
+[exit 0 after 16s]

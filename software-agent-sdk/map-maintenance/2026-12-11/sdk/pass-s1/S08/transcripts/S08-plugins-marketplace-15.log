@@ -1,0 +1,303 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S08/catalog \
+  --check local.ids eq '["plugin:hooked@cat", "skill:solo@cat", "app:a@cat", "app:b@cat", "app:c@cat", "deep:y@cat", "deep:x@cat"]' \
+  --check local.errors len-eq 2 --check local.errors.0.0 eq app --check local.errors.0.1 eq apps/bad.json \
+  --check local.errors.0.2 eq "Missing 'id'" --check local.errors.1 eq '["deep", "deep/link.json", "File is outside the repo"]' \
+  --check local.plugin_runs_code eq true --check local.skill_runs_code eq false \
+  --check local.app_a_install matches '/catalog/local/apps$' --check local.app_a_manifest.path eq ./apps \
+  --check local.outside_secret_seen eq false \
+  --check local.no_readers.ids eq '["plugin:hooked@cat", "skill:solo@cat"]' --check local.no_readers.errors eq '[]' \
+  --check shape_string.ids eq '["plugin:hooked@cat", "skill:solo@cat"]' \
+  --check shape_string.errors len-eq 1 --check shape_string.errors.0.2 eq "'catalogs' must map kinds to globs" \
+  --check shape_string.manifest_plugins eq '["hooked"]' \
+  --check shape_list.errors len-eq 1 --check shape_list.ids len-eq 2 \
+  --check shape_bad_glob.ids eq '["plugin:hooked@cat", "skill:solo@cat"]' \
+  --check shape_bad_glob.errors.0 eq '["app", null, "Invalid glob 5"]' \
+  --check shape_bad_glob.errors.1.0 eq deep --check shape_bad_glob.errors len-eq 2
+{
+  "ok": true,
+  "local": {
+    "ids": [
+      "plugin:hooked@cat",
+      "skill:solo@cat",
+      "app:a@cat",
+      "app:b@cat",
+      "app:c@cat",
+      "deep:y@cat",
+      "deep:x@cat"
+    ],
+    "errors": [
+      [
+        "app",
+        "apps/bad.json",
+        "Missing 'id'"
+      ],
+      [
+        "deep",
+        "deep/link.json",
+        "File is outside the repo"
+      ]
+    ],
+    "resolved_ref": null,
+    "plugin_runs_code": true,
+    "skill_runs_code": false,
+    "app_a_install": "/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s1/S08/work/S08-plugins-marketplace-15/block1/runs/20261211-090249-ada8dc/catalog/local/apps",
+    "app_a_manifest": {
+      "id": "a",
+      "path": "./apps"
+    },
+    "outside_secret_seen": false,
+    "no_readers": {
+      "ids": [
+        "plugin:hooked@cat",
+        "skill:solo@cat"
+      ],
+      "errors": [],
+      "resolved_ref": null
+    }
+  },
+  "shape_string": {
+    "ids": [
+      "plugin:hooked@cat",
+      "skill:solo@cat"
+    ],
+    "errors": [
+      [
+        null,
+        null,
+        "'catalogs' must map kinds to globs"
+      ]
+    ],
+    "resolved_ref": null,
+    "manifest_plugins": [
+      "hooked"
+    ]
+  },
+  "shape_list": {
+    "ids": [
+      "plugin:hooked@cat",
+      "skill:solo@cat"
+    ],
+    "errors": [
+      [
+        null,
+        null,
+        "'catalogs' must map kinds to globs"
+      ]
+    ],
+    "resolved_ref": null,
+    "manifest_plugins": [
+      "hooked"
+    ]
+  },
+  "shape_bad_glob": {
+    "ids": [
+      "plugin:hooked@cat",
+      "skill:solo@cat"
+    ],
+    "errors": [
+      [
+        "app",
+        null,
+        "Invalid glob 5"
+      ],
+      [
+        "deep",
+        null,
+        "Invalid glob '../escape/*.json'"
+      ]
+    ],
+    "resolved_ref": null,
+    "manifest_plugins": [
+      "hooked"
+    ]
+  },
+  "on_disk": {
+    "ids": [
+      "plugin:hooked@cat",
+      "skill:solo@cat",
+      "app:a@cat",
+      "app:b@cat",
+      "app:c@cat"
+    ],
+    "errors": [
+      [
+        "app",
+        "apps/bad.json",
+        "Missing 'id'"
+      ]
+    ],
+    "resolved_ref": null,
+    "skill_install": "/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s1/S08/work/S08-plugins-marketplace-15/block1/runs/20261211-090249-ada8dc/catalog/generated/skills/solo",
+    "skill_install_is_folder": true
+  },
+  "git": {
+    "ids": [
+      "plugin:hooked@cat",
+      "skill:solo@cat",
+      "app:a@cat",
+      "app:b@cat",
+      "app:c@cat"
+    ],
+    "errors": [
+      [
+        "app",
+        "apps/bad.json",
+        "Missing 'id'"
+      ]
+    ],
+    "resolved_ref": "853da6820ac12d81148cb1bdf26893f0d212294c",
+    "resolved_is_head": true,
+    "skill_install": {
+      "source": "file:///tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s1/S08/work/S08-plugins-marketplace-15/block1/runs/20261211-090249-ada8dc/catalog/gitrepo",
+      "ref": "v1",
+      "repo_path": "skills/solo"
+    },
+    "app_a_install": {
+      "source": "file:///tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s1/S08/work/S08-plugins-marketplace-15/block1/runs/20261211-090249-ada8dc/catalog/gitrepo",
+      "ref": "v1",
+      "repo_path": "apps"
+    },
+    "source_url": "file:///tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s1/S08/work/S08-plugins-marketplace-15/block1/runs/20261211-090249-ada8dc/catalog/gitrepo"
+  },
+  "unreachable": {
+    "ids": [],
+    "errors": [
+      [
+        null,
+        null,
+        "Failed to fetch plugin from http://****@127.0.0.1:37131/x.git"
+      ]
+    ],
+    "resolved_ref": null,
+    "error_scope": [
+      [
+        "private",
+        null,
+        null
+      ]
+    ],
+    "credential_seen": false
+  },
+  "_exit": 0,
+  "_seconds": 13.3,
+  "checks": [
+    {
+      "check": "local.ids eq [\"plugin:hooked@cat\", \"skill:solo@cat\", \"app:a@cat\", \"app:b@cat\", \"app:c@cat\", \"deep:y@cat\", \"deep:x@cat\"]",
+      "ok": true,
+      "actual": "[\"plugin:hooked@cat\", \"skill:solo@cat\", \"app:a@cat\", \"app:b@cat\", \"app:c@cat\", \"deep:y@cat\", \"deep:x@cat\"]"
+    },
+    {
+      "check": "local.errors len-eq 2",
+      "ok": true,
+      "actual": "[[\"app\", \"apps/bad.json\", \"Missing 'id'\"], [\"deep\", \"deep/link.json\", \"File is outside the repo\"]]"
+    },
+    {
+      "check": "local.errors.0.0 eq app",
+      "ok": true,
+      "actual": "app"
+    },
+    {
+      "check": "local.errors.0.1 eq apps/bad.json",
+      "ok": true,
+      "actual": "apps/bad.json"
+    },
+    {
+      "check": "local.errors.0.2 eq Missing 'id'",
+      "ok": true,
+      "actual": "Missing 'id'"
+    },
+    {
+      "check": "local.errors.1 eq [\"deep\", \"deep/link.json\", \"File is outside the repo\"]",
+      "ok": true,
+      "actual": "[\"deep\", \"deep/link.json\", \"File is outside the repo\"]"
+    },
+    {
+      "check": "local.plugin_runs_code eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "local.skill_runs_code eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "local.app_a_install matches /catalog/local/apps$",
+      "ok": true,
+      "actual": "/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/sdk/pass-s1/S08/work/S08-plugins-marketplace-15/block1/runs/20261211-090249-ada8dc/catalog/local/apps"
+    },
+    {
+      "check": "local.app_a_manifest.path eq ./apps",
+      "ok": true,
+      "actual": "./apps"
+    },
+    {
+      "check": "local.outside_secret_seen eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "local.no_readers.ids eq [\"plugin:hooked@cat\", \"skill:solo@cat\"]",
+      "ok": true,
+      "actual": "[\"plugin:hooked@cat\", \"skill:solo@cat\"]"
+    },
+    {
+      "check": "local.no_readers.errors eq []",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "shape_string.ids eq [\"plugin:hooked@cat\", \"skill:solo@cat\"]",
+      "ok": true,
+      "actual": "[\"plugin:hooked@cat\", \"skill:solo@cat\"]"
+    },
+    {
+      "check": "shape_string.errors len-eq 1",
+      "ok": true,
+      "actual": "[[null, null, \"'catalogs' must map kinds to globs\"]]"
+    },
+    {
+      "check": "shape_string.errors.0.2 eq 'catalogs' must map kinds to globs",
+      "ok": true,
+      "actual": "'catalogs' must map kinds to globs"
+    },
+    {
+      "check": "shape_string.manifest_plugins eq [\"hooked\"]",
+      "ok": true,
+      "actual": "[\"hooked\"]"
+    },
+    {
+      "check": "shape_list.errors len-eq 1",
+      "ok": true,
+      "actual": "[[null, null, \"'catalogs' must map kinds to globs\"]]"
+    },
+    {
+      "check": "shape_list.ids len-eq 2",
+      "ok": true,
+      "actual": "[\"plugin:hooked@cat\", \"skill:solo@cat\"]"
+    },
+    {
+      "check": "shape_bad_glob.ids eq [\"plugin:hooked@cat\", \"skill:solo@cat\"]",
+      "ok": true,
+      "actual": "[\"plugin:hooked@cat\", \"skill:solo@cat\"]"
+    },
+    {
+      "check": "shape_bad_glob.errors.0 eq [\"app\", null, \"Invalid glob 5\"]",
+      "ok": true,
+      "actual": "[\"app\", null, \"Invalid glob 5\"]"
+    },
+    {
+      "check": "shape_bad_glob.errors.1.0 eq deep",
+      "ok": true,
+      "actual": "deep"
+    },
+    {
+      "check": "shape_bad_glob.errors len-eq 2",
+      "ok": true,
+      "actual": "[[\"app\", null, \"Invalid glob 5\"], [\"deep\", null, \"Invalid glob '../escape/*.json'\"]]"
+    }
+  ]
+}
+
+[exit 0 after 14s]

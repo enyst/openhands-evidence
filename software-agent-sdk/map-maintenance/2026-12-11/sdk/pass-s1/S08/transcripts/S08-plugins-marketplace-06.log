@@ -1,0 +1,31 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S08/attach --arg fetch-ref \
+  --check default_version eq v2 --check v1_after_cached_clone eq v1 --check v1_resolved_is_v1_sha eq true
+{
+  "ok": true,
+  "mode": "fetch-ref",
+  "default_version": "v2",
+  "v1_after_cached_clone": "v1",
+  "v1_resolved_is_v1_sha": true,
+  "_exit": 0,
+  "_seconds": 10.8,
+  "checks": [
+    {
+      "check": "default_version eq v2",
+      "ok": true,
+      "actual": "v2"
+    },
+    {
+      "check": "v1_after_cached_clone eq v1",
+      "ok": true,
+      "actual": "v1"
+    },
+    {
+      "check": "v1_resolved_is_v1_sha eq true",
+      "ok": true,
+      "actual": "true"
+    }
+  ]
+}
+
+[exit 0 after 11s]

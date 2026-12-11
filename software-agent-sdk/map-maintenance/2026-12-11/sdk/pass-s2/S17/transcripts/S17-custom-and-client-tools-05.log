@@ -1,0 +1,129 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S17/custom_tools --arg schemas \
+  --check action_round_trip_type eq AddNoteAction \
+  --check validate_keeps_input_kind eq true --check validate_same_dict_again eq "no error"
+{
+  "ok": true,
+  "mode": "schemas",
+  "status": "finished",
+  "sent_tools": [
+    "add_note",
+    "finish",
+    "list_notes",
+    "word_count"
+  ],
+  "add_note_properties": [
+    "security_risk",
+    "summary",
+    "text",
+    "priority",
+    "tags",
+    "outline"
+  ],
+  "add_note_required": [
+    "text"
+  ],
+  "list_notes_properties": [
+    "summary",
+    "contains"
+  ],
+  "list_notes_required": [],
+  "word_count_properties": [
+    "summary",
+    "path"
+  ],
+  "word_count_required": [
+    "path"
+  ],
+  "add_note_priority_enum": [
+    "low",
+    "high"
+  ],
+  "add_note_has_ref": false,
+  "add_note_outline_mentions_children": true,
+  "sent_has_kind": false,
+  "responses_tool": {
+    "type": "function",
+    "name": "add_note",
+    "strict": false,
+    "properties": [
+      "security_risk",
+      "summary",
+      "text",
+      "priority",
+      "tags",
+      "outline"
+    ]
+  },
+  "mcp_keys": [
+    "annotations",
+    "description",
+    "inputSchema",
+    "name",
+    "outputSchema"
+  ],
+  "mcp_properties": [
+    "text",
+    "priority",
+    "tags",
+    "outline"
+  ],
+  "mcp_annotations": {
+    "title": null,
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": false,
+    "openWorldHint": true
+  },
+  "list_notes_resources": [],
+  "add_note_resources": [
+    "notebook:schemas"
+  ],
+  "word_count_resources_declared": false,
+  "action_kind": "AddNoteAction",
+  "action_json_kind": "AddNoteAction",
+  "action_round_trip_type": "AddNoteAction",
+  "validate_keeps_input_kind": true,
+  "validate_same_dict_again": "no error",
+  "action_round_trip_equal": true,
+  "action_frozen": "ValidationError: 1 validation error for AddNoteAction\ntext\n  Instance is frozen [type=frozen_instance, input_value='y', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/frozen_instance",
+  "set_executor_returns_copy": true,
+  "tool_frozen": "ValidationError: 1 validation error for WordCountTool\ndescription\n  Instance is frozen [type=frozen_instance, input_value='changed', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/frozen_instance",
+  "py_types": {
+    "string": "<class 'str'>",
+    "integer": "<class 'int'>",
+    "number": "<class 'float'>",
+    "boolean": "<class 'bool'>",
+    "object": "dict[str, Any]",
+    "array_of_int": "list[int]",
+    "nullable_string": "<class 'str'>",
+    "mixed": "Any"
+  },
+  "dict_coerced_type": "WordCountObservation",
+  "dict_coerced_text": "dict.txt has 7 words",
+  "list_result": "TypeError: Output must be dict or BaseModel when no output schema is defined",
+  "no_executor_call": "NotImplementedError: Tool 'word_count' has no executor",
+  "no_executor_as_executable": "NotImplementedError: Tool 'word_count' has no executor",
+  "wrong_observation_type": "ValidationError: 1 validation error for WordCountObservation\n  Input should be a valid dictionary or instance of WordCountObservation [type=model_type, input_value=NotesObservation(content=...kind='NotesObservation'), input_type=NotesObservation]\n    For further information visit https://errors.pyda",
+  "_exit": 0,
+  "_seconds": 9.2,
+  "checks": [
+    {
+      "check": "action_round_trip_type eq AddNoteAction",
+      "ok": true,
+      "actual": "AddNoteAction"
+    },
+    {
+      "check": "validate_keeps_input_kind eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "validate_same_dict_again eq no error",
+      "ok": true,
+      "actual": "no error"
+    }
+  ]
+}
+
+[exit 0 after 10s]

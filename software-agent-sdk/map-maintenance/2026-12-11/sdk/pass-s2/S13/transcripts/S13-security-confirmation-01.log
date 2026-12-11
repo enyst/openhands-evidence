@@ -1,0 +1,507 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S13/confirmation_flow \
+  --check always.message_only_status eq finished \
+  --check always.after_parallel eq waiting_for_confirmation --check always.pending len-eq 2 \
+  --check always.files_before_approve len-eq 0 --check always.after_pause eq waiting_for_confirmation \
+  --check always.files_after_approve len-eq 2 --check always.pending_after_approve.0 contains three.txt \
+  --check always.after_reject eq idle --check always.rejections len-eq 1 --check always.rejections.0.reason eq "not now" \
+  --check always.final eq finished --check always.three_written eq false --check always.analysis_events eq 0 \
+  --check always.policy_active eq true --check always.mode_active eq false \
+  --check risky.first_stop eq waiting_for_confirmation --check risky.pending_first.0 contains high.txt \
+  --check risky.low_ran eq true --check risky.analysis_before_wait.analyzer eq LLMSecurityAnalyzer \
+  --check risky.analysis_before_wait.policy eq ConfirmRisky --check risky.analysis_before_wait.risks.0 eq HIGH \
+  --check risky.second_stop eq waiting_for_confirmation --check risky.pending_second.0 contains unlabeled.txt \
+  --check risky.third_stop eq waiting_for_confirmation \
+  --check risky.errors.0 contains "'SEVERE' is not a valid SecurityRisk" \
+  --check risky.final eq finished --check risky.action_risks.0 eq LOW --check risky.action_risks.1 eq HIGH \
+  --check risky.action_risks.2 eq UNKNOWN --check risky.action_risks.3 eq UNKNOWN \
+  --check risky.high_written eq false --check risky.unlabeled_written eq true \
+  --check risky.analyses len-eq 4 --check risky.mode_active eq true \
+  --check never.status eq finished --check never.written eq true --check never.analyses.0.policy eq NeverConfirm \
+  --check never.analyses.0.risks.0 eq HIGH --check never.policy_active eq false --check never.mode_active eq false \
+  --check no_analyzer.status eq finished --check no_analyzer.action_risks.0 eq UNKNOWN --check no_analyzer.analyses eq 0 \
+  --check raising.status eq waiting_for_confirmation --check raising.analyses.0.risks.0 eq HIGH \
+  --check raising.analyses.0.details.0.error eq "backend refused token <secret-hidden>" \
+  --check raising.callback_details.0.0.error eq "backend refused token <secret-hidden>" \
+  --check raising.persisted_has_value eq false --check raising.persisted_has_mask eq true \
+  --check policy.default_has_block eq true --check policy.default_has_builtin eq true --check policy.default_has_assessment eq true \
+  --check policy.custom_verbatim eq true --check policy.custom_has_builtin eq false --check policy.custom_has_assessment eq true \
+  --check policy.none_has_block eq false --check policy.none_has_builtin eq false --check policy.none_has_assessment eq true \
+  --check policy.blank_has_block eq false --check policy.empty_file_has_builtin eq false --check policy.empty_file_has_assessment eq true
+{
+  "ok": true,
+  "always": {
+    "message_only_status": "finished",
+    "after_parallel": "waiting_for_confirmation",
+    "pending": [
+      "echo one > one.txt",
+      "echo two > two.txt"
+    ],
+    "files_before_approve": [],
+    "after_pause": "waiting_for_confirmation",
+    "after_approve": "waiting_for_confirmation",
+    "pending_after_approve": [
+      "echo three > three.txt"
+    ],
+    "files_after_approve": [
+      "one.txt",
+      "two.txt"
+    ],
+    "after_reject": "idle",
+    "rejections": [
+      {
+        "tool": "terminal",
+        "reason": "not now"
+      }
+    ],
+    "final": "finished",
+    "three_written": false,
+    "analysis_events": 0,
+    "policy_active": true,
+    "mode_active": false
+  },
+  "risky": {
+    "first_stop": "waiting_for_confirmation",
+    "pending_first": [
+      "echo high > high.txt"
+    ],
+    "low_ran": true,
+    "analysis_before_wait": {
+      "analyzer": "LLMSecurityAnalyzer",
+      "policy": "ConfirmRisky",
+      "risks": [
+        "HIGH"
+      ],
+      "details": []
+    },
+    "second_stop": "waiting_for_confirmation",
+    "pending_second": [
+      "echo unlabeled > unlabeled.txt"
+    ],
+    "third_stop": "waiting_for_confirmation",
+    "errors": [
+      "Error validating tool 'terminal': 'SEVERE' is not a valid SecurityRisk. Parameters provided: ['command']"
+    ],
+    "final": "finished",
+    "action_risks": [
+      "LOW",
+      "HIGH",
+      "UNKNOWN",
+      "UNKNOWN"
+    ],
+    "high_written": false,
+    "unlabeled_written": true,
+    "analyses": [
+      {
+        "analyzer": "LLMSecurityAnalyzer",
+        "policy": "ConfirmRisky",
+        "risks": [
+          "LOW"
+        ],
+        "details": []
+      },
+      {
+        "analyzer": "LLMSecurityAnalyzer",
+        "policy": "ConfirmRisky",
+        "risks": [
+          "HIGH"
+        ],
+        "details": []
+      },
+      {
+        "analyzer": "LLMSecurityAnalyzer",
+        "policy": "ConfirmRisky",
+        "risks": [
+          "UNKNOWN"
+        ],
+        "details": []
+      },
+      {
+        "analyzer": "LLMSecurityAnalyzer",
+        "policy": "ConfirmRisky",
+        "risks": [
+          "UNKNOWN"
+        ],
+        "details": []
+      }
+    ],
+    "mode_active": true
+  },
+  "never": {
+    "status": "finished",
+    "written": true,
+    "analyses": [
+      {
+        "analyzer": "LLMSecurityAnalyzer",
+        "policy": "NeverConfirm",
+        "risks": [
+          "HIGH"
+        ],
+        "details": []
+      }
+    ],
+    "action_risks": [
+      "HIGH"
+    ],
+    "policy_active": false,
+    "mode_active": false
+  },
+  "no_analyzer": {
+    "status": "finished",
+    "action_risks": [
+      "UNKNOWN"
+    ],
+    "analyses": 0
+  },
+  "raising": {
+    "status": "waiting_for_confirmation",
+    "analyses": [
+      {
+        "analyzer": "FlakyAnalyzer",
+        "policy": "ConfirmRisky",
+        "risks": [
+          "HIGH"
+        ],
+        "details": [
+          {
+            "error": "backend refused token <secret-hidden>"
+          }
+        ]
+      }
+    ],
+    "callback_details": [
+      [
+        {
+          "error": "backend refused token <secret-hidden>"
+        }
+      ]
+    ],
+    "persisted_has_value": false,
+    "persisted_has_mask": true
+  },
+  "policy": {
+    "default_has_block": true,
+    "default_has_builtin": true,
+    "default_has_assessment": true,
+    "custom_verbatim": true,
+    "custom_has_builtin": false,
+    "custom_has_assessment": true,
+    "none_has_block": false,
+    "none_has_builtin": false,
+    "none_has_assessment": true,
+    "blank_has_block": false,
+    "empty_file_has_builtin": false,
+    "empty_file_has_assessment": true
+  },
+  "_exit": 0,
+  "_seconds": 17.2,
+  "checks": [
+    {
+      "check": "always.message_only_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "always.after_parallel eq waiting_for_confirmation",
+      "ok": true,
+      "actual": "waiting_for_confirmation"
+    },
+    {
+      "check": "always.pending len-eq 2",
+      "ok": true,
+      "actual": "[\"echo one > one.txt\", \"echo two > two.txt\"]"
+    },
+    {
+      "check": "always.files_before_approve len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "always.after_pause eq waiting_for_confirmation",
+      "ok": true,
+      "actual": "waiting_for_confirmation"
+    },
+    {
+      "check": "always.files_after_approve len-eq 2",
+      "ok": true,
+      "actual": "[\"one.txt\", \"two.txt\"]"
+    },
+    {
+      "check": "always.pending_after_approve.0 contains three.txt",
+      "ok": true,
+      "actual": "echo three > three.txt"
+    },
+    {
+      "check": "always.after_reject eq idle",
+      "ok": true,
+      "actual": "idle"
+    },
+    {
+      "check": "always.rejections len-eq 1",
+      "ok": true,
+      "actual": "[{\"tool\": \"terminal\", \"reason\": \"not now\"}]"
+    },
+    {
+      "check": "always.rejections.0.reason eq not now",
+      "ok": true,
+      "actual": "not now"
+    },
+    {
+      "check": "always.final eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "always.three_written eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "always.analysis_events eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "always.policy_active eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "always.mode_active eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "risky.first_stop eq waiting_for_confirmation",
+      "ok": true,
+      "actual": "waiting_for_confirmation"
+    },
+    {
+      "check": "risky.pending_first.0 contains high.txt",
+      "ok": true,
+      "actual": "echo high > high.txt"
+    },
+    {
+      "check": "risky.low_ran eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "risky.analysis_before_wait.analyzer eq LLMSecurityAnalyzer",
+      "ok": true,
+      "actual": "LLMSecurityAnalyzer"
+    },
+    {
+      "check": "risky.analysis_before_wait.policy eq ConfirmRisky",
+      "ok": true,
+      "actual": "ConfirmRisky"
+    },
+    {
+      "check": "risky.analysis_before_wait.risks.0 eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "risky.second_stop eq waiting_for_confirmation",
+      "ok": true,
+      "actual": "waiting_for_confirmation"
+    },
+    {
+      "check": "risky.pending_second.0 contains unlabeled.txt",
+      "ok": true,
+      "actual": "echo unlabeled > unlabeled.txt"
+    },
+    {
+      "check": "risky.third_stop eq waiting_for_confirmation",
+      "ok": true,
+      "actual": "waiting_for_confirmation"
+    },
+    {
+      "check": "risky.errors.0 contains 'SEVERE' is not a valid SecurityRisk",
+      "ok": true,
+      "actual": "Error validating tool 'terminal': 'SEVERE' is not a valid SecurityRisk. Parameters provided: ['command']"
+    },
+    {
+      "check": "risky.final eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "risky.action_risks.0 eq LOW",
+      "ok": true,
+      "actual": "LOW"
+    },
+    {
+      "check": "risky.action_risks.1 eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "risky.action_risks.2 eq UNKNOWN",
+      "ok": true,
+      "actual": "UNKNOWN"
+    },
+    {
+      "check": "risky.action_risks.3 eq UNKNOWN",
+      "ok": true,
+      "actual": "UNKNOWN"
+    },
+    {
+      "check": "risky.high_written eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "risky.unlabeled_written eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "risky.analyses len-eq 4",
+      "ok": true,
+      "actual": "[{\"analyzer\": \"LLMSecurityAnalyzer\", \"policy\": \"ConfirmRisky\", \"risks\": [\"LOW\"], \"details\": []}, {\"analyzer\": \"LLMSecurityAnalyzer\", \"policy\": \"ConfirmRisky\", \"risks\": [\"HIGH\"], \"details\": []}, {\"anal"
+    },
+    {
+      "check": "risky.mode_active eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "never.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "never.written eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "never.analyses.0.policy eq NeverConfirm",
+      "ok": true,
+      "actual": "NeverConfirm"
+    },
+    {
+      "check": "never.analyses.0.risks.0 eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "never.policy_active eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "never.mode_active eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "no_analyzer.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "no_analyzer.action_risks.0 eq UNKNOWN",
+      "ok": true,
+      "actual": "UNKNOWN"
+    },
+    {
+      "check": "no_analyzer.analyses eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "raising.status eq waiting_for_confirmation",
+      "ok": true,
+      "actual": "waiting_for_confirmation"
+    },
+    {
+      "check": "raising.analyses.0.risks.0 eq HIGH",
+      "ok": true,
+      "actual": "HIGH"
+    },
+    {
+      "check": "raising.analyses.0.details.0.error eq backend refused token <secret-hidden>",
+      "ok": true,
+      "actual": "backend refused token <secret-hidden>"
+    },
+    {
+      "check": "raising.callback_details.0.0.error eq backend refused token <secret-hidden>",
+      "ok": true,
+      "actual": "backend refused token <secret-hidden>"
+    },
+    {
+      "check": "raising.persisted_has_value eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "raising.persisted_has_mask eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "policy.default_has_block eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "policy.default_has_builtin eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "policy.default_has_assessment eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "policy.custom_verbatim eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "policy.custom_has_builtin eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "policy.custom_has_assessment eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "policy.none_has_block eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "policy.none_has_builtin eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "policy.none_has_assessment eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "policy.blank_has_block eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "policy.empty_file_has_builtin eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "policy.empty_file_has_assessment eq true",
+      "ok": true,
+      "actual": "true"
+    }
+  ]
+}
+
+[exit 0 after 18s]

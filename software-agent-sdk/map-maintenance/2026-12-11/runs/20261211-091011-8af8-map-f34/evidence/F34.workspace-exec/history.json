@@ -1,0 +1,61 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/bash/bash_events/search",
+    "query": [
+      [
+        "kind__eq",
+        "BashCommand"
+      ],
+      [
+        "sort_order",
+        "TIMESTAMP_DESC"
+      ],
+      [
+        "limit",
+        "3"
+      ]
+    ],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "877",
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "command": "sleep 5",
+          "cwd": "/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-091011-8af8-map-f34/fixtures/qa-f34/work",
+          "timeout": 1,
+          "id": "61a5aabcd005496f896d01b549955b4a",
+          "timestamp": "2026-12-11T09:10:32.442496Z",
+          "kind": "BashCommand"
+        },
+        {
+          "command": "exit 3",
+          "cwd": null,
+          "timeout": 30,
+          "id": "0fd256a7c3f9492692ba166ddf993437",
+          "timestamp": "2026-12-11T09:10:32.432249Z",
+          "kind": "BashCommand"
+        },
+        {
+          "command": "echo qa-f34-out; echo qa-f34-err >&2; pwd; printf qa-f34-exec > qa-f34-exec.txt",
+          "cwd": "/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-091011-8af8-map-f34/fixtures/qa-f34/work",
+          "timeout": 30,
+          "id": "115d965698554c948ac2a69a0c7be9ba",
+          "timestamp": "2026-12-11T09:10:32.415469Z",
+          "kind": "BashCommand"
+        }
+      ],
+      "next_page_id": "20261211091029958826_BashCommand_b863da8d9ad94e82b307e6bb64adbcaf"
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 68
+}

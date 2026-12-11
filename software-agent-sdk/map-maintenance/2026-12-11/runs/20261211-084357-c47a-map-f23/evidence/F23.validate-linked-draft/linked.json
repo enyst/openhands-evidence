@@ -1,0 +1,32 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/profiles/qa-f23-draft/validate",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "llm": {
+        "model": "deepseek/deepseek-flash",
+        "provider_connection_id": "5c8764a45531455688e3e09d6bec33d7",
+        "num_retries": 0
+      }
+    },
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "359",
+      "content-type": "application/json"
+    },
+    "body": {
+      "valid": false,
+      "error": {
+        "type": "LLMAuthenticationError",
+        "message": "litellm.AuthenticationError: AuthenticationError: DeepseekException - {\"error\":{\"message\":\"Authentication Fails, Your api key: ****QA23 is invalid (request_id: 0c003df8-1cac-4614-ab69-ef91878d7b3b)\",\"type\":\"authentication_error\",\"param\":null,\"code\":\"authentication_error\"}}"
+      }
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 441
+}

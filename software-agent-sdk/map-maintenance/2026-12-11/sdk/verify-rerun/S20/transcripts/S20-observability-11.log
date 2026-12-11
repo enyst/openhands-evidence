@@ -1,0 +1,287 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S20/gateway_attribution \
+  --check enabled.status eq finished --check enabled.requests eq 3 \
+  --check enabled.root_is_conversation.0 eq true --check enabled.root_is_conversation.1 eq true \
+  --check enabled.root_is_conversation.2 eq true \
+  --check enabled.session_is_conversation.0 eq true --check enabled.session_is_conversation.1 eq false \
+  --check enabled.has_session.1 eq true \
+  --check enabled.tags.0.ticket eq DEMO-42 --check enabled.tags.0.team eq apps \
+  --check enabled.tags.1.ticket eq DEMO-42 --check enabled.tags.1.team eq apps \
+  --check enabled.tags.0 len-eq 2 --check enabled.tags.1 len-eq 2 --check enabled.injected eq false \
+  --check unset.status eq finished --check unset.has_session.0 eq true \
+  --check unset.has_root.0 eq false --check unset.tags.0 len-eq 0 \
+  --check other_base.has_session.0 eq true --check other_base.has_root.0 eq false --check other_base.tags.0 len-eq 0 \
+  --check invalid.has_root.0 eq false --check invalid.tags.0 len-eq 0 \
+  --check invalid.warnings contains "Ignoring invalid OH_LLM_GATEWAY_ATTRIBUTION configuration" \
+  --check provider.status eq finished --check provider.has_session.0 eq true --check provider.has_root.0 eq false
+{
+  "ok": true,
+  "enabled": {
+    "status": "finished",
+    "requests": 3,
+    "root_is_conversation": [
+      true,
+      true,
+      true
+    ],
+    "session_is_conversation": [
+      true,
+      false,
+      true
+    ],
+    "has_session": [
+      true,
+      true,
+      true
+    ],
+    "has_root": [
+      true,
+      true,
+      true
+    ],
+    "tags": [
+      {
+        "team": "apps",
+        "ticket": "DEMO-42"
+      },
+      {
+        "team": "apps",
+        "ticket": "DEMO-42"
+      },
+      {
+        "team": "apps",
+        "ticket": "DEMO-42"
+      }
+    ],
+    "injected": false
+  },
+  "unset": {
+    "status": "finished",
+    "requests": 1,
+    "root_is_conversation": [
+      false
+    ],
+    "session_is_conversation": [
+      true
+    ],
+    "has_session": [
+      true
+    ],
+    "has_root": [
+      false
+    ],
+    "tags": [
+      {}
+    ],
+    "injected": false
+  },
+  "other_base": {
+    "status": "finished",
+    "requests": 1,
+    "root_is_conversation": [
+      false
+    ],
+    "session_is_conversation": [
+      true
+    ],
+    "has_session": [
+      true
+    ],
+    "has_root": [
+      false
+    ],
+    "tags": [
+      {}
+    ],
+    "injected": false
+  },
+  "invalid": {
+    "status": "finished",
+    "requests": 1,
+    "root_is_conversation": [
+      false
+    ],
+    "session_is_conversation": [
+      true
+    ],
+    "has_session": [
+      true
+    ],
+    "has_root": [
+      false
+    ],
+    "tags": [
+      {}
+    ],
+    "injected": false,
+    "warnings": [
+      "Ignoring invalid OH_LLM_GATEWAY_ATTRIBUTION configuration"
+    ]
+  },
+  "provider": {
+    "status": "finished",
+    "requests": 1,
+    "root_is_conversation": [
+      false
+    ],
+    "session_is_conversation": [
+      true
+    ],
+    "has_session": [
+      true
+    ],
+    "has_root": [
+      false
+    ],
+    "tags": [
+      {}
+    ],
+    "injected": false
+  },
+  "_exit": 0,
+  "_seconds": 7.8,
+  "checks": [
+    {
+      "check": "enabled.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "enabled.requests eq 3",
+      "ok": true,
+      "actual": "3"
+    },
+    {
+      "check": "enabled.root_is_conversation.0 eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "enabled.root_is_conversation.1 eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "enabled.root_is_conversation.2 eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "enabled.session_is_conversation.0 eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "enabled.session_is_conversation.1 eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "enabled.has_session.1 eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "enabled.tags.0.ticket eq DEMO-42",
+      "ok": true,
+      "actual": "DEMO-42"
+    },
+    {
+      "check": "enabled.tags.0.team eq apps",
+      "ok": true,
+      "actual": "apps"
+    },
+    {
+      "check": "enabled.tags.1.ticket eq DEMO-42",
+      "ok": true,
+      "actual": "DEMO-42"
+    },
+    {
+      "check": "enabled.tags.1.team eq apps",
+      "ok": true,
+      "actual": "apps"
+    },
+    {
+      "check": "enabled.tags.0 len-eq 2",
+      "ok": true,
+      "actual": "{\"team\": \"apps\", \"ticket\": \"DEMO-42\"}"
+    },
+    {
+      "check": "enabled.tags.1 len-eq 2",
+      "ok": true,
+      "actual": "{\"team\": \"apps\", \"ticket\": \"DEMO-42\"}"
+    },
+    {
+      "check": "enabled.injected eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "unset.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "unset.has_session.0 eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "unset.has_root.0 eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "unset.tags.0 len-eq 0",
+      "ok": true,
+      "actual": "{}"
+    },
+    {
+      "check": "other_base.has_session.0 eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "other_base.has_root.0 eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "other_base.tags.0 len-eq 0",
+      "ok": true,
+      "actual": "{}"
+    },
+    {
+      "check": "invalid.has_root.0 eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "invalid.tags.0 len-eq 0",
+      "ok": true,
+      "actual": "{}"
+    },
+    {
+      "check": "invalid.warnings contains Ignoring invalid OH_LLM_GATEWAY_ATTRIBUTION configuration",
+      "ok": true,
+      "actual": "[\"Ignoring invalid OH_LLM_GATEWAY_ATTRIBUTION configuration\"]"
+    },
+    {
+      "check": "provider.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "provider.has_session.0 eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "provider.has_root.0 eq false",
+      "ok": true,
+      "actual": "false"
+    }
+  ]
+}
+
+[exit 0 after 8s]

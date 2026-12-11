@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/41_task_tool_set.py
+{
+  "exit": 0,
+  "seconds": 21.5,
+  "result": null,
+  "stdout_tail": "uiz Host Agent to User \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n## Result: My answer was correct \u2705\n\nI resumed the `animal_expert` sub-agent and gave it my pick. It confirmed **B is\nthe right answer**.\n\n**The question:** What is unusual about the axolotl's life cycle compared to \nmost other salamanders?\n**My answer: B) It retains larval features, including external gills, throughout\nadulthood (neoteny)** \u2014 confirmed correct.\n\n**Why the other options fail:**\n- **A** \u2014 The opposite of the truth; axolotls normally don't lose their gills or\nbecome terrestrial.\n- **C** \u2014 Axolotls aren't semelparous; they breed repeatedly over a lifespan of \n~10\u201315 years in captivity.\n- **D** \u2014 They're almost entirely aquatic their whole lives and never adopt a \nterrestrial adult existence.\n\n**Useful nuances the expert added:**\n- The neoteny is **facultative**, not absolute. Axolotls *can* be induced to \nmetamorphose \u2014 via iodine supplementation, thyroid hormone treatment, or \noccasionally stress \u2014 but this is rare in nature and often risky for the animal.\n- Related *Ambystoma* species like tiger salamanders normally do metamorphose, \nwhich is exactly why the axolotl stands out.\n- That same biology is tied to their famous regeneration ability: they can \nregrow limbs, gills, and even parts of the heart and brain.\n\nTokens: \u2191 input 5.82K (total 29.24K) \u2022 cache hit 90.11% (total 90.19%) \u2022  \nreasoning 0 (total 406) \u2022 \u2193 output 291 (total 1.99K) \u2022 $ (total 0.0034)\n\n\nEXAMPLE_COST: 0.0034081079999999995\n",
+  "stderr_tail": "[12/11/26 08:37:58] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 22s]

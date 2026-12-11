@@ -1,0 +1,38 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/llm/provider-connections",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "display_name": "qa-f23-blank-space",
+      "api_key": "   "
+    },
+    "files": []
+  },
+  "response": {
+    "status": 422,
+    "headers": {
+      "content-length": "223",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": [
+        {
+          "type": "value_error",
+          "loc": [
+            "body",
+            "api_key"
+          ],
+          "msg": "Value error, The secret must be a real value, not blank or redacted",
+          "input": "   ",
+          "ctx": {
+            "error": "The secret must be a real value, not blank or redacted"
+          }
+        }
+      ]
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 138
+}

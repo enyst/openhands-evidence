@@ -1,0 +1,97 @@
+{
+  "file": "F36-projects.md",
+  "bullet": "Counts for every project (`F36.summaries`).",
+  "ids": [
+    "F36.summaries"
+  ],
+  "line": 382,
+  "script": "control-agent-server api GET /api/projects/summaries --expect 200 --check summaries len-eq 2 \\\n  --check summaries.0.project_id eq \"$P1\" --check summaries.0.needs_you eq 0 --check summaries.0.working eq 0 \\\n  --check summaries.1.project_id eq \"$P2\" --check summaries.1.needs_you ge 1 --check summaries.1.working eq 0 \\\n  --check summaries.1.last_active_at exists --save F36.summaries/list\ncontrol-agent-server api GET /api/projects/summaries --auth none --expect 401\n",
+  "exit_code": 1,
+  "elapsed_ms": 399,
+  "failed_line": 1,
+  "failed_command": "control-agent-server api GET /api/projects/summaries --expect 200 --check summaries len-eq 2 --check summaries.0.project_id eq \"$P1\" --check summaries.0.needs_you eq 0 --check summaries.0.working eq 0 --check summaries.1.project_id eq \"$P2\" --check summaries.1.needs_you ge 1 --check summaries.1.working eq 0 --check summaries.1.last_active_at exists --save F36.summaries/list",
+  "failed_status": 1,
+  "observation": {
+    "ok": false,
+    "status": 200,
+    "request": {
+      "method": "GET",
+      "path": "/api/projects/summaries",
+      "query": [],
+      "auth": "header",
+      "body": null,
+      "files": []
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-length": "261",
+        "content-type": "application/json"
+      },
+      "body": {
+        "summaries": [
+          {
+            "project_id": "5898177141f74279b39b79f870325c56",
+            "needs_you": 0,
+            "working": 0,
+            "last_active_at": "2026-12-11T09:33:55.699206Z"
+          },
+          {
+            "project_id": "429f50694f44499e8865747fb32e82b9",
+            "needs_you": 1,
+            "working": 1,
+            "last_active_at": "2026-12-11T09:34:10.461215Z"
+          }
+        ]
+      },
+      "truncated": false
+    },
+    "elapsed_ms": 66,
+    "checks": [
+      {
+        "check": "summaries len-eq 2",
+        "ok": true,
+        "actual": "[{\"project_id\": \"5898177141f74279b39b79f870325c56\", \"needs_you\": 0, \"working\": 0, \"last_active_at\": \"2026-12-11T09:33:55.699206Z\"}, {\"project_id\": \"429f50694f44499e8865747fb32e82b9\", \"needs_you\": 1, \"\u2026"
+      },
+      {
+        "check": "summaries.0.project_id eq 5898177141f74279b39b79f870325c56",
+        "ok": true,
+        "actual": "5898177141f74279b39b79f870325c56"
+      },
+      {
+        "check": "summaries.0.needs_you eq 0",
+        "ok": true,
+        "actual": "0"
+      },
+      {
+        "check": "summaries.0.working eq 0",
+        "ok": true,
+        "actual": "0"
+      },
+      {
+        "check": "summaries.1.project_id eq 429f50694f44499e8865747fb32e82b9",
+        "ok": true,
+        "actual": "429f50694f44499e8865747fb32e82b9"
+      },
+      {
+        "check": "summaries.1.needs_you ge 1",
+        "ok": true,
+        "actual": "1"
+      },
+      {
+        "check": "summaries.1.working eq 0",
+        "ok": false,
+        "actual": "1"
+      },
+      {
+        "check": "summaries.1.last_active_at exists",
+        "ok": true,
+        "actual": "2026-12-11T09:34:10.461215Z"
+      }
+    ],
+    "saved": "/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-093341-a846-map-f36/evidence/F36.summaries/list.json",
+    "hint": "failed check: summaries.1.working eq 0"
+  },
+  "stdout": "{\n  \"ok\": false,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/projects/summaries\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"261\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"summaries\": [\n        {\n          \"project_id\": \"5898177141f74279b39b79f870325c56\",\n          \"needs_you\": 0,\n          \"working\": 0,\n          \"last_active_at\": \"2026-12-11T09:33:55.699206Z\"\n        },\n        {\n          \"project_id\": \"429f50694f44499e8865747fb32e82b9\",\n          \"needs_you\": 1,\n          \"working\": 1,\n          \"last_active_at\": \"2026-12-11T09:34:10.461215Z\"\n        }\n      ]\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 66,\n  \"checks\": [\n    {\n      \"check\": \"summaries len-eq 2\",\n      \"ok\": true,\n      \"actual\": \"[{\\\"project_id\\\": \\\"5898177141f74279b39b79f870325c56\\\", \\\"needs_you\\\": 0, \\\"working\\\": 0, \\\"last_active_at\\\": \\\"2026-12-11T09:33:55.699206Z\\\"}, {\\\"project_id\\\": \\\"429f50694f44499e8865747fb32e82b9\\\", \\\"needs_you\\\": 1, \\\"\\u2026\"\n    },\n    {\n      \"check\": \"summaries.0.project_id eq 5898177141f74279b39b79f870325c56\",\n      \"ok\": true,\n      \"actual\": \"5898177141f74279b39b79f870325c56\"\n    },\n    {\n      \"check\": \"summaries.0.needs_you eq 0\",\n      \"ok\": true,\n      \"actual\": \"0\"\n    },\n    {\n      \"check\": \"summaries.0.working eq 0\",\n      \"ok\": true,\n      \"actual\": \"0\"\n    },\n    {\n      \"check\": \"summaries.1.project_id eq 429f50694f44499e8865747fb32e82b9\",\n      \"ok\": true,\n      \"actual\": \"429f50694f44499e8865747fb32e82b9\"\n    },\n    {\n      \"check\": \"summaries.1.needs_you ge 1\",\n      \"ok\": true,\n      \"actual\": \"1\"\n    },\n    {\n      \"check\": \"summaries.1.working eq 0\",\n      \"ok\": false,\n      \"actual\": \"1\"\n    },\n    {\n      \"check\": \"summaries.1.last_active_at exists\",\n      \"ok\": true,\n      \"actual\": \"2026-12-11T09:34:10.461215Z\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-093341-a846-map-f36/evidence/F36.summaries/list.json\",\n  \"hint\": \"failed check: summaries.1.working eq 0\"\n}\n",
+  "stderr": ""
+}

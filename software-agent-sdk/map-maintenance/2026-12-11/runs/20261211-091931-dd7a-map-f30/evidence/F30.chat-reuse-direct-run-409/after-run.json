@@ -1,0 +1,49 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "query": [],
+    "auth": "bearer",
+    "body": {
+      "model": "openhands_deepseek-flash",
+      "messages": [
+        {
+          "role": "user",
+          "content": "QA_F30_BUSY_GATEWAY"
+        }
+      ]
+    },
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "307",
+      "content-type": "application/json",
+      "x-openhands-serverconversation-id": "d614c5d1-e719-4b1f-ba3f-83bcd3a06f30"
+    },
+    "body": {
+      "id": "chatcmpl-6c6910ca51c049d4ae0e52dfa34062c2",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "QA_F30_BUSY_OK",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1796980941,
+      "model": "openhands_deepseek-flash",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 10,
+        "total_tokens": 15
+      }
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 2101
+}

@@ -1,0 +1,126 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S08/market --arg registry \
+  --check duplicate_error eq "Duplicate marketplace registration: a" \
+  --check alpha_at_a eq '[true, null, null]' --check beta_bare eq true --check shared_at_b eq true \
+  --check ambiguous eq AmbiguousPluginError --check ambiguous_message contains "Use 'shared@<marketplace-name>'" \
+  --check not_found eq PluginNotFoundError --check not_found_in_a eq PluginNotFoundError \
+  --check unknown_market eq MarketplaceNotFoundError \
+  --check list_all eq '["alpha", "beta", "shared", "shared"]' \
+  --check cached_plugins_after_edit eq '["alpha", "shared"]' --check fresh_registry_plugins eq '[]' \
+  --check git_resolved_ref_is_sha eq true --check git_plugin_source_in_cache eq true \
+  --check repo_path_traversal_error eq ValueError
+{
+  "ok": true,
+  "mode": "registry",
+  "duplicate_error": "Duplicate marketplace registration: a",
+  "alpha_at_a": [
+    true,
+    null,
+    null
+  ],
+  "beta_bare": true,
+  "shared_at_b": true,
+  "ambiguous": "AmbiguousPluginError",
+  "ambiguous_message": "Plugin 'shared' is ambiguous; found in multiple marketplaces: a, b. Use 'shared@<marketplace-name>'.",
+  "not_found": "PluginNotFoundError",
+  "not_found_message": "Plugin 'nope' not found in any registered marketplace",
+  "not_found_in_a": "PluginNotFoundError",
+  "not_found_in_a_message": "Plugin 'nope' not found in marketplace 'a'",
+  "unknown_market": "MarketplaceNotFoundError",
+  "unknown_market_message": "Marketplace 'zzz' is not registered",
+  "list_all": [
+    "alpha",
+    "beta",
+    "shared",
+    "shared"
+  ],
+  "cached_plugins_after_edit": [
+    "alpha",
+    "shared"
+  ],
+  "fresh_registry_plugins": [],
+  "git_resolved_ref_is_sha": true,
+  "git_plugin_source_in_cache": true,
+  "repo_path_traversal_error": "ValueError",
+  "_exit": 0,
+  "_seconds": 12.7,
+  "checks": [
+    {
+      "check": "duplicate_error eq Duplicate marketplace registration: a",
+      "ok": true,
+      "actual": "Duplicate marketplace registration: a"
+    },
+    {
+      "check": "alpha_at_a eq [true, null, null]",
+      "ok": true,
+      "actual": "[true, null, null]"
+    },
+    {
+      "check": "beta_bare eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "shared_at_b eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "ambiguous eq AmbiguousPluginError",
+      "ok": true,
+      "actual": "AmbiguousPluginError"
+    },
+    {
+      "check": "ambiguous_message contains Use 'shared@<marketplace-name>'",
+      "ok": true,
+      "actual": "Plugin 'shared' is ambiguous; found in multiple marketplaces: a, b. Use 'shared@<marketplace-name>'."
+    },
+    {
+      "check": "not_found eq PluginNotFoundError",
+      "ok": true,
+      "actual": "PluginNotFoundError"
+    },
+    {
+      "check": "not_found_in_a eq PluginNotFoundError",
+      "ok": true,
+      "actual": "PluginNotFoundError"
+    },
+    {
+      "check": "unknown_market eq MarketplaceNotFoundError",
+      "ok": true,
+      "actual": "MarketplaceNotFoundError"
+    },
+    {
+      "check": "list_all eq [\"alpha\", \"beta\", \"shared\", \"shared\"]",
+      "ok": true,
+      "actual": "[\"alpha\", \"beta\", \"shared\", \"shared\"]"
+    },
+    {
+      "check": "cached_plugins_after_edit eq [\"alpha\", \"shared\"]",
+      "ok": true,
+      "actual": "[\"alpha\", \"shared\"]"
+    },
+    {
+      "check": "fresh_registry_plugins eq []",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "git_resolved_ref_is_sha eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "git_plugin_source_in_cache eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "repo_path_traversal_error eq ValueError",
+      "ok": true,
+      "actual": "ValueError"
+    }
+  ]
+}
+
+[exit 0 after 13s]

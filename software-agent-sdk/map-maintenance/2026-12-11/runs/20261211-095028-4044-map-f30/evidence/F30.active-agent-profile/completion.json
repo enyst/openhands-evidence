@@ -1,0 +1,53 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "query": [],
+    "auth": "bearer",
+    "body": {
+      "model": "openhands_deepseek-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "QA_F30_GATEWAY: use plain text."
+        },
+        {
+          "role": "user",
+          "content": "Say hello in one short sentence and use no tools."
+        }
+      ]
+    },
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "311",
+      "content-type": "application/json",
+      "x-openhands-serverconversation-id": "d6025e19-c5ec-4645-ac19-d86e171ab4c3"
+    },
+    "body": {
+      "id": "chatcmpl-13ba08e54a2e45bbbbd06430fb65904c",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "Hello there!",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1796982683,
+      "model": "openhands_deepseek-flash",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 10271,
+        "total_tokens": 10275
+      }
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 1211
+}

@@ -1,0 +1,975 @@
+{
+  "capture": "qa-f32-deltas",
+  "frames": [
+    {
+      "direction": "opened",
+      "at": "2026-12-11T09:42:44Z"
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:44Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "d0eff408-7cb7-447f-b3b0-3cc63d79725b",
+        "timestamp": "2026-12-11T09:42:44.967326",
+        "source": "environment",
+        "key": "full_state",
+        "value": {
+          "id": "a4d2c545-fb0f-4ce4-bceb-1f274dadd313",
+          "agent": {
+            "llm": {
+              "model": "deepseek/deepseek-flash",
+              "api_key": "**********",
+              "auth_type": "api_key",
+              "openrouter_site_url": "https://docs.all-hands.dev/",
+              "openrouter_app_name": "OpenHands",
+              "num_retries": 5,
+              "retry_multiplier": 8.0,
+              "retry_min_wait": 8,
+              "retry_max_wait": 64,
+              "timeout": 300,
+              "stream_idle_timeout": 300.0,
+              "max_message_chars": 30000,
+              "api_mode": "auto",
+              "capability_overrides": {},
+              "stream": true,
+              "drop_params": true,
+              "disable_stop_word": false,
+              "caching_prompt": true,
+              "log_completions_to_file": false,
+              "log_completions_folder": "logs/completions",
+              "native_tool_calling": true,
+              "reasoning_effort": "high",
+              "enable_encrypted_reasoning": true,
+              "prompt_cache_retention": "24h",
+              "extended_thinking_budget": 200000,
+              "usage_id": "default",
+              "litellm_extra_body": {},
+              "is_subscription": false
+            },
+            "tools": [],
+            "mcp_config": {},
+            "include_default_tools": [
+              "FinishTool"
+            ],
+            "agent_context": {
+              "skills": [],
+              "load_user_skills": false,
+              "load_public_skills": false,
+              "marketplace_path": "marketplaces/default.json",
+              "registered_marketplaces": [],
+              "load_project_skills": false,
+              "load_memory": false,
+              "disabled_skills": [],
+              "current_datetime": "2026-12-11T09:42:44.263731Z"
+            },
+            "system_prompt_filename": "system_prompt.j2",
+            "security_policy_filename": "security_policy.j2",
+            "system_prompt_kwargs": {
+              "llm_security_analyzer": true
+            },
+            "condenser": {
+              "llm": {
+                "model": "deepseek/deepseek-flash",
+                "api_key": "**********",
+                "auth_type": "api_key",
+                "openrouter_site_url": "https://docs.all-hands.dev/",
+                "openrouter_app_name": "OpenHands",
+                "num_retries": 5,
+                "retry_multiplier": 8.0,
+                "retry_min_wait": 8,
+                "retry_max_wait": 64,
+                "timeout": 300,
+                "stream_idle_timeout": 300.0,
+                "max_message_chars": 30000,
+                "api_mode": "auto",
+                "capability_overrides": {},
+                "stream": false,
+                "drop_params": true,
+                "disable_stop_word": false,
+                "caching_prompt": true,
+                "log_completions_to_file": false,
+                "log_completions_folder": "logs/completions",
+                "native_tool_calling": true,
+                "reasoning_effort": "high",
+                "enable_encrypted_reasoning": true,
+                "prompt_cache_retention": "24h",
+                "extended_thinking_budget": 200000,
+                "usage_id": "condenser",
+                "litellm_extra_body": {},
+                "is_subscription": false
+              },
+              "max_size": 240,
+              "keep_first": 2,
+              "minimum_progress": 0.1,
+              "hard_context_reset_max_retries": 5,
+              "hard_context_reset_context_scaling": 0.8,
+              "kind": "LLMSummarizingCondenser"
+            },
+            "tool_concurrency_limit": 1,
+            "kind": "Agent"
+          },
+          "workspace": {
+            "working_dir": "/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-094208-e419-map-f32/fixtures/workspaces/094244-251922",
+            "kind": "LocalWorkspace"
+          },
+          "persistence_dir": "/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-094208-e419-map-f32/server/workspace/conversations/a4d2c545fb0f4ce4bceb1f274dadd313",
+          "max_iterations": 500,
+          "stuck_detection": true,
+          "execution_status": "idle",
+          "confirmation_policy": {
+            "kind": "NeverConfirm"
+          },
+          "activated_knowledge_skills": [],
+          "activated_path_rules": [],
+          "invoked_skills": [],
+          "ambient_plugin_skills": [],
+          "ambient_plugin_mcp_servers": [],
+          "runtime_mcp_servers": [],
+          "blocked_actions": {},
+          "blocked_messages": {},
+          "last_user_message_id": "8ee92610-a9da-4d95-abe3-4b4cc07c6f03",
+          "leaf_event_id": "8ee92610-a9da-4d95-abe3-4b4cc07c6f03",
+          "head_is_empty": false,
+          "stats": {
+            "usage_to_metrics": {
+              "default": {
+                "model_name": "deepseek/deepseek-flash",
+                "accumulated_cost": 0.0,
+                "max_budget_per_task": null,
+                "accumulated_token_usage": {
+                  "model": "deepseek/deepseek-flash",
+                  "prompt_tokens": 0,
+                  "completion_tokens": 0,
+                  "cache_read_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "context_window": 0,
+                  "per_turn_token": 0,
+                  "response_id": ""
+                }
+              },
+              "condenser": {
+                "model_name": "deepseek/deepseek-flash",
+                "accumulated_cost": 0.0,
+                "max_budget_per_task": null,
+                "accumulated_token_usage": {
+                  "model": "deepseek/deepseek-flash",
+                  "prompt_tokens": 0,
+                  "completion_tokens": 0,
+                  "cache_read_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "context_window": 0,
+                  "per_turn_token": 0,
+                  "response_id": ""
+                }
+              }
+            }
+          },
+          "secret_registry": {
+            "secret_sources": {}
+          },
+          "tags": {},
+          "agent_state": {}
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:46Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "8ec424e6-1303-4d06-8556-9f75d260dfe7",
+        "timestamp": "2026-12-11T09:42:46.078699",
+        "source": "environment",
+        "parent_id": "8ee92610-a9da-4d95-abe3-4b4cc07c6f03",
+        "key": "execution_status",
+        "value": "running",
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "7e54978d-3ffe-4952-843a-484e725779c7",
+        "timestamp": "2026-12-11T09:42:47.366087",
+        "source": "agent",
+        "reasoning_content": "",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "7741d84d-d48b-4ecc-868d-ff3006f3e2ed",
+        "timestamp": "2026-12-11T09:42:47.632761",
+        "source": "agent",
+        "reasoning_content": "Simple",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "cf0d1259-0cd8-43bd-a087-2d12394bb5f6",
+        "timestamp": "2026-12-11T09:42:47.749574",
+        "source": "agent",
+        "reasoning_content": " request",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "02fb6854-85c6-4af1-9e71-be9ad040fdda",
+        "timestamp": "2026-12-11T09:42:47.760229",
+        "source": "agent",
+        "reasoning_content": ".",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "712dcf0d-28b1-4b3f-b9d1-a5b87c4654f8",
+        "timestamp": "2026-12-11T09:42:47.760672",
+        "source": "agent",
+        "content": "1",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "7e49811a-a9a9-4982-8c6a-6884cf44c288",
+        "timestamp": "2026-12-11T09:42:47.760933",
+        "source": "agent",
+        "content": " ",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "7f719063-e519-4a62-9d81-48bd280d263b",
+        "timestamp": "2026-12-11T09:42:47.770292",
+        "source": "agent",
+        "content": "2",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "6130d472-b935-4b5c-ad20-9e8472c6af63",
+        "timestamp": "2026-12-11T09:42:47.770671",
+        "source": "agent",
+        "content": " ",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "de76bb7c-9f0d-422a-ad7b-041492550cba",
+        "timestamp": "2026-12-11T09:42:47.770910",
+        "source": "agent",
+        "content": "3",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "e4447bdb-b071-45e4-8216-6b193e51ddae",
+        "timestamp": "2026-12-11T09:42:47.771126",
+        "source": "agent",
+        "content": " ",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "80f113dd-22e7-4e90-95aa-f1a6947bbabc",
+        "timestamp": "2026-12-11T09:42:47.771333",
+        "source": "agent",
+        "content": "4",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "0beac245-e7ce-4829-bfb2-4a1b69398978",
+        "timestamp": "2026-12-11T09:42:47.771573",
+        "source": "agent",
+        "content": " ",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "fe75dcd3-7801-4362-9eea-163dbd305972",
+        "timestamp": "2026-12-11T09:42:47.816677",
+        "source": "agent",
+        "content": "5",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "b0d6c582-2315-47cc-80b5-c36fa4ce8e59",
+        "timestamp": "2026-12-11T09:42:47.817136",
+        "source": "agent",
+        "content": " ",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "24ca110f-4e6d-4d79-8ba2-b49782892c81",
+        "timestamp": "2026-12-11T09:42:47.817434",
+        "source": "agent",
+        "content": "6",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "05e8bb5d-bdcc-41d2-854f-c6ad171550d8",
+        "timestamp": "2026-12-11T09:42:47.817775",
+        "source": "agent",
+        "content": " ",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "c75b6a89-ae71-49d1-b252-155faea1e785",
+        "timestamp": "2026-12-11T09:42:47.818102",
+        "source": "agent",
+        "content": "7",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "cfebcf19-ff0e-46ad-a1c4-cfa0a60cc06e",
+        "timestamp": "2026-12-11T09:42:47.818371",
+        "source": "agent",
+        "content": " ",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "220c54c5-5eb5-490e-9bcf-59938a5eecf9",
+        "timestamp": "2026-12-11T09:42:47.818688",
+        "source": "agent",
+        "content": "8",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "3e121862-3bf6-4ffa-9963-fb4d7f1e68e1",
+        "timestamp": "2026-12-11T09:42:47.818971",
+        "source": "agent",
+        "content": " ",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "fe2a8fdb-da74-40f8-9522-ec14c6374d60",
+        "timestamp": "2026-12-11T09:42:47.819240",
+        "source": "agent",
+        "content": "9",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "fbd95928-9da7-4769-adb6-9abfa44b9161",
+        "timestamp": "2026-12-11T09:42:47.819744",
+        "source": "agent",
+        "content": " ",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "f22e1bee-fff6-4324-a5c9-b9587f43cd2f",
+        "timestamp": "2026-12-11T09:42:47.820168",
+        "source": "agent",
+        "content": "10",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "35ee2b33-334e-4103-bcaf-58eb49cb4a02",
+        "timestamp": "2026-12-11T09:42:47.820479",
+        "source": "agent",
+        "content": " ",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "888969b5-20f7-4d28-8a02-9a62d6c0ca81",
+        "timestamp": "2026-12-11T09:42:47.820752",
+        "source": "agent",
+        "content": "11",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "8c174487-e31a-4101-96ae-e7306ae1afd8",
+        "timestamp": "2026-12-11T09:42:47.821026",
+        "source": "agent",
+        "content": " ",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "46602ade-75ee-446e-b2c2-54c4a35498f2",
+        "timestamp": "2026-12-11T09:42:47.821286",
+        "source": "agent",
+        "content": "12",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "24689173-d278-44eb-b05d-85d6cce77f4f",
+        "timestamp": "2026-12-11T09:42:47.821601",
+        "source": "agent",
+        "content": " ",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "34f1fb5e-cd6a-4920-91f0-25a46e9d107f",
+        "timestamp": "2026-12-11T09:42:47.821882",
+        "source": "agent",
+        "content": "13",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "2e83873e-c3af-4ca0-b7ae-7f724d936d4e",
+        "timestamp": "2026-12-11T09:42:47.822163",
+        "source": "agent",
+        "content": " ",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "90d500b8-4ddd-42cb-800e-2e6cb2245f7d",
+        "timestamp": "2026-12-11T09:42:47.822419",
+        "source": "agent",
+        "content": "14",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "e70f8ba6-5e3a-4715-9550-b4bb699c8628",
+        "timestamp": "2026-12-11T09:42:47.822721",
+        "source": "agent",
+        "content": " ",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "7f581d34-844d-4727-bb7b-1e91686f8495",
+        "timestamp": "2026-12-11T09:42:47.822980",
+        "source": "agent",
+        "content": "15",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "4e7fca02-6a04-4705-83c0-9f1e35f9aca7",
+        "timestamp": "2026-12-11T09:42:47.823229",
+        "source": "agent",
+        "content": " ",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "8dda27a1-f63e-43aa-bb24-ffefdd55b084",
+        "timestamp": "2026-12-11T09:42:47.823510",
+        "source": "agent",
+        "content": "16",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "b784cd1b-8ee6-4ee0-b29f-f2bfa4052936",
+        "timestamp": "2026-12-11T09:42:47.823774",
+        "source": "agent",
+        "content": " ",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "615e497e-5920-45ec-8d2d-81b2aad6bb03",
+        "timestamp": "2026-12-11T09:42:47.827516",
+        "source": "agent",
+        "content": "17",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "cf3c3376-aa26-47a8-aea6-6aadc3109287",
+        "timestamp": "2026-12-11T09:42:47.827946",
+        "source": "agent",
+        "content": " ",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "7ac5e101-c9da-40fe-9132-8854f5d67b3e",
+        "timestamp": "2026-12-11T09:42:47.828209",
+        "source": "agent",
+        "content": "18",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "5d61aa2c-033d-4b79-a853-694dd1dfc8c7",
+        "timestamp": "2026-12-11T09:42:47.828431",
+        "source": "agent",
+        "content": " ",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "330e1134-1f62-4145-8391-ee8da2a41740",
+        "timestamp": "2026-12-11T09:42:47.828724",
+        "source": "agent",
+        "content": "19",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "a8f5339b-1ee5-46b5-941f-4b6ebc1d410e",
+        "timestamp": "2026-12-11T09:42:47.828943",
+        "source": "agent",
+        "content": " ",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "StreamingDeltaEvent",
+      "frame": {
+        "id": "8f551ad1-c66c-4f6d-988c-0add6ed4db22",
+        "timestamp": "2026-12-11T09:42:47.836834",
+        "source": "agent",
+        "content": "20",
+        "kind": "StreamingDeltaEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "72e51030-0d37-43a6-bcbf-f2d974cf45bb",
+        "timestamp": "2026-12-11T09:42:47.852104",
+        "source": "environment",
+        "parent_id": "8ee92610-a9da-4d95-abe3-4b4cc07c6f03",
+        "key": "stats",
+        "value": {
+          "usage_to_metrics": {
+            "default": {
+              "model_name": "deepseek/deepseek-flash",
+              "accumulated_cost": 0.000132072,
+              "max_budget_per_task": null,
+              "accumulated_token_usage": {
+                "model": "deepseek/deepseek-flash",
+                "prompt_tokens": 3906,
+                "completion_tokens": 43,
+                "cache_read_tokens": 3712,
+                "cache_write_tokens": 0,
+                "reasoning_tokens": 3,
+                "context_window": 1000000,
+                "per_turn_token": 3949,
+                "response_id": ""
+              }
+            },
+            "condenser": {
+              "model_name": "deepseek/deepseek-flash",
+              "accumulated_cost": 0.0,
+              "max_budget_per_task": null,
+              "accumulated_token_usage": {
+                "model": "deepseek/deepseek-flash",
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "reasoning_tokens": 0,
+                "context_window": 0,
+                "per_turn_token": 0,
+                "response_id": ""
+              }
+            }
+          }
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "MessageEvent",
+      "frame": {
+        "id": "c281d228-db73-4bbe-a9ca-86ec93054250",
+        "timestamp": "2026-12-11T09:42:47.857875",
+        "source": "agent",
+        "parent_id": "8ee92610-a9da-4d95-abe3-4b4cc07c6f03",
+        "llm_message": {
+          "role": "assistant",
+          "content": [
+            {
+              "cache_prompt": false,
+              "type": "text",
+              "text": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20"
+            }
+          ],
+          "reasoning_content": "Simple request.",
+          "thinking_blocks": []
+        },
+        "llm_response_id": "acb9ce9f-0271-4082-b133-51751c17ffe0",
+        "activated_skills": [],
+        "extended_content": [],
+        "kind": "MessageEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "81199459-2996-4aae-9682-1b60ddce64a1",
+        "timestamp": "2026-12-11T09:42:47.860031",
+        "source": "environment",
+        "parent_id": "c281d228-db73-4bbe-a9ca-86ec93054250",
+        "key": "execution_status",
+        "value": "finished",
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-11T09:42:47Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "44d27fa4-662c-442b-b621-6465eec8bdfe",
+        "timestamp": "2026-12-11T09:42:47.865605",
+        "source": "environment",
+        "key": "full_state",
+        "value": {
+          "id": "a4d2c545-fb0f-4ce4-bceb-1f274dadd313",
+          "agent": {
+            "llm": {
+              "model": "deepseek/deepseek-flash",
+              "api_key": "**********",
+              "auth_type": "api_key",
+              "openrouter_site_url": "https://docs.all-hands.dev/",
+              "openrouter_app_name": "OpenHands",
+              "num_retries": 5,
+              "retry_multiplier": 8.0,
+              "retry_min_wait": 8,
+              "retry_max_wait": 64,
+              "timeout": 300,
+              "stream_idle_timeout": 300.0,
+              "max_message_chars": 30000,
+              "api_mode": "auto",
+              "capability_overrides": {},
+              "stream": true,
+              "drop_params": true,
+              "disable_stop_word": false,
+              "caching_prompt": true,
+              "log_completions_to_file": false,
+              "log_completions_folder": "logs/completions",
+              "native_tool_calling": true,
+              "reasoning_effort": "high",
+              "enable_encrypted_reasoning": true,
+              "prompt_cache_retention": "24h",
+              "extended_thinking_budget": 200000,
+              "usage_id": "default",
+              "litellm_extra_body": {},
+              "is_subscription": false
+            },
+            "tools": [],
+            "mcp_config": {},
+            "include_default_tools": [
+              "FinishTool"
+            ],
+            "agent_context": {
+              "skills": [],
+              "load_user_skills": false,
+              "load_public_skills": false,
+              "marketplace_path": "marketplaces/default.json",
+              "registered_marketplaces": [],
+              "load_project_skills": false,
+              "load_memory": false,
+              "disabled_skills": [],
+              "current_datetime": "2026-12-11T09:42:44.263731Z"
+            },
+            "system_prompt_filename": "system_prompt.j2",
+            "security_policy_filename": "security_policy.j2",
+            "system_prompt_kwargs": {
+              "llm_security_analyzer": true
+            },
+            "condenser": {
+              "llm": {
+                "model": "deepseek/deepseek-flash",
+                "api_key": "**********",
+                "auth_type": "api_key",
+                "openrouter_site_url": "https://docs.all-hands.dev/",
+                "openrouter_app_name": "OpenHands",
+                "num_retries": 5,
+                "retry_multiplier": 8.0,
+                "retry_min_wait": 8,
+                "retry_max_wait": 64,
+                "timeout": 300,
+                "stream_idle_timeout": 300.0,
+                "max_message_chars": 30000,
+                "api_mode": "auto",
+                "capability_overrides": {},
+                "stream": false,
+                "drop_params": true,
+                "disable_stop_word": false,
+                "caching_prompt": true,
+                "log_completions_to_file": false,
+                "log_completions_folder": "logs/completions",
+                "native_tool_calling": true,
+                "reasoning_effort": "high",
+                "enable_encrypted_reasoning": true,
+                "prompt_cache_retention": "24h",
+                "extended_thinking_budget": 200000,
+                "usage_id": "condenser",
+                "litellm_extra_body": {},
+                "is_subscription": false
+              },
+              "max_size": 240,
+              "keep_first": 2,
+              "minimum_progress": 0.1,
+              "hard_context_reset_max_retries": 5,
+              "hard_context_reset_context_scaling": 0.8,
+              "kind": "LLMSummarizingCondenser"
+            },
+            "tool_concurrency_limit": 1,
+            "kind": "Agent"
+          },
+          "workspace": {
+            "working_dir": "/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-094208-e419-map-f32/fixtures/workspaces/094244-251922",
+            "kind": "LocalWorkspace"
+          },
+          "persistence_dir": "/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-094208-e419-map-f32/server/workspace/conversations/a4d2c545fb0f4ce4bceb1f274dadd313",
+          "max_iterations": 500,
+          "stuck_detection": true,
+          "execution_status": "finished",
+          "confirmation_policy": {
+            "kind": "NeverConfirm"
+          },
+          "activated_knowledge_skills": [],
+          "activated_path_rules": [],
+          "invoked_skills": [],
+          "ambient_plugin_skills": [],
+          "ambient_plugin_mcp_servers": [],
+          "runtime_mcp_servers": [],
+          "blocked_actions": {},
+          "blocked_messages": {},
+          "last_user_message_id": "8ee92610-a9da-4d95-abe3-4b4cc07c6f03",
+          "leaf_event_id": "c281d228-db73-4bbe-a9ca-86ec93054250",
+          "head_is_empty": false,
+          "stats": {
+            "usage_to_metrics": {
+              "default": {
+                "model_name": "deepseek/deepseek-flash",
+                "accumulated_cost": 0.000132072,
+                "max_budget_per_task": null,
+                "accumulated_token_usage": {
+                  "model": "deepseek/deepseek-flash",
+                  "prompt_tokens": 3906,
+                  "completion_tokens": 43,
+                  "cache_read_tokens": 3712,
+                  "cache_write_tokens": 0,
+                  "reasoning_tokens": 3,
+                  "context_window": 1000000,
+                  "per_turn_token": 3949,
+                  "response_id": ""
+                }
+              },
+              "condenser": {
+                "model_name": "deepseek/deepseek-flash",
+                "accumulated_cost": 0.0,
+                "max_budget_per_task": null,
+                "accumulated_token_usage": {
+                  "model": "deepseek/deepseek-flash",
+                  "prompt_tokens": 0,
+                  "completion_tokens": 0,
+                  "cache_read_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "context_window": 0,
+                  "per_turn_token": 0,
+                  "response_id": ""
+                }
+              }
+            }
+          },
+          "secret_registry": {
+            "secret_sources": {}
+          },
+          "tags": {},
+          "agent_state": {}
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "stopped",
+      "at": "2026-12-11T09:42:48Z"
+    }
+  ]
+}
