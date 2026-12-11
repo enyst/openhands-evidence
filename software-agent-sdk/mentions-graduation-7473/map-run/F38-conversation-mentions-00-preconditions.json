@@ -1,0 +1,15 @@
+{
+  "file": "F38-conversation-mentions.md",
+  "bullet": "Preconditions",
+  "ids": [],
+  "line": 48,
+  "script": "control-agent-server llm preset deepseek\nTARGET=$(control-agent-server conversation start --no-autotitle --tools none --title 'QA_F38 Fix the Safari export button' --print-id)\ncontrol-agent-server api POST \"/api/conversations/$TARGET/events\" \\\n  --json '{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"QA_F38_NOTE The fix was to debounce the click handler.\"}],\"run\":false}' --expect 200\nTARGET_HEX=$(printf %s \"$TARGET\" | tr -d -)\n",
+  "exit_code": 0,
+  "elapsed_ms": 2521,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"via\": \"provider\",\n  \"profiles\": [\n    {\n      \"profile\": \"deepseek-flash\",\n      \"model\": \"deepseek/deepseek-flash\",\n      \"validate\": {\n        \"status\": 200,\n        \"body\": {\n          \"valid\": true,\n          \"error\": null\n        }\n      },\n      \"saved\": 201,\n      \"activated\": 200\n    },\n    {\n      \"profile\": \"deepseek-pro\",\n      \"model\": \"deepseek/deepseek-v4-pro\",\n      \"saved\": 201\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/conversations/768d2dcb-365e-4704-a1fe-bcb1fe42d0a2/events\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"QA_F38_NOTE The fix was to debounce the click handler.\"\n        }\n      ],\n      \"run\": false\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"16\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"success\": true\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 84\n}\n",
+  "stderr": ""
+}
