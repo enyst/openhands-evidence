@@ -1,0 +1,89 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "query": [],
+    "auth": "bearer",
+    "body": {
+      "model": "openhands_deepseek-flash",
+      "messages": [
+        {
+          "role": "user",
+          "content": "QA_F30_STREAM: reply with one short word and use no tools."
+        }
+      ],
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    },
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "x-openhands-serverconversation-id": "43a7c3cf-55ea-439f-af87-43aeb26b8d0d",
+      "content-type": "text/event-stream; charset=utf-8"
+    },
+    "body": {
+      "frames": [
+        {
+          "id": "chatcmpl-6405ce93637b40e3a09ed5c98dd69598",
+          "choices": [
+            {
+              "delta": {
+                "role": "assistant"
+              },
+              "index": 0
+            }
+          ],
+          "created": 1797009827,
+          "model": "openhands_deepseek-flash",
+          "object": "chat.completion.chunk"
+        },
+        {
+          "id": "chatcmpl-6405ce93637b40e3a09ed5c98dd69598",
+          "choices": [
+            {
+              "delta": {
+                "content": "Ready"
+              },
+              "index": 0
+            }
+          ],
+          "created": 1797009827,
+          "model": "openhands_deepseek-flash",
+          "object": "chat.completion.chunk"
+        },
+        {
+          "id": "chatcmpl-6405ce93637b40e3a09ed5c98dd69598",
+          "choices": [
+            {
+              "delta": {},
+              "finish_reason": "stop",
+              "index": 0
+            }
+          ],
+          "created": 1797009827,
+          "model": "openhands_deepseek-flash",
+          "object": "chat.completion.chunk"
+        },
+        {
+          "id": "chatcmpl-6405ce93637b40e3a09ed5c98dd69598",
+          "choices": [],
+          "created": 1797009827,
+          "model": "openhands_deepseek-flash",
+          "object": "chat.completion.chunk",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 16582,
+            "total_tokens": 16584
+          }
+        },
+        "[DONE]"
+      ]
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 1149
+}

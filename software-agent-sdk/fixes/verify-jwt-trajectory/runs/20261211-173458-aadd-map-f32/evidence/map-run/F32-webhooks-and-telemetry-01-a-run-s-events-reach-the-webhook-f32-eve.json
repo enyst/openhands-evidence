@@ -1,0 +1,17 @@
+{
+  "file": "F32-webhooks-and-telemetry.md",
+  "bullet": "A run's events reach the webhook (`F32.events-post`).",
+  "ids": [
+    "F32.events-post"
+  ],
+  "line": 146,
+  "script": "CID=$(control-agent-server conversation start --tools none --no-autotitle --prompt 'Reply with exactly: ok' --wait --print-id)\nHEX=${CID//-/}\ncontrol-agent-server sink read --path \"/events/$HEX\" --contains '\"key\": \"execution_status\", \"value\": \"finished\"' --expect-min 1 --wait 15 --save F32.events-post/finished\nMID=$(control-agent-server api GET \"/api/conversations/$CID/events/search\" --query source=agent --query sort_order=TIMESTAMP_DESC --query limit=1 --field items.0.id)\ntest -n \"$MID\"\ncontrol-agent-server sink read --path \"/events/$HEX\" --contains \"\\\"id\\\": \\\"$MID\\\"\" --expect-min 1 --expect-max 1\ncontrol-agent-server sink read --path \"/events/$HEX\" --contains '\"body\": {' --expect-max 0\ncontrol-agent-server sink read --path \"/events/$CID\" --expect-max 0\n",
+  "exit_code": 0,
+  "elapsed_ms": 4116,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"requests\": 1,\n  \"paths\": {\n    \"/events/da1b5ba136e847cd874897328f2e6fc6\": 1\n  },\n  \"last\": [\n    \"{\\\"at\\\": \\\"2026-12-11T17:35:12Z\\\", \\\"method\\\": \\\"POST\\\", \\\"path\\\": \\\"/events/da1b5ba136e847cd874897328f2e6fc6\\\", \\\"headers\\\": {\\\"Host\\\": \\\"127.0.0.1:48183\\\", \\\"Accept\\\": \\\"*/*\\\", \\\"Accept-Encoding\\\": \\\"gzip, deflate\\\", \\\"Connection\\\": \\\"keep-alive\\\", \\\"User-Agent\\\": \\\"python-httpx/0.29.0\\\", \\\"X-Session-API-Key\\\": \\\"<redacted:session-api-key>\\\", \\\"Content-Length\\\": \\\"6569\\\", \\\"Content-Type\\\": \\\"application/json\\\"}, \\\"body\\\": [{\\\"id\\\": \\\"02727\\u2026\"\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/b75cd21c-de5e-5670-a5b3-4aea5c9c40c4/scratchpad/agent-server/20261211-173458-aadd-map-f32/evidence/F32.events-post/finished.json\"\n}\n{\n  \"ok\": true,\n  \"requests\": 1,\n  \"paths\": {\n    \"/events/da1b5ba136e847cd874897328f2e6fc6\": 1\n  },\n  \"last\": [\n    \"{\\\"at\\\": \\\"2026-12-11T17:35:12Z\\\", \\\"method\\\": \\\"POST\\\", \\\"path\\\": \\\"/events/da1b5ba136e847cd874897328f2e6fc6\\\", \\\"headers\\\": {\\\"Host\\\": \\\"127.0.0.1:48183\\\", \\\"Accept\\\": \\\"*/*\\\", \\\"Accept-Encoding\\\": \\\"gzip, deflate\\\", \\\"Connection\\\": \\\"keep-alive\\\", \\\"User-Agent\\\": \\\"python-httpx/0.29.0\\\", \\\"X-Session-API-Key\\\": \\\"<redacted:session-api-key>\\\", \\\"Content-Length\\\": \\\"6569\\\", \\\"Content-Type\\\": \\\"application/json\\\"}, \\\"body\\\": [{\\\"id\\\": \\\"02727\\u2026\"\n  ]\n}\n{\n  \"ok\": true,\n  \"requests\": 0,\n  \"paths\": {},\n  \"last\": []\n}\n{\n  \"ok\": true,\n  \"requests\": 0,\n  \"paths\": {},\n  \"last\": []\n}\n",
+  "stderr": ""
+}
