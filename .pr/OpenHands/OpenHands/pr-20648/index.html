@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Profile sizing · Agent-friendly linting</title><style>body{margin:0;background:#f6f1e7;color:#232b2e;font:16px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:40px 24px}h1{font-size:clamp(28px,5vw,44px);line-height:1.15}a{color:#245e63}nav{display:flex;gap:18px;flex-wrap:wrap}figure{margin:0}img,video{max-width:100%;border:1px solid #c5beb0;border-radius:8px}section{margin:40px 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:700px){.pair{grid-template-columns:1fr}}code,pre{font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#e8e1d4;padding:18px;border-radius:8px}table{width:100%;border-collapse:collapse;font-size:13px}td{padding:10px;border-bottom:1px solid #c5beb0;overflow-wrap:anywhere}footer{margin-top:48px;color:#625f56}details{margin:16px 0}</style><main><nav><a href="https://github.com/OpenHands/OpenHands/pull/20648">PR #20648</a><a href="#film">Film</a><a href="#comparison">Before / After</a><a href="#observed-results">Measured results</a><a href="#provenance">Source</a></nav><h1>Profile sizing</h1><p>Named widths, grid and font metrics; the same editor scroll cap. The appearance is preserved; the owning files now reject regressions through the existing shadcn rules.</p><section id="film"><h2>Before → After</h2><video controls preload="metadata" src="comparison.mp4" poster="after.png"></video><p><a download href="comparison.mp4">Download MP4 for Slack</a> · Real Canvas recordings, 12 December 2026; quiet synthesized ambience.</p></section><section id="comparison"><div class="pair"><figure><figcaption><strong>Before · main</strong></figcaption><img src="before.png" alt="Real Canvas before"></figure><figure><figcaption><strong>After · combined verification</strong></figcaption><img src="after.png" alt="Real Canvas after"></figure></div></section><section id="observed-results"><h2>Measured results</h2><p>Computed styles and geometry were read from the real browser. The corresponding before/after observations match. Scoped library CSS contracts preserve exact property values and units.</p><pre>{
+  &quot;desktopBefore&quot;: [
+    {
+      &quot;tag&quot;: &quot;UL&quot;,
+      &quot;width&quot;: 714,
+      &quot;maxWidth&quot;: &quot;1408px&quot;,
+      &quot;columns&quot;: &quot;none&quot;,
+      &quot;fontSize&quot;: &quot;16px&quot;
+    },
+    {
+      &quot;tag&quot;: &quot;LI&quot;,
+      &quot;width&quot;: 704,
+      &quot;maxWidth&quot;: &quot;none&quot;,
+      &quot;columns&quot;: &quot;264px 440px&quot;,
+      &quot;fontSize&quot;: &quot;16px&quot;
+    },
+    {
+      &quot;tag&quot;: &quot;SPAN&quot;,
+      &quot;width&quot;: 24,
+      &quot;maxWidth&quot;: &quot;none&quot;,
+      &quot;columns&quot;: &quot;none&quot;,
+      &quot;fontSize&quot;: &quot;10.4px&quot;
+    }
+  ],
+  &quot;desktopAfter&quot;: [
+    {
+      &quot;tag&quot;: &quot;UL&quot;,
+      &quot;width&quot;: 714,
+      &quot;maxWidth&quot;: &quot;1408px&quot;,
+      &quot;columns&quot;: &quot;none&quot;,
+      &quot;fontSize&quot;: &quot;16px&quot;
+    },
+    {
+      &quot;tag&quot;: &quot;LI&quot;,
+      &quot;width&quot;: 704,
+      &quot;maxWidth&quot;: &quot;none&quot;,
+      &quot;columns&quot;: &quot;264px 440px&quot;,
+      &quot;fontSize&quot;: &quot;16px&quot;
+    },
+    {
+      &quot;tag&quot;: &quot;SPAN&quot;,
+      &quot;width&quot;: 24,
+      &quot;maxWidth&quot;: &quot;none&quot;,
+      &quot;columns&quot;: &quot;none&quot;,
+      &quot;fontSize&quot;: &quot;10.4px&quot;
+    }
+  ],
+  &quot;phoneBefore&quot;: {
+    &quot;width&quot;: 358,
+    &quot;left&quot;: 68,
+    &quot;right&quot;: 426,
+    &quot;viewport&quot;: 390,
+    &quot;columns&quot;: &quot;351px&quot;,
+    &quot;maxWidth&quot;: &quot;358px&quot;
+  },
+  &quot;phoneAfter&quot;: {
+    &quot;width&quot;: 358,
+    &quot;left&quot;: 68,
+    &quot;right&quot;: 426,
+    &quot;viewport&quot;: 390,
+    &quot;columns&quot;: &quot;351px&quot;,
+    &quot;maxWidth&quot;: &quot;358px&quot;
+  },
+  &quot;editorBefore&quot;: {
+    &quot;scrollTop&quot;: 10,
+    &quot;maxHeight&quot;: &quot;700px&quot;,
+    &quot;clientHeight&quot;: 700,
+    &quot;scrollHeight&quot;: 710
+  },
+  &quot;editorAfter&quot;: {
+    &quot;scrollTop&quot;: 10,
+    &quot;maxHeight&quot;: &quot;700px&quot;,
+    &quot;clientHeight&quot;: 700,
+    &quot;scrollHeight&quot;: 710
+  }
+}</pre><ul><li>Existing phone overflow remains: at 390px, the chooser extends from x68 to x426. This refactor preserves that preexisting placement issue.</li></ul></section><section><h2>Additional affected views</h2><details><summary>before-profiles-editor-screenshot.png</summary><img loading="lazy" src="before-profiles-editor-screenshot.png" alt="before-profiles-editor-screenshot.png"></details><details><summary>after-profiles-editor-screenshot.png</summary><img loading="lazy" src="after-profiles-editor-screenshot.png" alt="after-profiles-editor-screenshot.png"></details><details><summary>before-profiles-phone-shot.png</summary><img loading="lazy" src="before-profiles-phone-shot.png" alt="before-profiles-phone-shot.png"></details><details><summary>after-profiles-phone-shot.png</summary><img loading="lazy" src="after-profiles-phone-shot.png" alt="after-profiles-phone-shot.png"></details></section><section id="provenance"><h2>Source and reproduction</h2><p>Baseline <code>7f5e5a72019ae732718dd9710185f4bc548780e8</code>. After captured from local combined revision <code>17e515e5f3d8c34a7c36e203e8138cbee4762b08</code>, assembled by cherry-picking the four independent public PR heads below. Every affected owner is byte-identical to its individual PR head; this is not a claim that the individual branch itself was launched.</p><pre>git checkout --detach 7f5e5a72019ae732718dd9710185f4bc548780e8
+git cherry-pick 554948e892a7bce62c0d22826b16c7fdeb4e6007
+git cherry-pick 8be24f0f39df3a6703f2662ea028e6b8ad769578
+git cherry-pick 157f0eb54f796e826117f0645619e2a547e724b9
+git cherry-pick c73dc8d7483db2548ee6b4f4adc13000606fbba6</pre><table><tr><th>Owner</th><th>PR source</th><th>SHA-256 prefix</th></tr><tr><td>src/components/features/chat/components/chat-input-llm-profile-picker.tsx</td><td><a href="https://github.com/OpenHands/OpenHands/blob/554948e892a7bce62c0d22826b16c7fdeb4e6007/src/components/features/chat/components/chat-input-llm-profile-picker.tsx">554948e892</a></td><td><code>35788e5a9fe90c6d</code></td></tr><tr><td>src/components/features/settings/agent-profiles/agent-profiles-local-view.tsx</td><td><a href="https://github.com/OpenHands/OpenHands/blob/554948e892a7bce62c0d22826b16c7fdeb4e6007/src/components/features/settings/agent-profiles/agent-profiles-local-view.tsx">554948e892</a></td><td><code>860040968a1087d4</code></td></tr></table><p><a href="verification.json">Full hashes and sanitized observations</a> · <a href="README.md">Reproduction notes</a>. Agent Server 1.68.0; real DeepSeek Flash through App Proxy; Paper theme; no browser state or fake event injection.</p></section><footer>AI-generated on Engel Nyst’s behalf. Review-only evidence in enyst/openhands-evidence; no Notebook media added.</footer></main></html>
