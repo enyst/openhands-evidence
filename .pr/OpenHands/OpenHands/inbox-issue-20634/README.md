@@ -27,3 +27,5 @@ Raw recordings: inbox-walkthrough.mp4 (turn on → resolve → reopen → answer
 ## Upstream build (OpenHands/OpenHands @ claude/project-thread-w3a28f)
 
 Same SDK branch, Paper, DeepSeek. `upstream/four-groups.png`: asking under Needs you, working, idle, auto-resolved with the judge's note. Resolve moved the idle row to Resolved (Idle 0 / Resolved 2), Reopen brought it back, Inbox off restored the ordinary list (`upstream/off.png`). Ledger: `upstream/ledger.jsonl`.
+
+Narrated walkthrough (Kokoro af_heart, low pad; idle waits sped up): `inbox-narrated.mp4`. Sources: /mnt/project-files/inbox/video/src in the project.
