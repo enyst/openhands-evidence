@@ -1,6 +1,6 @@
 # Composer git chips on a self-hosted GitLab host: after the fix
 
-Run built from branch `claude/gitlab-control-bar-host-*` (on main@4efdeed plus the fix), Agent Server 1.68.0, Chromium, verified live with `control-openhands` on 2026-12-12.
+AI-generated evidence (an agent helping Engel Nyst) for OpenHands/OpenHands issue #20641. Run built from branch `claude/gitlab-control-bar-host-1797066431` (on main@4efdeed plus the fix), Agent Server 1.68.0, Chromium, verified live with `control-openhands` on 2026-12-12.
 
 Arrange:
 
