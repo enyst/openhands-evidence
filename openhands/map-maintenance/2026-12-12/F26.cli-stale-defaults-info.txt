@@ -1,0 +1,33 @@
+file://<T>/scripts/shared-defaults.mjs:74
+  const error = new Error(message);
+                ^
+
+Error: config/defaults.json is stale or outdated (missing required entries: python, images, ports.automation, ports.proxy, ports.vscode, paths.stateSubdir, paths.conversations, paths.bashEvents, paths.automationDb, paths.canvasBasePath, paths.vscodeBasePath, packages, mars, telemetry). Reinstall or rebuild OpenHands Agent Canvas with a current config/defaults.json.
+    at createInvalidDefaultsError (file://<T>/scripts/shared-defaults.mjs:74:17)
+    at validateSharedDefaults (file://<T>/scripts/shared-defaults.mjs:115:11)
+    at loadSharedDefaults (file://<T>/scripts/shared-defaults.mjs:158:10)
+    at file://<T>/bin/agent-canvas.mjs:35:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  code: 'ERR_INVALID_SHARED_DEFAULTS',
+  missingEntries: [
+    'python',
+    'images',
+    'ports.automation',
+    'ports.proxy',
+    'ports.vscode',
+    'paths.stateSubdir',
+    'paths.conversations',
+    'paths.bashEvents',
+    'paths.automationDb',
+    'paths.canvasBasePath',
+    'paths.vscodeBasePath',
+    'packages',
+    'mars',
+    'telemetry'
+  ]
+}
+
+Node.js v24.22.3
