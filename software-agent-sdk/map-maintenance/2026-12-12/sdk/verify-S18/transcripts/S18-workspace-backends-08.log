@@ -1,0 +1,252 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S18/cloud_local \
+  --check host eq true --check session_key_from_env eq true --check exec.0 eq in-sandbox --check alive eq true \
+  --check get_llm.model eq openai/cloud-model --check get_llm.base_url_ok eq true --check get_llm.requests eq 2 \
+  --check get_llm_override eq openai/other --check get_llm_profile eq openai/fast-model \
+  --check missing_profile eq FileNotFoundError \
+  --check secrets contains GITHUB_TOKEN --check secret_url_ok eq true --check secret_session_header eq true \
+  --check secrets_filtered len-eq 1 \
+  --check mcp.fs eq stdio --check mcp.sse_0 eq sse --check mcp.shttp_0 eq streamable-http \
+  --check forbidden_error eq 403 --check forbidden_requests eq 1 \
+  --check default_tags.automationtrigger eq cron --check default_tags.automationid eq a1 \
+  --check default_tags.automationname eq Nightly --check default_tags.automationrunid eq run-7 \
+  --check conversation_tags.team eq infra --check conversation_tags.automationrunid eq run-7 \
+  --check conversation_status eq finished --check agent_file eq cloud \
+  --check callback.posts eq 1 --check callback.status eq COMPLETED --check callback.run_id eq run-7 \
+  --check callback.conversation_id_ok eq true --check callback.auth eq "Bearer cloud-key" \
+  --check sandbox_creates eq 0 --check sandbox_deletes eq 0
+{
+  "ok": true,
+  "host": true,
+  "session_key_from_env": true,
+  "exec": [
+    "in-sandbox",
+    "/tmp/claude-0/-home-user/7abb008c-aac0-5fcc-bad6-303c589e87e2/scratchpad/sdk/verify-S18/work/S18-workspace-backends-08/block1/runs/20261212-093306-41a5d7/sandbox-workspace"
+  ],
+  "alive": true,
+  "get_llm": {
+    "model": "openai/cloud-model",
+    "base_url_ok": true,
+    "requests": 2
+  },
+  "get_llm_override": "openai/other",
+  "get_llm_profile": "openai/fast-model",
+  "missing_profile": "FileNotFoundError",
+  "secrets": [
+    "GITHUB_TOKEN",
+    "NPM_TOKEN"
+  ],
+  "secret_url_ok": true,
+  "secret_session_header": true,
+  "secrets_filtered": [
+    "NPM_TOKEN"
+  ],
+  "mcp": {
+    "fs": "stdio",
+    "shttp_0": "streamable-http",
+    "sse_0": "sse"
+  },
+  "forbidden_error": 403,
+  "forbidden_requests": 1,
+  "default_tags": {
+    "automationtrigger": "cron",
+    "automationid": "a1",
+    "automationname": "Nightly",
+    "automationrunid": "run-7"
+  },
+  "conversation_tags": {
+    "automationtrigger": "cron",
+    "automationid": "a1",
+    "automationname": "Nightly",
+    "automationrunid": "run-7",
+    "team": "infra"
+  },
+  "conversation_status": "finished",
+  "llm_requests": 3,
+  "agent_file": "cloud",
+  "callback": {
+    "posts": 1,
+    "status": "COMPLETED",
+    "run_id": "run-7",
+    "conversation_id_ok": true,
+    "auth": "Bearer cloud-key"
+  },
+  "sandbox_deletes": 0,
+  "sandbox_creates": 0,
+  "_exit": 0,
+  "_seconds": 20.4,
+  "checks": [
+    {
+      "check": "host eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "session_key_from_env eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "exec.0 eq in-sandbox",
+      "ok": true,
+      "actual": "in-sandbox"
+    },
+    {
+      "check": "alive eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "get_llm.model eq openai/cloud-model",
+      "ok": true,
+      "actual": "openai/cloud-model"
+    },
+    {
+      "check": "get_llm.base_url_ok eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "get_llm.requests eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "get_llm_override eq openai/other",
+      "ok": true,
+      "actual": "openai/other"
+    },
+    {
+      "check": "get_llm_profile eq openai/fast-model",
+      "ok": true,
+      "actual": "openai/fast-model"
+    },
+    {
+      "check": "missing_profile eq FileNotFoundError",
+      "ok": true,
+      "actual": "FileNotFoundError"
+    },
+    {
+      "check": "secrets contains GITHUB_TOKEN",
+      "ok": true,
+      "actual": "[\"GITHUB_TOKEN\", \"NPM_TOKEN\"]"
+    },
+    {
+      "check": "secret_url_ok eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "secret_session_header eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "secrets_filtered len-eq 1",
+      "ok": true,
+      "actual": "[\"NPM_TOKEN\"]"
+    },
+    {
+      "check": "mcp.fs eq stdio",
+      "ok": true,
+      "actual": "stdio"
+    },
+    {
+      "check": "mcp.sse_0 eq sse",
+      "ok": true,
+      "actual": "sse"
+    },
+    {
+      "check": "mcp.shttp_0 eq streamable-http",
+      "ok": true,
+      "actual": "streamable-http"
+    },
+    {
+      "check": "forbidden_error eq 403",
+      "ok": true,
+      "actual": "403"
+    },
+    {
+      "check": "forbidden_requests eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "default_tags.automationtrigger eq cron",
+      "ok": true,
+      "actual": "cron"
+    },
+    {
+      "check": "default_tags.automationid eq a1",
+      "ok": true,
+      "actual": "a1"
+    },
+    {
+      "check": "default_tags.automationname eq Nightly",
+      "ok": true,
+      "actual": "Nightly"
+    },
+    {
+      "check": "default_tags.automationrunid eq run-7",
+      "ok": true,
+      "actual": "run-7"
+    },
+    {
+      "check": "conversation_tags.team eq infra",
+      "ok": true,
+      "actual": "infra"
+    },
+    {
+      "check": "conversation_tags.automationrunid eq run-7",
+      "ok": true,
+      "actual": "run-7"
+    },
+    {
+      "check": "conversation_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "agent_file eq cloud",
+      "ok": true,
+      "actual": "cloud"
+    },
+    {
+      "check": "callback.posts eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "callback.status eq COMPLETED",
+      "ok": true,
+      "actual": "COMPLETED"
+    },
+    {
+      "check": "callback.run_id eq run-7",
+      "ok": true,
+      "actual": "run-7"
+    },
+    {
+      "check": "callback.conversation_id_ok eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "callback.auth eq Bearer cloud-key",
+      "ok": true,
+      "actual": "Bearer cloud-key"
+    },
+    {
+      "check": "sandbox_creates eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "sandbox_deletes eq 0",
+      "ok": true,
+      "actual": "0"
+    }
+  ]
+}
+
+[exit 0 after 21s]

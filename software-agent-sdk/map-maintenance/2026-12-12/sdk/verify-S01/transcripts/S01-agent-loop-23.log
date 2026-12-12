@@ -1,0 +1,80 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S01/loop --arg overflow-wordings \
+  --check openai.status eq finished --check openai.condensation_requests eq 1 \
+  --check dashscope.status eq finished --check dashscope.condensation_requests eq 1 --check dashscope.codes len-eq 0 \
+  --check deepinfra.status eq finished --check deepinfra.condensation_requests eq 1 --check deepinfra.codes len-eq 0
+{
+  "ok": true,
+  "mode": "overflow-wordings",
+  "openai": {
+    "status": "finished",
+    "raised": null,
+    "condensation_requests": 1,
+    "codes": [],
+    "requests": 2
+  },
+  "dashscope": {
+    "status": "error",
+    "raised": "ConversationRunError",
+    "condensation_requests": 0,
+    "codes": [
+      "LLMBadRequestError"
+    ],
+    "requests": 1
+  },
+  "deepinfra": {
+    "status": "error",
+    "raised": "ConversationRunError",
+    "condensation_requests": 0,
+    "codes": [
+      "LLMBadRequestError"
+    ],
+    "requests": 1
+  },
+  "_exit": 0,
+  "_seconds": 7.2,
+  "checks": [
+    {
+      "check": "openai.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "openai.condensation_requests eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "dashscope.status eq finished",
+      "ok": false,
+      "actual": "error"
+    },
+    {
+      "check": "dashscope.condensation_requests eq 1",
+      "ok": false,
+      "actual": "0"
+    },
+    {
+      "check": "dashscope.codes len-eq 0",
+      "ok": false,
+      "actual": "[\"LLMBadRequestError\"]"
+    },
+    {
+      "check": "deepinfra.status eq finished",
+      "ok": false,
+      "actual": "error"
+    },
+    {
+      "check": "deepinfra.condensation_requests eq 1",
+      "ok": false,
+      "actual": "0"
+    },
+    {
+      "check": "deepinfra.codes len-eq 0",
+      "ok": false,
+      "actual": "[\"LLMBadRequestError\"]"
+    }
+  ]
+}
+
+[exit 1 after 7s]

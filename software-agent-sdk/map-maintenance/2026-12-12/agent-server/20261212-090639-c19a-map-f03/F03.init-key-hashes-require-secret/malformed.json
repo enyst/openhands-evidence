@@ -1,0 +1,42 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/init",
+    "query": [],
+    "auth": "none",
+    "body": {
+      "session_api_key_hashes": [
+        "sha256:abc"
+      ],
+      "secret_key": "qa-f03-hash-secret"
+    },
+    "files": []
+  },
+  "response": {
+    "status": 422,
+    "headers": {
+      "content-length": "271",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": [
+        {
+          "type": "value_error",
+          "loc": [
+            "body",
+            "session_api_key_hashes"
+          ],
+          "msg": "Value error, session API key hashes must look like 'sha256:<64 hex characters>'",
+          "input": [
+            "sha256:abc"
+          ],
+          "ctx": {
+            "error": "session API key hashes must look like 'sha256:<64 hex characters>'"
+          }
+        }
+      ]
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 67
+}

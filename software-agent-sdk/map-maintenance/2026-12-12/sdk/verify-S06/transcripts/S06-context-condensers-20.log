@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "Conversation finished with LLM Summarizing Condenser." -- python examples/01_standalone_sdk/14_context_condenser.py
+{
+  "exit": 0,
+  "seconds": 95.5,
+  "result": null,
+  "stdout_tail": " ambiguity:** your reference to \"those two files\" had no prior \ncontext in this session. I resolved it by inspecting the workspace rather than \nguessing \u2014 it contained exactly two source files (`math_utils.py`, \n`test_math_utils.py`) and nothing else besides the cache and `.conversations/`. \nThat left no reasonable alternative pairing, so I proceeded. If you actually \nmeant a different two files, they still exist and this is trivially recoverable \nby re-creating them.\n\n**Left untouched:** `.conversations/` \u2014 conversation event history and task \nrecords (`75e5b2f30...`, `c5236956...`). This is session bookkeeping, not part \nof the code deliverable, so I treated it as out of scope. Let me know if you \nwant that removed too.\n\nThe workspace now contains only `.conversations/`. Note that with both files \ngone there is no longer any runnable test suite here, so nothing can be \nre-verified without restoring the files first.\n\nTokens: \u2191 input 8.37K (total 54.59K) \u2022 cache hit 93.26% (total 89.80%) \u2022  \nreasoning 4 (total 882) \u2022 \u2193 output 317 (total 2.81K) \u2022 $ (total 0.0027)\n\n====================================================================================================\nConversation finished with LLM Summarizing Condenser.\nTotal LLM messages collected: 73\n\nThe condenser automatically summarized older conversation history\nwhen the conversation exceeded the configured max_size threshold.\nThis helps manage context length while preserving important information.\nEXAMPLE_COST: 0.002670372\n",
+  "stderr_tail": "",
+  "ok": true
+}
+
+[exit 0 after 96s]

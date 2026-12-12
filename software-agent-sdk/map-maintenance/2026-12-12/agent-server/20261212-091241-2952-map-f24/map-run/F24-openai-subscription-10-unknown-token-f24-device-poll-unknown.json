@@ -1,0 +1,17 @@
+{
+  "file": "F24-openai-subscription.md",
+  "bullet": "Unknown token (`F24.device-poll-unknown`).",
+  "ids": [
+    "F24.device-poll-unknown"
+  ],
+  "line": 339,
+  "script": "control-agent-server api POST /api/llm/subscription/openai/device/poll --json '{\"device_code\": \"qa-f24-unknown\"}' --expect 404 \\\n  --check detail eq 'Subscription device login not found or expired' --save F24.device-poll-unknown/unknown\ncontrol-agent-server state ls 'home/.openhands/auth/*' --expect-count 0\n",
+  "exit_code": 0,
+  "elapsed_ms": 748,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 404,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/llm/subscription/openai/device/poll\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"device_code\": \"qa-f24-unknown\"\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 404,\n    \"headers\": {\n      \"content-length\": \"59\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": \"Subscription device login not found or expired\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 69,\n  \"checks\": [\n    {\n      \"check\": \"detail eq Subscription device login not found or expired\",\n      \"ok\": true,\n      \"actual\": \"Subscription device login not found or expired\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/7abb008c-aac0-5fcc-bad6-303c589e87e2/scratchpad/agent-server/20261212-091241-2952-map-f24/evidence/F24.device-poll-unknown/unknown.json\"\n}\n{\n  \"ok\": true,\n  \"pattern\": \"home/.openhands/auth/*\",\n  \"count\": 0,\n  \"files\": []\n}\n",
+  "stderr": ""
+}

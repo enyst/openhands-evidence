@@ -1,0 +1,88 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S06/summary_only \
+  --check run_error missing --check execution_status eq finished \
+  --check agent_calls eq 2 --check summarizer_calls eq 2 --check condensations len-eq 2 \
+  --check condensations.0.summary_offset eq 2 --check condensations.0.forgets_first_user_message eq false \
+  --check condensations.1.summary_offset eq 1 --check condensations.1.forgets_first_user_message eq true \
+  --check condensations.1.forgets_system_prompt eq false
+{
+  "prefix_tokens": 4239,
+  "run_error": null,
+  "execution_status": "finished",
+  "agent_calls": 2,
+  "summarizer_calls": 2,
+  "condensations": [
+    {
+      "summary_offset": 2,
+      "has_summary": true,
+      "forgets_first_user_message": false,
+      "forgets_system_prompt": false,
+      "forgotten": 2
+    },
+    {
+      "summary_offset": 1,
+      "has_summary": true,
+      "forgets_first_user_message": true,
+      "forgets_system_prompt": false,
+      "forgotten": 2
+    }
+  ],
+  "view_events": 3,
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 5.2,
+  "checks": [
+    {
+      "check": "run_error missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "agent_calls eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "summarizer_calls eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "condensations len-eq 2",
+      "ok": true,
+      "actual": "[{\"summary_offset\": 2, \"has_summary\": true, \"forgets_first_user_message\": false, \"forgets_system_prompt\": false, \"forgotten\": 2}, {\"summary_offset\": 1, \"has_summary\": true, \"forgets_first_user_message"
+    },
+    {
+      "check": "condensations.0.summary_offset eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "condensations.0.forgets_first_user_message eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "condensations.1.summary_offset eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "condensations.1.forgets_first_user_message eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "condensations.1.forgets_system_prompt eq false",
+      "ok": true,
+      "actual": "false"
+    }
+  ]
+}
+
+[exit 0 after 5s]

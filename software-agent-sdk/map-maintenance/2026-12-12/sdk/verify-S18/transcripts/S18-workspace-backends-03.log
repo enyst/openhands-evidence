@@ -1,0 +1,222 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S18/credential_provider \
+  --check exports len-eq 3 --check error_is_runtime_error eq true \
+  --check bearer_auth.0 eq "Bearer tok-1" --check bearer_auth.1 eq "Bearer tok-2" --check bearer_session_header.0 eq null \
+  --check session_header eq from-provider --check session_authorization eq null \
+  --check failing_provider_error contains "token endpoint down" --check empty_provider_error contains "empty or non-string" \
+  --check requests_while_failing eq 0 --check recovered_auth eq "Bearer tok-3" \
+  --check dump_has_provider eq false --check json_mentions_provider eq false --check dump_auth_scheme eq bearer \
+  --check factory_type eq RemoteWorkspace --check client_has_static_header eq false \
+  --check before.exit eq 0 --check before.out eq cred-one --check calls_for_one_command ge 2 --check static_before eq 0 \
+  --check provider_old_key.exit eq -1 --check provider_old_key.stderr contains 401 \
+  --check after.exit eq 0 --check after.out eq cred-two --check same_client eq true \
+  --check static_after.exit eq -1 --check static_after.stderr contains 401 \
+  --check async.exit eq 0 --check async.out eq async-cred --check async.calls ge 2
+{
+  "ok": true,
+  "exports": [
+    "AuthScheme",
+    "CredentialProvider",
+    "CredentialProviderError"
+  ],
+  "error_is_runtime_error": true,
+  "bearer_auth": [
+    "Bearer tok-1",
+    "Bearer tok-2"
+  ],
+  "bearer_session_header": [
+    null,
+    null
+  ],
+  "session_header": "from-provider",
+  "session_authorization": null,
+  "failing_provider_error": "Could not obtain a credential from the provider: token endpoint down",
+  "empty_provider_error": "The credential provider returned an empty or non-string credential",
+  "requests_while_failing": 0,
+  "recovered_auth": "Bearer tok-3",
+  "dump_has_provider": false,
+  "dump_auth_scheme": "bearer",
+  "json_mentions_provider": false,
+  "factory_type": "RemoteWorkspace",
+  "client_has_static_header": false,
+  "before": {
+    "exit": 0,
+    "out": "cred-one"
+  },
+  "calls_for_one_command": 4,
+  "static_before": 0,
+  "provider_old_key": {
+    "exit": -1,
+    "stderr": "Remote execution error: Client error '401 Unauthorized' for url 'http://127.0.0.1:45995/api/bash/start_bash_command'\nFor"
+  },
+  "after": {
+    "exit": 0,
+    "out": "cred-two"
+  },
+  "same_client": true,
+  "static_after": {
+    "exit": -1,
+    "stderr": "Remote execution error: Client error '401 Unauthorized' for url 'http://127.0.0.1:45995/api/bash/start_bash_command'\nFor"
+  },
+  "async": {
+    "exit": 0,
+    "out": "async-cred",
+    "calls": 4
+  },
+  "_exit": 0,
+  "_seconds": 20.8,
+  "checks": [
+    {
+      "check": "exports len-eq 3",
+      "ok": true,
+      "actual": "[\"AuthScheme\", \"CredentialProvider\", \"CredentialProviderError\"]"
+    },
+    {
+      "check": "error_is_runtime_error eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "bearer_auth.0 eq Bearer tok-1",
+      "ok": true,
+      "actual": "Bearer tok-1"
+    },
+    {
+      "check": "bearer_auth.1 eq Bearer tok-2",
+      "ok": true,
+      "actual": "Bearer tok-2"
+    },
+    {
+      "check": "bearer_session_header.0 eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "session_header eq from-provider",
+      "ok": true,
+      "actual": "from-provider"
+    },
+    {
+      "check": "session_authorization eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "failing_provider_error contains token endpoint down",
+      "ok": true,
+      "actual": "Could not obtain a credential from the provider: token endpoint down"
+    },
+    {
+      "check": "empty_provider_error contains empty or non-string",
+      "ok": true,
+      "actual": "The credential provider returned an empty or non-string credential"
+    },
+    {
+      "check": "requests_while_failing eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "recovered_auth eq Bearer tok-3",
+      "ok": true,
+      "actual": "Bearer tok-3"
+    },
+    {
+      "check": "dump_has_provider eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "json_mentions_provider eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "dump_auth_scheme eq bearer",
+      "ok": true,
+      "actual": "bearer"
+    },
+    {
+      "check": "factory_type eq RemoteWorkspace",
+      "ok": true,
+      "actual": "RemoteWorkspace"
+    },
+    {
+      "check": "client_has_static_header eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "before.exit eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "before.out eq cred-one",
+      "ok": true,
+      "actual": "cred-one"
+    },
+    {
+      "check": "calls_for_one_command ge 2",
+      "ok": true,
+      "actual": "4"
+    },
+    {
+      "check": "static_before eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "provider_old_key.exit eq -1",
+      "ok": true,
+      "actual": "-1"
+    },
+    {
+      "check": "provider_old_key.stderr contains 401",
+      "ok": true,
+      "actual": "Remote execution error: Client error '401 Unauthorized' for url 'http://127.0.0.1:45995/api/bash/start_bash_command'\nFor"
+    },
+    {
+      "check": "after.exit eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "after.out eq cred-two",
+      "ok": true,
+      "actual": "cred-two"
+    },
+    {
+      "check": "same_client eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "static_after.exit eq -1",
+      "ok": true,
+      "actual": "-1"
+    },
+    {
+      "check": "static_after.stderr contains 401",
+      "ok": true,
+      "actual": "Remote execution error: Client error '401 Unauthorized' for url 'http://127.0.0.1:45995/api/bash/start_bash_command'\nFor"
+    },
+    {
+      "check": "async.exit eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "async.out eq async-cred",
+      "ok": true,
+      "actual": "async-cred"
+    },
+    {
+      "check": "async.calls ge 2",
+      "ok": true,
+      "actual": "4"
+    }
+  ]
+}
+
+[exit 0 after 21s]

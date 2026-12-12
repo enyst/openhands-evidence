@@ -1,0 +1,17 @@
+{
+  "file": "F33-sdk-remote-client.md",
+  "bullet": "Token callbacks on a remote conversation (`F33.conversation-token-callbacks`).",
+  "ids": [
+    "F33.conversation-token-callbacks"
+  ],
+  "line": 962,
+  "script": "test \"$(jq .deltas \"$F33/stream.json\")\" -gt 0\ncontrol-agent-server assert --json \"$F33/stream.json\" --check tokens gt 0\n",
+  "exit_code": 0,
+  "elapsed_ms": 304,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"value\": {\n    \"cid\": \"d2e25b11-92b9-47be-965a-c79df5aa151f\",\n    \"deltas\": 37,\n    \"local\": {\n      \"MessageEvent\": 2,\n      \"SystemPromptEvent\": 1\n    },\n    \"tokens\": 37\n  },\n  \"checks\": [\n    {\n      \"check\": \"tokens gt 0\",\n      \"ok\": true,\n      \"actual\": \"37\"\n    }\n  ]\n}\n",
+  "stderr": ""
+}

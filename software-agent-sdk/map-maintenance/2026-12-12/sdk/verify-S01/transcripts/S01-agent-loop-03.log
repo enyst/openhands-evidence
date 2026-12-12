@@ -1,0 +1,174 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+CID=$(control-sdk conversation new --script S01/step_errors.json --field id)
+control-sdk conversation send "$CID" --text "Plan the work" --run \
+  --check execution_status eq finished --check last_agent_message eq "survived every error"
+control-sdk conversation events "$CID" --kind AgentErrorEvent \
+  --check count eq 2 --check events.0.error contains "Tool 'no_such_tool' not found" \
+  --check events.1.error contains "Error validating tool 'terminal'"
+control-sdk conversation events "$CID" --kind ObservationEvent \
+  --check events.0.tool eq task_tracker --check events.0.is_error eq false --check events.0.text contains "1 item"
+control-sdk conversation events "$CID" --kind MessageEvent --source user \
+  --check events.1.text contains "blocked by the model's content filter"
+[12/12/26 09:02:54] ERROR    Tool 'no_such_tool' not found.        agent.py:1585
+                             Available: ['terminal',                            
+                             'file_editor', 'task_tracker',                     
+                             'finish']                                          
+[12/12/26 09:02:54] WARNING  LLM output blocked by content filter:  agent.py:988
+                             Output blocked by content filtering                
+                             policy                                             
+{
+  "ok": true,
+  "id": "92a06bc6-f28b-4799-bbb5-44e7540ae89e",
+  "execution_status": "finished",
+  "event_count": 11,
+  "kinds": [
+    "ActionEvent",
+    "AgentErrorEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "survived every error",
+  "accumulated_cost": 0.0,
+  "tools": [
+    "terminal",
+    "file_editor",
+    "task_tracker"
+  ],
+  "script_left": 0,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "last_agent_message eq survived every error",
+      "ok": true,
+      "actual": "survived every error"
+    }
+  ]
+}
+{
+  "ok": true,
+  "count": 2,
+  "kinds": [
+    "AgentErrorEvent",
+    "AgentErrorEvent"
+  ],
+  "events": [
+    {
+      "index": 3,
+      "kind": "AgentErrorEvent",
+      "source": "agent",
+      "id": "9f5a4068-555b-4808-80d1-0d0ff9dd0aeb",
+      "failure_kind": "agent_action",
+      "error": "Tool 'no_such_tool' not found. Available: ['terminal', 'file_editor', 'task_tracker', 'finish']"
+    },
+    {
+      "index": 5,
+      "kind": "AgentErrorEvent",
+      "source": "agent",
+      "id": "1088c51e-648a-4f37-8523-a727b42cdefd",
+      "failure_kind": "agent_action",
+      "error": "Error validating tool 'terminal': 2 validation errors for TerminalAction\ncommand\n  Field required [type=missing, input_value={'bogus': 1}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nbogus\n  Extra inputs are not permitted [type=extra_forbidden, input_value=1, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra\u2026"
+    }
+  ],
+  "checks": [
+    {
+      "check": "count eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "events.0.error contains Tool 'no_such_tool' not found",
+      "ok": true,
+      "actual": "Tool 'no_such_tool' not found. Available: ['terminal', 'file_editor', 'task_tracker', 'finish']"
+    },
+    {
+      "check": "events.1.error contains Error validating tool 'terminal'",
+      "ok": true,
+      "actual": "Error validating tool 'terminal': 2 validation errors for TerminalAction\ncommand\n  Field required [type=missing, input_value={'bogus': 1}, input_type=dict]\n    For further information visit https://er"
+    }
+  ]
+}
+{
+  "ok": true,
+  "count": 2,
+  "kinds": [
+    "ObservationEvent",
+    "ObservationEvent"
+  ],
+  "events": [
+    {
+      "index": 7,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "d2c0f777-c202-4018-b423-37412b60a712",
+      "tool": "task_tracker",
+      "text": "Task list has been updated with 1 item(s).",
+      "is_error": false
+    },
+    {
+      "index": 10,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "ba7a13c6-4b36-4812-ae23-d03616a6ac9b",
+      "tool": "finish",
+      "text": "survived every error",
+      "is_error": false
+    }
+  ],
+  "checks": [
+    {
+      "check": "events.0.tool eq task_tracker",
+      "ok": true,
+      "actual": "task_tracker"
+    },
+    {
+      "check": "events.0.is_error eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "events.0.text contains 1 item",
+      "ok": true,
+      "actual": "Task list has been updated with 1 item(s)."
+    }
+  ]
+}
+{
+  "ok": true,
+  "count": 2,
+  "kinds": [
+    "MessageEvent",
+    "MessageEvent"
+  ],
+  "events": [
+    {
+      "index": 1,
+      "kind": "MessageEvent",
+      "source": "user",
+      "id": "fb568381-4e3f-4803-99e2-0596f8a05b22",
+      "role": "user",
+      "text": "Plan the work"
+    },
+    {
+      "index": 8,
+      "kind": "MessageEvent",
+      "source": "user",
+      "id": "20f23ccb-72d7-4f28-8176-a4c7dbafd43a",
+      "role": "user",
+      "text": "Your previous response was blocked by the model's content filter. Please continue, rephrasing to avoid the flagged content."
+    }
+  ],
+  "checks": [
+    {
+      "check": "events.1.text contains blocked by the model's content filter",
+      "ok": true,
+      "actual": "Your previous response was blocked by the model's content filter. Please continue, rephrasing to avoid the flagged content."
+    }
+  ]
+}
+
+[exit 0 after 33s]

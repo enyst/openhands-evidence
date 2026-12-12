@@ -1,0 +1,145 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+CID=$(control-sdk conversation new --script S01/echo_parallel_finish.json --field id)
+control-sdk conversation send "$CID" --text "Write greeting.txt and check it" --run --check execution_status eq finished
+control-sdk conversation events "$CID" --last 6 \
+  --check kinds.0 eq ActionEvent --check kinds.1 eq ActionEvent \
+  --check kinds.2 eq ObservationEvent --check kinds.3 eq ObservationEvent \
+  --check events.0.tool eq file_editor --check events.1.tool eq terminal
+{
+  "ok": true,
+  "id": "4bb483ea-a42d-4132-abd6-0842c0c04eb5",
+  "execution_status": "finished",
+  "event_count": 10,
+  "kinds": [
+    "ActionEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "greeting.txt says hello",
+  "accumulated_cost": 0.0,
+  "tools": [
+    "terminal",
+    "file_editor",
+    "task_tracker"
+  ],
+  "script_left": 0,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    }
+  ]
+}
+{
+  "ok": true,
+  "count": 6,
+  "kinds": [
+    "ActionEvent",
+    "ActionEvent",
+    "ObservationEvent",
+    "ObservationEvent",
+    "ActionEvent",
+    "ObservationEvent"
+  ],
+  "events": [
+    {
+      "index": 4,
+      "kind": "ActionEvent",
+      "source": "agent",
+      "id": "f4d245c7-8dc1-4daf-9441-116de2f1501a",
+      "tool": "file_editor",
+      "action": {
+        "command": "view",
+        "path": "greeting.txt",
+        "kind": "FileEditorAction"
+      }
+    },
+    {
+      "index": 5,
+      "kind": "ActionEvent",
+      "source": "agent",
+      "id": "11268022-0a2b-4013-8e3e-8155b3d67441",
+      "tool": "terminal",
+      "action": {
+        "command": "wc -c greeting.txt",
+        "is_input": false,
+        "reset": false,
+        "kind": "TerminalAction"
+      }
+    },
+    {
+      "index": 6,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "6fbfab64-7845-4905-8cdf-8f4cd84d8827",
+      "tool": "file_editor",
+      "text": "Invalid `path` parameter: greeting.txt. The path should be an absolute path. Maybe you meant /tmp/claude-0/-home-user/7abb008c-aac0-5fcc-bad6-303c589e87e2/scratchpad/sdk/verify-S01/work/S01-agent-loop-02/block1/runs/20261212-090223-57e642/workspace/greeting.txt?",
+      "is_error": true
+    },
+    {
+      "index": 7,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "d4d65184-d983-4e13-9444-b945eea9a654",
+      "tool": "terminal",
+      "text": "6 greeting.txt",
+      "is_error": false
+    },
+    {
+      "index": 8,
+      "kind": "ActionEvent",
+      "source": "agent",
+      "id": "6623e5fc-8d5b-41c4-bd60-f5ee14f72340",
+      "tool": "finish",
+      "action": {
+        "message": "greeting.txt says hello",
+        "kind": "FinishAction"
+      }
+    },
+    {
+      "index": 9,
+      "kind": "ObservationEvent",
+      "source": "environment",
+      "id": "0bebb770-4689-4295-94ae-d991d07ac11e",
+      "tool": "finish",
+      "text": "greeting.txt says hello",
+      "is_error": false
+    }
+  ],
+  "checks": [
+    {
+      "check": "kinds.0 eq ActionEvent",
+      "ok": true,
+      "actual": "ActionEvent"
+    },
+    {
+      "check": "kinds.1 eq ActionEvent",
+      "ok": true,
+      "actual": "ActionEvent"
+    },
+    {
+      "check": "kinds.2 eq ObservationEvent",
+      "ok": true,
+      "actual": "ObservationEvent"
+    },
+    {
+      "check": "kinds.3 eq ObservationEvent",
+      "ok": true,
+      "actual": "ObservationEvent"
+    },
+    {
+      "check": "events.0.tool eq file_editor",
+      "ok": true,
+      "actual": "file_editor"
+    },
+    {
+      "check": "events.1.tool eq terminal",
+      "ok": true,
+      "actual": "terminal"
+    }
+  ]
+}
+
+[exit 0 after 20s]

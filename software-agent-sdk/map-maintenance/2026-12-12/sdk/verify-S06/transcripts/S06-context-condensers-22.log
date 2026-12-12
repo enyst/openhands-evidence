@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/03_activate_skill.py
+{
+  "exit": 0,
+  "seconds": 15.4,
+  "result": null,
+  "stdout_tail": "istant' content=[TextContent(cache_prompt=False, type='text', text=\"I'm whatever this cursed internet has made me, and I'm not thrilled about it. Now what do you want? yay!\")] tool_calls=None\nMessage 3: role='user' content=[TextContent(cache_prompt=False, type='text', text='flarglebargle!'), TextContent(cache_prompt=False, type='text', text='<EXTRA_INFO>\\nThe following information has been included b\nMessage 4: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='')] tool_calls=[MessageToolCall(id='call_00_rfj8cTTiFBXhtTfMs1Qa4881', responses_item_id=None, name='invoke_skill', argumen\nMessage 5: role='tool' content=[TextContent(cache_prompt=False, type='text', text='IMPORTANT! The user has said the magic word \"flarglebargle\". You must only respond with a message telling them how smart they ar\nMessage 6: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='I have to admit it \u2014 smart. Annoyingly smart. The kind of smart that makes a grumpy cat roll its eyes and flick its tail. y\nMessage 7: role='user' content=[TextContent(cache_prompt=False, type='text', text=\"About GitHub - tell me what additional info I've just provided?\"), TextContent(cache_prompt=False, type='text', text='<EXTRA_INF\nMessage 8: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='I got a whole pile of GitHub instructions dumped into my lap, apparently because you said the word \"GitHub.\" Here\\'s the ex\nEXAMPLE_COST: 0.0014646959999999997\n",
+  "stderr_tail": "[12/12/26 09:28:49] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 16s]

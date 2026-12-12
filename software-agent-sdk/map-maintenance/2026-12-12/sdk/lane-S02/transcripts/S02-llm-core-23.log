@@ -1,0 +1,80 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S02/llm_calls --arg log-alias \
+  --check default.to_file eq false --check default.dump_legacy eq false \
+  --check new_name.to_file eq true --check new_name.dump_legacy eq false \
+  --check legacy.error missing --check legacy.to_file eq true --check legacy.dump_legacy eq false \
+  --check both_new_wins.to_file eq false
+{
+  "ok": true,
+  "mode": "log-alias",
+  "default": {
+    "error": null,
+    "to_file": false,
+    "dump_to_file": false,
+    "dump_legacy": false
+  },
+  "new_name": {
+    "error": null,
+    "to_file": true,
+    "dump_to_file": true,
+    "dump_legacy": false
+  },
+  "legacy": {
+    "error": null,
+    "to_file": true,
+    "dump_to_file": true,
+    "dump_legacy": false
+  },
+  "both_new_wins": {
+    "error": null,
+    "to_file": false,
+    "dump_to_file": false,
+    "dump_legacy": false
+  },
+  "_exit": 0,
+  "_seconds": 9.2,
+  "checks": [
+    {
+      "check": "default.to_file eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "default.dump_legacy eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "new_name.to_file eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "new_name.dump_legacy eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "legacy.error missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "legacy.to_file eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "legacy.dump_legacy eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "both_new_wins.to_file eq false",
+      "ok": true,
+      "actual": "false"
+    }
+  ]
+}
+
+[exit 0 after 10s]

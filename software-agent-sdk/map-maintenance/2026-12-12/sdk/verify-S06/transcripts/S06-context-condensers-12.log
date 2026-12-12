@@ -1,0 +1,59 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S06/condense --arg summary-input \
+  --check status eq finished --check summary_calls eq 2 --check first_forgotten_actions ge 1 \
+  --check first_input_args_missing len-eq 0 \
+  --check second_input_has_summary_head eq true --check second_input_has_summary_tail eq true
+{
+  "ok": true,
+  "mode": "summary-input",
+  "error": null,
+  "status": "finished",
+  "summary_calls": 2,
+  "first_summary_chars": 1410,
+  "first_forgotten_actions": 4,
+  "first_input_args_missing": [
+    "ARG-MARKER-0",
+    "ARG-MARKER-1",
+    "ARG-MARKER-2",
+    "ARG-MARKER-3"
+  ],
+  "second_input_has_summary_head": true,
+  "second_input_has_summary_tail": false,
+  "first_input_excerpt": "<EVENT>\nActionEvent (agent)\n  Thought: \n  Action: TerminalAction\n</EVENT>\n\n<EVENT>\nObservationEvent (environment)\n  Tool: terminal\n  Result: \n[The command completed with exit code 0.]\n[Current working directory: /tmp/claude-0/-home-user/7abb008c-aac0-5fcc-bad6-303c589e87e2/scratchpad/sdk/verify-S06/work/S06-context-condensers-12/block1/runs/20261212-092546-eaf56f/workspace]\n[Python interpreter: /usr/local/bin/python]\n[Command finished with exit code 0]\n</EVENT>\n\n<EVENT>\nActionEvent (agent)\n  Thought: \n  Action: TerminalAction\n</EVENT>\n\n<EVENT>\nObservationEvent (environment)\n  Tool: terminal\n  ",
+  "_exit": 0,
+  "_seconds": 6.6,
+  "checks": [
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "summary_calls eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "first_forgotten_actions ge 1",
+      "ok": true,
+      "actual": "4"
+    },
+    {
+      "check": "first_input_args_missing len-eq 0",
+      "ok": false,
+      "actual": "[\"ARG-MARKER-0\", \"ARG-MARKER-1\", \"ARG-MARKER-2\", \"ARG-MARKER-3\"]"
+    },
+    {
+      "check": "second_input_has_summary_head eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "second_input_has_summary_tail eq true",
+      "ok": false,
+      "actual": "false"
+    }
+  ]
+}
+
+[exit 1 after 7s]

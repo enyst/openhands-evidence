@@ -1,0 +1,60 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S02/llm_calls --arg long-prompt-wordings \
+  --check mapped.openai eq LLMContextWindowExceedError \
+  --check mapped.dashscope eq LLMContextWindowExceedError --check mapped.zai_1261 eq LLMContextWindowExceedError \
+  --check mapped.zai_glm eq LLMContextWindowExceedError --check mapped.deepinfra eq LLMContextWindowExceedError \
+  --check mapped.workers_ai eq LLMContextWindowExceedError --check mapped.bedrock_nova eq LLMContextWindowExceedError
+{
+  "ok": true,
+  "mode": "long-prompt-wordings",
+  "mapped": {
+    "openai": "LLMContextWindowExceedError",
+    "dashscope": "LLMBadRequestError",
+    "zai_1261": "LLMBadRequestError",
+    "zai_glm": "LLMBadRequestError",
+    "deepinfra": "LLMBadRequestError",
+    "workers_ai": "LLMBadRequestError",
+    "bedrock_nova": "LLMBadRequestError"
+  },
+  "_exit": 0,
+  "_seconds": 11.7,
+  "checks": [
+    {
+      "check": "mapped.openai eq LLMContextWindowExceedError",
+      "ok": true,
+      "actual": "LLMContextWindowExceedError"
+    },
+    {
+      "check": "mapped.dashscope eq LLMContextWindowExceedError",
+      "ok": false,
+      "actual": "LLMBadRequestError"
+    },
+    {
+      "check": "mapped.zai_1261 eq LLMContextWindowExceedError",
+      "ok": false,
+      "actual": "LLMBadRequestError"
+    },
+    {
+      "check": "mapped.zai_glm eq LLMContextWindowExceedError",
+      "ok": false,
+      "actual": "LLMBadRequestError"
+    },
+    {
+      "check": "mapped.deepinfra eq LLMContextWindowExceedError",
+      "ok": false,
+      "actual": "LLMBadRequestError"
+    },
+    {
+      "check": "mapped.workers_ai eq LLMContextWindowExceedError",
+      "ok": false,
+      "actual": "LLMBadRequestError"
+    },
+    {
+      "check": "mapped.bedrock_nova eq LLMContextWindowExceedError",
+      "ok": false,
+      "actual": "LLMBadRequestError"
+    }
+  ]
+}
+
+[exit 1 after 12s]

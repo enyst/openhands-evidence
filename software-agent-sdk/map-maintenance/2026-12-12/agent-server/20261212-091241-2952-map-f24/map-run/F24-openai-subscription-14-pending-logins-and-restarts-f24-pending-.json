@@ -1,0 +1,17 @@
+{
+  "file": "F24-openai-subscription.md",
+  "bullet": "Pending logins and restarts (`F24.pending-lost-on-restart`).",
+  "ids": [
+    "F24.pending-lost-on-restart"
+  ],
+  "line": 389,
+  "script": "DC2=$(control-agent-server api POST /api/llm/subscription/openai/device/start --expect 200 --field device_code)\ncontrol-agent-server api POST /api/llm/subscription/openai/device/poll --json \"{\\\"device_code\\\": \\\"$DC2\\\"}\" --expect 200 \\\n  --check connected eq false\ncontrol-agent-server restart\ncontrol-agent-server api POST /api/llm/subscription/openai/device/poll --json \"{\\\"device_code\\\": \\\"$DC2\\\"}\" --expect 404 \\\n  --check detail eq 'Subscription device login not found or expired' --save F24.pending-lost-on-restart/poll-after-restart\n",
+  "exit_code": 0,
+  "elapsed_ms": 12345,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/llm/subscription/openai/device/poll\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"device_code\": \"A2QlWvrL9ESHbTQBd12LiBMPXzSBmMJyDWzc8eVihrc\"\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"76\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"vendor\": \"openai\",\n      \"connected\": false,\n      \"account_email\": null,\n      \"expires_at\": null\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 529,\n  \"checks\": [\n    {\n      \"check\": \"connected eq false\",\n      \"ok\": true,\n      \"actual\": \"false\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"run\": \"/tmp/claude-0/-home-user/7abb008c-aac0-5fcc-bad6-303c589e87e2/scratchpad/agent-server/20261212-091241-2952-map-f24\",\n  \"url\": \"http://127.0.0.1:44689\",\n  \"rotated_key\": false,\n  \"hard\": false,\n  \"rotated_secret_key\": false,\n  \"kept_previous_secret_key\": false,\n  \"ready_ms\": 7602,\n  \"ready_path\": \"/ready\"\n}\n{\n  \"ok\": true,\n  \"status\": 404,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/llm/subscription/openai/device/poll\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"device_code\": \"A2QlWvrL9ESHbTQBd12LiBMPXzSBmMJyDWzc8eVihrc\"\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 404,\n    \"headers\": {\n      \"content-length\": \"59\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": \"Subscription device login not found or expired\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 76,\n  \"checks\": [\n    {\n      \"check\": \"detail eq Subscription device login not found or expired\",\n      \"ok\": true,\n      \"actual\": \"Subscription device login not found or expired\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/7abb008c-aac0-5fcc-bad6-303c589e87e2/scratchpad/agent-server/20261212-091241-2952-map-f24/evidence/F24.pending-lost-on-restart/poll-after-restart.json\"\n}\n",
+  "stderr": ""
+}

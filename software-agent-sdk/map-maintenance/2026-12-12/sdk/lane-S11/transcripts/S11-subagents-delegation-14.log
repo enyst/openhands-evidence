@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/25_agent_delegation.py
+{
+  "exit": 0,
+  "seconds": 51.7,
+  "result": null,
+  "stdout_tail": " budget trip \u2014 and even then, consider \nstaying in Zone 2 nearby and visiting Covent Garden by day.\n\nMessage from Delegator Agent to User \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n**Covent Garden verdict: not a budget base \u2014 you're paying for centrality, not \nvalue.**\n\n- **Prices:** Hostel supply is thin (it's not a hostel district), so dorms are \nscarce at ~\u00a330\u201345, and budget doubles run ~\u00a3110\u2013160 \u2014 often small, dated rooms \nabove pubs or in conversions. Compare \u00a318\u201330 dorms in Earl's Court or \u00a355\u201385 \ndoubles in Hammersmith.\n- **Transport:** Good but not exceptional \u2014 Piccadilly line at Covent Garden, \nwith Leicester Square, Charing Cross, Embankment, and Temple all within a short \nwalk.\n- **The real draw is walkability:** the British Museum, National Gallery, \nTrafalgar Square, the South Bank, and the river are all on foot.\n- **Versus your other options:** King's Cross and Paddington beat it on price \nand rail links; Earl's Court, Shoreditch, Camden, and especially Greenwich beat \nit substantially on cost.\n\n**When it makes sense:** a very short trip (1\u20132 nights), a traveler who values \nwalking to sights over saving money, or a splurge night at the end of a budget \ntrip. Otherwise, stay in Zone 2 nearby and visit Covent Garden by day.\n\nWant me to append this to `london_trip_report.txt`?\n\nTokens: \u2191 input 10.22K (total 100.33K) \u2022 cache hit 92.69% (total 84.21%) \u2022  \nreasoning 0 (total 2.29K) \u2022 \u2193 output 277 (total 9.54K) \u2022 $ (total 0.0084)\n\nEXAMPLE_COST: 0.00835434\nAll done!\n",
+  "stderr_tail": "[12/12/26 08:35:43] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 52s]

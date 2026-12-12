@@ -1,0 +1,64 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S13/secrets_run --arg async \
+  --check async.message_step.status eq finished \
+  --check async.message_step.messages.1 eq "the values are <secret-hidden> and <secret-hidden>" \
+  --check async.message_step.seconds lt 10 \
+  --check async.tool_step.status eq finished \
+  --check async.tool_step.messages.0 eq "the values are <secret-hidden> and <secret-hidden>" \
+  --check async.tool_step.seconds lt 10
+{
+  "ok": true,
+  "async": {
+    "message_step": {
+      "status": "finished",
+      "messages": [
+        "first <secret-hidden>",
+        "the values are <secret-hidden> and <secret-hidden>"
+      ],
+      "seconds": 0.1
+    },
+    "tool_step": {
+      "status": "finished",
+      "messages": [
+        "the values are <secret-hidden> and <secret-hidden>"
+      ],
+      "seconds": 0.2
+    }
+  },
+  "_exit": 0,
+  "_seconds": 5.6,
+  "checks": [
+    {
+      "check": "async.message_step.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "async.message_step.messages.1 eq the values are <secret-hidden> and <secret-hidden>",
+      "ok": true,
+      "actual": "the values are <secret-hidden> and <secret-hidden>"
+    },
+    {
+      "check": "async.message_step.seconds lt 10",
+      "ok": true,
+      "actual": "0.1"
+    },
+    {
+      "check": "async.tool_step.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "async.tool_step.messages.0 eq the values are <secret-hidden> and <secret-hidden>",
+      "ok": true,
+      "actual": "the values are <secret-hidden> and <secret-hidden>"
+    },
+    {
+      "check": "async.tool_step.seconds lt 10",
+      "ok": true,
+      "actual": "0.2"
+    }
+  ]
+}
+
+[exit 0 after 6s]

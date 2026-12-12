@@ -1,0 +1,158 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S20/trajectory --arg lost \
+  --check live_rows_before ge 1 --check live_status eq finished \
+  --check live_journals eq 1 --check live_old_journal_exists eq false --check live_old_lock_exists eq false \
+  --check live_new.0 eq capture_start --check live_new.1 eq capture_gap:journal_lost \
+  --check live_new.-1 eq capture_end --check live_new contains run_end \
+  --check live_new_seq_contiguous eq true --check live_capture_id_is_new eq true \
+  --check live_lost_capture_id_is_old eq true \
+  --check live_new_has_after eq true --check live_new_has_before eq false --check live_logged eq true \
+  --check between_lock_left eq true \
+  --check between_first_reload eq '["capture_start", "capture_gap:journal_lost", "capture_end"]' \
+  --check between_lost_capture_id_is_old eq true \
+  --check between_second_reload eq '["capture_start", "capture_end"]' --check between_lock_exists_after eq false
+{
+  "ok": true,
+  "mode": "lost",
+  "live_rows_before": 9,
+  "live_status": "finished",
+  "live_journals": 1,
+  "live_old_journal_exists": false,
+  "live_old_lock_exists": false,
+  "live_new": [
+    "capture_start",
+    "capture_gap:journal_lost",
+    "event",
+    "run_start",
+    "event",
+    "tool_start",
+    "tool_result",
+    "event",
+    "run_end",
+    "capture_end"
+  ],
+  "live_new_seq_contiguous": true,
+  "live_capture_id_is_new": true,
+  "live_lost_capture_id_is_old": true,
+  "live_new_has_after": true,
+  "live_new_has_before": false,
+  "live_logged": true,
+  "between_lock_left": true,
+  "between_first_reload": [
+    "capture_start",
+    "capture_gap:journal_lost",
+    "capture_end"
+  ],
+  "between_second_reload": [
+    "capture_start",
+    "capture_end"
+  ],
+  "between_lost_capture_id_is_old": true,
+  "between_lock_exists_after": false,
+  "_exit": 0,
+  "_seconds": 46.0,
+  "checks": [
+    {
+      "check": "live_rows_before ge 1",
+      "ok": true,
+      "actual": "9"
+    },
+    {
+      "check": "live_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "live_journals eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "live_old_journal_exists eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "live_old_lock_exists eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "live_new.0 eq capture_start",
+      "ok": true,
+      "actual": "capture_start"
+    },
+    {
+      "check": "live_new.1 eq capture_gap:journal_lost",
+      "ok": true,
+      "actual": "capture_gap:journal_lost"
+    },
+    {
+      "check": "live_new.-1 eq capture_end",
+      "ok": true,
+      "actual": "capture_end"
+    },
+    {
+      "check": "live_new contains run_end",
+      "ok": true,
+      "actual": "[\"capture_start\", \"capture_gap:journal_lost\", \"event\", \"run_start\", \"event\", \"tool_start\", \"tool_result\", \"event\", \"run_end\", \"capture_end\"]"
+    },
+    {
+      "check": "live_new_seq_contiguous eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "live_capture_id_is_new eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "live_lost_capture_id_is_old eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "live_new_has_after eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "live_new_has_before eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "live_logged eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "between_lock_left eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "between_first_reload eq [\"capture_start\", \"capture_gap:journal_lost\", \"capture_end\"]",
+      "ok": true,
+      "actual": "[\"capture_start\", \"capture_gap:journal_lost\", \"capture_end\"]"
+    },
+    {
+      "check": "between_lost_capture_id_is_old eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "between_second_reload eq [\"capture_start\", \"capture_end\"]",
+      "ok": true,
+      "actual": "[\"capture_start\", \"capture_end\"]"
+    },
+    {
+      "check": "between_lock_exists_after eq false",
+      "ok": true,
+      "actual": "false"
+    }
+  ]
+}
+
+[exit 0 after 46s]

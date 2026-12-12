@@ -1,0 +1,161 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S18/remote_workspace --arg settings \
+  --check patch_status eq 200 --check patch_mcp_status eq 200 \
+  --check get_llm.model eq openai/settings-model --check get_llm.base_url eq "http://127.0.0.1:9/v1" --check get_llm.key_ok eq true \
+  --check get_llm_override.model eq openai/override --check get_llm_override.temperature eq 0.3 \
+  --check get_llm_profile.model eq openai/fast-model --check get_llm_profile.usage_id eq profile:fast \
+  --check get_llm_active_profile eq openai/fast-model --check missing_profile_error eq FileNotFoundError \
+  --check secrets contains PROJECT_TOKEN --check secret_type eq LookupSecret --check secret_url_ok eq true \
+  --check secret_has_session_header eq true --check secret_resolves eq true --check secrets_filtered len-eq 1 \
+  --check mcp_servers contains fetch --check mcp_fetch_command eq uvx \
+  --check secret_value_missing missing --check secret_value_present eq tok-1
+{
+  "ok": true,
+  "mode": "settings",
+  "patch_status": 200,
+  "patch_mcp_status": 200,
+  "get_llm": {
+    "model": "openai/settings-model",
+    "base_url": "http://127.0.0.1:9/v1",
+    "key_ok": true
+  },
+  "get_llm_override": {
+    "model": "openai/override",
+    "temperature": 0.3
+  },
+  "profile_save_status": 201,
+  "get_llm_profile": {
+    "model": "openai/fast-model",
+    "usage_id": "profile:fast"
+  },
+  "get_llm_active_profile": "openai/fast-model",
+  "missing_profile_error": "FileNotFoundError",
+  "secrets": [
+    "OTHER",
+    "PROJECT_TOKEN"
+  ],
+  "secret_type": "LookupSecret",
+  "secret_url_ok": true,
+  "secret_has_session_header": true,
+  "secret_resolves": true,
+  "secrets_filtered": [
+    "OTHER"
+  ],
+  "mcp_servers": [
+    "fetch"
+  ],
+  "mcp_fetch_command": "uvx",
+  "secret_value_missing": null,
+  "secret_value_present": "tok-1",
+  "_exit": 0,
+  "_seconds": 30.8,
+  "checks": [
+    {
+      "check": "patch_status eq 200",
+      "ok": true,
+      "actual": "200"
+    },
+    {
+      "check": "patch_mcp_status eq 200",
+      "ok": true,
+      "actual": "200"
+    },
+    {
+      "check": "get_llm.model eq openai/settings-model",
+      "ok": true,
+      "actual": "openai/settings-model"
+    },
+    {
+      "check": "get_llm.base_url eq http://127.0.0.1:9/v1",
+      "ok": true,
+      "actual": "http://127.0.0.1:9/v1"
+    },
+    {
+      "check": "get_llm.key_ok eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "get_llm_override.model eq openai/override",
+      "ok": true,
+      "actual": "openai/override"
+    },
+    {
+      "check": "get_llm_override.temperature eq 0.3",
+      "ok": true,
+      "actual": "0.3"
+    },
+    {
+      "check": "get_llm_profile.model eq openai/fast-model",
+      "ok": true,
+      "actual": "openai/fast-model"
+    },
+    {
+      "check": "get_llm_profile.usage_id eq profile:fast",
+      "ok": true,
+      "actual": "profile:fast"
+    },
+    {
+      "check": "get_llm_active_profile eq openai/fast-model",
+      "ok": true,
+      "actual": "openai/fast-model"
+    },
+    {
+      "check": "missing_profile_error eq FileNotFoundError",
+      "ok": true,
+      "actual": "FileNotFoundError"
+    },
+    {
+      "check": "secrets contains PROJECT_TOKEN",
+      "ok": true,
+      "actual": "[\"OTHER\", \"PROJECT_TOKEN\"]"
+    },
+    {
+      "check": "secret_type eq LookupSecret",
+      "ok": true,
+      "actual": "LookupSecret"
+    },
+    {
+      "check": "secret_url_ok eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "secret_has_session_header eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "secret_resolves eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "secrets_filtered len-eq 1",
+      "ok": true,
+      "actual": "[\"OTHER\"]"
+    },
+    {
+      "check": "mcp_servers contains fetch",
+      "ok": true,
+      "actual": "[\"fetch\"]"
+    },
+    {
+      "check": "mcp_fetch_command eq uvx",
+      "ok": true,
+      "actual": "uvx"
+    },
+    {
+      "check": "secret_value_missing missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "secret_value_present eq tok-1",
+      "ok": true,
+      "actual": "tok-1"
+    }
+  ]
+}
+
+[exit 0 after 31s]

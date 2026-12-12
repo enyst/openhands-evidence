@@ -1,0 +1,31 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "Same LLM instance: True" -- python examples/01_standalone_sdk/05_use_llm_registry.py
+control-sdk exec --model-env --expect-output "EXAMPLE_COST: 0" -- python examples/01_standalone_sdk/37_llm_profile_store/main.py
+control-sdk exec --model-env --env LLM_FALLBACK_MODEL_1=deepseek/deepseek-flash --env LLM_FALLBACK_MODEL_2=deepseek/deepseek-flash \
+  --expect-output "including fallbacks" -- python examples/01_standalone_sdk/39_llm_fallback.py
+{
+  "exit": 0,
+  "seconds": 9.1,
+  "result": null,
+  "stdout_tail": "58% (total 94.23%) \u2022 \u2193 output\n19 (total 100) \u2022 $ (total 0.0002)\n\n====================================================================================================\nConversation finished. Got the following LLM messages:\nMessage 0: role='system' content=[TextContent(cache_prompt=False, type='text', text='<SOUL>\\nYou are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\\n</SOUL>\\n\\n<ROLE>\\n\nMessage 1: role='user' content=[TextContent(cache_prompt=False, type='text', text=\"Please echo 'Hello!'\")] tool_calls=None tool_call_id=None name=None reasoning_content=None thinking_blocks=[] responses_reasonin\nMessage 2: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='')] tool_calls=[MessageToolCall(id='call_00_ET_mqhW3qd7E1RJr9oetWDB8121', responses_item_id=None, name='terminal', argument\nMessage 3: role='tool' content=[TextContent(cache_prompt=False, type='text', text='Hello!\\n[The command completed with exit code 0.]\\n[Current working directory: /tmp/claude-0/-home-user/7abb008c-aac0-5fcc-bad6-\nMessage 4: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='Hello!\\n\\nThe command ran successfully and printed `Hello!` (exit code 0).')] tool_calls=None tool_call_id=None name=None r\n====================================================================================================\nLLM Registry usage IDs: ['agent']\nSame LLM instance: True\nDirect completion response: Hello\nEXAMPLE_COST: 0.000196032\n",
+  "stderr_tail": "[12/12/26 09:24:08] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 5.3,
+  "result": null,
+  "stdout_tail": "Seeded profiles: ['fast.json']\nStored profiles: ['fast.json', 'creative.json']\nLoaded fast profile. usage: fast, model: gpt-5.5, temperature: 0.0.\nLoaded creative profile. usage: creative, model: deepseek/deepseek-flash, temperature: 0.9.\nAfter deletion: ['fast.json']\nEXAMPLE_COST: 0\n",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 11.5,
+  "result": null,
+  "stdout_tail": "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: Verify HAIKU.txt contents\n\n$ cat HAIKU.txt\n\nTokens: \u2191 input 6.3K (total 12.29K) \u2022 cache hit 93.42% (total 88.55%) \u2022 \u2193 output\n81 (total 302) \u2022 $ (total 0.0004)\n\nObservation \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nTool: terminal\nResult:\nBent branches in storm\u2014\nspring finds the broken places,\ngreen rising again.\n\n\ud83d\udcc1 Working directory: \n/tmp/claude-0/-home-user/7abb008c-aac0-5fcc-bad6-303c589e87e2/scratchpad/sdk/ver\nify-S03/work/S03-llm-routing-profiles-24/block1/runs/20261212-092404-7c5a44/work\nspace\n\ud83d\udc0d Python interpreter: /usr/local/bin/python\n\u2705 Exit code: 0\n\nAgent Action \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: Created HAIKU.txt with resilience haiku\n\nFinish with message:\nWrote a resilience haiku to `HAIKU.txt` in the workspace:\n\n```\nBent branches in storm\u2014\nspring finds the broken places,\ngreen rising again.\n```\n\nEach line follows the 5\u20137\u20135 syllable form, and the imagery (bending without \nbreaking, regrowth after damage) speaks to resilience.\n\nTokens: \u2191 input 6.52K (total 18.81K) \u2022 cache hit 96.15% (total 91.19%) \u2022 \u2193 \noutput 126 (total 428) \u2022 $ (total 0.0006)\n\nTotal cost (including fallbacks): $0.000557\nToken usage records: 3\n  model=deepseek/deepseek-flash  prompt=5984  completion=221\n  model=deepseek/deepseek-flash  prompt=6303  completion=81\n  model=deepseek/deepseek-flash  prompt=6523  completion=126\nEXAMPLE_COST: 0.0005569559999999999\n",
+  "stderr_tail": "[12/12/26 09:24:23] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 26s]

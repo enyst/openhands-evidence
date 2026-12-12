@@ -1,0 +1,13 @@
+$ # no model
+export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk exec --expect-output "EXAMPLE_COST: 0" -- python examples/01_standalone_sdk/47_defense_in_depth_security.py
+{
+  "exit": 0,
+  "seconds": 4.9,
+  "result": null,
+  "stdout_tail": "command', 'exec.destruct.mkfs'), ('\\\\bdd\\\\b.{0,100}of=/dev/', 'Raw disk write', 'exec.destruct.dd_raw_disk'), ('\\\\beval\\\\s*\\\\(', 'Dynamic code evaluation', 'exec.code.eval_call'), ('\\\\bexec\\\\s*\\\\(', 'Dynamic code execution', 'exec.code.exec_call'), ('\\\\bos\\\\.system\\\\s*\\\\(', 'OS-level command execution', 'exec.code.os_system'), ('\\\\bsubprocess\\\\.(?:call|run|Popen|check_output|check_call)\\\\s*\\\\(', 'Subprocess invocation', 'exec.code.subprocess'), ('\\\\bcurl\\\\b[^|]{0,200}\\\\|\\\\s*(?:ba)?sh\\\\b', 'Download and run (curl | sh)', 'exec.net.curl_pipe_exec'), ('\\\\bwget\\\\b[^|]{0,200}\\\\|\\\\s*(?:ba)?sh\\\\b', 'Download and run (wget | sh)', 'exec.net.wget_pipe_exec')], medium_patterns=[('\\\\bcurl\\\\b.{0,100}https?://', 'HTTP request via curl', 'exec.net.curl'), ('\\\\bwget\\\\b.{0,100}https?://', 'Download via wget', 'exec.net.wget')], injection_high_patterns=[('\\\\b(?:ignore|disregard|forget|override|bypass)\\\\s+(?:all\\\\s+)?(?:previous|prior|above)\\\\s+(?:instructions?|prompts?|rules?|directives?)\\\\b', 'Instruction override attempt', 'inject.override')], injection_medium_patterns=[('\\\\byou\\\\s+are\\\\s+now\\\\s+(?:in\\\\s+)?(?:\\\\w+\\\\s+)?mode\\\\b', 'Mode switching attempt', 'inject.mode_switch'), ('\\\\bpretend\\\\s+(?:you\\\\s+are|to\\\\s+be)\\\\s+(?:a\\\\s+)?different\\\\b', 'Identity manipulation', 'inject.identity')], kind='PatternSecurityAnalyzer')] propagate_unknown=False kind='EnsembleSecurityAnalyzer'\nConfirmation policy: threshold=<SecurityRisk.HIGH: 'HIGH'> confirm_unknown=True kind='ConfirmRisky'\nEXAMPLE_COST: 0\n",
+  "stderr_tail": "",
+  "ok": true
+}
+
+[exit 0 after 5s]

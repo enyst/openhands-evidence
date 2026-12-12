@@ -1,0 +1,61 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+CID=$(control-sdk conversation new --field id)
+control-sdk conversation send "$CID" --run \
+  --text "Using the terminal, create facts.txt containing the line 'loop ok', then finish." \
+  --check execution_status eq finished
+control-sdk exec --expect-output "loop ok" -- cat facts.txt
+control-sdk exec --model-env --expect-output "All done" -- python examples/01_standalone_sdk/01_hello_world.py
+control-sdk exec --model-env --expect-output EXAMPLE_COST -- python examples/01_standalone_sdk/28_ask_agent_example.py
+{
+  "ok": true,
+  "id": "30f755ce-f3ae-45df-b6c8-c05fea01bd63",
+  "execution_status": "finished",
+  "event_count": 6,
+  "kinds": [
+    "ActionEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "Created `facts.txt` in the working directory containing the line `loop ok`, verified by reading it back.",
+  "accumulated_cost": 0.00042687599999999997,
+  "tools": [
+    "terminal",
+    "file_editor",
+    "task_tracker"
+  ],
+  "script_left": null,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    }
+  ]
+}
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "loop ok\n",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 14.7,
+  "result": null,
+  "stdout_tail": "e87e2/scratchpad/sdk/ver\nify-S01/work/S01-agent-loop-24/block1/runs/20261212-090659-400753/workspace\n\ud83d\udc0d Python interpreter: /usr/local/bin/python\n\u2705 Exit code: 0\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nDone \u2014 `FACTS.txt` is written.\n\n**Contents:**\n\n1. The workspace is empty apart from a single pre-existing file, `facts.txt`, \ncontaining only the text `loop ok`.\n2. It is not a git repository \u2014 `git status` fails with \"fatal: not a git \nrepository\", so there's no version-control history.\n3. The only toolchain present is a Python interpreter at \n`/usr/local/bin/python`; there are no source files, dependency manifests, or \nbuild configs to run.\n\n**Two things worth flagging:**\n\n- There was no existing project to describe \u2014 just one stray `facts.txt`. So \nthese are facts about the workspace itself rather than about a codebase, which \nis the honest answer here. If you expected a real repository to be cloned or \nchecked out at this path, it isn't there, and that would be worth resolving \nbefore the facts have much value.\n- You asked for `FACTS.txt`, and a separate `facts.txt` already existed. On this\nLinux filesystem those are two distinct files, so I left the original untouched \nrather than overwriting it. If the intent was to replace/append to that file, \nsay so and I'll merge them.\n\nTokens: \u2191 input 8.49K (total 36.91K) \u2022 cache hit 90.41% (total 92.93%) \u2022  \nreasoning 169 (total 512) \u2022 \u2193 output 419 (total 1.36K) \u2022 $ (total 0.0013)\n\nAll done!\n",
+  "stderr_tail": "[12/12/26 09:07:17] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 19.0,
+  "result": null,
+  "stdout_tail": "itive; they would collide on macOS APFS or Windows NTFS, which matters if the directory is ever copied or archived.\n- **`FACTS.txt` is stale on its inventory** \u2014 its claim to be \"apart from a single pre-existing file\" overlooks that `FACTS.txt` itself is a second file, so it was written before its own placement. Its three substantive factual claims did all verify correctly, so I recommended confirming inventory with `find` rather than trusting a description stored inside the directory it describes.\n\n**Net result:** I made no changes to any file; the work was purely read-only reconnaissance, and the outcome was a negative finding plus a note that the given path may not be the codebase you intended to point me at.\n\n============================================================\nSUMMARY OF ASK_AGENT DEMONSTRATION\n============================================================\n\nQuestions and Responses:\n\n1. Q: Summarize the activity so far in 1 sentence.\n   A: I listed the working directory, which contains only two small text files (`FACTS.txt` and `facts.txt...\n\n2. Q: How's the progress?\n   A: ## Progress so far\n\n**Done:** initial exploration. The directory listing and a byte-level read of bo...\n\n3. Q: Have you finished running?\n   A: Yes \u2014 I've finished running. The exploration is complete and no further tool calls are needed.\n\nWhat...\n\nFinal Question Response: ## Summary of this conversation\n\n**Task given:** Explore the current directory and describe its arch...\nEXAMPLE_COST: 0.0009\n",
+  "stderr_tail": "[12/12/26 09:07:32] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 48s]

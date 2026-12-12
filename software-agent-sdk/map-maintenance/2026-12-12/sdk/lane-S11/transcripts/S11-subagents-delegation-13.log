@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/41_task_tool_set.py
+{
+  "exit": 0,
+  "seconds": 24.8,
+  "result": null,
+  "stdout_tail": "ct: their eyes also move independently, giving each eye a wide field of view \nand trinocular depth perception with just one eye.\n\nMessage from Quiz Host Agent to User \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nThe sub-agent confirmed my answer.\n\n**Result:** \u2705 **C \u2014 \"Up to 16\" is correct.**\n\nThe expert's verification details:\n- Most studied stomatopod species have roughly **12** distinct spectral \nphotoreceptor classes; some, like *Odontodactylus scyllarus* (the peacock mantis\nshrimp), reach **16**. Humans have 3 cone types.\n- Options **A (two)** and **B (four)** are far too few, and **D (exactly 100)** \nisn't supported for any species.\n- One nuance it flagged: having 16 receptor classes does not make them \ncolor-discrimination champions. Behavioral work (Thoen et al., 2014) found \nmantis shrimp are actually *worse* than humans at distinguishing subtle color \ndifferences \u2014 they seem to use a fast \"spectral scanning\" strategy rather than \nfine hue comparison. So 16 is the correct **receptor count**, not a measure of \ncolor acuity.\n- Bonus fact: their eyes move independently, and each eye alone gives a wide \nfield of view plus trinocular depth perception.\n\nSo my reasoning held up \u2014 the qualifier \"up to\" in the correct option is doing \nreal work, since 16 is the upper end rather than the typical value.\n\nTokens: \u2191 input 5.74K (total 29.19K) \u2022 cache hit 91.51% (total 90.32%) \u2022  \nreasoning 0 (total 1.08K) \u2022 \u2193 output 262 (total 2.54K) \u2022 $ (total 0.0020)\n\n\nEXAMPLE_COST: 0.002029404\n",
+  "stderr_tail": "[12/12/26 08:35:17] WARNING  No persistence_dir provided; falling   state.py:679\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 25s]

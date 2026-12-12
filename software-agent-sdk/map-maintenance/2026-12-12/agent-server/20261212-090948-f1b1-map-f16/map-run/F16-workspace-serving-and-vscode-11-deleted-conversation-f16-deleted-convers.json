@@ -1,0 +1,17 @@
+{
+  "file": "F16-workspace-serving-and-vscode.md",
+  "bullet": "Deleted conversation (`F16.deleted-conversation`).",
+  "ids": [
+    "F16.deleted-conversation"
+  ],
+  "line": 274,
+  "script": "control-agent-server api DELETE \"/api/conversations/$GID\" --expect 200\ncontrol-agent-server api GET \"/api/conversations/$GID\" --expect 404\ncontrol-agent-server api GET \"/api/conversations/$GID/workspace\" --expect 404 --check detail eq \"Conversation not found: $GID\" --save F16.deleted-conversation/root\ncontrol-agent-server api GET \"/api/conversations/$GID/workspace/index.html\" --expect 404\ntest -f \"$F/gone/index.html\"\n",
+  "exit_code": 0,
+  "elapsed_ms": 1538,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"DELETE\",\n    \"path\": \"/api/conversations/6e366d18-d998-48ec-a121-9428088c7709\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"16\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"success\": true\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 72\n}\n{\n  \"ok\": true,\n  \"status\": 404,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/6e366d18-d998-48ec-a121-9428088c7709\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 404,\n    \"headers\": {\n      \"content-length\": \"22\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": \"Not Found\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 69\n}\n{\n  \"ok\": true,\n  \"status\": 404,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/6e366d18-d998-48ec-a121-9428088c7709/workspace\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 404,\n    \"headers\": {\n      \"content-length\": \"73\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": \"Conversation not found: 6e366d18-d998-48ec-a121-9428088c7709\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 68,\n  \"checks\": [\n    {\n      \"check\": \"detail eq Conversation not found: 6e366d18-d998-48ec-a121-9428088c7709\",\n      \"ok\": true,\n      \"actual\": \"Conversation not found: 6e366d18-d998-48ec-a121-9428088c7709\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/7abb008c-aac0-5fcc-bad6-303c589e87e2/scratchpad/agent-server/20261212-090948-f1b1-map-f16/evidence/F16.deleted-conversation/root.json\"\n}\n{\n  \"ok\": true,\n  \"status\": 404,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/6e366d18-d998-48ec-a121-9428088c7709/workspace/index.html\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 404,\n    \"headers\": {\n      \"content-length\": \"73\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": \"Conversation not found: 6e366d18-d998-48ec-a121-9428088c7709\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 67\n}\n",
+  "stderr": ""
+}

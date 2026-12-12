@@ -1,0 +1,61 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/bash/bash_events/search",
+    "query": [
+      [
+        "kind__eq",
+        "BashCommand"
+      ],
+      [
+        "sort_order",
+        "TIMESTAMP_DESC"
+      ],
+      [
+        "limit",
+        "3"
+      ]
+    ],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "910",
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "command": "sleep 20",
+          "cwd": "/tmp/claude-0/-home-user/7abb008c-aac0-5fcc-bad6-303c589e87e2/scratchpad/agent-server/20261212-092259-206b-map-f33/fixtures/qa-f33/exec",
+          "timeout": 2,
+          "id": "cddf75ae28f04124a92554bb6dd0e75c",
+          "timestamp": "2026-12-12T09:23:19.243599Z",
+          "kind": "BashCommand"
+        },
+        {
+          "command": "pwd",
+          "cwd": "/tmp/claude-0/-home-user/7abb008c-aac0-5fcc-bad6-303c589e87e2/scratchpad/agent-server/20261212-092259-206b-map-f33/fixtures/qa-f33/exec",
+          "timeout": 30,
+          "id": "6c21c2b41c7e48ddac9d7f20c8a5e0ba",
+          "timestamp": "2026-12-12T09:23:19.234059Z",
+          "kind": "BashCommand"
+        },
+        {
+          "command": "echo qa-f33-out; echo qa-f33-err >&2; exit 3",
+          "cwd": "/tmp/claude-0/-home-user/7abb008c-aac0-5fcc-bad6-303c589e87e2/scratchpad/agent-server/20261212-092259-206b-map-f33/fixtures/qa-f33/exec",
+          "timeout": 30,
+          "id": "c38e846f01b24cf09aafc39f02da0957",
+          "timestamp": "2026-12-12T09:23:19.221230Z",
+          "kind": "BashCommand"
+        }
+      ],
+      "next_page_id": null
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 69
+}

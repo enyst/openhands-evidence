@@ -1,0 +1,62 @@
+{
+  "file": "F33-sdk-remote-client.md",
+  "bullet": "Server reason in HTTP errors (`F33.http-error-reason`), known bug #7479.",
+  "ids": [
+    "F33.http-error-reason"
+  ],
+  "line": 1303,
+  "script": "control-agent-server exec --env PYTHONPATH=\"$F33\" --save F33.http-error-reason/probe -- .venv/bin/python - <<'PY'\nimport httpx\nimport f33\nfrom openhands.sdk import Conversation\n\nconv = Conversation(agent=f33.agent(), workspace=f33.workspace(\"reason\"), visualizer=None, delete_on_close=False)\nseen = {}\nfor name, call in ((\"fork\", lambda: conv.fork(from_event_id=\"qa-f33-no-such-event\")), (\"title\", lambda: conv.set_title(\"\"))):\n    try:\n        call()\n        seen[name] = None\n    except httpx.HTTPStatusError as e:\n        seen[name] = {\"status\": e.response.status_code, \"body\": e.response.json(), \"message\": str(e)}\nf33.emit(\"reason\", cid=str(conv.id), **seen)\nconv.close()\nPY\ncontrol-agent-server assert --json \"$F33/reason.json\" --check fork.status eq 404 --check fork.body.detail eq 'Unknown from_event_id: qa-f33-no-such-event' \\\n  --check title.status eq 422 --check title.body.detail.0.msg contains 'at least 1 character'\ncontrol-agent-server assert --json \"$F33/reason.json\" --check fork.message contains 'Unknown from_event_id: qa-f33-no-such-event' \\\n  --check title.message contains 'at least 1 character'  # bug: value.fork.message contains '404 Not Found' && checks.0.actual not-contains 'Unknown from_event_id' && checks.1.actual not-contains 'at least 1 character'\n",
+  "exit_code": 1,
+  "elapsed_ms": 11700,
+  "failed_line": 19,
+  "failed_command": "control-agent-server assert --json \"$F33/reason.json\" --check fork.message contains 'Unknown from_event_id: qa-f33-no-such-event' --check title.message contains 'at least 1 character'",
+  "failed_status": 1,
+  "observation": {
+    "ok": false,
+    "value": {
+      "cid": "cc090229-126a-4d41-b283-05f6954ba878",
+      "fork": {
+        "body": {
+          "detail": "Unknown from_event_id: qa-f33-no-such-event"
+        },
+        "message": "Client error '404 Not Found' for url 'http://127.0.0.1:60457/api/conversations/cc090229-126a-4d41-b283-05f6954ba878/fork'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404",
+        "status": 404
+      },
+      "title": {
+        "body": {
+          "detail": [
+            {
+              "ctx": {
+                "min_length": 1
+              },
+              "input": "",
+              "loc": [
+                "body",
+                "title"
+              ],
+              "msg": "String should have at least 1 character",
+              "type": "string_too_short"
+            }
+          ]
+        },
+        "message": "Client error '422 Unprocessable Content' for url 'http://127.0.0.1:60457/api/conversations/cc090229-126a-4d41-b283-05f6954ba878'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422",
+        "status": 422
+      }
+    },
+    "checks": [
+      {
+        "check": "fork.message contains Unknown from_event_id: qa-f33-no-such-event",
+        "ok": false,
+        "actual": "Client error '404 Not Found' for url 'http://127.0.0.1:60457/api/conversations/cc090229-126a-4d41-b283-05f6954ba878/fork'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/\u2026"
+      },
+      {
+        "check": "title.message contains at least 1 character",
+        "ok": false,
+        "actual": "Client error '422 Unprocessable Content' for url 'http://127.0.0.1:60457/api/conversations/cc090229-126a-4d41-b283-05f6954ba878'\nFor more information check: https://developer.mozilla.org/en-US/docs/We\u2026"
+      }
+    ],
+    "hint": "failed check: fork.message contains Unknown from_event_id: qa-f33-no-such-event; title.message contains at least 1 character"
+  },
+  "stdout": "{\n  \"ok\": true,\n  \"exit_code\": 0,\n  \"elapsed_ms\": 10787,\n  \"stdout_tail\": \"{\\\"cid\\\": \\\"cc090229-126a-4d41-b283-05f6954ba878\\\", \\\"fork\\\": {\\\"body\\\": {\\\"detail\\\": \\\"Unknown from_event_id: qa-f33-no-such-event\\\"}, \\\"message\\\": \\\"Client error '404 Not Found' for url 'http://127.0.0.1:60457/api/conversations/cc090229-126a-4d41-b283-05f6954ba878/fork'\\\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404\\\", \\\"status\\\": 404}, \\\"title\\\": {\\\"body\\\": {\\\"detail\\\": [{\\\"ctx\\\": {\\\"min_length\\\": 1}, \\\"input\\\": \\\"\\\", \\\"loc\\\": [\\\"body\\\", \\\"title\\\"], \\\"msg\\\": \\\"String should have at least 1 character\\\", \\\"type\\\": \\\"string_too_short\\\"}]}, \\\"message\\\": \\\"Client error '422 Unprocessable Content' for url 'http://127.0.0.1:60457/api/conversations/cc090229-126a-4d41-b283-05f6954ba878'\\\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422\\\", \\\"status\\\": 422}}\\n\",\n  \"stderr_tail\": \"   \\u2502   error \\u2502                           \\n                             \\u2502    828 \\u2502   \\u2502   messa \\u2502                           \\n                             \\u2502 \\u2771  829 \\u2502   \\u2502   raise \\u2502                           \\n                             \\u2502    830 \\u2502             \\u2502                           \\n                             \\u2502    831 \\u2502   def json( \\u2502                           \\n                             \\u2502    832 \\u2502   \\u2502   retur \\u2502                           \\n                             \\u2570\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u256f                           \\n                             HTTPStatusError: Client                            \\n                             error '422 Unprocessable                           \\n                             Content' for url                                   \\n                             'http://127.0.0.1:60457/                           \\n                             api/conversations/cc0902                           \\n                             29-126a-4d41-b283-05f695                           \\n                             4ba878'                                            \\n                             For more information                               \\n                             check:                                             \\n                             https://developer.mozill                           \\n                             a.org/en-US/docs/Web/HTT                           \\n                             P/Status/422                                       \\n\",\n  \"saved\": \"/tmp/claude-0/-home-user/7abb008c-aac0-5fcc-bad6-303c589e87e2/scratchpad/agent-server/20261212-092259-206b-map-f33/evidence/F33.http-error-reason/probe.json\"\n}\n{\n  \"ok\": true,\n  \"value\": {\n    \"cid\": \"cc090229-126a-4d41-b283-05f6954ba878\",\n    \"fork\": {\n      \"body\": {\n        \"detail\": \"Unknown from_event_id: qa-f33-no-such-event\"\n      },\n      \"message\": \"Client error '404 Not Found' for url 'http://127.0.0.1:60457/api/conversations/cc090229-126a-4d41-b283-05f6954ba878/fork'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404\",\n      \"status\": 404\n    },\n    \"title\": {\n      \"body\": {\n        \"detail\": [\n          {\n            \"ctx\": {\n              \"min_length\": 1\n            },\n            \"input\": \"\",\n            \"loc\": [\n              \"body\",\n              \"title\"\n            ],\n            \"msg\": \"String should have at least 1 character\",\n            \"type\": \"string_too_short\"\n          }\n        ]\n      },\n      \"message\": \"Client error '422 Unprocessable Content' for url 'http://127.0.0.1:60457/api/conversations/cc090229-126a-4d41-b283-05f6954ba878'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422\",\n      \"status\": 422\n    }\n  },\n  \"checks\": [\n    {\n      \"check\": \"fork.status eq 404\",\n      \"ok\": true,\n      \"actual\": \"404\"\n    },\n    {\n      \"check\": \"fork.body.detail eq Unknown from_event_id: qa-f33-no-such-event\",\n      \"ok\": true,\n      \"actual\": \"Unknown from_event_id: qa-f33-no-such-event\"\n    },\n    {\n      \"check\": \"title.status eq 422\",\n      \"ok\": true,\n      \"actual\": \"422\"\n    },\n    {\n      \"check\": \"title.body.detail.0.msg contains at least 1 character\",\n      \"ok\": true,\n      \"actual\": \"String should have at least 1 character\"\n    }\n  ]\n}\n{\n  \"ok\": false,\n  \"value\": {\n    \"cid\": \"cc090229-126a-4d41-b283-05f6954ba878\",\n    \"fork\": {\n      \"body\": {\n        \"detail\": \"Unknown from_event_id: qa-f33-no-such-event\"\n      },\n      \"message\": \"Client error '404 Not Found' for url 'http://127.0.0.1:60457/api/conversations/cc090229-126a-4d41-b283-05f6954ba878/fork'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404\",\n      \"status\": 404\n    },\n    \"title\": {\n      \"body\": {\n        \"detail\": [\n          {\n            \"ctx\": {\n              \"min_length\": 1\n            },\n            \"input\": \"\",\n            \"loc\": [\n              \"body\",\n              \"title\"\n            ],\n            \"msg\": \"String should have at least 1 character\",\n            \"type\": \"string_too_short\"\n          }\n        ]\n      },\n      \"message\": \"Client error '422 Unprocessable Content' for url 'http://127.0.0.1:60457/api/conversations/cc090229-126a-4d41-b283-05f6954ba878'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/422\",\n      \"status\": 422\n    }\n  },\n  \"checks\": [\n    {\n      \"check\": \"fork.message contains Unknown from_event_id: qa-f33-no-such-event\",\n      \"ok\": false,\n      \"actual\": \"Client error '404 Not Found' for url 'http://127.0.0.1:60457/api/conversations/cc090229-126a-4d41-b283-05f6954ba878/fork'\\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/\\u2026\"\n    },\n    {\n      \"check\": \"title.message contains at least 1 character\",\n      \"ok\": false,\n      \"actual\": \"Client error '422 Unprocessable Content' for url 'http://127.0.0.1:60457/api/conversations/cc090229-126a-4d41-b283-05f6954ba878'\\nFor more information check: https://developer.mozilla.org/en-US/docs/We\\u2026\"\n    }\n  ],\n  \"hint\": \"failed check: fork.message contains Unknown from_event_id: qa-f33-no-such-event; title.message contains at least 1 character\"\n}\n",
+  "stderr": ""
+}

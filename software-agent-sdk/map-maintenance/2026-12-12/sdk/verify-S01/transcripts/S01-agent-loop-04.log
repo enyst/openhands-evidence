@@ -1,0 +1,84 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S01/loop --arg multiline-args \
+  --check compact.action_typed eq true --check compact.path_kept eq true --check compact.saw_content eq true \
+  --check pretty_valid.action_typed eq true --check pretty_valid.saw_content eq true \
+  --check pretty_multiline.action_typed eq true --check pretty_multiline.path_kept eq true \
+  --check pretty_multiline.saw_content eq true --check pretty_multiline.agent_errors len-eq 0
+{
+  "ok": true,
+  "mode": "multiline-args",
+  "compact": {
+    "status": "finished",
+    "action_typed": true,
+    "path_kept": true,
+    "saw_content": true,
+    "agent_errors": []
+  },
+  "pretty_valid": {
+    "status": "finished",
+    "action_typed": true,
+    "path_kept": true,
+    "saw_content": true,
+    "agent_errors": []
+  },
+  "pretty_multiline": {
+    "status": "finished",
+    "action_typed": false,
+    "path_kept": false,
+    "saw_content": false,
+    "agent_errors": [
+      "Error validating tool 'file_editor': Expecting property name enclosed in double quotes: line 1 column 20 (char 19). Arguments: unparseable JSON"
+    ]
+  },
+  "_exit": 0,
+  "_seconds": 7.3,
+  "checks": [
+    {
+      "check": "compact.action_typed eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "compact.path_kept eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "compact.saw_content eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "pretty_valid.action_typed eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "pretty_valid.saw_content eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "pretty_multiline.action_typed eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "pretty_multiline.path_kept eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "pretty_multiline.saw_content eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "pretty_multiline.agent_errors len-eq 0",
+      "ok": false,
+      "actual": "[\"Error validating tool 'file_editor': Expecting property name enclosed in double quotes: line 1 column 20 (char 19). Arguments: unparseable JSON\"]"
+    }
+  ]
+}
+
+[exit 1 after 8s]
