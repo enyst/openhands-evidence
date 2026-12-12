@@ -1,0 +1,46 @@
+{
+  "pr": "https://github.com/OpenHands/OpenHands/pull/20666",
+  "issue": "https://github.com/OpenHands/OpenHands/issues/20663",
+  "base": "acc0cc4ebcbf010c908ac4dd9db89015b3836319",
+  "head": "89cd07d77fe59b0da7f144c279ee161f9bc09c82",
+  "dateUTC": "2026-12-12",
+  "policy": "arbitrary",
+  "trackedSourceFiles": 1645,
+  "beforeSeverityCounts": {
+    "1": 1555,
+    "2": 90
+  },
+  "afterSeverityCounts": {
+    "1": 6,
+    "2": 1639
+  },
+  "warningToErrorTransitions": 1549,
+  "downgrades": 0,
+  "focusedTests": 152,
+  "focusedTestFiles": 5,
+  "fullLintWarnings": 31,
+  "fullLintErrors": 0,
+  "fullLintTypecheckFormatting": "passed",
+  "combinedHead": "c029d93f5839bb6236cc8e07179689cc0649ada7",
+  "combinedTests": 163,
+  "combinedWarnings": 30,
+  "combinedErrors": 0,
+  "sourceSHA256": {
+    ".agents/skills/frontend-development/references/guide.md": "1e2bf343b955a4443bfdb9a83ae8b134d7874fd1ea242b6e46be53e1c356ef58",
+    "__tests__/scripts/arbitrary-values-lint.test.ts": "73c5ce5624b7818bccd2b42073f204674666160b0485b0b98e2f469f56801a4a",
+    "__tests__/scripts/raw-colors-lint.test.ts": "ddfc34f94798b60da1e65736d5290e262e8ab784981aa2e47555ad691941477d",
+    "eslint.config.js": "6f1a8d69d3ccca212ba40df084ba46cf1b09eda790f0e33610763aebfd9fc525"
+  },
+  "limits": [
+    "Non-functional lint configuration, test and contributor-guide changes; only source edit is removal of an unused JSX comment in PR20668.",
+    "Runtime Canvas behavior is unchanged; no fresh UI capture or LLM call was needed or made.",
+    "A broad scripts-directory attempt was stopped after sandbox-sensitive launcher/network suites; the completed runs select only the five ESLint guard suites.",
+    "Known repo-level pull_request_target startup failures are tracked in issue20653; current registered and required checks are reviewed separately."
+  ],
+  "reproduction": [
+    "npm ci (committed lock; npm11.12.1)",
+    "npx vitest run __tests__/scripts/arbitrary-values-lint.test.ts __tests__/scripts/inline-styles-lint.test.ts __tests__/scripts/static-classes-lint.test.ts __tests__/scripts/raw-colors-lint.test.ts __tests__/scripts/restyle-lint.test.ts",
+    "npm run lint"
+  ],
+  "attribution": "AI-generated verification report on Engel Nyst\u2019s behalf."
+}

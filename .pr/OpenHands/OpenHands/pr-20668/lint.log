@@ -1,0 +1,90 @@
+
+> @openhands/agent-canvas@1.53.0 prelint
+> npm run make-i18n
+
+
+> @openhands/agent-canvas@1.53.0 make-i18n
+> node scripts/make-i18n-translations.cjs
+
+
+> @openhands/agent-canvas@1.53.0 lint
+> npm run typecheck && eslint src && prettier --check src/**/*.{ts,tsx}
+
+
+> @openhands/agent-canvas@1.53.0 typecheck
+> react-router typegen && tsc
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./src/styles/agent-server-ui-style-scope" without a file extension (vite.config.ts:16:8). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./src/styles/agent-server-ui-style-scope" without a file extension (vite.config.ts:16:8). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+/private<worktree>/src/components/conversation-events/chat/event-message-components/corrective-nudge-message.tsx
+  19:19  warning  "mt-[5px]" hardcodes an off-token value. Use "mt-1.25" instead (same value, on the scale)  shadcn/no-arbitrary-values
+
+/private<worktree>/src/components/conversation-events/chat/messages.tsx
+   985:28  warning  Compilation Skipped: Use of incompatible library
+
+This API returns functions which cannot be memoized without leading to stale UI. To prevent this, by default React Compiler will skip memoizing this component/hook. However, you may see issues if values from this API are passed to other components/hooks that are memoized.
+
+/private<worktree>/src/components/conversation-events/chat/messages.tsx:985:28
+  983 |     );
+  984 |
+> 985 |     const rowVirtualizer = useVirtualizer({
+      |                            ^^^^^^^^^^^^^^ TanStack Virtual's `useVirtualizer()` API returns functions that cannot be memoized safely
+  986 |       count: renderedItems.length,
+  987 |       getScrollElement: () => scrollParent ?? null,
+  988 |       getItemKey,  react-hooks/incompatible-library
+  1235:21  warning  Inline style sets height. Style through classes; use CSS custom properties for dynamic values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              shadcn/no-inline-styles
+  1236:20  warning  Inline style sets width. Style through classes; use CSS custom properties for dynamic values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               shadcn/no-inline-styles
+  1237:23  warning  Inline style sets position. Style through classes; use CSS custom properties for dynamic values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            shadcn/no-inline-styles
+  1242:25  warning  Inline style sets flexShrink. Style through classes; use CSS custom properties for dynamic values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          shadcn/no-inline-styles
+  1275:29  warning  Inline style sets position. Style through classes; use CSS custom properties for dynamic values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            shadcn/no-inline-styles
+  1276:24  warning  Inline style sets top. Style through classes; use CSS custom properties for dynamic values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 shadcn/no-inline-styles
+  1277:25  warning  Inline style sets left. Style through classes; use CSS custom properties for dynamic values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                shadcn/no-inline-styles
+  1278:26  warning  Inline style sets width. Style through classes; use CSS custom properties for dynamic values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               shadcn/no-inline-styles
+  1282:30  warning  Inline style sets transform. Style through classes; use CSS custom properties for dynamic values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           shadcn/no-inline-styles
+
+/private<worktree>/src/components/features/automations/detail/run-logs-modal.tsx
+  256:26  warning  "border-[var(--oh-primary)]" hardcodes an off-token value. Use a theme token or scale value instead  shadcn/no-arbitrary-values
+
+/private<worktree>/src/components/features/conversation-panel/budget-progress-bar.tsx
+  24:18  warning  Inline style sets width. Style through classes; use CSS custom properties for dynamic values  shadcn/no-inline-styles
+
+/private<worktree>/src/components/features/conversation-panel/cloud-new-conversation-menu.tsx
+  261:21  warning  Inline style sets position. Style through classes; use CSS custom properties for dynamic values                                                                         shadcn/no-inline-styles
+  262:16  warning  Inline style sets top. Style through classes; use CSS custom properties for dynamic values                                                                              shadcn/no-inline-styles
+  263:17  warning  Inline style sets left. Style through classes; use CSS custom properties for dynamic values                                                                             shadcn/no-inline-styles
+  264:18  warning  Inline style sets width. Style through classes; use CSS custom properties for dynamic values                                                                            shadcn/no-inline-styles
+  368:27  warning  "dark:text-[#F87171]" hardcodes a color. Nearest theme tokens: dark:text-status-error, dark:text-danger. Use one of those, or declare --color-<name> in src/styles.css  shadcn/no-arbitrary-values
+
+/private<worktree>/src/components/features/conversation-panel/conversation-card/conversation-tag-chips.tsx
+  316:25  warning  Inline style sets position. Style through classes; use CSS custom properties for dynamic values  shadcn/no-inline-styles
+  317:20  warning  Inline style sets top. Style through classes; use CSS custom properties for dynamic values       shadcn/no-inline-styles
+  318:21  warning  Inline style sets left. Style through classes; use CSS custom properties for dynamic values      shadcn/no-inline-styles
+
+/private<worktree>/src/components/features/conversation-panel/exit-conversation-modal.tsx
+  34:23  warning  "bg-[#C63143]" hardcodes a color and no declared theme color is close to it. Use one of: accent, acp-settings-divider, acp-settings-muted, background, base-secondary, basic, border, border-input, border-subtle, canvas-background, canvas-base, canvas-update (+83 more), or declare --color-<name> in src/styles.css  shadcn/no-arbitrary-values
+
+/private<worktree>/src/components/features/setup-guide/super-admin-setup-guide.tsx
+  346:33  warning  Inline style sets width. Style through classes; use CSS custom properties for dynamic values  shadcn/no-inline-styles
+
+/private<worktree>/src/components/features/sidebar/mars-session-panel.tsx
+  285:22  warning  "w-[calc(100%+0.625rem)]" hardcodes an off-token value. Use a theme token or scale value instead  shadcn/no-arbitrary-values
+  322:21  warning  "max-h-[40vh]" hardcodes an off-token value. Use a theme token or scale value instead             shadcn/no-arbitrary-values
+
+/private<worktree>/src/components/features/skills/skill-card-pill-row.tsx
+  258:25  warning  Inline style sets position. Style through classes; use CSS custom properties for dynamic values  shadcn/no-inline-styles
+  259:20  warning  Inline style sets top. Style through classes; use CSS custom properties for dynamic values       shadcn/no-inline-styles
+  260:21  warning  Inline style sets left. Style through classes; use CSS custom properties for dynamic values      shadcn/no-inline-styles
+
+/private<worktree>/src/components/shared/risk-alert.tsx
+  24:11  warning  "dark:border-[#FF0006]" hardcodes a color. Nearest theme tokens: dark:border-status-error, dark:border-danger. Use one of those, or declare --color-<name> in src/styles.css  shadcn/no-arbitrary-values
+  24:11  warning  "dark:bg-[#4A0709]" hardcodes a color. Nearest theme tokens: dark:bg-base-secondary. Use one of those, or declare --color-<name> in src/styles.css                            shadcn/no-arbitrary-values
+
+✖ 30 problems (0 errors, 30 warnings)
+
+Checking formatting...
+All matched files use Prettier code style!
