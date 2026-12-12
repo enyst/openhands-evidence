@@ -23,3 +23,7 @@ inbox turned on through Settings › Experimental. Ledger: `ledger.jsonl` (10 pa
 | Inbox off again: ordinary list back, /api/inbox 404 | inbox-off-again.png |
 
 Raw recordings: inbox-walkthrough.mp4 (turn on → resolve → reopen → answer), inbox-walkthrough-2.mp4 (paused/working, Load more, phone, turn off).
+
+## Upstream build (OpenHands/OpenHands @ claude/project-thread-w3a28f)
+
+Same SDK branch, Paper, DeepSeek. `upstream/four-groups.png`: asking under Needs you, working, idle, auto-resolved with the judge's note. Resolve moved the idle row to Resolved (Idle 0 / Resolved 2), Reopen brought it back, Inbox off restored the ordinary list (`upstream/off.png`). Ledger: `upstream/ledger.jsonl`.
