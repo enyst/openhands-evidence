@@ -1,0 +1,131 @@
+{
+  "ok": true,
+  "file": "F40-ask-user.md",
+  "summary": {
+    "pass": 9,
+    "fail": 0,
+    "xfail": 1,
+    "xpass": 0,
+    "blocked": 0,
+    "skipped": 0,
+    "no-commands": 0
+  },
+  "bullets": [
+    {
+      "bullet": "Preconditions",
+      "ids": [],
+      "line": 82,
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_ms": 2315,
+      "transcript": "/tmp/agent-server-verify/20261214-090033-f93f-map-f40/evidence/map-run/F40-ask-user-00-preconditions.json"
+    },
+    {
+      "bullet": "Picked, not given (`F40.catalog`, `F40.picked`).",
+      "ids": [
+        "F40.catalog",
+        "F40.picked"
+      ],
+      "line": 95,
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_ms": 4108,
+      "transcript": "/tmp/agent-server-verify/20261214-090033-f93f-map-f40/evidence/map-run/F40-ask-user-01-picked-not-given-f40-catalog-f40-picked.json"
+    },
+    {
+      "bullet": "Model-backed: the agent asks (`F40.question-event`).",
+      "ids": [
+        "F40.question-event"
+      ],
+      "line": 110,
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_ms": 8127,
+      "transcript": "/tmp/agent-server-verify/20261214-090033-f93f-map-f40/evidence/map-run/F40-ask-user-02-model-backed-the-agent-asks-f40-question.json"
+    },
+    {
+      "bullet": "Refused answers (`F40.answer-errors`).",
+      "ids": [
+        "F40.answer-errors"
+      ],
+      "line": 129,
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_ms": 3970,
+      "transcript": "/tmp/agent-server-verify/20261214-090033-f93f-map-f40/evidence/map-run/F40-ask-user-03-refused-answers-f40-answer-errors.json"
+    },
+    {
+      "bullet": "Answer on the card (`F40.answer`).",
+      "ids": [
+        "F40.answer"
+      ],
+      "line": 147,
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_ms": 8239,
+      "transcript": "/tmp/agent-server-verify/20261214-090033-f93f-map-f40/evidence/map-run/F40-ask-user-04-answer-on-the-card-f40-answer.json"
+    },
+    {
+      "bullet": "Answer in the chat (`F40.chat-reply`).",
+      "ids": [
+        "F40.chat-reply"
+      ],
+      "line": 169,
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_ms": 5755,
+      "transcript": "/tmp/agent-server-verify/20261214-090033-f93f-map-f40/evidence/map-run/F40-ask-user-05-answer-in-the-chat-f40-chat-reply.json"
+    },
+    {
+      "bullet": "A Stop hook does not run over a question (`F40.stop-hook-waits`).",
+      "ids": [
+        "F40.stop-hook-waits"
+      ],
+      "line": 183,
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_ms": 9232,
+      "transcript": "/tmp/agent-server-verify/20261214-090033-f93f-map-f40/evidence/map-run/F40-ask-user-06-a-stop-hook-does-not-run-over-a-question.json"
+    },
+    {
+      "bullet": "A goal stops on the question (`F40.goal-asked`).",
+      "ids": [
+        "F40.goal-asked"
+      ],
+      "line": 207,
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_ms": 15135,
+      "transcript": "/tmp/agent-server-verify/20261214-090033-f93f-map-f40/evidence/map-run/F40-ask-user-07-a-goal-stops-on-the-question-f40-goal-as.json"
+    },
+    {
+      "bullet": "A question left on an abandoned branch (`F40.goal-abandoned-branch`), known bug #6907.",
+      "ids": [
+        "F40.goal-abandoned-branch"
+      ],
+      "line": 236,
+      "status": "xfail",
+      "exit_code": 1,
+      "elapsed_ms": 10970,
+      "transcript": "/tmp/agent-server-verify/20261214-090033-f93f-map-f40/evidence/map-run/F40-ask-user-08-a-question-left-on-an-abandoned-branch-f.json",
+      "failed_line": 13,
+      "failed_command": "control-agent-server assert --check events.0.value matches '\"status\": \"(complete|capped)\"'",
+      "stdout_tail": "3224e8-6c8e-45ea-b471-3a9b132ad3bf\",\n    \"total\": 24,\n    \"kinds\": {\n      \"SystemPromptEvent\": 1,\n      \"MessageEvent\": 5,\n      \"ConversationStateUpdateEvent\": 16,\n      \"ActionEvent\": 1,\n      \"ObservationEvent\": 1\n    },\n    \"matching\": 2,\n    \"events\": [\n      {\n        \"id\": \"192d8a8c-fef1-44c5-a03a-262769549455\",\n        \"kind\": \"ConversationStateUpdateEvent\",\n        \"source\": \"environment\",\n        \"timestamp\": \"2026-12-14T09:02:24.825682\",\n        \"key\": \"goal\",\n        \"value\": \"{\\\"active\\\": false, \\\"status\\\": \\\"interrupted\\\", \\\"iteration\\\": 0, \\\"max_iterations\\\": 1, \\\"objective\\\": \\\"QA_F40_NEW Reply with the single word ok.\\\", \\\"verdict\\\": null}\"\n      }\n    ],\n    \"saved\": \"/tmp/agent-server-verify/20261214-090033-f93f-map-f40/evidence/F40.goal-abandoned-branch/goal.json\"\n  },\n  \"checks\": [\n    {\n      \"check\": \"events.0.value matches \\\"status\\\": \\\"(complete|capped)\\\"\",\n      \"ok\": false,\n      \"actual\": \"{\\\"active\\\": false, \\\"status\\\": \\\"interrupted\\\", \\\"iteration\\\": 0, \\\"max_iterations\\\": 1, \\\"objective\\\": \\\"QA_F40_NEW Reply with the single word ok.\\\", \\\"verdict\\\": null}\"\n    }\n  ],\n  \"hint\": \"failed check: events.0.value matches \\\"status\\\": \\\"(complete|capped)\\\"\"\n}\n",
+      "stderr_tail": "",
+      "bug_predicate": "value.events.0.value contains interrupted"
+    },
+    {
+      "bullet": "TypeScript client (`F40.ts-client`).",
+      "ids": [
+        "F40.ts-client"
+      ],
+      "line": 264,
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_ms": 21601,
+      "transcript": "/tmp/agent-server-verify/20261214-090033-f93f-map-f40/evidence/map-run/F40-ask-user-09-typescript-client-f40-ts-client.json"
+    }
+  ],
+  "run": "/tmp/agent-server-verify/20261214-090033-f93f-map-f40",
+  "launch_flags": []
+}
