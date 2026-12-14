@@ -1,0 +1,15 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "WORKFLOW COMPLETE" -- python examples/01_standalone_sdk/24_planning_agent_workflow.py
+{
+  "exit": 0,
+  "seconds": 99.9,
+  "result": {
+    "title": "Some headline",
+    "url": "https://example.com/some-headline"
+  },
+  "stdout_tail": "Result: Implemented the web scraper project per `.agents_tmp/PLAN.md`.\n\n## Files created\n\n```\nscraper.py                  # registry, fetch, parse, save, CLI\nrequirements.txt            # requests>=2.31, beautifulsoup4>=4.12, lxml>=5.0\nrequirements-dev.txt        # pytest>=7.4\n.gitignore                  # output/, __pycache__/, .venv/, .pytest_cache/\nREADME.md                   # usage, options, output shape, adding a site\ntests/__init__.py\ntests/fixtures/sample_listing.html\ntests/test_fetch.py  tests/...\n\n================================================================================\nWORKFLOW COMPLETE\n================================================================================\nProject files created in: /tmp/tmp3fv9vjdg\n\nCreated files:\n  - requirements.txt\n  - scraper.py\n  - README.md\n  - .gitignore\n  - requirements-dev.txt\n  - .agents_tmp/PLAN.md\n  - tests/test_cli.py\n  - tests/test_save.py\n  - tests/test_fetch.py\n  - tests/__init__.py\n  - tests/test_parse.py\n  - __pycache__/scraper.cpython-313.pyc\n  - .pytest_cache/CACHEDIR.TAG\n  - .pytest_cache/README.md\n  - .pytest_cache/.gitignore\n  - .pytest_cache/v/cache/nodeids\n  - tests/fixtures/sample_listing.html\n  - tests/__pycache__/test_cli.cpython-313-pytest-9.1.1.pyc\n  - tests/__pycache__/test_save.cpython-313-pytest-9.1.1.pyc\n  - tests/__pycache__/test_parse.cpython-313-pytest-9.1.1.pyc\n  - tests/__pycache__/__init__.cpython-313.pyc\n  - tests/__pycache__/test_fetch.cpython-313-pytest-9.1.1.pyc\nEXAMPLE_COST: 0.054855252\n",
+  "stderr_tail": "[12/14/26 09:37:09] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n[12/14/26 09:37:40] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 100s]

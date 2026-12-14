@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/756f0b2b-0c7d-4a57-b100-c4a30fdc7282/fork",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "tags": {
+        "Bad-Key": "x"
+      }
+    },
+    "files": []
+  },
+  "response": {
+    "status": 422,
+    "headers": {
+      "content-length": "271",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": [
+        {
+          "type": "value_error",
+          "loc": [
+            "body",
+            "tags"
+          ],
+          "msg": "Value error, Tag key 'Bad-Key' is invalid: keys must be lowercase alphanumeric only",
+          "input": {
+            "Bad-Key": "<redacted>"
+          },
+          "ctx": {
+            "error": "Tag key 'Bad-Key' is invalid: keys must be lowercase alphanumeric only"
+          }
+        }
+      ]
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 49
+}

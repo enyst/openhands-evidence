@@ -1,0 +1,121 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+CID=$(control-sdk conversation new --script S05/write_and_read.json --field id)
+control-sdk conversation send "$CID" --text "Write notes.txt" --run --check execution_status eq finished
+control-sdk program S05/damaged_log --arg "$CID" --arg corrupt \
+  --check reopen_error missing --check lost_beyond_damaged eq 0 --check stand_ins eq 1
+{
+  "ok": true,
+  "id": "e2bfd392-9396-41dc-960a-df721d2da71c",
+  "execution_status": "finished",
+  "event_count": 10,
+  "kinds": [
+    "ActionEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "notes.txt has two lines",
+  "accumulated_cost": 0.0,
+  "tools": [
+    "terminal",
+    "file_editor",
+    "task_tracker"
+  ],
+  "script_left": 0,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    }
+  ]
+}
+{
+  "ok": true,
+  "mode": "corrupt",
+  "damaged": "event-00003-b9afc1d6-1fa6-4743-a286-a7f51bdb44b9.json",
+  "events_before": 10,
+  "events_after": 9,
+  "stand_ins": 1,
+  "lost_beyond_damaged": 0,
+  "reopen_error": null,
+  "_exit": 0,
+  "_seconds": 4.1,
+  "checks": [
+    {
+      "check": "reopen_error missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "lost_beyond_damaged eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "stand_ins eq 1",
+      "ok": true,
+      "actual": "1"
+    }
+  ]
+}
+
+[exit 0 after 12s]
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+CID=$(control-sdk conversation new --script S05/write_and_read.json --field id)
+control-sdk conversation send "$CID" --text "Write notes.txt" --run --check execution_status eq finished
+control-sdk program S05/damaged_log --arg "$CID" --arg delete \
+  --check reopen_error missing --check lost_beyond_damaged eq 0
+{
+  "ok": true,
+  "id": "a0418094-7f1a-4638-bd1b-2d3fecf2d11f",
+  "execution_status": "finished",
+  "event_count": 10,
+  "kinds": [
+    "ActionEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "notes.txt has two lines",
+  "accumulated_cost": 0.0,
+  "tools": [
+    "terminal",
+    "file_editor",
+    "task_tracker"
+  ],
+  "script_left": 0,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    }
+  ]
+}
+{
+  "ok": true,
+  "mode": "delete",
+  "damaged": "event-00003-f615f44c-475d-4bb2-8f7e-9e03c78f2120.json",
+  "events_before": 10,
+  "events_after": 9,
+  "stand_ins": 0,
+  "lost_beyond_damaged": 0,
+  "reopen_error": null,
+  "_exit": 0,
+  "_seconds": 3.6,
+  "checks": [
+    {
+      "check": "reopen_error missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "lost_beyond_damaged eq 0",
+      "ok": true,
+      "actual": "0"
+    }
+  ]
+}
+
+[exit 0 after 13s]

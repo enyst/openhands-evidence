@@ -1,0 +1,31 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/profiles/qa-f24-custom/validate",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "llm": {
+        "model": "codex-qa-f24-preview",
+        "auth_type": "subscription"
+      }
+    },
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "167",
+      "content-type": "application/json"
+    },
+    "body": {
+      "valid": false,
+      "error": {
+        "type": "LLMAuthenticationError",
+        "message": "litellm.AuthenticationError: AuthenticationError: OpenAIException - {\"detail\":\"Unauthorized\"}"
+      }
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 574
+}

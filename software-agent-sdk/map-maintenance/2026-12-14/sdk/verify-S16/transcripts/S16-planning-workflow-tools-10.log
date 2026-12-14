@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output EXAMPLE_COST -- python examples/01_standalone_sdk/52_dynamic_workflow.py
+{
+  "exit": 0,
+  "seconds": 177.8,
+  "result": null,
+  "stdout_tail": "sts/agent_server/test_secret_redaction.py::test_redacts_nested_secrets_and_de\ntects_configured_exposure`\n- \n`tests/agent_server/test_async_store.py::test_concurrent_roundtrip_cancellation_\nand_failed_write_recovery`\n- \n`tests/agent_server/test_storage_selectors.py::test_selector_boundaries_reject_i\nnvalid_paths_and_preserve_scope`\n- \n`tests/agent_server/test_middleware.py::test_middleware_fail_closed_auth_and_err\nor_sanitization_ordering`\n- \n`tests/agent_server/test_session_protocol.py::test_tampered_session_frames_and_k\ney_hash_rejection`\n\n## Audit notes\n\nBoth Workspace and Agent Server were auditable from the supplied reports; \nneither was skipped. The Workspace report verified both source and test \ndirectories and used three read-only commands. The Agent Server report verified \n264 source entries and 198 test entries, but explicitly limited inspection to \nfile inventory, filenames, and an import-reference scan; its source bodies were \nnot opened. SDK and Tools evidence comes from an additional read-only \ninventory/reference scan. Zero-reference findings are static heuristics\u2014modules \nmay still receive indirect or dynamic coverage\u2014so they identify next-test \ncandidates rather than proven defects. No tests were executed, no commands \nmodified files, and no repository changes were made.\n\nTokens: \u2191 input 13.96K (total 273.39K) \u2022 cache hit 73.34% (total 75.24%) \u2022  \nreasoning 99 (total 16.13K) \u2022 \u2193 output 2.6K (total 33.79K) \u2022 $ (total 0.0621)\n\nEXAMPLE_COST: 0.062086775999999996\n",
+  "stderr_tail": "[12/14/26 09:39:06] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 178s]

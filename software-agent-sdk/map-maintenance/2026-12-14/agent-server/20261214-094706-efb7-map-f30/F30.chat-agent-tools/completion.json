@@ -1,0 +1,64 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "query": [],
+    "auth": "bearer",
+    "body": {
+      "model": "openhands_deepseek-flash",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Use the terminal to run exactly: echo QA_F30_TOOL_RAN > qa_f30_tool.txt  Then reply DONE."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "qa_f30_client_tool",
+            "description": "QA client tool",
+            "parameters": {
+              "type": "object",
+              "properties": {}
+            }
+          }
+        }
+      ],
+      "tool_choice": "required",
+      "parallel_tool_calls": false
+    },
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "305",
+      "content-type": "application/json",
+      "x-openhands-serverconversation-id": "559e3116-d498-436b-8259-9256a8c6148a"
+    },
+    "body": {
+      "id": "chatcmpl-b7c73af083a249999d64acf4e87bab66",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "DONE",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1797241769,
+      "model": "openhands_deepseek-flash",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 176,
+        "prompt_tokens": 33449,
+        "total_tokens": 33625
+      }
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 3572
+}

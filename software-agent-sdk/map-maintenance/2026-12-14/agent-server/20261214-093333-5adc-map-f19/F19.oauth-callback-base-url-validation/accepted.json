@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/mcp/oauth/start",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "server": {
+        "type": "http",
+        "url": "http://127.0.0.1:35425/mcp",
+        "auth": {
+          "strategy": "oauth2",
+          "authentication": {
+            "type": "oauth",
+            "client_auth_method": "none",
+            "scopes": [
+              "mail.read"
+            ]
+          }
+        }
+      },
+      "timeout": 3,
+      "callback_base_url": "https://qa-f19.example/qa-f19/"
+    },
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "456",
+      "content-type": "application/json"
+    },
+    "body": {
+      "ok": true,
+      "job_id": "efa4a96d4537479d8f0892034f1ea8f7",
+      "authorization_url": "http://127.0.0.1:35425/authorize?response_type=code&client_id=a4dcca63-1838-486c-b2b6-572f7d30b74a&redirect_uri=https%3A%2F%2Fqa-f19.example%2Fqa-f19%2Fapi%2Fmcp%2Foauth%2Fredirect&state=tUM5idcFEsNX_aR2bEY0YG20bULdssxQ2j3ril-a0xI&code_challenge=DBUh2QyUypxbl6uvFnx1YlFuSTSYzTzi3ShVcuSk1LA&code_challenge_method=S256&resource=http%3A%2F%2F127.0.0.1%3A35425%2Fmcp&scope=mail.read"
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 83
+}

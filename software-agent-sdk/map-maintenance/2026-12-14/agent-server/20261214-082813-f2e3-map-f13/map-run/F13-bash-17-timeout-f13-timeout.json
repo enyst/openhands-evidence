@@ -1,0 +1,17 @@
+{
+  "file": "F13-bash.md",
+  "bullet": "Timeout (`F13.timeout`).",
+  "ids": [
+    "F13.timeout"
+  ],
+  "line": 504,
+  "script": "SLP=30.$RANDOM\nBODY=\"{\\\"command\\\": \\\"echo QA_F13_STARTED; sleep $SLP; echo QA_F13_NOT_REACHED\\\", \\\"timeout\\\": 2}\"\n( control-agent-server api POST /api/bash/execute_bash_command --json \"$BODY\" \\\n  --expect 200 --timeout 20 --expect-max-ms 8000 --check exit_code eq -1 \\\n  --check stdout eq $'QA_F13_STARTED\\n' --quiet --save F13.timeout/execute ) &\nEXEC_JOB=$!\nfor i in $(seq 1 40); do pgrep -fx \"sleep $SLP\" > /dev/null && break; sleep 0.1; done\npgrep -fx \"sleep $SLP\"\nwait \"$EXEC_JOB\"\ntest -z \"$(pgrep -fx \"sleep $SLP\" || true)\"\n",
+  "exit_code": 0,
+  "elapsed_ms": 2415,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "14058\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/bash/execute_bash_command\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"218\",\n      \"content-type\": \"application/json\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 2061,\n  \"checks\": [\n    {\n      \"check\": \"exit_code eq -1\",\n      \"ok\": true,\n      \"actual\": \"-1\"\n    },\n    {\n      \"check\": \"stdout eq QA_F13_STARTED\\n\",\n      \"ok\": true,\n      \"actual\": \"QA_F13_STARTED\\n\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-082813-f2e3-map-f13/evidence/F13.timeout/execute.json\"\n}\n",
+  "stderr": ""
+}

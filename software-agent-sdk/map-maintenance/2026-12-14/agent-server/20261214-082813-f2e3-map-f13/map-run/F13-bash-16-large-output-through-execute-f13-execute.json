@@ -1,0 +1,17 @@
+{
+  "file": "F13-bash.md",
+  "bullet": "Large output through execute (`F13.execute-large-output`).",
+  "ids": [
+    "F13.execute-large-output"
+  ],
+  "line": 489,
+  "script": "control-agent-server api POST /api/bash/execute_bash_command \\\n  --json '{\"command\": \"yes a | head -c 1100000; echo QA_F13_TAIL\", \"timeout\": 60}' --expect 200 \\\n  --check exit_code eq 0 --check stdout len-eq 1100012 --quiet --save F13.execute-large-output/execute\n",
+  "exit_code": 0,
+  "elapsed_ms": 333,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/bash/execute_bash_command\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"1650214\",\n      \"content-type\": \"application/json\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 86,\n  \"checks\": [\n    {\n      \"check\": \"exit_code eq 0\",\n      \"ok\": true,\n      \"actual\": \"0\"\n    },\n    {\n      \"check\": \"stdout len-eq 1100012\",\n      \"ok\": true,\n      \"actual\": \"a\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\na\\n\\u2026\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-082813-f2e3-map-f13/evidence/F13.execute-large-output/execute.json\"\n}\n",
+  "stderr": ""
+}

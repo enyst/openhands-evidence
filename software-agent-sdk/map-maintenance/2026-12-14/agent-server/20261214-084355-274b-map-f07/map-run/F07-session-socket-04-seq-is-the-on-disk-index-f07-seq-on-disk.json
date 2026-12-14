@@ -1,0 +1,17 @@
+{
+  "file": "F07-session-socket.md",
+  "bullet": "Seq is the on-disk index (`F07.seq-on-disk`).",
+  "ids": [
+    "F07.seq-on-disk"
+  ],
+  "line": 160,
+  "script": "control-agent-server state cat \"server/workspace/conversations/${CID//-/}/events/event-00001-$E1.json\" --check id eq \"$E1\" --contains QA_F07_ONE\ncontrol-agent-server state cat \"server/workspace/conversations/${CID//-/}/events/event-00003-$E3.json\" --check id eq \"$E3\" --contains QA_F07_TWO\n",
+  "exit_code": 0,
+  "elapsed_ms": 558,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"path\": \"server/workspace/conversations/8d49655c54be4dc8a4875d732f8a7224/events/event-00001-663698de-d165-4ca7-95fe-3279b9fc471e.json\",\n  \"bytes\": 339,\n  \"mode\": \"0o600\",\n  \"content\": {\n    \"id\": \"663698de-d165-4ca7-95fe-3279b9fc471e\",\n    \"timestamp\": \"2026-12-14T08:44:05.576712\",\n    \"source\": \"user\",\n    \"parent_id\": \"181d6c56-4bfe-4700-bb12-da14caddf0fc\",\n    \"llm_message\": {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"cache_prompt\": false,\n          \"type\": \"text\",\n          \"text\": \"QA_F07_ONE\"\n        }\n      ],\n      \"thinking_blocks\": []\n    },\n    \"activated_skills\": [],\n    \"extended_content\": [],\n    \"kind\": \"MessageEvent\"\n  },\n  \"checks\": [\n    {\n      \"check\": \"id eq 663698de-d165-4ca7-95fe-3279b9fc471e\",\n      \"ok\": true,\n      \"actual\": \"663698de-d165-4ca7-95fe-3279b9fc471e\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"path\": \"server/workspace/conversations/8d49655c54be4dc8a4875d732f8a7224/events/event-00003-4243ac48-8cc1-41c0-b99f-215035f322d3.json\",\n  \"bytes\": 339,\n  \"mode\": \"0o600\",\n  \"content\": {\n    \"id\": \"4243ac48-8cc1-41c0-b99f-215035f322d3\",\n    \"timestamp\": \"2026-12-14T08:44:05.878228\",\n    \"source\": \"user\",\n    \"parent_id\": \"663698de-d165-4ca7-95fe-3279b9fc471e\",\n    \"llm_message\": {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"cache_prompt\": false,\n          \"type\": \"text\",\n          \"text\": \"QA_F07_TWO\"\n        }\n      ],\n      \"thinking_blocks\": []\n    },\n    \"activated_skills\": [],\n    \"extended_content\": [],\n    \"kind\": \"MessageEvent\"\n  },\n  \"checks\": [\n    {\n      \"check\": \"id eq 4243ac48-8cc1-41c0-b99f-215035f322d3\",\n      \"ok\": true,\n      \"actual\": \"4243ac48-8cc1-41c0-b99f-215035f322d3\"\n    }\n  ]\n}\n",
+  "stderr": ""
+}

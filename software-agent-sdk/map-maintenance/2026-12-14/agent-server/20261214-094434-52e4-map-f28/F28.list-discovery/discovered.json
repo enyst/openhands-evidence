@@ -1,0 +1,195 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/canvas-extensions/installed",
+    "query": [],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "4166",
+      "content-type": "application/json"
+    },
+    "body": {
+      "canvas_extensions": [
+        {
+          "name": "qa-canvas",
+          "version": "0.1.0",
+          "description": "QA fixture Canvas app",
+          "enabled": false,
+          "source": "/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-094434-52e4-map-f28/fixtures/canvas/qa-canvas",
+          "requested_ref": null,
+          "resolved_ref": null,
+          "repo_path": null,
+          "installed_at": "2026-12-14T09:44:44.260376+00:00",
+          "install_path": "/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-094434-52e4-map-f28/home/.openhands/canvas-extensions/installed/qa-canvas",
+          "manifest": {
+            "schema_version": 1,
+            "name": "qa-canvas",
+            "display_name": "QA qa-canvas",
+            "version": "0.1.0",
+            "description": "QA fixture Canvas app",
+            "entrypoint": "dist/index.js",
+            "contributes": {
+              "pages": [
+                {
+                  "id": "main",
+                  "title": "QA qa-canvas",
+                  "path": "/qa-canvas"
+                }
+              ]
+            },
+            "icon": "assets/icon.svg"
+          }
+        },
+        {
+          "name": "qa-backend",
+          "version": "0.1.0",
+          "description": "QA fixture Canvas app",
+          "enabled": false,
+          "source": "file:///tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-094434-52e4-map-f28/fixtures/canvas/qa-backend",
+          "requested_ref": null,
+          "resolved_ref": "03d354159914dc0ad4f20fab9d679ab009a6ef48",
+          "repo_path": null,
+          "installed_at": "2026-12-14T09:44:45.740068+00:00",
+          "install_path": "/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-094434-52e4-map-f28/home/.openhands/canvas-extensions/installed/qa-backend",
+          "manifest": {
+            "schema_version": 1,
+            "name": "qa-backend",
+            "display_name": "QA qa-backend",
+            "version": "0.1.0",
+            "description": "QA fixture Canvas app",
+            "entrypoint": "dist/index.js",
+            "contributes": {
+              "pages": [
+                {
+                  "id": "main",
+                  "title": "QA qa-backend",
+                  "path": "/qa-backend"
+                }
+              ]
+            },
+            "backend": {
+              "schema_version": 1,
+              "artifacts": {
+                "linux-amd64": {
+                  "path": "backend/linux.tar.gz",
+                  "url": null,
+                  "sha256": "fba6466b82f9a3a928e3e2f7710b6947115804d602fcfc2448d66686f7624617",
+                  "strip_components": 0
+                },
+                "linux-arm64": {
+                  "path": "backend/linux.tar.gz",
+                  "url": null,
+                  "sha256": "fba6466b82f9a3a928e3e2f7710b6947115804d602fcfc2448d66686f7624617",
+                  "strip_components": 0
+                }
+              },
+              "additional_artifacts": {},
+              "argv": [
+                "{artifact_dir}/server.py",
+                "{port}",
+                "{data_dir}"
+              ],
+              "health": {
+                "path": "/health",
+                "timeout_seconds": 15.0,
+                "interval_seconds": 0.1
+              },
+              "inherit_environment": [],
+              "secret_refs": []
+            },
+            "icon": "assets/icon.svg"
+          }
+        },
+        {
+          "name": "qa-f28-logs",
+          "version": "0.1.0",
+          "description": "",
+          "enabled": false,
+          "source": "/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-094434-52e4-map-f28/fixtures/f28",
+          "requested_ref": null,
+          "resolved_ref": null,
+          "repo_path": "qa-f28-logs",
+          "installed_at": "2026-12-14T09:44:49.749825+00:00",
+          "install_path": "/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-094434-52e4-map-f28/home/.openhands/canvas-extensions/installed/qa-f28-logs",
+          "manifest": {
+            "schema_version": 1,
+            "name": "qa-f28-logs",
+            "display_name": "qa-f28-logs",
+            "version": "0.1.0",
+            "description": "",
+            "entrypoint": "dist/index.js",
+            "contributes": {
+              "pages": []
+            },
+            "backend": {
+              "schema_version": 1,
+              "artifacts": {
+                "linux-amd64": {
+                  "path": "backend/linux.tar.gz",
+                  "url": null,
+                  "sha256": "9c9a20bb3036b6ca29bb6fff420c6294f8f9302f0c8ea9b3bf7b0f8b6cb1e8f9",
+                  "strip_components": 0
+                },
+                "linux-arm64": {
+                  "path": "backend/linux.tar.gz",
+                  "url": null,
+                  "sha256": "9c9a20bb3036b6ca29bb6fff420c6294f8f9302f0c8ea9b3bf7b0f8b6cb1e8f9",
+                  "strip_components": 0
+                }
+              },
+              "additional_artifacts": {},
+              "argv": [
+                "{artifact_dir}/run.sh",
+                "{port}"
+              ],
+              "health": {
+                "path": "/health",
+                "timeout_seconds": 30.0,
+                "interval_seconds": 0.2
+              },
+              "inherit_environment": [],
+              "secret_refs": []
+            }
+          }
+        },
+        {
+          "name": "qa-f28-hand",
+          "version": "0.1.0",
+          "description": "QA fixture Canvas app",
+          "enabled": false,
+          "source": "local",
+          "requested_ref": null,
+          "resolved_ref": null,
+          "repo_path": null,
+          "installed_at": "2026-12-14T09:45:06.837094+00:00",
+          "install_path": "/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-094434-52e4-map-f28/home/.openhands/canvas-extensions/installed/qa-f28-hand",
+          "manifest": {
+            "schema_version": 1,
+            "name": "qa-f28-hand",
+            "display_name": "QA qa-canvas",
+            "version": "0.1.0",
+            "description": "QA fixture Canvas app",
+            "entrypoint": "dist/index.js",
+            "contributes": {
+              "pages": [
+                {
+                  "id": "main",
+                  "title": "QA qa-canvas",
+                  "path": "/qa-canvas"
+                }
+              ]
+            },
+            "icon": "assets/icon.svg"
+          }
+        }
+      ]
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 60
+}

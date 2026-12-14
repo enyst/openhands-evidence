@@ -1,0 +1,80 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/responses",
+    "query": [],
+    "auth": "bearer",
+    "body": {
+      "model": "openhands_deepseek-flash",
+      "input": "QA_F30_RESP: reply with one short word and use no tools.",
+      "instructions": "QA_F30_INSTR: answer in plain text.",
+      "metadata": {
+        "qa": "f30"
+      },
+      "store": false,
+      "tools": [
+        {
+          "type": "function",
+          "name": "qa_f30_client_tool",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      ],
+      "temperature": 0
+    },
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "666",
+      "content-type": "application/json",
+      "x-openhands-serverconversation-id": "a8499b59-d566-44aa-a33f-fd66d00662e7"
+    },
+    "body": {
+      "id": "resp_f21b1cbf39b4475b8729a2367fed6946",
+      "created_at": 1797242212.1372764,
+      "completed_at": 1797242214.4859512,
+      "instructions": "QA_F30_INSTR: answer in plain text.",
+      "metadata": {
+        "qa": "f30"
+      },
+      "model": "openhands_deepseek-flash",
+      "object": "response",
+      "output": [
+        {
+          "id": "msg_247283bc6bcd4f9c9ab61143919eb4c9",
+          "content": [
+            {
+              "annotations": [],
+              "text": "Ok",
+              "type": "output_text"
+            }
+          ],
+          "role": "assistant",
+          "status": "completed",
+          "type": "message"
+        }
+      ],
+      "parallel_tool_calls": false,
+      "status": "completed",
+      "tool_choice": "none",
+      "tools": [],
+      "usage": {
+        "input_tokens": 16661,
+        "input_tokens_details": {
+          "cached_tokens": 9600
+        },
+        "output_tokens": 2,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 16663
+      }
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 2406
+}

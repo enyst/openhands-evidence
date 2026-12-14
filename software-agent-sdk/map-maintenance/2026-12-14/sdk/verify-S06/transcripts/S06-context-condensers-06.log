@@ -1,0 +1,109 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S06/router_condenser \
+  --check original.type eq MultimodalRouter \
+  --check control_condense_error eq null --check control_summary_requests eq 1 --check control_condensations.0 eq ROUTED-SUMMARY. \
+  --check first_status eq finished \
+  --check condenser_roundtrip.type eq MultimodalRouter --check condenser_roundtrip.routes eq '["primary", "secondary"]' \
+  --check agent_roundtrip.type eq MultimodalRouter --check reopened.type eq MultimodalRouter \
+  --check condense_error eq null --check summary_requests eq 1 --check condensations.0 eq ROUTED-SUMMARY.
+{
+  "ok": true,
+  "original": {
+    "type": "MultimodalRouter",
+    "model": "router",
+    "routes": [
+      "primary",
+      "secondary"
+    ]
+  },
+  "condenser_roundtrip": {
+    "type": "LLM",
+    "model": "router",
+    "routes": []
+  },
+  "agent_roundtrip": {
+    "type": "LLM",
+    "model": "router",
+    "routes": []
+  },
+  "first_status": "finished",
+  "reopened": {
+    "type": "LLM",
+    "model": "router",
+    "routes": []
+  },
+  "condense_error": "NoCondensationAvailableException: Summarization LLM call failed: litellm.BadRequestError: LLM Provider NOT provided. Pass in the LLM provider you are trying to call. You passed model=router\n Pass model as E.g. For 'Huggingface' inference endpoints pass in `completion(model='huggingface/starcoder',..",
+  "summary_requests": 0,
+  "condensations": [],
+  "control_condense_error": null,
+  "control_summary_requests": 1,
+  "control_condensations": [
+    "ROUTED-SUMMARY."
+  ],
+  "_exit": 0,
+  "_seconds": 6.7,
+  "checks": [
+    {
+      "check": "original.type eq MultimodalRouter",
+      "ok": true,
+      "actual": "MultimodalRouter"
+    },
+    {
+      "check": "control_condense_error eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "control_summary_requests eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "control_condensations.0 eq ROUTED-SUMMARY.",
+      "ok": true,
+      "actual": "ROUTED-SUMMARY."
+    },
+    {
+      "check": "first_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "condenser_roundtrip.type eq MultimodalRouter",
+      "ok": false,
+      "actual": "LLM"
+    },
+    {
+      "check": "condenser_roundtrip.routes eq [\"primary\", \"secondary\"]",
+      "ok": false,
+      "actual": "[]"
+    },
+    {
+      "check": "agent_roundtrip.type eq MultimodalRouter",
+      "ok": false,
+      "actual": "LLM"
+    },
+    {
+      "check": "reopened.type eq MultimodalRouter",
+      "ok": false,
+      "actual": "LLM"
+    },
+    {
+      "check": "condense_error eq null",
+      "ok": false,
+      "actual": "NoCondensationAvailableException: Summarization LLM call failed: litellm.BadRequestError: LLM Provider NOT provided. Pass in the LLM provider you are trying to call. You passed model=router\n Pass mode"
+    },
+    {
+      "check": "summary_requests eq 1",
+      "ok": false,
+      "actual": "0"
+    },
+    {
+      "check": "condensations.0 eq ROUTED-SUMMARY.",
+      "ok": false,
+      "actual": "null"
+    }
+  ]
+}
+
+[exit 1 after 7s]

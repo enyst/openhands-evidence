@@ -1,0 +1,47 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/mcp/oauth/start",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "server": {
+        "type": "http",
+        "url": "http://127.0.0.1:35425/mcp",
+        "auth": {
+          "strategy": "oauth2",
+          "authentication": {
+            "type": "oauth",
+            "client_auth_method": "none",
+            "scopes": [
+              "mail.read"
+            ]
+          }
+        }
+      },
+      "timeout": 60,
+      "callback_base_url": "http://127.0.0.1:52379/",
+      "tool_call": {
+        "name": "read_subject",
+        "arguments": {
+          "subject": "pub"
+        }
+      }
+    },
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "449",
+      "content-type": "application/json"
+    },
+    "body": {
+      "ok": true,
+      "job_id": "f7333238171f486691df79dcda63f67a",
+      "authorization_url": "http://127.0.0.1:35425/authorize?response_type=code&client_id=6070777c-6083-4843-9302-8915769995f0&redirect_uri=http%3A%2F%2F127.0.0.1%3A52379%2Fapi%2Fmcp%2Foauth%2Fredirect&state=xuZC7Xmd1ZWdAJaj2BFAk0sG1u92YKEXGwiABoq6elE&code_challenge=LkKhXc5ffX4cg4RV4fieysdYzWS793qFCQKBU_-JFQ4&code_challenge_method=S256&resource=http%3A%2F%2F127.0.0.1%3A35425%2Fmcp&scope=mail.read"
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 82
+}

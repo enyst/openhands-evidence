@@ -1,0 +1,47 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/mcp/oauth/start",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "name": "qa-oauth",
+      "server": {
+        "type": "http",
+        "url": "http://127.0.0.1:35425/mcp",
+        "auth": {
+          "strategy": "oauth2",
+          "authentication": {
+            "type": "oauth",
+            "client_auth_method": "none",
+            "scopes": [
+              "mail.read"
+            ]
+          }
+        }
+      },
+      "timeout": 60,
+      "tool_call": {
+        "name": "read_subject",
+        "arguments": {
+          "subject": "hi"
+        }
+      }
+    },
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "429",
+      "content-type": "application/json"
+    },
+    "body": {
+      "ok": true,
+      "job_id": "ba7c9f190c274420bf897c1cb9b376fe",
+      "authorization_url": "http://127.0.0.1:35425/authorize?response_type=code&client_id=3640f439-2f9f-4260-9fda-e90eae595c74&redirect_uri=http%3A%2F%2Flocalhost%3A43881%2Fcallback&state=aU3H1yDUl-yEf2h5uvpMQQz8K_1O1Nd_dvKkJ7WLeqg&code_challenge=MKPLSoW-1J0ZMMeYOL6izpgfEPjjW65iKgBbs1TnX3o&code_challenge_method=S256&resource=http%3A%2F%2F127.0.0.1%3A35425%2Fmcp&scope=mail.read"
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 95
+}

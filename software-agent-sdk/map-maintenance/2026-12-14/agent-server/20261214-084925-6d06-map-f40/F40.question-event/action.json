@@ -1,0 +1,71 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/conversations/66ce82dd-4a0e-46eb-8f29-2c1ff094ff0d/events/search",
+    "query": [
+      [
+        "kind",
+        "ActionEvent"
+      ]
+    ],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "1405",
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "id": "eff07161-476f-4d28-aff3-80efc4e1c9cd",
+          "timestamp": "2026-12-14T08:49:40.934467",
+          "source": "agent",
+          "parent_id": "23b301b7-ea63-4e3b-b980-6ed350493b76",
+          "thought": [
+            {
+              "cache_prompt": false,
+              "type": "text",
+              "text": ""
+            }
+          ],
+          "reasoning_content": "We need respond by asking question using ask_user tool. Need not create until answer. We should ask whether to name qa-a.txt or qa-b.txt. Use ask_user tool and stop.",
+          "thinking_blocks": [],
+          "action": {
+            "question": "Name the demo file qa-a.txt or qa-b.txt?",
+            "options": [
+              {
+                "label": "qa-a.txt",
+                "consequence": "I will create the demo file as qa-a.txt."
+              },
+              {
+                "label": "qa-b.txt",
+                "consequence": "I will create the demo file as qa-b.txt."
+              }
+            ],
+            "recommended": 0,
+            "kind": "AskUserAction"
+          },
+          "tool_name": "ask_user",
+          "tool_call_id": "call_00_09wpQd8gHrRrmS7ntigr9131",
+          "tool_call": {
+            "id": "call_00_09wpQd8gHrRrmS7ntigr9131",
+            "name": "ask_user",
+            "arguments": "{\"summary\": \"Ask which filename to use for the demo file\", \"question\": \"Name the demo file qa-a.txt or qa-b.txt?\", \"options\": [{\"label\": \"qa-a.txt\", \"consequence\": \"I will create the demo file as qa-a.txt.\"}, {\"label\": \"qa-b.txt\", \"consequence\": \"I will create the demo file as qa-b.txt.\"}], \"recommended\": 0}",
+            "origin": "completion"
+          },
+          "llm_response_id": "e9f22dfb-365d-4be8-8315-eee82b8d08e7",
+          "security_risk": "UNKNOWN",
+          "summary": "Ask which filename to use for the demo file",
+          "kind": "ActionEvent"
+        }
+      ],
+      "next_page_id": null
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 44
+}

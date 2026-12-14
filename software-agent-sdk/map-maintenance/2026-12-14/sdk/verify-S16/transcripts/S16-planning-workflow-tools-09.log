@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "Tom agent consultation example completed" -- python examples/01_standalone_sdk/30_tom_agent.py
+{
+  "exit": 0,
+  "seconds": 8.4,
+  "result": null,
+  "stdout_tail": "s rather than what you assume\n- Check inputs at the boundary of the failing function: are they what you think \nthey are?\n\n**4. Form one hypothesis at a time**\nPredict what you should see if the hypothesis is true, then test it. Avoid \nchanging several things at once \u2014 it hides which fix worked.\n\n**5. Fix the cause, then prove it**\nRe-run the reproducer, plus nearby cases / existing tests. Add a regression test\nthat fails before the fix and passes after.\n\n## What I need from you to go further\n\nShare any of these and I can dig in directly:\n\n1. **The code** (paste it, or drop it in the workspace and tell me where)\n2. **The error output** \u2014 full traceback or log, not just the last line\n3. **What it should do vs. what it does**\n4. **How you run it** \u2014 the command, test, or entry point\n5. **Whether it ever worked** \u2014 if yes, roughly when it broke\n\nIf you're not sure where to start even describing it, tell me the language/stack\nand the symptom (\"hangs\", \"wrong output\", \"intermittent failure\", \"passes \nlocally but not in CI\"), and I'll suggest where to probe first.\n\nTokens: \u2191 input 7.47K (total 14.56K) \u2022 cache hit 94.29% (total 82.64%) \u2022  \nreasoning 140 (total 194) \u2022 \u2193 output 677 (total 863) \u2022 $ (total 0.0019)\n\n\n================================================================================\nTom agent consultation example completed!\n================================================================================\nEXAMPLE_COST: 0.0018661919999999996\nEXAMPLE_COST: 0.0018661919999999996\n",
+  "stderr_tail": "",
+  "ok": true
+}
+
+[exit 0 after 9s]

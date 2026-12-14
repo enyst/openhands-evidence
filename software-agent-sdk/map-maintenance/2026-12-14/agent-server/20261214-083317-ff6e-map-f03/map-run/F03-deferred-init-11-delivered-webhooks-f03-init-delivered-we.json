@@ -1,0 +1,17 @@
+{
+  "file": "F03-deferred-init.md",
+  "bullet": "Delivered webhooks (`F03.init-delivered-webhooks`).",
+  "ids": [
+    "F03.init-delivered-webhooks"
+  ],
+  "line": 361,
+  "script": "if grep -q webhooks \"$AGENT_SERVER_VERIFY_RUN/private/config.json\"; then false; fi\ncontrol-agent-server sink read --name qa-f03-hooks --path /conversations --contains \"\\\"id\\\": \\\"$F03_CID\\\"\" --expect-min 1 --wait 15 \\\n  --save F03.init-delivered-webhooks/conversation-created\ncontrol-agent-server sink read --name qa-f03-hooks --path /conversations --contains '\"X-QA-F03\": \"delivered-hook\"' --expect-min 1\ncontrol-agent-server sink read --name qa-f03-hooks --path /conversations --contains '\"X-Session-API-Key\": \"qa-user-key\"' --expect-min 1\n",
+  "exit_code": 0,
+  "elapsed_ms": 741,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"requests\": 1,\n  \"paths\": {\n    \"/conversations\": 1\n  },\n  \"last\": [\n    \"{\\\"at\\\": \\\"2026-12-14T08:33:42Z\\\", \\\"method\\\": \\\"POST\\\", \\\"path\\\": \\\"/conversations\\\", \\\"headers\\\": {\\\"Host\\\": \\\"127.0.0.1:58515\\\", \\\"Accept\\\": \\\"*/*\\\", \\\"Accept-Encoding\\\": \\\"gzip, deflate\\\", \\\"Connection\\\": \\\"keep-alive\\\", \\\"User-Agent\\\": \\\"python-httpx/0.29.0\\\", \\\"X-QA-F03\\\": \\\"delivered-hook\\\", \\\"X-Session-API-Key\\\": \\\"qa-user-key\\\", \\\"Content-Length\\\": \\\"5057\\\", \\\"Content-Type\\\": \\\"application/json\\\"}, \\\"body\\\": {\\\"id\\\": \\\"66f438ea-c4ef-4965-9770\\u2026\"\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-083317-ff6e-map-f03/evidence/F03.init-delivered-webhooks/conversation-created.json\"\n}\n{\n  \"ok\": true,\n  \"requests\": 1,\n  \"paths\": {\n    \"/conversations\": 1\n  },\n  \"last\": [\n    \"{\\\"at\\\": \\\"2026-12-14T08:33:42Z\\\", \\\"method\\\": \\\"POST\\\", \\\"path\\\": \\\"/conversations\\\", \\\"headers\\\": {\\\"Host\\\": \\\"127.0.0.1:58515\\\", \\\"Accept\\\": \\\"*/*\\\", \\\"Accept-Encoding\\\": \\\"gzip, deflate\\\", \\\"Connection\\\": \\\"keep-alive\\\", \\\"User-Agent\\\": \\\"python-httpx/0.29.0\\\", \\\"X-QA-F03\\\": \\\"delivered-hook\\\", \\\"X-Session-API-Key\\\": \\\"qa-user-key\\\", \\\"Content-Length\\\": \\\"5057\\\", \\\"Content-Type\\\": \\\"application/json\\\"}, \\\"body\\\": {\\\"id\\\": \\\"66f438ea-c4ef-4965-9770\\u2026\"\n  ]\n}\n{\n  \"ok\": true,\n  \"requests\": 1,\n  \"paths\": {\n    \"/conversations\": 1\n  },\n  \"last\": [\n    \"{\\\"at\\\": \\\"2026-12-14T08:33:42Z\\\", \\\"method\\\": \\\"POST\\\", \\\"path\\\": \\\"/conversations\\\", \\\"headers\\\": {\\\"Host\\\": \\\"127.0.0.1:58515\\\", \\\"Accept\\\": \\\"*/*\\\", \\\"Accept-Encoding\\\": \\\"gzip, deflate\\\", \\\"Connection\\\": \\\"keep-alive\\\", \\\"User-Agent\\\": \\\"python-httpx/0.29.0\\\", \\\"X-QA-F03\\\": \\\"delivered-hook\\\", \\\"X-Session-API-Key\\\": \\\"qa-user-key\\\", \\\"Content-Length\\\": \\\"5057\\\", \\\"Content-Type\\\": \\\"application/json\\\"}, \\\"body\\\": {\\\"id\\\": \\\"66f438ea-c4ef-4965-9770\\u2026\"\n  ]\n}\n",
+  "stderr": ""
+}

@@ -1,0 +1,52 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/mcp/oauth/start",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "server": {
+        "type": "http",
+        "url": "http://127.0.0.1:35425/mcp",
+        "auth": {
+          "strategy": "oauth2",
+          "authentication": {
+            "type": "oauth",
+            "client_auth_method": "none",
+            "scopes": [
+              "mail.read"
+            ]
+          }
+        }
+      },
+      "timeout": 3,
+      "callback_base_url": "http://qa:pw@127.0.0.1:9"
+    },
+    "files": []
+  },
+  "response": {
+    "status": 422,
+    "headers": {
+      "content-length": "246",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": [
+        {
+          "type": "value_error",
+          "loc": [
+            "body",
+            "callback_base_url"
+          ],
+          "msg": "Value error, callback_base_url must be a plain http(s) base URL",
+          "input": "http://qa:pw@127.0.0.1:9",
+          "ctx": {
+            "error": "callback_base_url must be a plain http(s) base URL"
+          }
+        }
+      ]
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 49
+}

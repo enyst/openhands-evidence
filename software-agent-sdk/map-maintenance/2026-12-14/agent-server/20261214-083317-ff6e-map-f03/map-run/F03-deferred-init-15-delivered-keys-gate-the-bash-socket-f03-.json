@@ -1,0 +1,17 @@
+{
+  "file": "F03-deferred-init.md",
+  "bullet": "Delivered keys gate the bash socket (`F03.init-keys-gate-bash-socket`).",
+  "ids": [
+    "F03.init-keys-gate-bash-socket"
+  ],
+  "line": 404,
+  "script": "SOCK_PROBE=\"$AGENT_SERVER_VERIFY_RUN/fixtures/qa-f03-ws-after-init.txt\"\nrm -f \"$SOCK_PROBE\"\ncontrol-agent-server ws listen /sockets/bash-events --auth none \\\n  --send \"{\\\"command\\\": \\\"echo no-key > $SOCK_PROBE\\\"}\" --duration 5 --expect-close 4001 --save F03.init-keys-gate-bash-socket/no-key\ntest ! -f \"$SOCK_PROBE\"\ncontrol-agent-server ws listen /sockets/bash-events --auth key --key qa-user-key \\\n  --send \"{\\\"command\\\": \\\"echo with-key > $SOCK_PROBE\\\"}\" --until-kind BashOutput --until exit_code=0 --duration 20 \\\n  --expect-kind BashCommand --save F03.init-keys-gate-bash-socket/with-key\ngrep -qx with-key \"$SOCK_PROBE\"\n",
+  "exit_code": 0,
+  "elapsed_ms": 867,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"path\": \"/sockets/bash-events\",\n  \"opened\": true,\n  \"frames\": 0,\n  \"kinds\": {},\n  \"stopped\": \"closed\",\n  \"close\": {\n    \"code\": 4001,\n    \"reason\": \"Authentication failed\"\n  },\n  \"saved\": \"/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-083317-ff6e-map-f03/evidence/F03.init-keys-gate-bash-socket/no-key.json\",\n  \"first_frames\": []\n}\n{\n  \"ok\": true,\n  \"path\": \"/sockets/bash-events\",\n  \"opened\": true,\n  \"frames\": 2,\n  \"kinds\": {\n    \"BashCommand\": 1,\n    \"BashOutput\": 1\n  },\n  \"stopped\": \"until-kind BashOutput\",\n  \"close\": null,\n  \"saved\": \"/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-083317-ff6e-map-f03/evidence/F03.init-keys-gate-bash-socket/with-key.json\",\n  \"first_frames\": [\n    {\n      \"kind\": \"BashCommand\",\n      \"frame\": {\n        \"command\": \"echo with-key > /tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-083317-ff6e-map-f03/fixtures/qa-f03-ws-after-init.txt\",\n        \"cwd\": null,\n        \"timeout\": 300,\n        \"id\": \"86caf77fdbe3498dbab01246c3aaf238\",\n        \"timestamp\": \"2026-12-14T08:33:45.939288Z\",\n        \"kind\": \"BashCommand\"\n      }\n    },\n    {\n      \"kind\": \"BashOutput\",\n      \"frame\": {\n        \"id\": \"98bc7ba371d249acad2c40f191551de3\",\n        \"timestamp\": \"2026-12-14T08:33:45.941834Z\",\n        \"command_id\": \"86caf77fdbe3498dbab01246c3aaf238\",\n        \"order\": 0,\n        \"exit_code\": 0,\n        \"stdout\": null,\n        \"stderr\": null,\n        \"kind\": \"BashOutput\"\n      }\n    }\n  ]\n}\n",
+  "stderr": ""
+}

@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/25_agent_delegation.py
+{
+  "exit": 0,
+  "seconds": 44.0,
+  "result": null,
+  "stdout_tail": "d \nwalk in.\n\nMessage from Delegator Agent to User \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n**Verdict: no \u2014 not a good budget base.**\n\nCovent Garden is a great place to *visit* and a poor place to *sleep cheaply*:\n\n- **Prices:** dominated by mid-range and upscale hotels and serviced apartments \n\u2014 realistically **\u00a3150\u2013220+ for even a basic double**. Genuine hostels are \nscarce; the nearest dorms are in Holborn/Strand at **\u00a335\u201350/night**, which is \n40\u201360% above Zone 2 equivalents. There's essentially no budget/B&B tier in the \narea itself.\n- **Upside on transport:** Piccadilly line at Covent Garden, plus Leicester \nSquare, Charing Cross and Temple within 5\u20138 minutes. You can walk to the British\nMuseum, South Bank, Soho and Trafalgar Square \u2014 which genuinely cuts tube costs.\n- **Free entertainment:** piazza street performers, Apple Market, St Paul's \nActors' Church. Cheap eats exist if you head to Seven Dials or Chinatown rather \nthan the piazza.\n- **Trade-offs:** relentless crowds (worst 11am\u20138pm), bar noise late at night, \nand inflated prices within 200 metres.\n\n**The agent's recommendation:** stay one stop away in Holborn, King's Cross or \nWaterloo and walk in \u2014 you get the same access at Zone 2 prices.\n\nWant me to append this Covent Garden assessment to `london_trip_report.txt`?\n\nTokens: \u2191 input 9.6K (total 96.45K) \u2022 cache hit 93.37% (total 84.94%) \u2022  \nreasoning 67 (total 1.47K) \u2022 \u2193 output 369 (total 7.95K) \u2022 $ (total 0.0144)\n\nEXAMPLE_COST: 0.014394420000000002\nAll done!\n",
+  "stderr_tail": "[12/14/26 08:26:32] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 44s]

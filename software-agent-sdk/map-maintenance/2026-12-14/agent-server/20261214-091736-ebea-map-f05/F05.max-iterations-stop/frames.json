@@ -1,0 +1,818 @@
+{
+  "capture": "f05-m-cap",
+  "frames": [
+    {
+      "direction": "opened",
+      "at": "2026-12-14T09:19:50Z"
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:50Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "93b2075a-9ffb-4996-a031-1bfd5fe59b66",
+        "timestamp": "2026-12-14T09:19:50.406618",
+        "source": "environment",
+        "key": "full_state",
+        "value": {
+          "id": "b323eae2-d82b-493f-b018-2ba709944337",
+          "agent": {
+            "llm": {
+              "model": "openai/qa-stub",
+              "api_key": "**********",
+              "auth_type": "api_key",
+              "base_url": "http://127.0.0.1:39707/v1",
+              "openrouter_site_url": "https://docs.all-hands.dev/",
+              "openrouter_app_name": "OpenHands",
+              "num_retries": 0,
+              "retry_multiplier": 8.0,
+              "retry_min_wait": 8,
+              "retry_max_wait": 64,
+              "timeout": 300,
+              "stream_idle_timeout": 300.0,
+              "max_message_chars": 30000,
+              "api_mode": "auto",
+              "capability_overrides": {},
+              "stream": false,
+              "drop_params": true,
+              "disable_stop_word": false,
+              "caching_prompt": true,
+              "log_completions_to_file": false,
+              "log_completions_folder": "logs/completions",
+              "native_tool_calling": true,
+              "reasoning_effort": "high",
+              "enable_encrypted_reasoning": true,
+              "prompt_cache_retention": "24h",
+              "extended_thinking_budget": 200000,
+              "usage_id": "default",
+              "litellm_extra_body": {},
+              "is_subscription": false
+            },
+            "tools": [
+              {
+                "name": "think",
+                "params": {}
+              }
+            ],
+            "mcp_config": {},
+            "include_default_tools": [
+              "FinishTool"
+            ],
+            "system_prompt_filename": "system_prompt.j2",
+            "security_policy_filename": "security_policy.j2",
+            "system_prompt_kwargs": {
+              "llm_security_analyzer": true
+            },
+            "tool_concurrency_limit": 1,
+            "kind": "Agent"
+          },
+          "workspace": {
+            "working_dir": "/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-091736-ebea-map-f05/fixtures/workspaces/091754-573766",
+            "kind": "LocalWorkspace"
+          },
+          "persistence_dir": "/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-091736-ebea-map-f05/server/workspace/conversations/b323eae2d82b493fb0182ba709944337",
+          "max_iterations": 6,
+          "stuck_detection": false,
+          "execution_status": "idle",
+          "confirmation_policy": {
+            "kind": "NeverConfirm"
+          },
+          "activated_knowledge_skills": [],
+          "activated_path_rules": [],
+          "invoked_skills": [],
+          "ambient_plugin_skills": [],
+          "ambient_plugin_mcp_servers": [],
+          "runtime_mcp_servers": [],
+          "blocked_actions": {},
+          "blocked_messages": {},
+          "last_user_message_id": "1f985fb6-6a03-456a-8b40-990b7438f212",
+          "leaf_event_id": "1f985fb6-6a03-456a-8b40-990b7438f212",
+          "head_is_empty": false,
+          "stats": {
+            "usage_to_metrics": {
+              "default": {
+                "model_name": "openai/qa-stub",
+                "accumulated_cost": 0.0,
+                "max_budget_per_task": null,
+                "accumulated_token_usage": {
+                  "model": "openai/qa-stub",
+                  "prompt_tokens": 0,
+                  "completion_tokens": 0,
+                  "cache_read_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "context_window": 0,
+                  "per_turn_token": 0,
+                  "response_id": ""
+                }
+              }
+            }
+          },
+          "secret_registry": {
+            "secret_sources": {}
+          },
+          "tags": {},
+          "agent_state": {}
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "b7d8bbce-33a3-459c-9b29-ad43e9af3e22",
+        "timestamp": "2026-12-14T09:19:51.501391",
+        "source": "environment",
+        "parent_id": "1f985fb6-6a03-456a-8b40-990b7438f212",
+        "key": "execution_status",
+        "value": "running",
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "1ab2783a-5a3e-43f7-a9be-70fcebd3a874",
+        "timestamp": "2026-12-14T09:19:51.516820",
+        "source": "environment",
+        "parent_id": "1f985fb6-6a03-456a-8b40-990b7438f212",
+        "key": "stats",
+        "value": {
+          "usage_to_metrics": {
+            "default": {
+              "model_name": "openai/qa-stub",
+              "accumulated_cost": 0.0,
+              "max_budget_per_task": null,
+              "accumulated_token_usage": {
+                "model": "openai/qa-stub",
+                "prompt_tokens": 10,
+                "completion_tokens": 5,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "reasoning_tokens": 0,
+                "context_window": 0,
+                "per_turn_token": 15,
+                "response_id": ""
+              }
+            }
+          }
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ActionEvent",
+      "frame": {
+        "id": "08f80f9d-b36c-4624-9f37-4028176a2bc6",
+        "timestamp": "2026-12-14T09:19:51.519897",
+        "source": "agent",
+        "parent_id": "1f985fb6-6a03-456a-8b40-990b7438f212",
+        "thought": [],
+        "thinking_blocks": [],
+        "action": {
+          "thought": "QA_F05_CAP",
+          "kind": "ThinkAction"
+        },
+        "tool_name": "think",
+        "tool_call_id": "call_qa_a9d11cb1",
+        "tool_call": {
+          "id": "call_qa_a9d11cb1",
+          "name": "think",
+          "arguments": "{\"thought\": \"QA_F05_CAP\"}",
+          "origin": "completion"
+        },
+        "llm_response_id": "chatcmpl-qa-adcf7f46",
+        "security_risk": "UNKNOWN",
+        "summary": "think: {\"thought\": \"QA_F05_CAP\"}",
+        "kind": "ActionEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ObservationEvent",
+      "frame": {
+        "id": "ffe0b7a6-c26d-45d3-82f4-c2b15b22ab7d",
+        "timestamp": "2026-12-14T09:19:51.523513",
+        "source": "environment",
+        "parent_id": "08f80f9d-b36c-4624-9f37-4028176a2bc6",
+        "tool_name": "think",
+        "tool_call_id": "call_qa_a9d11cb1",
+        "observation": {
+          "content": [
+            {
+              "cache_prompt": false,
+              "type": "text",
+              "text": "Your thought has been logged."
+            }
+          ],
+          "is_error": false,
+          "kind": "ThinkObservation"
+        },
+        "action_id": "08f80f9d-b36c-4624-9f37-4028176a2bc6",
+        "extended_content": [],
+        "kind": "ObservationEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "9cc5e850-dd3e-44be-a652-d1d447b98313",
+        "timestamp": "2026-12-14T09:19:51.536448",
+        "source": "environment",
+        "parent_id": "ffe0b7a6-c26d-45d3-82f4-c2b15b22ab7d",
+        "key": "stats",
+        "value": {
+          "usage_to_metrics": {
+            "default": {
+              "model_name": "openai/qa-stub",
+              "accumulated_cost": 0.0,
+              "max_budget_per_task": null,
+              "accumulated_token_usage": {
+                "model": "openai/qa-stub",
+                "prompt_tokens": 20,
+                "completion_tokens": 10,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "reasoning_tokens": 0,
+                "context_window": 0,
+                "per_turn_token": 15,
+                "response_id": ""
+              }
+            }
+          }
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ActionEvent",
+      "frame": {
+        "id": "654dc74b-7a74-46c0-b66d-04dea253a434",
+        "timestamp": "2026-12-14T09:19:51.539065",
+        "source": "agent",
+        "parent_id": "ffe0b7a6-c26d-45d3-82f4-c2b15b22ab7d",
+        "thought": [],
+        "thinking_blocks": [],
+        "action": {
+          "thought": "QA_F05_CAP",
+          "kind": "ThinkAction"
+        },
+        "tool_name": "think",
+        "tool_call_id": "call_qa_89eb9185",
+        "tool_call": {
+          "id": "call_qa_89eb9185",
+          "name": "think",
+          "arguments": "{\"thought\": \"QA_F05_CAP\"}",
+          "origin": "completion"
+        },
+        "llm_response_id": "chatcmpl-qa-de0bc9d3",
+        "security_risk": "UNKNOWN",
+        "summary": "think: {\"thought\": \"QA_F05_CAP\"}",
+        "kind": "ActionEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ObservationEvent",
+      "frame": {
+        "id": "b7f97147-1c6e-4ced-8f01-84f28a627902",
+        "timestamp": "2026-12-14T09:19:51.541955",
+        "source": "environment",
+        "parent_id": "654dc74b-7a74-46c0-b66d-04dea253a434",
+        "tool_name": "think",
+        "tool_call_id": "call_qa_89eb9185",
+        "observation": {
+          "content": [
+            {
+              "cache_prompt": false,
+              "type": "text",
+              "text": "Your thought has been logged."
+            }
+          ],
+          "is_error": false,
+          "kind": "ThinkObservation"
+        },
+        "action_id": "654dc74b-7a74-46c0-b66d-04dea253a434",
+        "extended_content": [],
+        "kind": "ObservationEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ActionEvent",
+      "frame": {
+        "id": "75509d59-6ed2-46c8-b963-74e0df9bbee7",
+        "timestamp": "2026-12-14T09:19:51.554486",
+        "source": "agent",
+        "parent_id": "b7f97147-1c6e-4ced-8f01-84f28a627902",
+        "thought": [],
+        "thinking_blocks": [],
+        "action": {
+          "thought": "QA_F05_CAP",
+          "kind": "ThinkAction"
+        },
+        "tool_name": "think",
+        "tool_call_id": "call_qa_6bf7314e",
+        "tool_call": {
+          "id": "call_qa_6bf7314e",
+          "name": "think",
+          "arguments": "{\"thought\": \"QA_F05_CAP\"}",
+          "origin": "completion"
+        },
+        "llm_response_id": "chatcmpl-qa-12bec3f9",
+        "security_risk": "UNKNOWN",
+        "summary": "think: {\"thought\": \"QA_F05_CAP\"}",
+        "kind": "ActionEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "84c1449c-4297-414c-8fb9-6aae1bdb1fd7",
+        "timestamp": "2026-12-14T09:19:51.556403",
+        "source": "environment",
+        "parent_id": "75509d59-6ed2-46c8-b963-74e0df9bbee7",
+        "key": "stats",
+        "value": {
+          "usage_to_metrics": {
+            "default": {
+              "model_name": "openai/qa-stub",
+              "accumulated_cost": 0.0,
+              "max_budget_per_task": null,
+              "accumulated_token_usage": {
+                "model": "openai/qa-stub",
+                "prompt_tokens": 30,
+                "completion_tokens": 15,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "reasoning_tokens": 0,
+                "context_window": 0,
+                "per_turn_token": 15,
+                "response_id": ""
+              }
+            }
+          }
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ObservationEvent",
+      "frame": {
+        "id": "8d1977c1-ccd6-4bfb-8bb0-7ccfda60915f",
+        "timestamp": "2026-12-14T09:19:51.562078",
+        "source": "environment",
+        "parent_id": "75509d59-6ed2-46c8-b963-74e0df9bbee7",
+        "tool_name": "think",
+        "tool_call_id": "call_qa_6bf7314e",
+        "observation": {
+          "content": [
+            {
+              "cache_prompt": false,
+              "type": "text",
+              "text": "Your thought has been logged."
+            }
+          ],
+          "is_error": false,
+          "kind": "ThinkObservation"
+        },
+        "action_id": "75509d59-6ed2-46c8-b963-74e0df9bbee7",
+        "extended_content": [],
+        "kind": "ObservationEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ActionEvent",
+      "frame": {
+        "id": "a46b24b4-703d-45ea-9e3f-ba3ae91a7a8d",
+        "timestamp": "2026-12-14T09:19:51.573077",
+        "source": "agent",
+        "parent_id": "8d1977c1-ccd6-4bfb-8bb0-7ccfda60915f",
+        "thought": [],
+        "thinking_blocks": [],
+        "action": {
+          "thought": "QA_F05_CAP",
+          "kind": "ThinkAction"
+        },
+        "tool_name": "think",
+        "tool_call_id": "call_qa_bc71e338",
+        "tool_call": {
+          "id": "call_qa_bc71e338",
+          "name": "think",
+          "arguments": "{\"thought\": \"QA_F05_CAP\"}",
+          "origin": "completion"
+        },
+        "llm_response_id": "chatcmpl-qa-834fc015",
+        "security_risk": "UNKNOWN",
+        "summary": "think: {\"thought\": \"QA_F05_CAP\"}",
+        "kind": "ActionEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "15b0ada0-a6c6-4425-b1dd-59a93991a714",
+        "timestamp": "2026-12-14T09:19:51.576603",
+        "source": "environment",
+        "parent_id": "a46b24b4-703d-45ea-9e3f-ba3ae91a7a8d",
+        "key": "stats",
+        "value": {
+          "usage_to_metrics": {
+            "default": {
+              "model_name": "openai/qa-stub",
+              "accumulated_cost": 0.0,
+              "max_budget_per_task": null,
+              "accumulated_token_usage": {
+                "model": "openai/qa-stub",
+                "prompt_tokens": 40,
+                "completion_tokens": 20,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "reasoning_tokens": 0,
+                "context_window": 0,
+                "per_turn_token": 15,
+                "response_id": ""
+              }
+            }
+          }
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ObservationEvent",
+      "frame": {
+        "id": "5c334401-a9f6-4e3f-9397-8d3f64605ff9",
+        "timestamp": "2026-12-14T09:19:51.580224",
+        "source": "environment",
+        "parent_id": "a46b24b4-703d-45ea-9e3f-ba3ae91a7a8d",
+        "tool_name": "think",
+        "tool_call_id": "call_qa_bc71e338",
+        "observation": {
+          "content": [
+            {
+              "cache_prompt": false,
+              "type": "text",
+              "text": "Your thought has been logged."
+            }
+          ],
+          "is_error": false,
+          "kind": "ThinkObservation"
+        },
+        "action_id": "a46b24b4-703d-45ea-9e3f-ba3ae91a7a8d",
+        "extended_content": [],
+        "kind": "ObservationEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "30daba0f-0db3-4e7c-a9f1-4aea1787242e",
+        "timestamp": "2026-12-14T09:19:51.594833",
+        "source": "environment",
+        "parent_id": "5c334401-a9f6-4e3f-9397-8d3f64605ff9",
+        "key": "stats",
+        "value": {
+          "usage_to_metrics": {
+            "default": {
+              "model_name": "openai/qa-stub",
+              "accumulated_cost": 0.0,
+              "max_budget_per_task": null,
+              "accumulated_token_usage": {
+                "model": "openai/qa-stub",
+                "prompt_tokens": 50,
+                "completion_tokens": 25,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "reasoning_tokens": 0,
+                "context_window": 0,
+                "per_turn_token": 15,
+                "response_id": ""
+              }
+            }
+          }
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ActionEvent",
+      "frame": {
+        "id": "c9444e40-e1f5-4418-9ca6-60ab6acea9c7",
+        "timestamp": "2026-12-14T09:19:51.597208",
+        "source": "agent",
+        "parent_id": "5c334401-a9f6-4e3f-9397-8d3f64605ff9",
+        "thought": [],
+        "thinking_blocks": [],
+        "action": {
+          "thought": "QA_F05_CAP",
+          "kind": "ThinkAction"
+        },
+        "tool_name": "think",
+        "tool_call_id": "call_qa_40e7ff0b",
+        "tool_call": {
+          "id": "call_qa_40e7ff0b",
+          "name": "think",
+          "arguments": "{\"thought\": \"QA_F05_CAP\"}",
+          "origin": "completion"
+        },
+        "llm_response_id": "chatcmpl-qa-51875416",
+        "security_risk": "UNKNOWN",
+        "summary": "think: {\"thought\": \"QA_F05_CAP\"}",
+        "kind": "ActionEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ObservationEvent",
+      "frame": {
+        "id": "8e1905b6-f40c-4bf0-bd69-02d37bb592f0",
+        "timestamp": "2026-12-14T09:19:51.600623",
+        "source": "environment",
+        "parent_id": "c9444e40-e1f5-4418-9ca6-60ab6acea9c7",
+        "tool_name": "think",
+        "tool_call_id": "call_qa_40e7ff0b",
+        "observation": {
+          "content": [
+            {
+              "cache_prompt": false,
+              "type": "text",
+              "text": "Your thought has been logged."
+            }
+          ],
+          "is_error": false,
+          "kind": "ThinkObservation"
+        },
+        "action_id": "c9444e40-e1f5-4418-9ca6-60ab6acea9c7",
+        "extended_content": [],
+        "kind": "ObservationEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "900e6438-ce28-42d3-876b-da82c06ce72d",
+        "timestamp": "2026-12-14T09:19:51.611628",
+        "source": "environment",
+        "parent_id": "8e1905b6-f40c-4bf0-bd69-02d37bb592f0",
+        "key": "stats",
+        "value": {
+          "usage_to_metrics": {
+            "default": {
+              "model_name": "openai/qa-stub",
+              "accumulated_cost": 0.0,
+              "max_budget_per_task": null,
+              "accumulated_token_usage": {
+                "model": "openai/qa-stub",
+                "prompt_tokens": 60,
+                "completion_tokens": 30,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "reasoning_tokens": 0,
+                "context_window": 0,
+                "per_turn_token": 15,
+                "response_id": ""
+              }
+            }
+          }
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ActionEvent",
+      "frame": {
+        "id": "a7e5260f-8c1d-4e66-948a-7a76a13fefbf",
+        "timestamp": "2026-12-14T09:19:51.613885",
+        "source": "agent",
+        "parent_id": "8e1905b6-f40c-4bf0-bd69-02d37bb592f0",
+        "thought": [],
+        "thinking_blocks": [],
+        "action": {
+          "thought": "QA_F05_CAP",
+          "kind": "ThinkAction"
+        },
+        "tool_name": "think",
+        "tool_call_id": "call_qa_753d4ff5",
+        "tool_call": {
+          "id": "call_qa_753d4ff5",
+          "name": "think",
+          "arguments": "{\"thought\": \"QA_F05_CAP\"}",
+          "origin": "completion"
+        },
+        "llm_response_id": "chatcmpl-qa-b382aac4",
+        "security_risk": "UNKNOWN",
+        "summary": "think: {\"thought\": \"QA_F05_CAP\"}",
+        "kind": "ActionEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ObservationEvent",
+      "frame": {
+        "id": "fa80c8b1-6b32-4644-8889-f9767917c70a",
+        "timestamp": "2026-12-14T09:19:51.616996",
+        "source": "environment",
+        "parent_id": "a7e5260f-8c1d-4e66-948a-7a76a13fefbf",
+        "tool_name": "think",
+        "tool_call_id": "call_qa_753d4ff5",
+        "observation": {
+          "content": [
+            {
+              "cache_prompt": false,
+              "type": "text",
+              "text": "Your thought has been logged."
+            }
+          ],
+          "is_error": false,
+          "kind": "ThinkObservation"
+        },
+        "action_id": "a7e5260f-8c1d-4e66-948a-7a76a13fefbf",
+        "extended_content": [],
+        "kind": "ObservationEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "43fab7d9-8b3e-49b2-8f23-f98758105ec9",
+        "timestamp": "2026-12-14T09:19:51.620002",
+        "source": "environment",
+        "parent_id": "fa80c8b1-6b32-4644-8889-f9767917c70a",
+        "key": "execution_status",
+        "value": "error",
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ConversationErrorEvent",
+      "frame": {
+        "id": "62d7af68-877e-4b3f-9f67-c16f422a8ac9",
+        "timestamp": "2026-12-14T09:19:51.621460",
+        "source": "environment",
+        "parent_id": "fa80c8b1-6b32-4644-8889-f9767917c70a",
+        "code": "MaxIterationsReached",
+        "detail": "Agent reached maximum iterations limit (6).",
+        "classification": {
+          "kind": "agent_action",
+          "retryable": false,
+          "user_action": "none"
+        },
+        "kind": "ConversationErrorEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-14T09:19:51Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "b41211b9-32dc-4ed9-beb6-4e82da49e739",
+        "timestamp": "2026-12-14T09:19:51.624920",
+        "source": "environment",
+        "key": "full_state",
+        "value": {
+          "id": "b323eae2-d82b-493f-b018-2ba709944337",
+          "agent": {
+            "llm": {
+              "model": "openai/qa-stub",
+              "api_key": "**********",
+              "auth_type": "api_key",
+              "base_url": "http://127.0.0.1:39707/v1",
+              "openrouter_site_url": "https://docs.all-hands.dev/",
+              "openrouter_app_name": "OpenHands",
+              "num_retries": 0,
+              "retry_multiplier": 8.0,
+              "retry_min_wait": 8,
+              "retry_max_wait": 64,
+              "timeout": 300,
+              "stream_idle_timeout": 300.0,
+              "max_message_chars": 30000,
+              "api_mode": "auto",
+              "capability_overrides": {},
+              "stream": false,
+              "drop_params": true,
+              "disable_stop_word": false,
+              "caching_prompt": true,
+              "log_completions_to_file": false,
+              "log_completions_folder": "logs/completions",
+              "native_tool_calling": true,
+              "reasoning_effort": "high",
+              "enable_encrypted_reasoning": true,
+              "prompt_cache_retention": "24h",
+              "extended_thinking_budget": 200000,
+              "usage_id": "default",
+              "litellm_extra_body": {},
+              "is_subscription": false
+            },
+            "tools": [
+              {
+                "name": "think",
+                "params": {}
+              }
+            ],
+            "mcp_config": {},
+            "include_default_tools": [
+              "FinishTool"
+            ],
+            "system_prompt_filename": "system_prompt.j2",
+            "security_policy_filename": "security_policy.j2",
+            "system_prompt_kwargs": {
+              "llm_security_analyzer": true
+            },
+            "tool_concurrency_limit": 1,
+            "kind": "Agent"
+          },
+          "workspace": {
+            "working_dir": "/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-091736-ebea-map-f05/fixtures/workspaces/091754-573766",
+            "kind": "LocalWorkspace"
+          },
+          "persistence_dir": "/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-091736-ebea-map-f05/server/workspace/conversations/b323eae2d82b493fb0182ba709944337",
+          "max_iterations": 6,
+          "stuck_detection": false,
+          "execution_status": "error",
+          "confirmation_policy": {
+            "kind": "NeverConfirm"
+          },
+          "activated_knowledge_skills": [],
+          "activated_path_rules": [],
+          "invoked_skills": [],
+          "ambient_plugin_skills": [],
+          "ambient_plugin_mcp_servers": [],
+          "runtime_mcp_servers": [],
+          "blocked_actions": {},
+          "blocked_messages": {},
+          "last_user_message_id": "1f985fb6-6a03-456a-8b40-990b7438f212",
+          "leaf_event_id": "62d7af68-877e-4b3f-9f67-c16f422a8ac9",
+          "head_is_empty": false,
+          "stats": {
+            "usage_to_metrics": {
+              "default": {
+                "model_name": "openai/qa-stub",
+                "accumulated_cost": 0.0,
+                "max_budget_per_task": null,
+                "accumulated_token_usage": {
+                  "model": "openai/qa-stub",
+                  "prompt_tokens": 60,
+                  "completion_tokens": 30,
+                  "cache_read_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "context_window": 0,
+                  "per_turn_token": 15,
+                  "response_id": ""
+                }
+              }
+            }
+          },
+          "secret_registry": {
+            "secret_sources": {}
+          },
+          "tags": {},
+          "agent_state": {}
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "stopped",
+      "at": "2026-12-14T09:19:53Z"
+    }
+  ]
+}

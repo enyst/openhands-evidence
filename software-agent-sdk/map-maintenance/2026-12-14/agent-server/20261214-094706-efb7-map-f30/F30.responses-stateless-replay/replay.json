@@ -1,0 +1,89 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/responses",
+    "query": [],
+    "auth": "bearer",
+    "body": {
+      "model": "openhands_deepseek-flash",
+      "input": [
+        {
+          "role": "developer",
+          "content": "QA_F30_R_DEV: answer in plain text and use no tools."
+        },
+        {
+          "role": "user",
+          "content": "QA_F30_R1: remember the word apple."
+        },
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "QA_F30_R_PREV",
+              "annotations": []
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "QA_F30_R2: reply with one short word."
+            }
+          ]
+        }
+      ]
+    },
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "593",
+      "content-type": "application/json",
+      "x-openhands-serverconversation-id": "1df03de5-1a70-495a-85b5-2a05e954ee33"
+    },
+    "body": {
+      "id": "resp_60cc810ce390423e9bb5ddbf23e08f60",
+      "created_at": 1797242215.6767166,
+      "completed_at": 1797242216.711684,
+      "model": "openhands_deepseek-flash",
+      "object": "response",
+      "output": [
+        {
+          "id": "msg_9d18ad87c864472bb24a0bd8417fe251",
+          "content": [
+            {
+              "annotations": [],
+              "text": "apple",
+              "type": "output_text"
+            }
+          ],
+          "role": "assistant",
+          "status": "completed",
+          "type": "message"
+        }
+      ],
+      "parallel_tool_calls": false,
+      "status": "completed",
+      "tool_choice": "none",
+      "tools": [],
+      "usage": {
+        "input_tokens": 16704,
+        "input_tokens_details": {
+          "cached_tokens": 9600
+        },
+        "output_tokens": 79,
+        "output_tokens_details": {
+          "reasoning_tokens": 77
+        },
+        "total_tokens": 16783
+      }
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 1087
+}

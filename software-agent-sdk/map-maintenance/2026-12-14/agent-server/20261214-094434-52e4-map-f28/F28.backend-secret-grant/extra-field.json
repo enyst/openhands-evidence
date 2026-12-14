@@ -1,0 +1,39 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/canvas-extensions/installed/qa-f28-secret/backend/secret-grant",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "revision": "sha256:6791ff121e62c7943b58ed1f0b4411878af66ec579170bc7e64c3427ce634c27",
+      "secret_refs": [
+        "QA_F28_SECRET_A",
+        "QA_F28_SECRET_B"
+      ],
+      "value": "x"
+    },
+    "files": []
+  },
+  "response": {
+    "status": 422,
+    "headers": {
+      "content-length": "113",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": [
+        {
+          "type": "extra_forbidden",
+          "loc": [
+            "body",
+            "value"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "input": "x"
+        }
+      ]
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 74
+}

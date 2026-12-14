@@ -1,0 +1,61 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+CID=$(control-sdk conversation new --field id)
+control-sdk conversation send "$CID" --run \
+  --text "Using the terminal, create facts.txt containing the line 'loop ok', then finish." \
+  --check execution_status eq finished
+control-sdk exec --expect-output "loop ok" -- cat facts.txt
+control-sdk exec --model-env --expect-output "All done" -- python examples/01_standalone_sdk/01_hello_world.py
+control-sdk exec --model-env --expect-output EXAMPLE_COST -- python examples/01_standalone_sdk/28_ask_agent_example.py
+{
+  "ok": true,
+  "id": "444ad591-8c6f-4f16-8409-a8733fcbb3c6",
+  "execution_status": "finished",
+  "event_count": 6,
+  "kinds": [
+    "ActionEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "Created `facts.txt` in the workspace with the single line `loop ok`, and verified the contents by reading the file back.",
+  "accumulated_cost": 0.0008525519999999999,
+  "tools": [
+    "terminal",
+    "file_editor",
+    "task_tracker"
+  ],
+  "script_left": null,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    }
+  ]
+}
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "loop ok\n",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 18.8,
+  "result": null,
+  "stdout_tail": "r-x 7 root root 4096 Dec 14 08:29 ..\n-rw------- 1 root root  508 Dec 14 08:30 FACTS.txt\n-rw-r--r-- 1 root root    8 Dec 14 08:29 facts.txt\n\n\ud83d\udcc1 Working directory: \n/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/sdk/b1-\nS01/work/S01-agent-loop-24/block1/runs/20261214-082935-85eaa8/workspace\n\ud83d\udc0d Python interpreter: /usr/local/bin/python\n\u2705 Exit code: 0\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nDone \u2014 `FACTS.txt` created in the workspace root with three facts about the \nproject:\n\n1. **It's a minimal sandbox workspace** \u2014 no source code, no build files, no git\nrepo; the only existing content was `facts.txt` containing the text `loop ok`.\n2. **It lives inside an agent-harness run directory** \u2014 sibling to `run.json` \n(llm: `deepseek-flash`) and a state file capping the run at `max_iterations: 50`\nwith the `terminal`, `file_editor`, and `task_tracker` tools.\n3. **The environment is Python 3.13.18 on Linux**, and the entire workspace is \nonly 8 KB on disk.\n\nOne note worth flagging: this filesystem is case-sensitive, so `FACTS.txt` and \nthe pre-existing `facts.txt` are two separate files \u2014 I left `facts.txt` \nuntouched since you asked for `FACTS.txt` by name. If you actually meant to fill\nin the existing lowercase `facts.txt`, say so and I'll move the content there.\n\nTokens: \u2191 input 9.33K (total 56.34K) \u2022 cache hit 94.65% (total 93.60%) \u2022  \nreasoning 65 (total 787) \u2022 \u2193 output 297 (total 2.02K) \u2022 $ (total 0.0038)\n\nAll done!\n",
+  "stderr_tail": "[12/14/26 08:29:50] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 23.1,
+  "result": null,
+  "stdout_tail": "erves as disposable scratch space with an iteration cap and a constrained tool set.\n\n**Two things I flagged honestly:**\n\n- **Case-differing filenames** (`facts.txt` vs `FACTS.txt`) are almost certainly a filename artifact rather than intentional design; they'd collide on a case-insensitive filesystem but coexist here as distinct inodes.\n- **Provenance caveat** \u2014 `FACTS.txt` claims Python 3.13.18 and a 50-iteration limit. I confirmed the `deepseek-flash` model from `run.json` but never ran `python --version` or fully opened `state/`, so I noted the prose file should be treated as a summary, not independently verified ground truth.\n\nNo files were created or modified; the workspace is unchanged from how I found it.\n\n============================================================\nSUMMARY OF ASK_AGENT DEMONSTRATION\n============================================================\n\nQuestions and Responses:\n\n1. Q: Summarize the activity so far in 1 sentence.\n   A: No exploration has actually occurred yet \u2014 the session so far consists only of your request to explo...\n\n2. Q: How's the progress?\n   A: Exploration is done \u2014 and the short answer is that there's essentially no architecture to describe.\n...\n\n3. Q: Have you finished running?\n   A: Yes \u2014 I've finished exploring. There's nothing further to run, since the workspace has no code or bu...\n\nFinal Question Response: ## Summary of this conversation\n\nYou asked me to explore the current directory and describe its arch...\nEXAMPLE_COST: 0.0027\n",
+  "stderr_tail": "[12/14/26 08:30:10] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 54s]

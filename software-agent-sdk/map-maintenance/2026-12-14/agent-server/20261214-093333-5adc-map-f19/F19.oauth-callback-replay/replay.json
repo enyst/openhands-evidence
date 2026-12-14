@@ -1,0 +1,65 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/mcp/oauth/callback/ba7c9f190c274420bf897c1cb9b376fe",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "callback_url": "http://localhost:43881/callback?code=test_auth_code_80326d8f062c3e345333c9268f53d1d4&state=aU3H1yDUl-yEf2h5uvpMQQz8K_1O1Nd_dvKkJ7WLeqg"
+    },
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "1519",
+      "content-type": "application/json"
+    },
+    "body": {
+      "ok": true,
+      "status": "succeeded",
+      "job_id": "ba7c9f190c274420bf897c1cb9b376fe",
+      "authorization_url": "http://127.0.0.1:35425/authorize?response_type=code&client_id=3640f439-2f9f-4260-9fda-e90eae595c74&redirect_uri=http%3A%2F%2Flocalhost%3A43881%2Fcallback&state=aU3H1yDUl-yEf2h5uvpMQQz8K_1O1Nd_dvKkJ7WLeqg&code_challenge=MKPLSoW-1J0ZMMeYOL6izpgfEPjjW65iKgBbs1TnX3o&code_challenge_method=S256&resource=http%3A%2F%2F127.0.0.1%3A35425%2Fmcp&scope=mail.read",
+      "callback_ready": true,
+      "tools": [
+        "read_subject",
+        "qa_wait"
+      ],
+      "tool_result": {
+        "is_error": false,
+        "text": "QA_HTTP_SUBJECT:hi"
+      },
+      "oauth_state": {
+        "tokens": {
+          "access_token": "<redacted:encrypted>",
+          "refresh_token": "<redacted:encrypted>",
+          "token_type": "Bearer",
+          "expires_in": 3600,
+          "scope": "mail.read"
+        },
+        "client_info": {
+          "response_types": [
+            "code"
+          ],
+          "scope": "mail.read",
+          "client_name": "FastMCP Client",
+          "redirect_uris": [
+            "http://localhost:43881/callback"
+          ],
+          "token_endpoint_auth_method": "none",
+          "grant_types": [
+            "authorization_code",
+            "refresh_token"
+          ],
+          "application_type": "native",
+          "client_id": "3640f439-2f9f-4260-9fda-e90eae595c74",
+          "client_id_issued_at": 1797240866,
+          "issuer": "http://127.0.0.1:35425/"
+        },
+        "token_expires_at": 1797244467.4580688
+      }
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 49
+}

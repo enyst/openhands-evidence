@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output EXAMPLE_COST -- python examples/01_standalone_sdk/02_custom_tools.py
+{
+  "exit": 0,
+  "seconds": 15.4,
+  "result": null,
+  "stdout_tail": "'assistant' content=[TextContent(cache_prompt=False, type='text', text=\"The workspace is empty \u2014 there are no Python files in this project at all. The grep returned no matches, and a filesystem c\nMessage 13: role='tool' content=[TextContent(cache_prompt=False, type='text', text='File created successfully at: /tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/sdk/b2-S17/work/S17-custo\nMessage 14: role='assistant' content=[TextContent(cache_prompt=False, type='text', text=\"I ran the grep search with pattern `'class'` restricted to `*.py`, but there's an important finding: **the workspace is emp\nMessage 15: role='user' content=[TextContent(cache_prompt=False, type='text', text='Great! Now delete that file.')] tool_calls=None tool_call_id=None name=None reasoning_content=None thinking_blocks=[] responses_\nMessage 16: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='')] tool_calls=[MessageToolCall(id='call_00_XkzJiVMlNRq9UHh7TRnw5754', responses_item_id=None, name='terminal', arguments='\nMessage 17: role='tool' content=[TextContent(cache_prompt=False, type='text', text=\"removed '/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/sdk/b2-S17/work/S17-custom-and-client-tools-09\nMessage 18: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='Deleted `class_files_summary.txt`. The workspace is back to its original empty state (confirmed with `ls -la` \u2014 no files re\nEXAMPLE_COST: 0.004224924\n",
+  "stderr_tail": "[12/14/26 08:48:02] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 15s]

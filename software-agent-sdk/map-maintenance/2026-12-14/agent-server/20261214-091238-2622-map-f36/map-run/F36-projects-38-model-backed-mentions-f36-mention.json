@@ -1,0 +1,17 @@
+{
+  "file": "F36-projects.md",
+  "bullet": "Model-backed: mentions (`F36.mention`).",
+  "ids": [
+    "F36.mention"
+  ],
+  "line": 902,
+  "script": "CHILD_HEX=$(printf %s \"$CHILD\" | tr -d -)\ncontrol-agent-server conversation events \"$CAT\" --kinds SystemPromptEvent \\\n  --contains 'Name a conversation as a mention' --expect-count 1 --save F36.mention/guidance\ncontrol-agent-server conversation events \"$CAT\" --kinds ObservationEvent --contains \"[qa-f36-child](conversation:$CHILD_HEX)\" --expect-min 1 \\\n  --save F36.mention/list\ncontrol-agent-server conversation send \"$CAT\" --wait --timeout 300 --text 'Which conversation did you start for the qa-f36-child task? Answer in one sentence that names it for me. Do nothing else.'\ncontrol-agent-server conversation events \"$CAT\" --kinds ActionEvent,MessageEvent --show 5 --full --save F36.mention/answer \\\n  | jq -r '[.events[] | select(.source == \"agent\")][-1] | (.llm_message.content[0].text // .action.message // \"\")' \\\n  | grep -Fi -e \"](conversation:$CHILD_HEX)\" -e \"](conversation:$CHILD)\"\n",
+  "exit_code": 0,
+  "elapsed_ms": 2977,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"id\": \"487b14c5-8ed6-48fb-b26b-439507d222b1\",\n  \"total\": 263,\n  \"kinds\": {\n    \"SystemPromptEvent\": 1,\n    \"MessageEvent\": 57,\n    \"ConversationStateUpdateEvent\": 165,\n    \"ActionEvent\": 20,\n    \"ObservationEvent\": 20\n  },\n  \"matching\": 1,\n  \"events\": [\n    {\n      \"id\": \"af6c2cdb-1cdc-4f5c-9965-4c243b9caf98\",\n      \"kind\": \"SystemPromptEvent\",\n      \"source\": \"agent\",\n      \"timestamp\": \"2026-12-14T09:13:15.500999\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-091238-2622-map-f36/evidence/F36.mention/guidance.json\"\n}\n{\n  \"ok\": true,\n  \"id\": \"487b14c5-8ed6-48fb-b26b-439507d222b1\",\n  \"total\": 263,\n  \"kinds\": {\n    \"SystemPromptEvent\": 1,\n    \"MessageEvent\": 57,\n    \"ConversationStateUpdateEvent\": 165,\n    \"ActionEvent\": 20,\n    \"ObservationEvent\": 20\n  },\n  \"matching\": 1,\n  \"events\": [\n    {\n      \"id\": \"5056c1b9-f989-473d-b251-5e1499e17278\",\n      \"kind\": \"ObservationEvent\",\n      \"source\": \"environment\",\n      \"timestamp\": \"2026-12-14T09:16:51.616589\",\n      \"tool_name\": \"list_workers\",\n      \"observation\": \"{\\\"content\\\": [{\\\"cache_prompt\\\": false, \\\"type\\\": \\\"text\\\", \\\"text\\\": \\\"Project 1797027f224b4101979ea095787400b1 has 12 conversations:\\\\n- [needs_you] [qa-f36-asks](conversation:e9c1e437d56343beb9260c4c4d490276) (id: e9c1e437d56343beb9260c4c4d490276, status: waiting_for_confirmation, parent: 487b14c58ed648fbb2\\u2026\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-091238-2622-map-f36/evidence/F36.mention/list.json\"\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"body\": {\n    \"success\": true\n  },\n  \"wait\": {\n    \"ok\": true,\n    \"status\": \"idle\",\n    \"transitions\": [\n      \"running\",\n      \"idle\"\n    ],\n    \"waited_ms\": 1130\n  }\n}\nI started [qa-f36-child](conversation:184ee440a5314a3c8bed488c9234ea11) for that task.\n",
+  "stderr": ""
+}

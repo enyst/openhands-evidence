@@ -1,0 +1,17 @@
+{
+  "file": "F04-conversation-lifecycle.md",
+  "bullet": "100 ids in one batch (`F04.batch-get-limit`).",
+  "ids": [
+    "F04.batch-get-limit"
+  ],
+  "line": 594,
+  "script": "IDS100=$(python3 -c 'import uuid; print(\",\".join(str(uuid.uuid4()) for _ in range(100)))')\ncontrol-agent-server exec --expect-output QA_BATCH_OK --expect-output 'at most 99 items' --save F04.batch-get-limit/hundred -- python3 \"$F/qa-f04-batch.py\" \"$IDS100\" 422\n",
+  "exit_code": 0,
+  "elapsed_ms": 352,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"exit_code\": 0,\n  \"elapsed_ms\": 57,\n  \"stdout_tail\": \" \\\"status\\\": 422, \\\"body\\\": {\\\"detail\\\": [{\\\"type\\\": \\\"too_long\\\", \\\"loc\\\": [\\\"query\\\", \\\"ids\\\"], \\\"msg\\\": \\\"List should have at most 99 items after validation, not 100\\\", \\\"input\\\": [\\\"4da02682-ed28-46ff-aaf5-98e97003f5ee\\\", \\\"0bfdfaf3-f207-4680-9c69-b89f33c589af\\\", \\\"87667064-63a8-4ef8-a1d6-debf39668fad\\\", \\\"d8f9febe-5788-4d88-ad19-e3b01e62501f\\\", \\\"121de70f-cd35-44b9-8081-ae34c34260f4\\\", \\\"b743fa75-8361-4ccb-9ba0-d7c9b95c77ec\\\", \\\"e449b9af-ad76-4cfe-8db9-2ee0735b85e0\\\", \\\"fcb8b731-01c5-4962-8697-58a784e86a3a\\\", \\\"9b8e7a12-3370-40fb-969f-ac67387a0387\\\", \\\"3901ac7c-d807-45b5-8744-2dadbcc391da\\\", \\\"644deed5-f643-4d73-b54f-c8ddb9c6696b\\\", \\\"d827f0bd-a2e0-404b-8902-602b2ceea6f4\\\", \\\"6e461a77-c98c-4d3d-934d-725849369f5e\\\", \\\"d0a6fed8-dbf8-4f2e-a675-005203782d88\\\", \\\"f657fecb-129d-4c4e-ad8b-7fde212eb8a5\\\", \\\"80c39437-17af-4cc1-a471-602394a6c866\\\", \\\"e80ee332-0c33-4faf-bc88-7e2c570260bf\\\", \\\"0305a18b-bbf1-4d8b-af25-51ec8cf190af\\\", \\\"78b1873e-df12-40fd-8d70-3825d4987cba\\\", \\\"bad2d81b-9d90-47ee-833f-ff7badf4755a\\\", \\\"79cabc86-a2f7-4356-b7fc-4ad2313655f7\\\", \\\"6105df51-4498-4a2e-9efc-13ef78abe9eb\\\", \\\"c93cbddf-f467-4087-b283-5160877a85db\\\", \\\"176d2b60-c8f7-4086-9553-519936d71dfe\\\", \\\"ca4b79ef-48e2-4ee7-af89-f36d1472961f\\\", \\\"0009ac4b-3d75-47a8-90da-91c9385ae641\\\", \\\"cdaed0ba-da43-493c-b088-3a315de0d1c8\\\", \\\"a45acb74-9f86-43ed-9df4-e6d7053a8d39\\\", \\\"8e54a2d6-c99d-4549-8052-8fa2723f8074\\\", \\\"3c9fdda5-092d-4f35-afcd-6e9bfafdc5fb\\\", \\\"4f68db13-fae3-4ec1-b6b3-8d19d691172c\\\", \\\"250c1dff-cf4f-42ff-863a-23cd722aa79a\\\", \\\"ed9ee150-ec57-4c33-ae78-d23e19d95622\\\", \\\"c725\\nQA_BATCH_OK\\n\",\n  \"stderr_tail\": \"\",\n  \"saved\": \"/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-091133-383d-map-f04/evidence/F04.batch-get-limit/hundred.json\"\n}\n",
+  "stderr": ""
+}

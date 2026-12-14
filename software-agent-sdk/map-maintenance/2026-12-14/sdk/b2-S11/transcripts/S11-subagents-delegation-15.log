@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/42_file_based_subagents.py
+{
+  "exit": 0,
+  "seconds": 114.5,
+  "result": null,
+  "stdout_tail": "ent-sdk/README.md` (203 lines)\n\n**No grammatical or spelling errors were found in the prose.** The agent checked\nevery narrative sentence for subject\u2013verb agreement, tense, articles, \nprepositions, sentence structure, spelling, punctuation, and clarity. Notable \nitems it explicitly verified as correct:\n\n- L30: \"The OpenHands Software Agent SDK **provides** Python, TypeScript, and \nREST APIs\u2026\" \u2014 singular subject, singular verb \u2713\n- L37\u201338: \"agents can **either use** the local machine\u2026 **or run** inside \nephemeral workspaces\u2026\" \u2014 correct parallel construction \u2713\n- L85\u201387: all subject\u2013verb agreements in the component-ownership sentences are \ncorrect \u2713\n\n### Optional style notes (not errors, no changes made)\n1. L5: `<h1 \u2026>OpenHands Software Agent SDK </h1>` has a trailing space before \nthe closing tag (HTML formatting only).\n2. L38: \"e.g. in Docker or Kubernetes\" \u2014 some style guides prefer \"e.g.,\" (style\npreference, not an error).\n3. L85: \"the canonical Python SDK and Agent Server **implementation**\" could \noptionally read \"**implementations**\" if referring to two separate things; \ncurrent wording is grammatically fine but slightly ambiguous.\n\nPer the instructions given, no edits were made to the file \u2014 this was a \nreport-only review. If you'd like, I can apply the three cosmetic style fixes.\n\nTokens: \u2191 input 5.2K (total 204.32K) \u2022 cache hit 83.76% (total 88.39%) \u2022  \nreasoning 5 (total 22.56K) \u2022 \u2193 output 331 (total 26.4K) \u2022 $ (total 0.0399)\n\n\nTotal cost: $0.0399\nEXAMPLE_COST: 0.0399\n",
+  "stderr_tail": "[12/14/26 08:27:17] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 115s]

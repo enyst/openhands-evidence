@@ -1,0 +1,17 @@
+{
+  "file": "F39-message-edits.md",
+  "bullet": "A reaction quotes the edited text (`F39.reaction-quotes-edit`).",
+  "ids": [
+    "F39.reaction-quotes-edit"
+  ],
+  "line": 130,
+  "script": "control-agent-server api PATCH /api/settings/experimental/conversation_reactions --json '{\"enabled\": true}' --expect 200\nASK=$(control-agent-server api GET \"/api/conversations/$SC/events/search\" --query kind=MessageEditEvent --field items.0.target_event_id)\ncontrol-agent-server api POST \"/api/conversations/$SC/reactions\" --json \"{\\\"emoji\\\": \\\"+1\\\", \\\"target_event_id\\\": \\\"$ASK\\\"}\" \\\n  --expect 200 --check target_text_ending eq 'QA_F39_ASK ~~Should I use port 8080?~~ [Edit: Using 8080.]' \\\n  --save F39.reaction-quotes-edit/reaction\n",
+  "exit_code": 0,
+  "elapsed_ms": 905,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"PATCH\",\n    \"path\": \"/api/settings/experimental/conversation_reactions\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"enabled\": true\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"304\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"key\": \"conversation_reactions\",\n      \"label\": \"Conversation reactions\",\n      \"description\": \"The agent can put an emoji reaction on your messages, for example \\ud83d\\udc40 when it starts on something before it answers, and you can react to its messages. Applies to conversations started after you turn it on.\",\n      \"enabled\": true\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 52\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/conversations/213f5fa5-c5b5-4e14-8cd6-d66b90d125e7/reactions\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"emoji\": \"+1\",\n      \"target_event_id\": \"1c78d85e-6ff4-4940-a117-79dc6705eff8\"\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"372\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"id\": \"f3b2f2e3-c89f-4170-a357-1ca42644e12f\",\n      \"timestamp\": \"2026-12-14T09:19:49.090268\",\n      \"source\": \"user\",\n      \"parent_id\": \"dfffda65-a0db-4502-8527-035593f8db24\",\n      \"target_event_id\": \"1c78d85e-6ff4-4940-a117-79dc6705eff8\",\n      \"emoji\": \"+1\",\n      \"removed\": false,\n      \"target_text_ending\": \"QA_F39_ASK ~~Should I use port 8080?~~ [Edit: Using 8080.]\",\n      \"target_text_clipped\": false,\n      \"kind\": \"ReactionEvent\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 65,\n  \"checks\": [\n    {\n      \"check\": \"target_text_ending eq QA_F39_ASK ~~Should I use port 8080?~~ [Edit: Using 8080.]\",\n      \"ok\": true,\n      \"actual\": \"QA_F39_ASK ~~Should I use port 8080?~~ [Edit: Using 8080.]\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-091926-724d-map-f39/evidence/F39.reaction-quotes-edit/reaction.json\"\n}\n",
+  "stderr": ""
+}
