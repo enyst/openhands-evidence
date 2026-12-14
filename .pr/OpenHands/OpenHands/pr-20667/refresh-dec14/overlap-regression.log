@@ -1,0 +1,60 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vitest.node-suites" without a file extension (vite.config.ts:13:34). Add the file extension
+  - import "./vitest.fork-suites" without a file extension (vite.config.ts:14:34). Add the file extension
+  - import "./src/styles/agent-server-ui-style-scope" without a file extension (vite.config.ts:18:8). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 <worktree>
+
+ ❯ |jsdom| __tests__/scripts/inline-styles-lint.test.ts (46 tests | 2 failed) 1895ms
+   ❯ Canvas inline-style error adoption (37)
+     × rejects inline styling in migrated appearance owner src/components/features/conversation-panel/conversation-card/conversation-tag-chips.tsx while retaining variables 18ms
+     × rejects inline styling in migrated appearance owner src/components/features/skills/skill-card-pill-row.tsx while retaining variables 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |jsdom| __tests__/scripts/inline-styles-lint.test.ts > Canvas inline-style error adoption > rejects inline styling in migrated appearance owner src/components/features/conversation-panel/conversation-card/conversation-tag-chips.tsx while retaining variables
+ FAIL  |jsdom| __tests__/scripts/inline-styles-lint.test.ts > Canvas inline-style error adoption > rejects inline styling in migrated appearance owner src/components/features/skills/skill-card-pill-row.tsx while retaining variables
+AssertionError: expected [ { index: 2, severity: 1 }, …(3) ] to deeply equal [ { index: 2, severity: 2 }, …(3) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "index": 2,
+-     "severity": 2,
++     "severity": 1,
+    },
+    {
+      "index": 3,
+-     "severity": 2,
++     "severity": 1,
+    },
+    {
+      "index": 4,
+-     "severity": 2,
++     "severity": 1,
+    },
+    {
+      "index": 5,
+-     "severity": 2,
++     "severity": 1,
+    },
+  ]
+
+ ❯ __tests__/scripts/inline-styles-lint.test.ts:94:8
+     92|     "src/components/features/chat/components/chat-input-actions.tsx",
+     93|     "src/components/features/chat/components/chat-input-model.tsx",
+     94|     "src/components/shared/text-shimmer.tsx",
+       |        ^
+     95|   ])(
+     96|     "rejects inline styling in migrated appearance owner %s while reta…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 44 passed (46)
+   Start at  10:12:17
+   Duration  2.91s (tests 66%, setup 23%, transform 5%, import 3%, environment 1%, worker 1%)
