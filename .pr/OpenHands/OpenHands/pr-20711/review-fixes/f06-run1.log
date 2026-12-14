@@ -1,0 +1,42 @@
+[0] api GET /api/agent-profiles => {"status": 200, "contentType": "application/json", "body": {"profiles": [{"id": "28baf7c4-cce0-4f43-a748-0783e4d26e5c", "name": "default", "agent_kind": "openhands", "revision": 3, "llm_profile_ref": "deepseek-flash", "available_llm_profile_refs": ["deepseek-flash"], "mcp_server_refs": null}], "active_agent_profile_id": "28baf7c4-cce0-4f43-a748-0783e4d26e5c"}}
+[0] api GET /api/agent-profiles/default --pick profile.tools => {"status": 200, "pick": "profile.tools", "value": null}
+START=null
+[0] browser goto /agents => {"url": "http://127.0.0.1:18800/agents", "status": 200}
+[0] browser click role=button[name="Edit default"] => {"url": "http://127.0.0.1:18800/agents"}
+[0] browser click testid=agent-behavior-section >> summary => {"url": "http://127.0.0.1:18800/agents"}
+[0] browser value testid=agent-settings-tools-mode => {"value": "Standard tools"}
+[0] browser choose testid=agent-settings-tools-mode Choose tools => {"chosen": "Choose tools", "value": "Choose tools"}
+[0] browser eval document.querySelector('[data-testid=agent-settings-tool-ask_user]').checked => {"value": false}
+[0] browser click testid=agent-settings-tool-ask_user --force => {"url": "http://127.0.0.1:18800/agents"}
+[0] browser eval document.querySelector('[data-testid=agent-settings-tool-ask_user]').checked => {"value": true}
+[0] browser enabled testid=save-agent-profile-btn => {"enabled": true}
+[0] browser click testid=save-agent-profile-btn => {"url": "http://127.0.0.1:18800/agents"}
+[0] api GET /api/agent-profiles/default --pick profile.tools => {"status": 200, "pick": "profile.tools", "value": [{"name": "file_editor", "params": {}}, {"name": "task_tracker", "params": {}}, {"name": "terminal", "params": {}}, {"name": "ask_user", "params": {}}, {"name": "browser_tool_set", "params": {}}, {"name": "switch_llm", "params": {}}]}
+ASK_USER_PICKED
+[0] conversation start --prompt Ask me with your ask_user tool which file to write, alpha.txt or beta.txt, and recommend alpha.txt. Write nothing until I answer. --wait --timeout 240 => {"id": "c43a64a2-7217-409e-8f1e-1659cec193b9", "url": "http://127.0.0.1:18800/conversations/c43a64a2-7217-409e-8f1e-1659cec193b9", "workspace": "/tmp/openhands-verify/2026-12-14T1237-cd5563/private/home/workspace/project/c43a64a27217409e8f1e1659cec193b9", "title": "Choose alpha.txt or beta.txt via ask_user", "status": "finished", "model": "deepseek/deepseek-flash", "updatedAt": "2026-12-14T12:41:4
+ID=c43a64a2-7217-409e-8f1e-1659cec193b9
+[0] browser goto /conversations/c43a64a2-7217-409e-8f1e-1659cec193b9 => {"url": "http://127.0.0.1:18800/conversations/c43a64a2-7217-409e-8f1e-1659cec193b9", "status": 200}
+[0] browser wait testid=decision-card => {"state": "visible"}
+[0] browser snapshot testid=decision-card => {"url": "http://127.0.0.1:18800/conversations/c43a64a2-7217-409e-8f1e-1659cec193b9", "lines": 8, "truncated": false, "snapshot": "- region \"Write which file, alpha.txt or beta.txt?\":\n  - heading \"Write which file, alpha.txt or beta.txt?\" [level=3]\n  - group \"Write which file, alpha.txt or beta.txt?\":\n    - button \"alpha.txt Creates alpha.txt in the workspace.\"\n    - button \"beta.txt C
+[0] browser screenshot --feature F06.decision-card --name asked-run1 => {"path": "/tmp/openhands-verify/2026-12-14T1237-cd5563/evidence/F06.decision-card/asked-run1.png", "url": "http://127.0.0.1:18800/conversations/c43a64a2-7217-409e-8f1e-1659cec193b9", "viewport": {"width": 1440, "height": 1000}}
+[0] browser count testid=user-message => {"count": 1}
+[0] browser click testid=decision-card >> role=button[name^="alpha.txt"] => {"url": "http://127.0.0.1:18800/conversations/c43a64a2-7217-409e-8f1e-1659cec193b9"}
+[0] conversation events c43a64a2-7217-409e-8f1e-1659cec193b9 --kinds MessageEvent => {"total": 21, "pages": 1, "more": false, "count": 3, "events": [{"kind": "MessageEvent", "source": "user", "text": "Ask me with your ask_user tool which file to write, alpha.txt or beta.txt, and recommend alpha.txt. Write nothing until I answer.", "ts": "2026-12-14T12:41:39.852880"}, {"kind": "MessageEvent", "source": "user", "text": "[Answer to your question: \"Write which file, alpha.txt or beta
+[0] browser count testid=user-message => {"count": 1}
+[0] browser count testid=decision-card >> role=img[name="Answered"] => {"count": 1}
+[0] browser reload => {"url": "http://127.0.0.1:18800/conversations/c43a64a2-7217-409e-8f1e-1659cec193b9"}
+[0] browser wait testid=decision-card => {"state": "visible"}
+[0] browser snapshot testid=decision-card => {"url": "http://127.0.0.1:18800/conversations/c43a64a2-7217-409e-8f1e-1659cec193b9", "lines": 5, "truncated": false, "snapshot": "- region \"Write which file, alpha.txt or beta.txt?\":\n  - heading \"Write which file, alpha.txt or beta.txt?\" [level=3]\n  - img \"Answered\"\n  - text: alpha.txt beta.txt\n  - status: Answered"}
+[0] browser screenshot --feature F06.decision-card --name answered-run1 => {"path": "/tmp/openhands-verify/2026-12-14T1237-cd5563/evidence/F06.decision-card/answered-run1.png", "url": "http://127.0.0.1:18800/conversations/c43a64a2-7217-409e-8f1e-1659cec193b9", "viewport": {"width": 1440, "height": 1000}}
+[0] browser viewport phone => {"viewport": {"width": 390, "height": 844}}
+[0] browser bbox testid=decision-card => {"box": {"x": 16, "y": 248, "width": 358, "height": 142}, "viewport": {"width": 390, "height": 844}, "insideViewport": true, "overflow": {"scrollWidth": 356, "clientWidth": 356, "scrollHeight": 140, "clientHeight": 140}, "pageHorizontalOverflow": false}
+[0] browser screenshot --feature F06.decision-card --name answered-phone-run1 => {"path": "/tmp/openhands-verify/2026-12-14T1237-cd5563/evidence/F06.decision-card/answered-phone-run1.png", "url": "http://127.0.0.1:18800/conversations/c43a64a2-7217-409e-8f1e-1659cec193b9", "viewport": {"width": 390, "height": 844}}
+[0] browser viewport desktop => {"viewport": {"width": 1440, "height": 1000}}
+[0] conversation wait c43a64a2-7217-409e-8f1e-1659cec193b9 --timeout 120 => {"id": "c43a64a2-7217-409e-8f1e-1659cec193b9", "title": "Choose alpha.txt or beta.txt via ask_user", "status": "finished", "model": "deepseek/deepseek-flash", "workspace": "/tmp/openhands-verify/2026-12-14T1237-cd5563/private/home/workspace/project/c43a64a27217409e8f1e1659cec193b9", "updatedAt": "2026-12-14T12:41:46.916564Z", "waitedFor": ["idle", "finished", "error", "stuck", "paused", "waiting_f
+[0] browser goto /agents => {"url": "http://127.0.0.1:18800/agents", "status": 200}
+[0] browser click role=button[name="Edit default"] => {"url": "http://127.0.0.1:18800/agents"}
+[0] browser click testid=agent-behavior-section >> summary => {"url": "http://127.0.0.1:18800/agents"}
+[0] browser choose testid=agent-settings-tools-mode Standard tools => {"chosen": "Standard tools", "value": "Standard tools"}
+[0] browser click testid=save-agent-profile-btn => {"url": "http://127.0.0.1:18800/agents"}
+[0] api GET /api/agent-profiles/default --pick profile.tools => {"status": 200, "pick": "profile.tools", "value": null}
+[0] browser errors --app-only => {"since": "last clear", "summary": {}, "pageErrors": 0, "appErrors": 0, "warnings": 0, "events": []}
