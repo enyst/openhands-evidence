@@ -1,0 +1,45 @@
+{
+  "file": "F09-model-switching-plugins.md",
+  "bullet": "A cleared effort is what GET and a restart see (`F09.reasoning-effort-clear-persisted`), known bug #7572.",
+  "ids": [
+    "F09.reasoning-effort-clear-persisted"
+  ],
+  "line": 672,
+  "script": "RCS=$(control-agent-server fixture llm-stub --name qa-f09-effort-clear --step 'tool:finish:{\"message\":\"QA_F09_CLEAR\"}' --print-path)\nRCA=\"{\\\"llm\\\": {\\\"model\\\": \\\"openai/o4-mini\\\", \\\"api_key\\\": \\\"qa-stub-key\\\", \\\"base_url\\\": \\\"$RCS/v1\\\", \\\"num_retries\\\": 0}, \\\"tools\\\": []}\"\nRCID=$(control-agent-server conversation start --no-autotitle --body-json \"{\\\"agent\\\": $RCA}\" --print-id)\ncontrol-agent-server api POST \"/api/conversations/$RCID/switch_reasoning_effort\" --json '{\"effort\": null}' --expect 200\ncontrol-agent-server api GET \"/api/conversations/$RCID\" --quiet --check current_effort eq null \\\n  --save F09.reasoning-effort-clear-persisted/get-after-clear  # bug: checks.0.actual eq high\ncontrol-agent-server restart\ncontrol-agent-server api GET \"/api/conversations/$RCID\" --quiet --check current_effort eq null --save F09.reasoning-effort-clear-persisted/get-after-restart\n",
+  "exit_code": 1,
+  "elapsed_ms": 1551,
+  "failed_line": 5,
+  "failed_command": "control-agent-server api GET \"/api/conversations/$RCID\" --quiet --check current_effort eq null --save F09.reasoning-effort-clear-persisted/get-after-clear",
+  "failed_status": 1,
+  "observation": {
+    "ok": false,
+    "status": 200,
+    "request": {
+      "method": "GET",
+      "path": "/api/conversations/90b1d5cb-b3dc-4732-8141-7a136a354041",
+      "query": [],
+      "auth": "header",
+      "files": []
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-length": "3352",
+        "content-type": "application/json"
+      },
+      "truncated": false
+    },
+    "elapsed_ms": 50,
+    "checks": [
+      {
+        "check": "current_effort eq null",
+        "ok": false,
+        "actual": "high"
+      }
+    ],
+    "saved": "/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-190603-1541-map-f09/evidence/F09.reasoning-effort-clear-persisted/get-after-clear.json",
+    "hint": "failed check: current_effort eq null"
+  },
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/conversations/90b1d5cb-b3dc-4732-8141-7a136a354041/switch_reasoning_effort\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"effort\": null\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"16\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"success\": true\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 165\n}\n{\n  \"ok\": false,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/90b1d5cb-b3dc-4732-8141-7a136a354041\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"3352\",\n      \"content-type\": \"application/json\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 50,\n  \"checks\": [\n    {\n      \"check\": \"current_effort eq null\",\n      \"ok\": false,\n      \"actual\": \"high\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/agent-server/20261214-190603-1541-map-f09/evidence/F09.reasoning-effort-clear-persisted/get-after-clear.json\",\n  \"hint\": \"failed check: current_effort eq null\"\n}\n",
+  "stderr": ""
+}
