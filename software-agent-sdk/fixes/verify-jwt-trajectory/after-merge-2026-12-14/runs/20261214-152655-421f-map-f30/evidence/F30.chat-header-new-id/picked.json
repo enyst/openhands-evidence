@@ -1,0 +1,49 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "query": [],
+    "auth": "bearer",
+    "body": {
+      "model": "openhands_deepseek-flash",
+      "messages": [
+        {
+          "role": "user",
+          "content": "QA_F30_PICKED: reply with one short word and use no tools."
+        }
+      ]
+    },
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "306",
+      "content-type": "application/json",
+      "x-openhands-serverconversation-id": "e2aa0ccb-4b94-4727-8b53-f65b48f99f0c"
+    },
+    "body": {
+      "id": "chatcmpl-f50deceb8512427aa2feb3351cc8ece0",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "Picked",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1797262109,
+      "model": "openhands_deepseek-flash",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 16582,
+        "total_tokens": 16635
+      }
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 3360
+}
