@@ -1,8 +1,7 @@
 #!/bin/bash
 # repro.sh [CHECKOUT] [NAME]: fresh run, fake login, save bad subscription profiles, read back, list, stop.
 set -u
-source /tmp/claude-0/-home-user/e181bf75-426c-50b0-960c-b7a9689b3ede/scratchpad/env.sh
-cd /home/user/software-agent-sdk
+export PATH="$PWD/.agents/skills/verify-agent-server/scripts:$PATH"  # run from a software-agent-sdk checkout
 args=(launch --new --print-run --name "${2:-subrepro}")
 [ -n "${1:-}" ] && args+=(--checkout "$1")
 export AGENT_SERVER_VERIFY_RUN=$(control-agent-server "${args[@]}")
