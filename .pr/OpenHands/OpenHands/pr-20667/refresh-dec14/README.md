@@ -37,3 +37,9 @@ Full Ubuntu CI on `db5d0e5e92d9813c7873ec254449bf032eb9851d` failed first in Ext
 The follow-up routes `__tests__/api/cloud/git-service.test.ts` and `__tests__/components/features/skills/extensions-mobile-hub.test.tsx` to ordinary forks, matching the existing Cloud settings suite, so SDK fetch calls and MSW interception use the same global realm. Assertions, handlers, timeouts and production behavior remain unchanged. The actual before/after full-CI results are assessed separately; the local green run alone does not establish a definitive upstream root cause.
 
 On the follow-up head, the Cloud suites plus lint guards pass: **314 tests across 27 files**, with the original 171 guard cases included. See [isolation-tests.log](isolation-tests.log). New full CI runs on the follow-up SHA; no further blind rerun was sent for the failed original run.
+
+## Final current-head result
+
+On `553efeb0a6ed07ac57769bcca0b1bfbe72484447`, [Ubuntu CI](https://github.com/OpenHands/OpenHands/actions/runs/49257582293/job/151543123579) passes **931 files / 12,424 tests**, with three skipped and seven todo. Lint, app/library builds and package verification pass. Registered product checks and effective required checks are green, including Windows and both Docker architectures. Existing approval remains in place.
+
+The full local Mac run passes 929 files / 12,409 tests; its sole failing file is the Docker automation KV-secret fixture (13 assertions). The same fixture fails on unchanged main because the local Bash startup sources a missing `/.local/bin/env` and emits stderr. This local-environment issue does not occur in the green complete Linux run. The two Cloud suites pass in the complete local and CI runs after isolation. No assertions, timeout limits or required checks were weakened.
