@@ -1,0 +1,72 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/conversations/f74c2601-ae8d-48f3-98de-54ea73f05649/events/search",
+    "query": [
+      [
+        "kind",
+        "ActionEvent"
+      ]
+    ],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "2087",
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "id": "f748b38a-b224-421e-a876-f29df269e164",
+          "timestamp": "2026-12-15T14:48:06.204022",
+          "source": "agent",
+          "parent_id": "bc25d618-b11d-4997-90d4-ab44638cc1ad",
+          "thought": [
+            {
+              "cache_prompt": false,
+              "type": "text",
+              "text": ""
+            }
+          ],
+          "reasoning_content": "The user wants me to ask them whether to name the demo file qa-a.txt or qa-b.txt, then stop until they answer. I should use the ask_user tool.\n\nThe ask_user tool ends my turn, which is what \"stop until I answer\" means. Let me ask the question about naming the file. But note the tool description: \"Ask when the choice is theirs to make: it changes what they are trying to achieve, spends their money or a lot of their time, or cannot be undone.\" This is a direct user-requested question, so I'll ask it.\n\nQuestion should be verb first, about twelve words. Options: qa-a.txt, qa-b.txt.\n\nI should do the work that doesn't depend on the answer first, then ask. The work is just creating a demo file with a name \u2014 everything depends on the name. So no prior work needed; just ask.\n\nLet me call ask_user with the question.",
+          "thinking_blocks": [],
+          "action": {
+            "question": "Name the demo file qa-a.txt or qa-b.txt?",
+            "options": [
+              {
+                "label": "qa-a.txt",
+                "consequence": "Creates the demo file named qa-a.txt."
+              },
+              {
+                "label": "qa-b.txt",
+                "consequence": "Creates the demo file named qa-b.txt."
+              }
+            ],
+            "recommended": 0,
+            "kind": "AskUserAction"
+          },
+          "tool_name": "ask_user",
+          "tool_call_id": "call_00_RF5mD79AxkmaAGjKS5TQ8351",
+          "tool_call": {
+            "id": "call_00_RF5mD79AxkmaAGjKS5TQ8351",
+            "attempt_id": "6f08e12090494523aae9f8bae57027bd",
+            "name": "ask_user",
+            "arguments": "{\"summary\": \"Ask user to choose demo file name\", \"question\": \"Name the demo file qa-a.txt or qa-b.txt?\", \"options\": [{\"label\": \"qa-a.txt\", \"consequence\": \"Creates the demo file named qa-a.txt.\"}, {\"label\": \"qa-b.txt\", \"consequence\": \"Creates the demo file named qa-b.txt.\"}], \"recommended\": 0}",
+            "origin": "completion"
+          },
+          "llm_response_id": "339e98dc-dfc7-431a-83d8-30471f9c3837",
+          "security_risk": "UNKNOWN",
+          "summary": "Ask user to choose demo file name",
+          "kind": "ActionEvent"
+        }
+      ],
+      "next_page_id": null
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 50
+}
