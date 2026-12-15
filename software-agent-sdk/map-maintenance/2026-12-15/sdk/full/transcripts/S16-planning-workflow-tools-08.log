@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --env LLM_BASE_URL=https://api.deepseek.com --expect-output "Total cost" -- python examples/01_standalone_sdk/58_ask_oracle_tool/main.py
+{
+  "exit": 0,
+  "seconds": 11.1,
+  "result": null,
+  "stdout_tail": "one honestly \u2014 I have no location, no live data, and no way \nto observe conditions, so any \"couple of words\" I gave (e.g., \"sunny and mild\") \nwould be a fabrication, not an opinion.\n\nIf this is a real request coming through the agent, the concrete path is:\n\n1. **Ask for the location** (and ideally a date/time, since \"today\" is ambiguous\nacross time zones).\n2. **Fetch live data** from a no-key source such as Open-Meteo \n(`https://api.open-meteo.com/v1/forecast?latitude=..&longitude=..&current=temper\nature_2m,weather_code`), or a geocoding step first to convert a place name to \nlat/lon.\n3. **Summarize** the `weather_code` + temperature into a couple of words, and \nstate the source/city so the user can verify.\n\nCaveat: if the user is asking *me* to opine rather than to retrieve data, the \ncorrect move is still to say I lack the input \u2014 guessing weather is a classic \nhallucination trap, and a wrong \"couple of words\" is worse than a one-line \"need\nyour city and live data.\"\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n**Can't tell.**\n\nThe oracle declined: it has no location, no live weather data, and won't \nfabricate a forecast. Give me a city (and time zone/date if \"today\" is \nambiguous) and I'll fetch real conditions and summarize them in two words.\n\nTokens: \u2191 input 4.46K (total 8.67K) \u2022 cache hit 91.86% (total 92.98%) \u2022  \nreasoning 109 (total 346) \u2022 \u2193 output 167 (total 744) \u2022 $ (total 0.0011)\n\nTotal cost: $0.001124\nEXAMPLE_COST: 0.001123884\n",
+  "stderr_tail": "[12/15/26 09:30:11] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 11s]

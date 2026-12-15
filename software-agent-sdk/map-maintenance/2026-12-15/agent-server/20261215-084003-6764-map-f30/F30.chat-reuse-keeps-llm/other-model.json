@@ -1,0 +1,53 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "query": [],
+    "auth": "bearer",
+    "body": {
+      "model": "openhands_qa-f30-unused",
+      "messages": [
+        {
+          "role": "system",
+          "content": "QA_F30_LATE_SYS"
+        },
+        {
+          "role": "user",
+          "content": "QA_F30_SWITCH: reply with one short word and use no tools."
+        }
+      ]
+    },
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "300",
+      "content-type": "application/json",
+      "x-openhands-serverconversation-id": "5908d584-6859-4c3a-bc2d-7fd08ca99b75"
+    },
+    "body": {
+      "id": "chatcmpl-7c422c840b804755ac2e23d9a2927bb5",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "Ok",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1797324113,
+      "model": "openhands_qa-f30-unused",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 16775,
+        "total_tokens": 16777
+      }
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 2087
+}

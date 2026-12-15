@@ -1,0 +1,61 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+CID=$(control-sdk conversation new --field id)
+control-sdk conversation send "$CID" --run \
+  --text "Using the terminal, create facts.txt containing the line 'loop ok', then finish." \
+  --check execution_status eq finished
+control-sdk exec --expect-output "loop ok" -- cat facts.txt
+control-sdk exec --model-env --expect-output "All done" -- python examples/01_standalone_sdk/01_hello_world.py
+control-sdk exec --model-env --expect-output EXAMPLE_COST -- python examples/01_standalone_sdk/28_ask_agent_example.py
+{
+  "ok": true,
+  "id": "2cbf76f3-8877-48f4-add2-3b84f3a0bc54",
+  "execution_status": "finished",
+  "event_count": 6,
+  "kinds": [
+    "ActionEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "Created `facts.txt` in the working directory containing the line `loop ok`.",
+  "accumulated_cost": 0.000853452,
+  "tools": [
+    "terminal",
+    "file_editor",
+    "task_tracker"
+  ],
+  "script_left": null,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    }
+  ]
+}
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "loop ok\n",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 11.7,
+  "result": null,
+  "stdout_tail": "oject.\n    3. The environment has Python installed at /usr/local/bin/python.\n    \n\n  kind: \"FileEditorAction\"\n\nTokens: \u2191 input 7.01K (total 20.32K) \u2022 cache hit 96.79% (total 95.74%) \u2022  \nreasoning 82 (total 106) \u2022 \u2193 output 315 (total 528) \u2022 $ (total 0.0010)\n\nObservation \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nTool: file_editor\nResult:\n[File \n/tmp/claude-0/-home-user/20c9c279-5afd-5cd8-b21d-12c363770043/scratchpad/sdk/ful\nl/work/S01-agent-loop-24/block1/runs/20261215-082741-463902/workspace/FACTS.txt \nedited with 1 changes.]\n[begin of edit 1 / 1]\n(content before edit)\n 1|\n(content after edit)\n+1|1. The project workspace contains a single file (facts.txt) holding the text \n\"loop ok\".\n+2|2. There is no source code, build configuration, or dependency manifest in \nthe project.\n+3|3. The environment has Python installed at /usr/local/bin/python.\n 4|\n[end of edit 1 / 1]\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nWrote three facts into `FACTS.txt` (a new file alongside the existing \n`facts.txt`, which I left untouched):\n\n1. The project workspace contains a single file (facts.txt) holding the text \n\"loop ok\".\n2. There is no source code, build configuration, or dependency manifest in the \nproject.\n3. The environment has Python installed at `/usr/local/bin/python`.\n\nTokens: \u2191 input 7.33K (total 27.65K) \u2022 cache hit 94.31% (total 95.36%) \u2022  \nreasoning 0 (total 106) \u2022 \u2193 output 80 (total 608) \u2022 $ (total 0.0013)\n\nAll done!\n",
+  "stderr_tail": "[12/15/26 08:28:00] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 16.6,
+  "result": null,
+  "stdout_tail": " ok`; `FACTS.txt` contains three notes stating the workspace holds a single data file, has no source code/build config/dependency manifest, and that Python is available at `/usr/local/bin/python`.\n\n**What I reported:**\n- There is no software project or application architecture to describe in this workspace.\n- The structure is a flat, single-level directory with one data file (`facts.txt`) and one descriptive metadata file (`FACTS.txt`).\n- I noted that if a codebase was expected (e.g., an agent-loop SDK), it may not have been checked out into this path, and offered to explore the correct location if provided.\n\n**Outcome:** No files were modified or created; the work was purely read-only exploration and reporting.\n\n============================================================\nSUMMARY OF ASK_AGENT DEMONSTRATION\n============================================================\n\nQuestions and Responses:\n\n1. Q: Summarize the activity so far in 1 sentence.\n   A: I inspected the current directory and found it contains only two small files (`FACTS.txt` and `facts...\n\n2. Q: How's the progress?\n   A: Progress is complete for what the task asked \u2014 exploring the directory and describing its architectu...\n\n3. Q: Have you finished running?\n   A: Yes \u2014 I've finished. I explored the workspace, found it contains only `facts.txt` (\"loop ok\") and `F...\n\nFinal Question Response: ## Summary of This Conversation\n\n**What you asked:** Explore the current directory and describe its ...\nEXAMPLE_COST: 0.0010\n",
+  "stderr_tail": "[12/15/26 08:28:11] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 43s]

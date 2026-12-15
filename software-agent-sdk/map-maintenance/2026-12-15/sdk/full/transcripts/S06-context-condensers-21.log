@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "Conversation finished with LLM Summarizing Condenser." -- python examples/01_standalone_sdk/14_context_condenser.py
+{
+  "exit": 0,
+  "seconds": 65.1,
+  "result": null,
+  "stdout_tail": "18% (total 81.12%) \u2022  \nreasoning 400 (total 754) \u2022 \u2193 output 981 (total 2.1K) \u2022 $ (total 0.0054)\n\nAgent Action \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: Deleted math_utils.py and test_math_utils.py\n\nReasoning:\nAlso clean up __pycache__ and .pytest_cache? User said delete both files. I'll \nremove stale caches too? Better to ask? Just remove pycache related maybe. I'll \nleave them but mention. Actually cleaning up is reasonable \u2014 but be careful. \nI'll leave them and mention.\n\nThought:\nBoth files have been deleted. The workspace now contains only the leftover cache\ndirectories (`.pytest_cache/`, `__pycache__/`) and `.conversations/`; let me \nknow if you'd like those removed too.\n\nFinish with message:\nDeleted `math_utils.py` and `test_math_utils.py`. Remaining in the workspace: \n`.conversations/`, `.pytest_cache/`, and `__pycache__/` \u2014 say the word if you \nwant those cleaned up as well.\n\nTokens: \u2191 input 7.43K (total 54.6K) \u2022 cache hit 86.18% (total 81.81%) \u2022  \nreasoning 62 (total 816) \u2022 \u2193 output 227 (total 2.32K) \u2022 $ (total 0.0060)\n\n====================================================================================================\nConversation finished with LLM Summarizing Condenser.\nTotal LLM messages collected: 61\n\nThe condenser automatically summarized older conversation history\nwhen the conversation exceeded the configured max_size threshold.\nThis helps manage context length while preserving important information.\nEXAMPLE_COST: 0.006033732\n",
+  "stderr_tail": "",
+  "ok": true
+}
+
+[exit 0 after 65s]

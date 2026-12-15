@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "workspace": {
+        "working_dir": "/tmp/claude-0/-home-user/20c9c279-5afd-5cd8-b21d-12c363770043/scratchpad/agent-server/20261215-083512-e635-map-f21/fixtures/qa-f21-additions"
+      },
+      "agent_profile_id": "26dedfb9-138b-4159-b947-e15a43e57f7a",
+      "agent_launch_additions": {
+        "qa_unknown": "x"
+      }
+    },
+    "files": []
+  },
+  "response": {
+    "status": 422,
+    "headers": {
+      "content-length": "143",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": [
+        {
+          "type": "extra_forbidden",
+          "loc": [
+            "body",
+            "agent_launch_additions",
+            "qa_unknown"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "input": "x"
+        }
+      ]
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 80
+}

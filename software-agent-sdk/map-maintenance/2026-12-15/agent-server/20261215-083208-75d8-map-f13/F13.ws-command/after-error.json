@@ -1,0 +1,80 @@
+{
+  "summary": {
+    "opened": true,
+    "frames": 3,
+    "kinds": {
+      "BashError": 1,
+      "BashCommand": 1,
+      "BashOutput": 1
+    },
+    "stopped": "until-kind BashOutput",
+    "close": null
+  },
+  "frames": [
+    {
+      "direction": "opened",
+      "at": "2026-12-15T08:33:02Z"
+    },
+    {
+      "direction": "sent",
+      "at": "2026-12-15T08:33:02Z",
+      "frame": {
+        "cmd": "echo nope"
+      }
+    },
+    {
+      "direction": "sent",
+      "at": "2026-12-15T08:33:02Z",
+      "frame": {
+        "command": "echo QA_F13_WS_CMD",
+        "timeout": 30
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-15T08:33:02Z",
+      "kind": "BashError",
+      "frame": {
+        "id": "e102947e86d44199b3d819d2e0e4238d",
+        "timestamp": "2026-12-15T08:33:02.785440Z",
+        "code": "ValidationError",
+        "detail": "1 validation error for ExecuteBashRequest\ncommand\n  Field required [type=missing, input_value={'cmd': 'echo nope'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+        "kind": "BashError"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-15T08:33:02Z",
+      "kind": "BashCommand",
+      "frame": {
+        "command": "echo QA_F13_WS_CMD",
+        "cwd": null,
+        "timeout": 30,
+        "id": "c460cdb354e34d3580e86d36ca6d4aad",
+        "timestamp": "2026-12-15T08:33:02.787044Z",
+        "kind": "BashCommand"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-15T08:33:02Z",
+      "kind": "BashOutput",
+      "frame": {
+        "id": "4bd51c8a91ac4053b57a19386d265947",
+        "timestamp": "2026-12-15T08:33:02.794962Z",
+        "command_id": "c460cdb354e34d3580e86d36ca6d4aad",
+        "order": 0,
+        "exit_code": 0,
+        "stdout": "QA_F13_WS_CMD\n",
+        "stderr": null,
+        "kind": "BashOutput"
+      }
+    },
+    {
+      "direction": "ended",
+      "at": "2026-12-15T08:33:02Z",
+      "stopped": "until-kind BashOutput",
+      "close": null
+    }
+  ]
+}

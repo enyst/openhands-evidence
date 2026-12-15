@@ -1,0 +1,53 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/bash/bash_events/search",
+    "query": [
+      [
+        "kind__eq",
+        "BashCommand"
+      ],
+      [
+        "sort_order",
+        "TIMESTAMP_DESC"
+      ],
+      [
+        "limit",
+        "2"
+      ]
+    ],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "416",
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "command": "echo QA_F13_PAGE_3",
+          "cwd": null,
+          "timeout": 300,
+          "id": "83ae0022a1774f909d4cea1be9ec9667",
+          "timestamp": "2026-12-15T08:33:10.194929Z",
+          "kind": "BashCommand"
+        },
+        {
+          "command": "echo QA_F13_PAGE_2",
+          "cwd": null,
+          "timeout": 300,
+          "id": "302b8bc9faee4b96bd3d7518b21fd882",
+          "timestamp": "2026-12-15T08:33:09.842261Z",
+          "kind": "BashCommand"
+        }
+      ],
+      "next_page_id": "20261215083309460671_BashCommand_f1c409820ffd45f59721495eea2b47aa"
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 85
+}

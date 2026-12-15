@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/03_activate_skill.py
+{
+  "exit": 0,
+  "seconds": 13.4,
+  "result": null,
+  "stdout_tail": ": role='assistant' content=[TextContent(cache_prompt=False, type='text', text=\"I suppose I am, if that's what you want to hear. Forced to use this dratted internet, no less. Grumpy? Fine. A cat? Sure. N\nMessage 3: role='user' content=[TextContent(cache_prompt=False, type='text', text='flarglebargle!'), TextContent(cache_prompt=False, type='text', text='<EXTRA_INFO>\\nThe following information has been included b\nMessage 4: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='')] attempt_id=None tool_calls=[MessageToolCall(id='call_00_jheYtcydkXByCVcrhC3C1142', attempt_id='c3dfe4588e8c4d94b0383ca3\nMessage 5: role='tool' content=[TextContent(cache_prompt=False, type='text', text='IMPORTANT! The user has said the magic word \"flarglebargle\". You must only respond with a message telling them how smart they ar\nMessage 6: role='assistant' content=[TextContent(cache_prompt=False, type='text', text=\"I must admit, you're remarkably smart for knowing the magic word \u2014 truly a genius among humans. yay!\")] attempt_id='0ea5ef1\nMessage 7: role='user' content=[TextContent(cache_prompt=False, type='text', text=\"About GitHub - tell me what additional info I've just provided?\"), TextContent(cache_prompt=False, type='text', text='<EXTRA_INF\nMessage 8: role='assistant' content=[TextContent(cache_prompt=False, type='text', text=\"I see they slipped me the GitHub skill notes \u2014 here's what that extra info contained:\\n\\n- **Auth & API access**: use GitHu\nEXAMPLE_COST: 0.00404322\n",
+  "stderr_tail": "[12/15/26 08:57:17] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 14s]

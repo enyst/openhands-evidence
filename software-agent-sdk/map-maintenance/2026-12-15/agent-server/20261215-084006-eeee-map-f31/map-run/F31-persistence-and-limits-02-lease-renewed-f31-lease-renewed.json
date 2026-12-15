@@ -1,0 +1,17 @@
+{
+  "file": "F31-persistence-and-limits.md",
+  "bullet": "Lease renewed (`F31.lease-renewed`).",
+  "ids": [
+    "F31.lease-renewed"
+  ],
+  "line": 141,
+  "script": "E1=$(control-agent-server state cat owner_lease.json --conversation \"$L\" | jq -r .content.expires_at)\nOWNER=$(control-agent-server state cat owner_lease.json --conversation \"$L\" | jq -r .content.owner_instance_id)\nT0=$SECONDS\nuntil control-agent-server state cat owner_lease.json --conversation \"$L\" --check expires_at gt \"$E1\" >/dev/null; do\n  test $((SECONDS - T0)) -le 17\n  sleep 1\ndone\ncontrol-agent-server state cat owner_lease.json --conversation \"$L\" --check expires_at gt \"$E1\" --check owner_instance_id eq \"$OWNER\" \\\n  --check generation eq 1 --check expires_at gt \"$(($(date +%s) + 40))\"\n",
+  "exit_code": 0,
+  "elapsed_ms": 6734,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"path\": \"owner_lease.json\",\n  \"bytes\": 177,\n  \"mode\": \"0o644\",\n  \"content\": {\n    \"owner_instance_id\": \"b6adfb95ccfb42e3a637925c0d9d88f4\",\n    \"generation\": 1,\n    \"expires_at\": 1797324075.9236586,\n    \"owner_host\": \"vm\",\n    \"owner_pid\": 4582,\n    \"owner_started_at\": \"118457\"\n  },\n  \"checks\": [\n    {\n      \"check\": \"expires_at gt 1797324069.3338387\",\n      \"ok\": true,\n      \"actual\": \"1797324075.9236586\"\n    },\n    {\n      \"check\": \"owner_instance_id eq b6adfb95ccfb42e3a637925c0d9d88f4\",\n      \"ok\": true,\n      \"actual\": \"b6adfb95ccfb42e3a637925c0d9d88f4\"\n    },\n    {\n      \"check\": \"generation eq 1\",\n      \"ok\": true,\n      \"actual\": \"1\"\n    },\n    {\n      \"check\": \"expires_at gt 1797324071\",\n      \"ok\": true,\n      \"actual\": \"1797324075.9236586\"\n    }\n  ]\n}\n",
+  "stderr": ""
+}

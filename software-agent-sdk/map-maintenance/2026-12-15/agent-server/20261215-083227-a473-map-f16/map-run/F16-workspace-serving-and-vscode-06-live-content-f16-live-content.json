@@ -1,0 +1,17 @@
+{
+  "file": "F16-workspace-serving-and-vscode.md",
+  "bullet": "Live content (`F16.live-content`).",
+  "ids": [
+    "F16.live-content"
+  ],
+  "line": 211,
+  "script": "printf 'qa-f16-live v1\\n' > \"$F/ws/live.txt\"\nE1=$(control-agent-server api GET \"/api/conversations/$CID/workspace/live.txt\" --expect 200 --check . contains 'qa-f16-live v1' --print-header etag)\nprintf 'qa-f16-live v2 (longer)\\n' > \"$F/ws/live.txt\"\ncontrol-agent-server api GET \"/api/conversations/$CID/workspace/live.txt\" --expect 200 --check . contains 'qa-f16-live v2' \\\n  --check-header etag ne \"$E1\" --save F16.live-content/after-change\n",
+  "exit_code": 0,
+  "elapsed_ms": 820,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/b936e9bc-3822-4ebf-874f-220ed0f974f1/workspace/live.txt\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-type\": \"text/plain; charset=utf-8\",\n      \"content-length\": \"24\",\n      \"etag\": \"\\\"bb1338366a551f241f4ef1de5948eaf9\\\"\"\n    },\n    \"body\": \"qa-f16-live v2 (longer)\\n\",\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 67,\n  \"checks\": [\n    {\n      \"check\": \". contains qa-f16-live v2\",\n      \"ok\": true,\n      \"actual\": \"qa-f16-live v2 (longer)\\n\"\n    },\n    {\n      \"check\": \"header etag ne \\\"8ae56a8b37b1c7538747d933d4df5b8d\\\"\",\n      \"ok\": true,\n      \"actual\": \"\\\"bb1338366a551f241f4ef1de5948eaf9\\\"\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/20c9c279-5afd-5cd8-b21d-12c363770043/scratchpad/agent-server/20261215-083227-a473-map-f16/evidence/F16.live-content/after-change.json\"\n}\n",
+  "stderr": ""
+}

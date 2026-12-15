@@ -1,0 +1,298 @@
+{
+  "requests": [
+    {
+      "at": "2026-12-15T08:56:30Z",
+      "method": "POST",
+      "path": "/events/7076ceb26a664338992f6c196bebe69f",
+      "headers": {
+        "Host": "127.0.0.1:34865",
+        "Accept": "*/*",
+        "Accept-Encoding": "gzip, deflate",
+        "Connection": "keep-alive",
+        "User-Agent": "python-httpx/0.29.0",
+        "X-Session-API-Key": "<redacted:session-api-key>",
+        "Content-Length": "6815",
+        "Content-Type": "application/json"
+      },
+      "body": [
+        {
+          "id": "b0031bfb-8e95-4467-bda6-b745caa922c2",
+          "timestamp": "2026-12-15T08:56:30.068247",
+          "source": "environment",
+          "parent_id": "c46cdcca-40de-450e-9186-84b452615fe8",
+          "key": "stats",
+          "value": {
+            "usage_to_metrics": {
+              "default": {
+                "model_name": "deepseek/deepseek-flash",
+                "accumulated_cost": 0.00034036799999999996,
+                "max_budget_per_task": null,
+                "accumulated_token_usage": {
+                  "model": "deepseek/deepseek-flash",
+                  "prompt_tokens": 3900,
+                  "completion_tokens": 124,
+                  "cache_read_tokens": 3328,
+                  "cache_write_tokens": 0,
+                  "reasoning_tokens": 68,
+                  "context_window": 1000000,
+                  "per_turn_token": 4024,
+                  "response_id": ""
+                }
+              },
+              "condenser": {
+                "model_name": "deepseek/deepseek-flash",
+                "accumulated_cost": 0.0,
+                "max_budget_per_task": null,
+                "accumulated_token_usage": {
+                  "model": "deepseek/deepseek-flash",
+                  "prompt_tokens": 0,
+                  "completion_tokens": 0,
+                  "cache_read_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "reasoning_tokens": 0,
+                  "context_window": 0,
+                  "per_turn_token": 0,
+                  "response_id": ""
+                }
+              }
+            }
+          },
+          "kind": "ConversationStateUpdateEvent"
+        },
+        {
+          "id": "e9122a93-90cf-4896-84df-adc9c46dbd2b",
+          "timestamp": "2026-12-15T08:56:30.072750",
+          "source": "agent",
+          "parent_id": "c46cdcca-40de-450e-9186-84b452615fe8",
+          "thought": [
+            {
+              "cache_prompt": false,
+              "type": "text",
+              "text": ""
+            }
+          ],
+          "reasoning_content": "The user says: \"Reply with exactly: ok\". So I should reply exactly \"ok\". But I have a finish tool. Do I need to use it? The instruction says use finish tool when task complete. I need to reply exactly \"ok\". If I call finish with message \"ok\", that satisfies. Let me do that.",
+          "thinking_blocks": [],
+          "responses_reasoning_item": null,
+          "action": {
+            "message": "ok",
+            "kind": "FinishAction"
+          },
+          "tool_name": "finish",
+          "tool_call_id": "call_00_jjtUdb7SuD79iJ4gMAPe5966",
+          "tool_call": {
+            "id": "call_00_jjtUdb7SuD79iJ4gMAPe5966",
+            "attempt_id": "158316784bf344988a9d717d915f8790",
+            "responses_item_id": null,
+            "name": "finish",
+            "arguments": "{\"summary\": \"Reply exactly ok\", \"message\": \"ok\"}",
+            "origin": "completion"
+          },
+          "llm_response_id": "b40f6861-aa5a-4a6a-878c-a3e9dc087e86",
+          "security_risk": "UNKNOWN",
+          "critic_result": null,
+          "summary": "Reply exactly ok",
+          "kind": "ActionEvent"
+        },
+        {
+          "id": "6c48e5fc-6790-45ca-97e7-b7c15a38810d",
+          "timestamp": "2026-12-15T08:56:30.076150",
+          "source": "environment",
+          "parent_id": "e9122a93-90cf-4896-84df-adc9c46dbd2b",
+          "tool_name": "finish",
+          "tool_call_id": "call_00_jjtUdb7SuD79iJ4gMAPe5966",
+          "observation": {
+            "content": [
+              {
+                "cache_prompt": false,
+                "type": "text",
+                "text": "ok"
+              }
+            ],
+            "is_error": false,
+            "kind": "FinishObservation"
+          },
+          "action_id": "e9122a93-90cf-4896-84df-adc9c46dbd2b",
+          "extended_content": [],
+          "kind": "ObservationEvent"
+        },
+        {
+          "id": "49e57081-2fc4-4452-9bd0-263e64d3d267",
+          "timestamp": "2026-12-15T08:56:30.078326",
+          "source": "environment",
+          "parent_id": "6c48e5fc-6790-45ca-97e7-b7c15a38810d",
+          "key": "execution_status",
+          "value": "finished",
+          "kind": "ConversationStateUpdateEvent"
+        },
+        {
+          "id": "8b636199-719b-4b3d-966a-059ee9583565",
+          "timestamp": "2026-12-15T08:56:30.083171",
+          "source": "environment",
+          "parent_id": null,
+          "key": "full_state",
+          "value": {
+            "id": "7076ceb2-6a66-4338-992f-6c196bebe69f",
+            "agent": {
+              "llm": {
+                "model": "deepseek/deepseek-flash",
+                "api_key": "**********",
+                "auth_type": "api_key",
+                "openrouter_site_url": "https://docs.all-hands.dev/",
+                "openrouter_app_name": "OpenHands",
+                "num_retries": 5,
+                "retry_multiplier": 8.0,
+                "retry_min_wait": 8,
+                "retry_max_wait": 64,
+                "timeout": 300,
+                "stream_idle_timeout": 300.0,
+                "max_message_chars": 30000,
+                "api_mode": "auto",
+                "capability_overrides": {},
+                "stream": false,
+                "drop_params": true,
+                "disable_stop_word": false,
+                "caching_prompt": true,
+                "log_completions_to_file": false,
+                "log_completions_folder": "logs/completions",
+                "native_tool_calling": true,
+                "reasoning_effort": "high",
+                "enable_encrypted_reasoning": true,
+                "prompt_cache_retention": "24h",
+                "extended_thinking_budget": 200000,
+                "usage_id": "default",
+                "litellm_extra_body": {},
+                "is_subscription": false
+              },
+              "tools": [],
+              "mcp_config": {},
+              "include_default_tools": [
+                "FinishTool"
+              ],
+              "agent_context": {
+                "skills": [],
+                "load_user_skills": false,
+                "load_public_skills": false,
+                "marketplace_path": "marketplaces/default.json",
+                "registered_marketplaces": [],
+                "load_project_skills": false,
+                "load_memory": false,
+                "disabled_skills": [],
+                "current_datetime": "2026-12-15T08:56:29.127649Z"
+              },
+              "system_prompt_filename": "system_prompt.j2",
+              "security_policy_filename": "security_policy.j2",
+              "system_prompt_kwargs": {
+                "llm_security_analyzer": true
+              },
+              "condenser": {
+                "llm": {
+                  "model": "deepseek/deepseek-flash",
+                  "api_key": "**********",
+                  "auth_type": "api_key",
+                  "openrouter_site_url": "https://docs.all-hands.dev/",
+                  "openrouter_app_name": "OpenHands",
+                  "num_retries": 5,
+                  "retry_multiplier": 8.0,
+                  "retry_min_wait": 8,
+                  "retry_max_wait": 64,
+                  "timeout": 300,
+                  "stream_idle_timeout": 300.0,
+                  "max_message_chars": 30000,
+                  "api_mode": "auto",
+                  "capability_overrides": {},
+                  "stream": false,
+                  "drop_params": true,
+                  "disable_stop_word": false,
+                  "caching_prompt": true,
+                  "log_completions_to_file": false,
+                  "log_completions_folder": "logs/completions",
+                  "native_tool_calling": true,
+                  "reasoning_effort": "high",
+                  "enable_encrypted_reasoning": true,
+                  "prompt_cache_retention": "24h",
+                  "extended_thinking_budget": 200000,
+                  "usage_id": "condenser",
+                  "litellm_extra_body": {},
+                  "is_subscription": false
+                },
+                "max_size": 240,
+                "keep_first": 2,
+                "minimum_progress": 0.1,
+                "hard_context_reset_max_retries": 5,
+                "hard_context_reset_context_scaling": 0.8,
+                "kind": "LLMSummarizingCondenser"
+              },
+              "tool_concurrency_limit": 1,
+              "kind": "Agent"
+            },
+            "workspace": {
+              "working_dir": "/tmp/claude-0/-home-user/20c9c279-5afd-5cd8-b21d-12c363770043/scratchpad/agent-server-verify2/20261215-085615-0ad6-map-f32/fixtures/workspaces/085629-115177",
+              "kind": "LocalWorkspace"
+            },
+            "persistence_dir": "/tmp/claude-0/-home-user/20c9c279-5afd-5cd8-b21d-12c363770043/scratchpad/agent-server-verify2/20261215-085615-0ad6-map-f32/server/workspace/conversations/7076ceb26a664338992f6c196bebe69f",
+            "max_iterations": 500,
+            "stuck_detection": true,
+            "execution_status": "finished",
+            "confirmation_policy": {
+              "kind": "NeverConfirm"
+            },
+            "activated_knowledge_skills": [],
+            "activated_path_rules": [],
+            "invoked_skills": [],
+            "ambient_plugin_skills": [],
+            "ambient_plugin_mcp_servers": [],
+            "runtime_mcp_servers": [],
+            "blocked_actions": {},
+            "blocked_messages": {},
+            "last_user_message_id": "c46cdcca-40de-450e-9186-84b452615fe8",
+            "leaf_event_id": "6c48e5fc-6790-45ca-97e7-b7c15a38810d",
+            "head_is_empty": false,
+            "stats": {
+              "usage_to_metrics": {
+                "default": {
+                  "model_name": "deepseek/deepseek-flash",
+                  "accumulated_cost": 0.00034036799999999996,
+                  "max_budget_per_task": null,
+                  "accumulated_token_usage": {
+                    "model": "deepseek/deepseek-flash",
+                    "prompt_tokens": 3900,
+                    "completion_tokens": 124,
+                    "cache_read_tokens": 3328,
+                    "cache_write_tokens": 0,
+                    "reasoning_tokens": 68,
+                    "context_window": 1000000,
+                    "per_turn_token": 4024,
+                    "response_id": ""
+                  }
+                },
+                "condenser": {
+                  "model_name": "deepseek/deepseek-flash",
+                  "accumulated_cost": 0.0,
+                  "max_budget_per_task": null,
+                  "accumulated_token_usage": {
+                    "model": "deepseek/deepseek-flash",
+                    "prompt_tokens": 0,
+                    "completion_tokens": 0,
+                    "cache_read_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "context_window": 0,
+                    "per_turn_token": 0,
+                    "response_id": ""
+                  }
+                }
+              }
+            },
+            "secret_registry": {
+              "secret_sources": {}
+            },
+            "tags": {},
+            "agent_state": {}
+          },
+          "kind": "ConversationStateUpdateEvent"
+        }
+      ]
+    }
+  ]
+}

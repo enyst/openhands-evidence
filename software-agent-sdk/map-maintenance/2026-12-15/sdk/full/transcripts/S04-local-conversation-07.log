@@ -1,0 +1,46 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S04/lifecycle --arg file-store \
+  --check store_has_base_state eq true --check store_event_files eq 6 --check nothing_on_disk eq true \
+  --check reported_persistence_dir matches "lifecycle-file-store/[0-9a-f]{32}$" --check reloaded_from_store eq 6
+{
+  "ok": true,
+  "mode": "file-store",
+  "reported_persistence_dir": "/tmp/claude-0/-home-user/20c9c279-5afd-5cd8-b21d-12c363770043/scratchpad/sdk/full/work/S04-local-conversation-07/block1/runs/20261215-084448-eafb38/lifecycle-file-store/346de82b4e944a48b99c7f01d6006369",
+  "expected_persistence_dir": "/tmp/claude-0/-home-user/20c9c279-5afd-5cd8-b21d-12c363770043/scratchpad/sdk/full/work/S04-local-conversation-07/block1/runs/20261215-084448-eafb38/lifecycle-file-store/346de82b4e944a48b99c7f01d6006369",
+  "store_has_base_state": true,
+  "store_event_files": 6,
+  "events": 6,
+  "nothing_on_disk": true,
+  "reloaded_from_store": 6,
+  "_exit": 0,
+  "_seconds": 4.7,
+  "checks": [
+    {
+      "check": "store_has_base_state eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "store_event_files eq 6",
+      "ok": true,
+      "actual": "6"
+    },
+    {
+      "check": "nothing_on_disk eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "reported_persistence_dir matches lifecycle-file-store/[0-9a-f]{32}$",
+      "ok": true,
+      "actual": "/tmp/claude-0/-home-user/20c9c279-5afd-5cd8-b21d-12c363770043/scratchpad/sdk/full/work/S04-local-conversation-07/block1/runs/20261215-084448-eafb38/lifecycle-file-store/346de82b4e944a48b99c7f01d600636"
+    },
+    {
+      "check": "reloaded_from_store eq 6",
+      "ok": true,
+      "actual": "6"
+    }
+  ]
+}
+
+[exit 0 after 5s]

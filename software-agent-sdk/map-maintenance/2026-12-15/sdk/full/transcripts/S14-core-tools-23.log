@@ -1,0 +1,39 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec -- git init -q .
+control-sdk exec --model-env -- python examples/04_llm_specific_tools/01_gpt5_apply_patch_preset.py
+control-sdk exec --expect-output GPT5 -- ls
+control-sdk exec --model-env -- python examples/04_llm_specific_tools/02_gemini_file_tools.py
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 15.9,
+  "result": null,
+  "stdout_tail": ")\n\nObservation \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nTool: terminal\nResult:\nThis repository is an empty Git repository that has been initialized with no \ncommits or tracked files yet.\nIt currently contains no source code, documentation, or configuration.\n?? GPT5_DEMO.txt\n\n\ud83d\udcc1 Working directory: \n/tmp/claude-0/-home-user/20c9c279-5afd-5cd8-b21d-12c363770043/scratchpad/sdk/ful\nl/work/S14-core-tools-23/block1/runs/20261215-092232-e4a5be/workspace\n\ud83d\udc0d Python interpreter: /usr/local/bin/python\n\u2705 Exit code: 0\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nCreated `GPT5_DEMO.txt` at the repo root with two lines.\n\nOne caveat worth flagging: the repository had no starting point to describe from\n\u2014 `.git` exists but there are no commits, no remotes, no tracked files, and no \nREADME or other content. So instead of inventing a purpose, the two lines \ndescribe that state factually:\n\n```\nThis repository is an empty Git repository that has been initialized with no \ncommits or tracked files yet.\nIt currently contains no source code, documentation, or configuration.\n```\n\nThe file is untracked (I didn't commit, since you didn't ask). If you intended \nthis to describe a populated repo, point me at the actual code or remote and \nI'll rewrite the lines to match.\n\nTokens: \u2191 input 10.64K (total 68.8K) \u2022 cache hit 96.26% (total 96.75%) \u2022  \nreasoning 32 (total 334) \u2022 \u2193 output 188 (total 1.14K) \u2022 $ (total 0.0024)\n\nEXAMPLE_COST: 0.00243756\n",
+  "stderr_tail": "[12/15/26 09:22:35] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n[12/15/26 09:22:36] WARNING  Running as root - disabling Chromium    impl.py:514\n                             sandbox (required for root). This                  \n                             reduces security isolation.                        \n",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "GPT5_DEMO.txt\n",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 13.1,
+  "result": null,
+  "stdout_tail": "\n3. Its only untracked contents are `GPT5_DEMO.txt` and `logs/` (containing \n`logs/gemini/*.json` conversation logs).\n\nTokens: \u2191 input 8.66K (total 38.34K) \u2022 cache hit 96.03% (total 88.81%) \u2022  \nreasoning 0 (total 46) \u2022 \u2193 output 85 (total 590) \u2022 $ (total 0.0022)\n\nMessage from User \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nNow delete the FACTS.txt file you just created.\n\nTokens: \u2191 input (total 38.34K) \u2022 cache hit (total 88.81%) \u2022  reasoning (total \n46) \u2022 \u2193 output (total 590) \u2022 $ (total 0.0022)\n\nAgent Action \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: Delete FACTS.txt\n\n$ rm FACTS.txt && ls\n\nTokens: \u2191 input 8.77K (total 47.1K) \u2022 cache hit 97.84% (total 90.49%) \u2022  \nreasoning 0 (total 46) \u2022 \u2193 output 80 (total 670) \u2022 $ (total 0.0024)\n\nObservation \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nTool: terminal\nResult:\nGPT5_DEMO.txt  logs\n\n\ud83d\udcc1 Working directory: \n/tmp/claude-0/-home-user/20c9c279-5afd-5cd8-b21d-12c363770043/scratchpad/sdk/ful\nl/work/S14-core-tools-23/block1/runs/20261215-092232-e4a5be/workspace\n\ud83d\udc0d Python interpreter: /usr/local/bin/python\n\u2705 Exit code: 0\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nDeleted `FACTS.txt`. The workspace now contains only `GPT5_DEMO.txt` and \n`logs/`, as before.\n\nTokens: \u2191 input 8.97K (total 56.07K) \u2022 cache hit 97.03% (total 91.54%) \u2022  \nreasoning 0 (total 46) \u2022 \u2193 output 29 (total 699) \u2022 $ (total 0.0026)\n\nEXAMPLE_COST: 0.002569668\n",
+  "stderr_tail": "[12/15/26 09:22:51] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 29s]

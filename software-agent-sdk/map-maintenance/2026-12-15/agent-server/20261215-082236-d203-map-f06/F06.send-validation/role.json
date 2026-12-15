@@ -1,0 +1,43 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/f52b26c1-9cde-4155-a10b-198f6cdb0d44/events",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "role": "qa-invalid",
+      "content": [
+        {
+          "type": "text",
+          "text": "QA_F06_BADROLE"
+        }
+      ]
+    },
+    "files": []
+  },
+  "response": {
+    "status": 422,
+    "headers": {
+      "content-length": "205",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": [
+        {
+          "type": "literal_error",
+          "loc": [
+            "body",
+            "role"
+          ],
+          "msg": "Input should be 'user', 'system', 'assistant' or 'tool'",
+          "input": "qa-invalid",
+          "ctx": {
+            "expected": "'user', 'system', 'assistant' or 'tool'"
+          }
+        }
+      ]
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 68
+}

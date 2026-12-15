@@ -1,0 +1,54 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk program S03/live_switch \
+  --check first_model eq deepseek/deepseek-flash --check second_model eq deepseek/deepseek-v4-pro \
+  --check status eq finished --check usage_ids contains profile:pro --check calls.agent ge 1 --check calls.profile:pro ge 1
+{
+  "ok": true,
+  "first_model": "deepseek/deepseek-flash",
+  "second_model": "deepseek/deepseek-v4-pro",
+  "status": "finished",
+  "usage_ids": [
+    "agent",
+    "profile:pro"
+  ],
+  "calls": {
+    "agent": 1,
+    "profile:pro": 1
+  },
+  "_exit": 0,
+  "_seconds": 7.5,
+  "checks": [
+    {
+      "check": "first_model eq deepseek/deepseek-flash",
+      "ok": true,
+      "actual": "deepseek/deepseek-flash"
+    },
+    {
+      "check": "second_model eq deepseek/deepseek-v4-pro",
+      "ok": true,
+      "actual": "deepseek/deepseek-v4-pro"
+    },
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "usage_ids contains profile:pro",
+      "ok": true,
+      "actual": "[\"agent\", \"profile:pro\"]"
+    },
+    {
+      "check": "calls.agent ge 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "calls.profile:pro ge 1",
+      "ok": true,
+      "actual": "1"
+    }
+  ]
+}
+
+[exit 0 after 8s]

@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "id": "6893aafb-324a-408f-acc3-5b0e8a6d0de6",
+      "timestamp": "2026-12-15T09:11:12.427443",
+      "source": "agent",
+      "parent_id": "bcc1c919-8cc3-4eb8-8b27-d114e2d97f7f",
+      "code": "ACPInitError",
+      "detail": "[-32603] Could not resume the existing ACP session, so the agent would not see the earlier conversation. No new session was started. Fix the provider error and try again, or start a new conversation. Provider error: [-32603] Internal error: {\"reason\": \"session store locked\"}",
+      "classification": {
+        "kind": "config",
+        "retryable": false,
+        "user_action": "settings"
+      },
+      "kind": "ConversationErrorEvent"
+    },
+    {
+      "id": "ccfc6d5a-6019-4c4b-9452-2fdccf41eb5d",
+      "timestamp": "2026-12-15T09:11:12.458001",
+      "source": "environment",
+      "parent_id": "6893aafb-324a-408f-acc3-5b0e8a6d0de6",
+      "code": "RequestError",
+      "detail": "Could not resume the existing ACP session, so the agent would not see the earlier conversation. No new session was started. Fix the provider error and try again, or start a new conversation. Provider error: [-32603] Internal error: {\"reason\": \"session store locked\"}",
+      "classification": {
+        "kind": "transient",
+        "retryable": true,
+        "user_action": "retry"
+      },
+      "kind": "ConversationErrorEvent"
+    }
+  ]
+}

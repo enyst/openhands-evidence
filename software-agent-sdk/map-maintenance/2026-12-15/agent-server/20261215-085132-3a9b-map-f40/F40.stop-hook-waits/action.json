@@ -1,0 +1,71 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/conversations/0d497a17-1fdd-4762-ad38-517efdfd9c39/events/search",
+    "query": [
+      [
+        "kind",
+        "ActionEvent"
+      ]
+    ],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "1532",
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "id": "2d2de53e-e7a4-4713-b1df-281b0d7f6b8b",
+          "timestamp": "2026-12-15T08:52:22.834625",
+          "source": "agent",
+          "parent_id": "3167bc7d-39c7-401f-8c62-b69cb0a22856",
+          "thought": [
+            {
+              "cache_prompt": false,
+              "type": "text",
+              "text": ""
+            }
+          ],
+          "reasoning_content": "We need need ask via tool, and then stop. Demo file ambiguous what content? User explicitly wants ask whether name qa-a.txt or qa-b.txt, then stop until answer. We should ask question and finish turn. No tool work needed. Need use ask_user. Question verb first, options. Then likely no finish? Calling ask_user ends turn. Use concise.",
+          "thinking_blocks": [],
+          "action": {
+            "question": "Name the demo file qa-a.txt or qa-b.txt?",
+            "options": [
+              {
+                "label": "qa-a.txt",
+                "consequence": "Create the demo file as qa-a.txt."
+              },
+              {
+                "label": "qa-b.txt",
+                "consequence": "Create the demo file as qa-b.txt."
+              }
+            ],
+            "kind": "AskUserAction"
+          },
+          "tool_name": "ask_user",
+          "tool_call_id": "call_00_46hycTqNngyFabBzfN8K6285",
+          "tool_call": {
+            "id": "call_00_46hycTqNngyFabBzfN8K6285",
+            "attempt_id": "0aac388b47f3457db25179090d9e7b2a",
+            "name": "ask_user",
+            "arguments": "{\"summary\": \"Ask which demo filename to use\", \"question\": \"Name the demo file qa-a.txt or qa-b.txt?\", \"options\": [{\"label\": \"qa-a.txt\", \"consequence\": \"Create the demo file as qa-a.txt.\"}, {\"label\": \"qa-b.txt\", \"consequence\": \"Create the demo file as qa-b.txt.\"}]}",
+            "origin": "completion"
+          },
+          "llm_response_id": "cfcf52e2-017d-4cf8-b037-f87005b9b402",
+          "security_risk": "UNKNOWN",
+          "summary": "Ask which demo filename to use",
+          "kind": "ActionEvent"
+        }
+      ],
+      "next_page_id": null
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 98
+}

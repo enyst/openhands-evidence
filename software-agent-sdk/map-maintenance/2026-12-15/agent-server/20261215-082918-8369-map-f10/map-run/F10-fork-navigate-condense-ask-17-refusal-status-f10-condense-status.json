@@ -1,0 +1,17 @@
+{
+  "file": "F10-fork-navigate-condense-ask.md",
+  "bullet": "Refusal status (`F10.condense-status`).",
+  "ids": [
+    "F10.condense-status"
+  ],
+  "line": 413,
+  "script": "control-agent-server api GET \"/api/conversations/$NC\" --quiet --check execution_status eq idle\ncontrol-agent-server api POST \"/api/conversations/$NC/condense\" --expect 409 --check detail contains 'No condenser configured' --save F10.condense-status/disabled\ncontrol-agent-server api POST \"/api/conversations/$NOOP/condense\" --expect 409 --check detail contains 'NoOpCondenser does not handle condensation requests' --save F10.condense-status/no-op\n",
+  "exit_code": 0,
+  "elapsed_ms": 919,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/cce712c8-f155-4d2a-9dad-7f323743f2b8\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"3984\",\n      \"content-type\": \"application/json\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 52,\n  \"checks\": [\n    {\n      \"check\": \"execution_status eq idle\",\n      \"ok\": true,\n      \"actual\": \"idle\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"status\": 409,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/conversations/cce712c8-f155-4d2a-9dad-7f323743f2b8/condense\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 409,\n    \"headers\": {\n      \"content-length\": \"66\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": \"Cannot condense conversation: No condenser configured\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 51,\n  \"checks\": [\n    {\n      \"check\": \"detail contains No condenser configured\",\n      \"ok\": true,\n      \"actual\": \"Cannot condense conversation: No condenser configured\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/20c9c279-5afd-5cd8-b21d-12c363770043/scratchpad/agent-server/20261215-082918-8369-map-f10/evidence/F10.condense-status/disabled.json\"\n}\n{\n  \"ok\": true,\n  \"status\": 409,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/conversations/7e4b140b-380b-49b7-abf1-ea1cdfbdaf07/condense\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 409,\n    \"headers\": {\n      \"content-length\": \"104\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": \"Cannot condense conversation: Condenser NoOpCondenser does not handle condensation requests\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 51,\n  \"checks\": [\n    {\n      \"check\": \"detail contains NoOpCondenser does not handle condensation requests\",\n      \"ok\": true,\n      \"actual\": \"Cannot condense conversation: Condenser NoOpCondenser does not handle condensation requests\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/20c9c279-5afd-5cd8-b21d-12c363770043/scratchpad/agent-server/20261215-082918-8369-map-f10/evidence/F10.condense-status/no-op.json\"\n}\n",
+  "stderr": ""
+}

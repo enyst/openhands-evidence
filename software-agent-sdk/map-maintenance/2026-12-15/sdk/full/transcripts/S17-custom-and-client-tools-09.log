@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output EXAMPLE_COST -- python examples/01_standalone_sdk/02_custom_tools.py
+{
+  "exit": 0,
+  "seconds": 30.0,
+  "result": null,
+  "stdout_tail": "'assistant' content=[TextContent(cache_prompt=False, type='text', text='I searched with the grep tool as requested, but there\\'s a problem with the environment. Here\\'s what I found:\\n\\n**Grep re\nMessage 17: role='tool' content=[TextContent(cache_prompt=False, type='text', text='File created successfully at: /tmp/claude-0/-home-user/20c9c279-5afd-5cd8-b21d-12c363770043/scratchpad/sdk/full/work/S17-custom-\nMessage 18: role='assistant' content=[TextContent(cache_prompt=False, type='text', text=\"## Summary\\n\\n**What I did:**\\n1. Ran the grep tool with `pattern='class'` and `include='*.py'` \u2014 it returned **no matches*\nMessage 19: role='user' content=[TextContent(cache_prompt=False, type='text', text='Great! Now delete that file.')] attempt_id=None tool_calls=None tool_call_id=None name=None reasoning_content=None thinking_bloc\nMessage 20: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='Deleting the summary file now.')] attempt_id=None tool_calls=[MessageToolCall(id='call_00_Ys6XTXBukit27DgEEgPS0823', attemp\nMessage 21: role='tool' content=[TextContent(cache_prompt=False, type='text', text=\"removed '/tmp/claude-0/-home-user/20c9c279-5afd-5cd8-b21d-12c363770043/scratchpad/sdk/full/work/S17-custom-and-client-tools-09/b\nMessage 22: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='Done \u2014 `class_search_summary.txt` is deleted, and the workspace is back to empty (0 files).')] attempt_id='9b7673f667014698\nEXAMPLE_COST: 0.008624916\n",
+  "stderr_tail": "[12/15/26 09:34:46] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 30s]

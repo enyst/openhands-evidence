@@ -1,0 +1,17 @@
+{
+  "file": "F01-server-status.md",
+  "bullet": "Liveness (`F01.alive`).",
+  "ids": [
+    "F01.alive"
+  ],
+  "line": 69,
+  "script": "control-agent-server api GET /api/conversations/count --auth none --expect 401\ncontrol-agent-server api GET /alive --auth none --expect 200 --check status eq ok --save F01.alive/alive\n",
+  "exit_code": 0,
+  "elapsed_ms": 962,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 401,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/count\",\n    \"query\": [],\n    \"auth\": \"none\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 401,\n    \"headers\": {\n      \"content-length\": \"25\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": \"Unauthorized\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 52\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/alive\",\n    \"query\": [],\n    \"auth\": \"none\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"15\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"status\": \"ok\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 75,\n  \"checks\": [\n    {\n      \"check\": \"status eq ok\",\n      \"ok\": true,\n      \"actual\": \"ok\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/20c9c279-5afd-5cd8-b21d-12c363770043/scratchpad/agent-server/20261215-082235-cfeb-map-f01/evidence/F01.alive/alive.json\"\n}\n",
+  "stderr": ""
+}

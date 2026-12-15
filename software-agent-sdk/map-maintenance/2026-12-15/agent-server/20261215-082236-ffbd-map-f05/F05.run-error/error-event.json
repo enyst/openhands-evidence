@@ -1,0 +1,43 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/conversations/6789a1a8-36bf-4084-aba4-b8f4c56557bb/events/search",
+    "query": [
+      [
+        "kind",
+        "openhands.sdk.event.conversation_error.ConversationErrorEvent"
+      ]
+    ],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "434",
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "id": "fd968efb-7d07-4cac-adb4-d9db3393f084",
+          "timestamp": "2026-12-15T08:23:36.318312",
+          "source": "environment",
+          "parent_id": "2f597686-3e7b-47c5-9260-c602adc8568d",
+          "code": "LLMServiceUnavailableError",
+          "detail": "litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+          "classification": {
+            "kind": "transient",
+            "retryable": true,
+            "user_action": "retry"
+          },
+          "kind": "ConversationErrorEvent"
+        }
+      ],
+      "next_page_id": null
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 56
+}

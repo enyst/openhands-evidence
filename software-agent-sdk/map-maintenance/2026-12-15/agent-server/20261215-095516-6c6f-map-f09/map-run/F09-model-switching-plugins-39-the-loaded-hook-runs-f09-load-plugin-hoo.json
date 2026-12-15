@@ -1,0 +1,17 @@
+{
+  "file": "F09-model-switching-plugins.md",
+  "bullet": "The loaded hook runs (`F09.load-plugin-hook-runs`).",
+  "ids": [
+    "F09.load-plugin-hook-runs"
+  ],
+  "line": 1021,
+  "script": "control-agent-server conversation send \"$PID\" --text 'Reply with the single word: ok' --wait --until finished,error --timeout 240\ncontrol-agent-server api GET \"/api/conversations/$PID\" --quiet --check execution_status eq finished\ncontrol-agent-server conversation events \"$PID\" --kinds HookExecutionEvent --contains '\"stdout\": \"QA_PLUGIN_HOOK' --expect-count 1 --save F09.load-plugin-hook-runs/hook-events\n",
+  "exit_code": 0,
+  "elapsed_ms": 2385,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"body\": {\n    \"success\": true\n  },\n  \"wait\": {\n    \"ok\": true,\n    \"status\": \"finished\",\n    \"transitions\": [\n      \"running\",\n      \"finished\"\n    ],\n    \"waited_ms\": 1044\n  }\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/20c88829-45b9-4344-9aeb-5979d1a1f056\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"6788\",\n      \"content-type\": \"application/json\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 80,\n  \"checks\": [\n    {\n      \"check\": \"execution_status eq finished\",\n      \"ok\": true,\n      \"actual\": \"finished\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"id\": \"20c88829-45b9-4344-9aeb-5979d1a1f056\",\n  \"total\": 10,\n  \"kinds\": {\n    \"ConversationStateUpdateEvent\": 6,\n    \"SystemPromptEvent\": 1,\n    \"HookExecutionEvent\": 1,\n    \"MessageEvent\": 2\n  },\n  \"matching\": 1,\n  \"events\": [\n    {\n      \"id\": \"4cd6cda1-e832-4f53-aba2-5718c77222cf\",\n      \"kind\": \"HookExecutionEvent\",\n      \"source\": \"hook\",\n      \"timestamp\": \"2026-12-15T09:58:47.433243\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/20c9c279-5afd-5cd8-b21d-12c363770043/scratchpad/as3/20261215-095516-6c6f-map-f09/evidence/F09.load-plugin-hook-runs/hook-events.json\"\n}\n",
+  "stderr": ""
+}

@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "Tom agent consultation example completed" -- python examples/01_standalone_sdk/30_tom_agent.py
+{
+  "exit": 0,
+  "seconds": 11.0,
+  "result": null,
+  "stdout_tail": "ad state \nwas created.\n   - For logic bugs: add logging/prints or a breakpoint at key checkpoints to \nfind the first point where the actual state diverges from what you expect.\n   - `git bisect` is great if it worked before and broke recently.\n\n4. **Form a hypothesis and test it**\n   - State what you believe is wrong and why.\n   - Make the smallest possible change or probe to confirm/refute it before \n\"fixing\" anything.\n\n5. **Fix, then verify and prevent regression**\n   - Write a minimal test that fails before the fix and passes after.\n   - Check whether the same mistake exists elsewhere.\n\n## What I need from you to start\n\n- **Where the code is**: is it in this workspace (maybe I should clone or you'll\nadd files?) or another path/repo?\n- **The symptom**: error message/stack trace, failing test, or \"it does X but \nshould do Y\".\n- **What you've tried so far**, and whether it used to work (so we can check \nrecent changes).\n\nIf you paste the error and point me at the relevant files, I can run the \nreproducer, narrow it down, and help you confirm the root cause.\n\nTokens: \u2191 input 7.35K (total 14.44K) \u2022 cache hit 95.82% (total 83.33%) \u2022  \nreasoning 183 (total 204) \u2022 \u2193 output 646 (total 758) \u2022 $ (total 0.0017)\n\n\n================================================================================\nTom agent consultation example completed!\n================================================================================\nEXAMPLE_COST: 0.0017038919999999998\nEXAMPLE_COST: 0.0017038919999999998\n",
+  "stderr_tail": "",
+  "ok": true
+}
+
+[exit 0 after 11s]
