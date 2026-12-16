@@ -1,0 +1,113 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vitest.node-suites" without a file extension (vite.config.ts:13:34). Add the file extension
+  - import "./vitest.fork-suites" without a file extension (vite.config.ts:14:34). Add the file extension
+  - import "./src/styles/agent-server-ui-style-scope" without a file extension (vite.config.ts:18:8). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 <worktree>
+
+ ❯ |jsdom| __tests__/scripts/raw-colors-lint.test.ts (15 tests | 7 failed) 1692ms
+   ❯ Owned legacy color exceptions (7)
+     × keeps only the audited aliases in src/routes/device-verify.tsx 15ms
+     × keeps only the audited aliases in src/components/features/markdown/blockquote.tsx 12ms
+     × keeps only the audited aliases in src/components/features/chat/tool-visualizers/bash/bash.tsx 21ms
+     × keeps only the audited aliases in src/components/features/chat/tool-visualizers/primitives/diff-view.tsx 13ms
+     × keeps only the audited aliases in src/components/features/chat/tool-visualizers/primitives/output-pane.tsx 8ms
+     × does not give one owner another owner's legacy alias 5ms
+     × rejects the unused content1 exception in new source 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |jsdom| __tests__/scripts/raw-colors-lint.test.ts > Owned legacy color exceptions > keeps only the audited aliases in src/routes/device-verify.tsx
+ FAIL  |jsdom| __tests__/scripts/raw-colors-lint.test.ts > Owned legacy color exceptions > keeps only the audited aliases in src/components/features/markdown/blockquote.tsx
+ FAIL  |jsdom| __tests__/scripts/raw-colors-lint.test.ts > Owned legacy color exceptions > keeps only the audited aliases in src/components/features/chat/tool-visualizers/bash/bash.tsx
+AssertionError: expected [] to deeply equal [ 2 ]
+
+- Expected
++ Received
+
+- [
+-   2,
+- ]
++ []
+
+ ❯ __tests__/scripts/raw-colors-lint.test.ts:96:144
+     95|
+     96|   it.each(["src/routes/color-probe.tsx", "src/ui/color-probe.tsx"])(
+     97|     "rejects raw colors and unknown tokens while accepting verified to…
+       |                                                                           ^
+     98|     async (filePath) => {
+     99|       const [result] = await eslint.lintText(probe, { filePath });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |jsdom| __tests__/scripts/raw-colors-lint.test.ts > Owned legacy color exceptions > keeps only the audited aliases in src/components/features/chat/tool-visualizers/primitives/diff-view.tsx
+ FAIL  |jsdom| __tests__/scripts/raw-colors-lint.test.ts > Owned legacy color exceptions > keeps only the audited aliases in src/components/features/chat/tool-visualizers/primitives/output-pane.tsx
+AssertionError: expected [] to deeply equal [ 2, 2 ]
+
+- Expected
++ Received
+
+- [
+-   2,
+-   2,
+- ]
++ []
+
+ ❯ __tests__/scripts/raw-colors-lint.test.ts:96:144
+     95|
+     96|   it.each(["src/routes/color-probe.tsx", "src/ui/color-probe.tsx"])(
+     97|     "rejects raw colors and unknown tokens while accepting verified to…
+       |                                                                           ^
+     98|     async (filePath) => {
+     99|       const [result] = await eslint.lintText(probe, { filePath });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |jsdom| __tests__/scripts/raw-colors-lint.test.ts > Owned legacy color exceptions > does not give one owner another owner's legacy alias
+AssertionError: expected [] to deeply equal [ 2 ]
+
+- Expected
++ Received
+
+- [
+-   2,
+- ]
++ []
+
+ ❯ __tests__/scripts/raw-colors-lint.test.ts:100:143
+    101|       expect(
+    102|         result.messages
+    103|           .filter((message) => message.ruleId === "shadcn/no-raw-color…
+       |                                                           ^
+    104|           .map(({ line, severity }) => ({ line, severity })),
+    105|       ).toEqual([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |jsdom| __tests__/scripts/raw-colors-lint.test.ts > Owned legacy color exceptions > rejects the unused content1 exception in new source
+AssertionError: expected [] to deeply equal [ 2 ]
+
+- Expected
++ Received
+
+- [
+-   2,
+- ]
++ []
+
+ ❯ __tests__/scripts/raw-colors-lint.test.ts:104:143
+    105|       ).toEqual([
+    106|         { line: 4, severity: 2 },
+    107|         { line: 5, severity: 2 },
+       |                             ^
+    108|         { line: 6, severity: 2 },
+    109|         { line: 10, severity: 2 },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 8 passed (15)
+   Start at  06:17:56
+   Duration  2.89s (tests 60%, setup 28%, transform 7%, import 3%, worker 1%, environment 1%)

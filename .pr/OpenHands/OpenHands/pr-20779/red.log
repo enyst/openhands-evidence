@@ -1,0 +1,51 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vitest.node-suites" without a file extension (vite.config.ts:13:34). Add the file extension
+  - import "./vitest.fork-suites" without a file extension (vite.config.ts:14:34). Add the file extension
+  - import "./src/styles/agent-server-ui-style-scope" without a file extension (vite.config.ts:18:8). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 <worktree>
+
+ ❯ |jsdom| __tests__/scripts/raw-colors-lint.test.ts (11 tests | 3 failed) 1615ms
+   ❯ Shared class-recipe color policy (3)
+     × checks exported recipes at their definition in src/utils/status-tone-classes.ts 1312ms
+     × checks exported recipes at their definition in src/utils/form-control-classes.ts 7ms
+     × checks exported recipes at their definition in src/utils/new-recipe-classes.ts 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |jsdom| __tests__/scripts/raw-colors-lint.test.ts > Shared class-recipe color policy > checks exported recipes at their definition in src/utils/status-tone-classes.ts
+ FAIL  |jsdom| __tests__/scripts/raw-colors-lint.test.ts > Shared class-recipe color policy > checks exported recipes at their definition in src/utils/form-control-classes.ts
+ FAIL  |jsdom| __tests__/scripts/raw-colors-lint.test.ts > Shared class-recipe color policy > checks exported recipes at their definition in src/utils/new-recipe-classes.ts
+AssertionError: expected [] to deeply equal [ { line: 2, severity: 2 }, …(1) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "line": 2,
+-     "severity": 2,
+-   },
+-   {
+-     "line": 3,
+-     "severity": 2,
+-   },
+- ]
++ []
+
+ ❯ __tests__/scripts/raw-colors-lint.test.ts:27:7
+     25|         .filter(({ ruleId }) => ruleId === "shadcn/no-raw-colors")
+     26|         .map(({ line, severity }) => ({ line, severity })),
+     27|     ).toEqual([
+       |       ^
+     28|       { line: 2, severity: 2 },
+     29|       { line: 3, severity: 2 },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 8 passed (11)
+   Start at  06:17:56
+   Duration  2.81s (tests 59%, setup 28%, transform 7%, import 3%, worker 1%, environment 1%)
