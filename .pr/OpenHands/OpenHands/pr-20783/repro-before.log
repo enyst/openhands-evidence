@@ -1,0 +1,38 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vitest.node-suites" without a file extension (vite.config.ts:13:34). Add the file extension
+  - import "./vitest.fork-suites" without a file extension (vite.config.ts:14:34). Add the file extension
+  - import "./src/styles/agent-server-ui-style-scope" without a file extension (vite.config.ts:18:8). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 <worktree>
+
+ ❯ |forks| __tests__/components/features/home/home-chat-launcher.test.tsx (60 tests | 1 failed | 57 skipped) 187ms
+   ❯ HomeChatLauncher (60)
+     × forwards a home reasoning effort override and clears it after launch 73ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |forks| __tests__/components/features/home/home-chat-launcher.test.tsx > HomeChatLauncher > forwards a home reasoning effort override and clears it after launch
+AssertionError: expected undefined to be 'medium' // Object.is equality
+
+- Expected:
+"medium"
+
++ Received:
+undefined
+
+ ❯ __tests__/components/features/home/home-chat-launcher.test.tsx:1379:67
+    1377|
+    1378|     await waitFor(() => expect(createSpy).toHaveBeenCalledTimes(1));
+    1379|     expect(createSpy.mock.lastCall?.[0]?.selectedReasoningEffort).toBe(
+       |                                                                   ^
+    1380|       "medium",
+    1381|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed | 57 skipped (60)
+   Start at  06:47:51
+   Duration  2.85s (transform 42%, import 32%, setup 12%, environment 7%, tests 7%)

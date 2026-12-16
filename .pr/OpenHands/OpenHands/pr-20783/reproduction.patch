@@ -1,0 +1,25 @@
+--- a/__tests__/components/features/home/home-chat-launcher.test.tsx
++++ b/__tests__/components/features/home/home-chat-launcher.test.tsx
+@@ -19,0 +20 @@
++import PluginsManagementService from "#/api/plugins-management-service";
+@@ -42,0 +44,9 @@
++
++
++// Temporary reproduction only; never committed to product source.
++const delayedPluginReads = new Set<() => void>();
++useModelStore.subscribe((state) => {
++  if (state.homeReasoningSelection?.effort === "medium") {
++    for (const finish of delayedPluginReads) finish();
++  }
++});
+@@ -532,0 +543,10 @@
++    vi.spyOn(PluginsManagementService, "listInstalledPlugins").mockImplementation(
++      () => new Promise((resolve) => {
++        const finish = () => {
++          delayedPluginReads.delete(finish);
++          resolve([]);
++        };
++        delayedPluginReads.add(finish);
++        setTimeout(finish, 500);
++      }),
++    );
