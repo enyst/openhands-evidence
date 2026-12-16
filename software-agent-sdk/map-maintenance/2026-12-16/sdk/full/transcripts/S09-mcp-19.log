@@ -1,0 +1,157 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S09/runtime --arg retry \
+  --check tools_after_failed_start eq '[]' \
+  --check same_config_error eq MCPServerStartError --check same_config_server_name eq broken --check tools_after_same_config eq '[]' \
+  --check retry_error eq null --check tools_after_retry contains broken_echo --check retry_command_is_python eq true \
+  --check runtime_mcp_servers eq '["broken"]' \
+  --check running_duplicate_error eq "ValueError: MCP server already exists: ['broken']" \
+  --check retry_status eq finished --check retry_texts.0 contains "echo: retried" \
+  --check reopened_first_call_tools contains broken_echo --check reopened_has_bare_echo eq false \
+  --check reopened_texts.2 contains "echo: reopened" --check reopened_errors eq '[]'
+{
+  "ok": true,
+  "mode": "retry",
+  "tools_after_failed_start": [],
+  "same_config_error": "MCPServerStartError",
+  "same_config_server_name": "broken",
+  "tools_after_same_config": [],
+  "retry_error": null,
+  "tools_after_retry": [
+    "broken_add",
+    "broken_counter",
+    "broken_die",
+    "broken_echo",
+    "broken_fail",
+    "broken_getenv",
+    "broken_headers",
+    "broken_kind_echo",
+    "broken_nested",
+    "broken_picture",
+    "broken_register_extra",
+    "broken_register_late",
+    "broken_remove_extra",
+    "broken_reverse",
+    "broken_session",
+    "broken_slow",
+    "broken_structured"
+  ],
+  "retry_command_is_python": true,
+  "runtime_mcp_servers": [
+    "broken"
+  ],
+  "running_duplicate_error": "ValueError: MCP server already exists: ['broken']",
+  "retry_status": "finished",
+  "retry_texts": [
+    "[Tool 'broken_echo' executed.]echo: retried",
+    "done"
+  ],
+  "reopened_first_call_tools": [
+    "broken_add",
+    "broken_counter",
+    "broken_die",
+    "broken_echo",
+    "broken_fail",
+    "broken_getenv",
+    "broken_headers",
+    "broken_kind_echo",
+    "broken_nested",
+    "broken_picture",
+    "broken_register_extra",
+    "broken_register_late",
+    "broken_remove_extra",
+    "broken_reverse",
+    "broken_session",
+    "broken_slow",
+    "broken_structured",
+    "finish"
+  ],
+  "reopened_has_bare_echo": false,
+  "reopened_texts": [
+    "[Tool 'broken_echo' executed.]echo: retried",
+    "done",
+    "[Tool 'broken_echo' executed.]echo: reopened",
+    "done"
+  ],
+  "reopened_errors": [],
+  "_exit": 0,
+  "_seconds": 6.9,
+  "checks": [
+    {
+      "check": "tools_after_failed_start eq []",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "same_config_error eq MCPServerStartError",
+      "ok": true,
+      "actual": "MCPServerStartError"
+    },
+    {
+      "check": "same_config_server_name eq broken",
+      "ok": true,
+      "actual": "broken"
+    },
+    {
+      "check": "tools_after_same_config eq []",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "retry_error eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "tools_after_retry contains broken_echo",
+      "ok": true,
+      "actual": "[\"broken_add\", \"broken_counter\", \"broken_die\", \"broken_echo\", \"broken_fail\", \"broken_getenv\", \"broken_headers\", \"broken_kind_echo\", \"broken_nested\", \"broken_picture\", \"broken_register_extra\", \"broken_"
+    },
+    {
+      "check": "retry_command_is_python eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "runtime_mcp_servers eq [\"broken\"]",
+      "ok": true,
+      "actual": "[\"broken\"]"
+    },
+    {
+      "check": "running_duplicate_error eq ValueError: MCP server already exists: ['broken']",
+      "ok": true,
+      "actual": "ValueError: MCP server already exists: ['broken']"
+    },
+    {
+      "check": "retry_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "retry_texts.0 contains echo: retried",
+      "ok": true,
+      "actual": "[Tool 'broken_echo' executed.]echo: retried"
+    },
+    {
+      "check": "reopened_first_call_tools contains broken_echo",
+      "ok": true,
+      "actual": "[\"broken_add\", \"broken_counter\", \"broken_die\", \"broken_echo\", \"broken_fail\", \"broken_getenv\", \"broken_headers\", \"broken_kind_echo\", \"broken_nested\", \"broken_picture\", \"broken_register_extra\", \"broken_"
+    },
+    {
+      "check": "reopened_has_bare_echo eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "reopened_texts.2 contains echo: reopened",
+      "ok": true,
+      "actual": "[Tool 'broken_echo' executed.]echo: reopened"
+    },
+    {
+      "check": "reopened_errors eq []",
+      "ok": true,
+      "actual": "[]"
+    }
+  ]
+}
+
+[exit 0 after 7s]

@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "Custom security policy successfully embedded" --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/32_configurable_security_policy.py
+{
+  "exit": 0,
+  "seconds": 10.8,
+  "result": null,
+  "stdout_tail": "o `eval`/`exec`, no `subprocess`/`os.system`, no\nnetwork calls, no file I/O, no deserialization (`pickle`/`yaml`), no hardcoded \ncredentials or secrets.\n- **Static, constant output**: the printed string is a literal, so there is no \nformat-string or templating risk.\n- **Least privilege by default**: the file was created with `600` permissions \n(owner read/write only), so no other user or group can read or tamper with it \nbefore execution.\n- **Standard library only**: zero third-party dependencies, so no supply-chain \nexposure.\n\nTokens: \u2191 input 6.68K (total 30.63K) \u2022 cache hit 95.85% (total 95.27%) \u2022  \nreasoning 35 (total 97) \u2022 \u2193 output 339 (total 916) \u2022 $ (total 0.0017)\n\n\n====================================================================================================\nConversation finished.\nTotal LLM messages: 11\n====================================================================================================\nEXAMPLE_COST: 0.001708704\n\n====================================================================================================\nExample Summary\n====================================================================================================\nThis example demonstrated:\n1. Using the built-in default security policy\n2. Creating a custom security policy\n3. Applying the custom policy via security_policy_filename parameter\n4. Running a conversation with the custom security policy\n\nYou can customize security policies to match your organization's specific requirements.\n",
+  "stderr_tail": "[12/16/26 09:23:10] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 11s]

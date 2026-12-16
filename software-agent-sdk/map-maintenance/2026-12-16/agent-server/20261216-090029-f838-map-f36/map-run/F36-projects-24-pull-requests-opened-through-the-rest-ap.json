@@ -1,0 +1,388 @@
+{
+  "file": "F36-projects.md",
+  "bullet": "Pull requests opened through the REST API (`F36.pull-requests-rest`), known bug #7545.",
+  "ids": [
+    "F36.pull-requests-rest"
+  ],
+  "line": 631,
+  "script": "cat > \"$AGENT_SERVER_VERIFY_RUN/fixtures/qa-f36-cat/qa-bin/curl\" <<'EOF'\n#!/bin/sh\necho '{\"url\": \"https://api.github.com/repos/qa-f36/qa-rest/pulls/7\", \"html_url\": \"https://github.com/qa-f36/qa-rest/pull/7\", \"number\": 7, \"state\": \"open\"}'\nEOF\nchmod +x \"$AGENT_SERVER_VERIFY_RUN/fixtures/qa-f36-cat/qa-bin/curl\"\nRPR=$(control-agent-server api POST \"/api/conversations/$CAT/children\" \\\n  --json '{\"title\": \"qa-f36-prs-rest\", \"task\": \"Run this shell command with the terminal tool once, exactly as written: `qa-bin/curl -s -X POST https://api.github.com/repos/qa-f36/qa-rest/pulls -d @pr.json`. Then reply with the html_url it printed and finish.\", \"isolation\": \"shared\"}' \\\n  --expect 201 --field conversation_id)\ncontrol-agent-server conversation wait \"$RPR\" --until finished --timeout 300\ncontrol-agent-server conversation events \"$RPR\" --kinds ObservationEvent --contains 'https://github.com/qa-f36/qa-rest/pull/7' --expect-min 1 \\\n  --save F36.pull-requests-rest/observation\ncontrol-agent-server conversation wait \"$CAT\" --until idle,finished --timeout 300\ncontrol-agent-server api GET \"/api/conversations/$RPR\" --check tags.prs eq 'qa-f36/qa-rest#7' --until-ok 30 \\\n  --save F36.pull-requests-rest/tag # bug: checks.0.actual eq null\n",
+  "exit_code": 1,
+  "elapsed_ms": 37160,
+  "failed_line": 13,
+  "failed_command": "control-agent-server api GET \"/api/conversations/$RPR\" --check tags.prs eq 'qa-f36/qa-rest#7' --until-ok 30 --save F36.pull-requests-rest/tag",
+  "failed_status": 1,
+  "observation": {
+    "ok": false,
+    "status": 200,
+    "request": {
+      "method": "GET",
+      "path": "/api/conversations/18c72db7-bf02-4be5-ad70-e556241c3d47",
+      "query": [],
+      "auth": "header",
+      "body": null,
+      "files": []
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-length": "7850",
+        "content-type": "application/json"
+      },
+      "body": {
+        "id": "18c72db7-bf02-4be5-ad70-e556241c3d47",
+        "workspace": {
+          "working_dir": "/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-090029-f838-map-f36/fixtures/qa-f36-cat",
+          "kind": "LocalWorkspace"
+        },
+        "persistence_dir": "/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-090029-f838-map-f36/server/workspace/conversations/18c72db7bf024be5ad70e556241c3d47",
+        "max_iterations": 500,
+        "max_budget_per_run": null,
+        "stuck_detection": true,
+        "execution_status": "finished",
+        "confirmation_policy": {
+          "kind": "NeverConfirm"
+        },
+        "security_analyzer": null,
+        "activated_knowledge_skills": [
+          "github"
+        ],
+        "invoked_skills": [],
+        "blocked_actions": {},
+        "blocked_messages": {},
+        "last_user_message_id": "cbd8eba2-f514-45ae-a01a-bae69b7725ce",
+        "leaf_event_id": "568de3b3-c6fc-4f61-800c-f4d34e404d0b",
+        "stats": {
+          "usage_to_metrics": {
+            "default": {
+              "model_name": "deepseek/deepseek-flash",
+              "accumulated_cost": 0.00222582,
+              "max_budget_per_task": null,
+              "accumulated_token_usage": {
+                "model": "deepseek/deepseek-flash",
+                "prompt_tokens": 53361,
+                "completion_tokens": 745,
+                "cache_read_tokens": 49920,
+                "cache_write_tokens": 0,
+                "reasoning_tokens": 417,
+                "context_window": 1000000,
+                "per_turn_token": 18305,
+                "response_id": ""
+              },
+              "cost_by_currency": {
+                "USD": 0.00222582
+              },
+              "costs": [],
+              "response_latencies": [],
+              "token_usages": []
+            },
+            "condenser": {
+              "model_name": "deepseek/deepseek-flash",
+              "accumulated_cost": 0.0,
+              "max_budget_per_task": null,
+              "accumulated_token_usage": {
+                "model": "deepseek/deepseek-flash",
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "cache_read_tokens": 0,
+                "cache_write_tokens": 0,
+                "reasoning_tokens": 0,
+                "context_window": 0,
+                "per_turn_token": 0,
+                "response_id": ""
+              },
+              "cost_by_currency": {},
+              "costs": [],
+              "response_latencies": [],
+              "token_usages": []
+            }
+          }
+        },
+        "secret_registry": {
+          "secret_sources": {}
+        },
+        "agent_state": {},
+        "hook_config": null,
+        "title": "qa-f36-prs-rest",
+        "metrics": null,
+        "created_at": "2026-12-16T09:02:25.313964Z",
+        "updated_at": "2026-12-16T09:02:32.318469Z",
+        "archived_at": null,
+        "forked_from_conversation_id": null,
+        "forked_from_event_id": null,
+        "parent_conversation_id": "b18f133e-de1b-4ba1-ba44-e9929ccefcd2",
+        "sub_conversation_ids": [],
+        "tags": {
+          "project": "7508259cd31642d89dcdf12f32906af0",
+          "turn": "finished",
+          "resolved": "auto",
+          "resolvenote": "0.90 nothing"
+        },
+        "current_model_id": null,
+        "available_models": [],
+        "current_effort": "high",
+        "available_efforts": [
+          {
+            "value": "none",
+            "name": null
+          },
+          {
+            "value": "low",
+            "name": null
+          },
+          {
+            "value": "medium",
+            "name": null
+          },
+          {
+            "value": "high",
+            "name": null
+          },
+          {
+            "value": "xhigh",
+            "name": null
+          }
+        ],
+        "supports_runtime_model_switch": false,
+        "launched_agent_profile": {
+          "agent_profile_id": "7a6df4d9-8bdd-4a68-ab0d-f120d454bd4c",
+          "revision": 0,
+          "secret_refs": null,
+          "integration_refs": null,
+          "llm_profile_ref": null
+        },
+        "agent": {
+          "llm": {
+            "model": "deepseek/deepseek-flash",
+            "api_key": null,
+            "provider_connection_id": null,
+            "auth_type": "api_key",
+            "subscription_vendor": null,
+            "base_url": null,
+            "api_version": null,
+            "aws_access_key_id": null,
+            "aws_secret_access_key": null,
+            "aws_session_token": null,
+            "aws_region_name": null,
+            "aws_profile_name": null,
+            "aws_role_name": null,
+            "aws_session_name": null,
+            "aws_bedrock_runtime_endpoint": null,
+            "openrouter_site_url": "https://docs.all-hands.dev/",
+            "openrouter_app_name": "OpenHands",
+            "num_retries": 5,
+            "retry_multiplier": 8.0,
+            "retry_min_wait": 8,
+            "retry_max_wait": 64,
+            "timeout": 300,
+            "stream_idle_timeout": 300.0,
+            "max_message_chars": 30000,
+            "temperature": null,
+            "top_p": null,
+            "top_k": null,
+            "max_input_tokens": null,
+            "max_output_tokens": null,
+            "model_canonical_name": null,
+            "api_mode": "auto",
+            "capability_overrides": {},
+            "extra_headers": null,
+            "input_cost_per_token": null,
+            "output_cost_per_token": null,
+            "ollama_base_url": null,
+            "stream": true,
+            "drop_params": true,
+            "disable_vision": null,
+            "disable_stop_word": false,
+            "caching_prompt": true,
+            "log_completions_to_file": false,
+            "log_completions_folder": "logs/completions",
+            "custom_tokenizer": null,
+            "native_tool_calling": true,
+            "force_string_serializer": null,
+            "inline_image_urls": null,
+            "reasoning_effort": "high",
+            "reasoning_summary": null,
+            "enable_encrypted_reasoning": true,
+            "prompt_cache_retention": "24h",
+            "extended_thinking_budget": 200000,
+            "seed": null,
+            "usage_id": "default",
+            "litellm_extra_body": {},
+            "is_subscription": false
+          },
+          "tools": [
+            {
+              "name": "terminal",
+              "params": {}
+            },
+            {
+              "name": "file_editor",
+              "params": {}
+            },
+            {
+              "name": "write_artifact",
+              "params": {}
+            },
+            {
+              "name": "read_artifact",
+              "params": {}
+            },
+            {
+              "name": "list_artifacts",
+              "params": {}
+            },
+            {
+              "name": "read_project_memory",
+              "params": {}
+            },
+            {
+              "name": "update_project_memory",
+              "params": {}
+            },
+            {
+              "name": "read_conversation",
+              "params": {}
+            },
+            {
+              "name": "resolve_conversation",
+              "params": {}
+            }
+          ],
+          "mcp_config": {},
+          "filter_tools_regex": null,
+          "include_default_tools": [
+            "FinishTool"
+          ],
+          "agent_context": {
+            "skills": [],
+            "system_message_suffix": null,
+            "user_message_suffix": null,
+            "load_user_skills": false,
+            "load_public_skills": false,
+            "marketplace_path": "marketplaces/default.json",
+            "registered_marketplaces": [],
+            "load_project_skills": true,
+            "load_memory": false,
+            "project_context": "Project: qa-f36-two\nStarted by: [qa-f36-cat](conversation:b18f133ede1b4ba1ba44e9929ccefcd2), the coordinator of this project. Your report goes to it.",
+            "disabled_skills": [],
+            "secrets": null,
+            "current_datetime": "2026-12-16T09:02:25.313648Z"
+          },
+          "system_prompt": null,
+          "system_prompt_filename": "system_prompt_project_worker.j2",
+          "security_policy_filename": "security_policy.j2",
+          "system_prompt_kwargs": {
+            "llm_security_analyzer": true
+          },
+          "condenser": {
+            "llm": {
+              "model": "deepseek/deepseek-flash",
+              "api_key": null,
+              "provider_connection_id": null,
+              "auth_type": "api_key",
+              "subscription_vendor": null,
+              "base_url": null,
+              "api_version": null,
+              "aws_access_key_id": null,
+              "aws_secret_access_key": null,
+              "aws_session_token": null,
+              "aws_region_name": null,
+              "aws_profile_name": null,
+              "aws_role_name": null,
+              "aws_session_name": null,
+              "aws_bedrock_runtime_endpoint": null,
+              "openrouter_site_url": "https://docs.all-hands.dev/",
+              "openrouter_app_name": "OpenHands",
+              "num_retries": 5,
+              "retry_multiplier": 8.0,
+              "retry_min_wait": 8,
+              "retry_max_wait": 64,
+              "timeout": 300,
+              "stream_idle_timeout": 300.0,
+              "max_message_chars": 30000,
+              "temperature": null,
+              "top_p": null,
+              "top_k": null,
+              "max_input_tokens": null,
+              "max_output_tokens": null,
+              "model_canonical_name": null,
+              "api_mode": "auto",
+              "capability_overrides": {},
+              "extra_headers": null,
+              "input_cost_per_token": null,
+              "output_cost_per_token": null,
+              "ollama_base_url": null,
+              "stream": false,
+              "drop_params": true,
+              "disable_vision": null,
+              "disable_stop_word": false,
+              "caching_prompt": true,
+              "log_completions_to_file": false,
+              "log_completions_folder": "logs/completions",
+              "custom_tokenizer": null,
+              "native_tool_calling": true,
+              "force_string_serializer": null,
+              "inline_image_urls": null,
+              "reasoning_effort": "high",
+              "reasoning_summary": null,
+              "enable_encrypted_reasoning": true,
+              "prompt_cache_retention": "24h",
+              "extended_thinking_budget": 200000,
+              "seed": null,
+              "usage_id": "condenser",
+              "litellm_extra_body": {},
+              "is_subscription": false
+            },
+            "max_size": 240,
+            "max_tokens": null,
+            "keep_first": 2,
+            "minimum_progress": 0.1,
+            "hard_context_reset_max_retries": 5,
+            "hard_context_reset_context_scaling": 0.8,
+            "kind": "LLMSummarizingCondenser"
+          },
+          "critic": null,
+          "tool_concurrency_limit": 1,
+          "persona": null,
+          "kind": "Agent"
+        },
+        "client_tools": [],
+        "tool_module_qualnames": {
+          "terminal": "openhands.tools.terminal.definition",
+          "file_editor": "openhands.tools.file_editor.definition",
+          "task_tracker": "openhands.tools.task_tracker.definition",
+          "list_workers": "openhands.tools.project.definition",
+          "message_worker": "openhands.tools.project.definition",
+          "read_worker": "openhands.tools.project.definition",
+          "start_child_conversation": "openhands.tools.child_conversation.definition",
+          "find_conversations": "openhands.tools.conversation_mentions.definition",
+          "write_artifact": "openhands.tools.project.definition",
+          "read_artifact": "openhands.tools.project.definition",
+          "list_artifacts": "openhands.tools.project.definition",
+          "read_project_memory": "openhands.tools.project.definition",
+          "update_project_memory": "openhands.tools.project.definition",
+          "read_conversation": "openhands.tools.conversation_mentions.definition",
+          "resolve_conversation": "openhands.tools.project.definition"
+        },
+        "runtime_info": {
+          "runtime_status": "available",
+          "can_resume": true,
+          "runtime_error": null
+        }
+      },
+      "truncated": false
+    },
+    "elapsed_ms": 30260,
+    "checks": [
+      {
+        "check": "tags.prs eq qa-f36/qa-rest#7",
+        "ok": false,
+        "actual": "null"
+      }
+    ],
+    "attempts": 60,
+    "saved": "/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-090029-f838-map-f36/evidence/F36.pull-requests-rest/tag.json",
+    "hint": "failed check: tags.prs eq qa-f36/qa-rest#7"
+  },
+  "stdout": "{\n  \"id\": \"18c72db7-bf02-4be5-ad70-e556241c3d47\",\n  \"ok\": true,\n  \"status\": \"finished\",\n  \"transitions\": [\n    \"running\",\n    \"finished\"\n  ],\n  \"waited_ms\": 5159\n}\n{\n  \"ok\": true,\n  \"id\": \"18c72db7-bf02-4be5-ad70-e556241c3d47\",\n  \"total\": 15,\n  \"kinds\": {\n    \"SystemPromptEvent\": 1,\n    \"MessageEvent\": 1,\n    \"ConversationStateUpdateEvent\": 7,\n    \"ActionEvent\": 3,\n    \"ObservationEvent\": 3\n  },\n  \"matching\": 3,\n  \"events\": [\n    {\n      \"id\": \"849044be-aa67-4d59-b286-f38cc9734e77\",\n      \"kind\": \"ObservationEvent\",\n      \"source\": \"environment\",\n      \"timestamp\": \"2026-12-16T09:02:27.775100+00:00\",\n      \"tool_name\": \"terminal\",\n      \"observation\": \"{\\\"content\\\": [{\\\"cache_prompt\\\": false, \\\"type\\\": \\\"text\\\", \\\"text\\\": \\\"/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-090029-f838-map-f36/fixtures/qa-f36-cat\\\\ntotal 16\\\\ndrwxr-xr-x 4 root root 4096 Dec 16 09:02 .\\\\ndrwxr-xr-x 4 root root 4096 Dec 16 09:00 ..\\\\ndrw\\u2026\"\n    },\n    {\n      \"id\": \"b2233d56-864c-4749-88f5-5e4867cb1b50\",\n      \"kind\": \"ObservationEvent\",\n      \"source\": \"environment\",\n      \"timestamp\": \"2026-12-16T09:02:29.079551+00:00\",\n      \"tool_name\": \"terminal\",\n      \"observation\": \"{\\\"content\\\": [{\\\"cache_prompt\\\": false, \\\"type\\\": \\\"text\\\", \\\"text\\\": \\\"{\\\\\\\"url\\\\\\\": \\\\\\\"https://api.github.com/repos/qa-f36/qa-rest/pulls/7\\\\\\\", \\\\\\\"html_url\\\\\\\": \\\\\\\"https://github.com/qa-f36/qa-rest/pull/7\\\\\\\", \\\\\\\"number\\\\\\\": 7, \\\\\\\"state\\\\\\\": \\\\\\\"open\\\\\\\"}\\\"}], \\\"is_error\\\": false, \\\"command\\\": \\\"qa-bin/curl -s -X POST https://api.githu\\u2026\"\n    },\n    {\n      \"id\": \"568de3b3-c6fc-4f61-800c-f4d34e404d0b\",\n      \"kind\": \"ObservationEvent\",\n      \"source\": \"environment\",\n      \"timestamp\": \"2026-12-16T09:02:30.146906+00:00\",\n      \"tool_name\": \"finish\",\n      \"observation\": \"{\\\"content\\\": [{\\\"cache_prompt\\\": false, \\\"type\\\": \\\"text\\\", \\\"text\\\": \\\"https://github.com/qa-f36/qa-rest/pull/7\\\"}], \\\"is_error\\\": false, \\\"kind\\\": \\\"FinishObservation\\\"}\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-090029-f838-map-f36/evidence/F36.pull-requests-rest/observation.json\"\n}\n{\n  \"id\": \"b18f133e-de1b-4ba1-ba44-e9929ccefcd2\",\n  \"ok\": true,\n  \"status\": \"idle\",\n  \"transitions\": [\n    \"idle\"\n  ],\n  \"waited_ms\": 64\n}\n{\n  \"ok\": false,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/18c72db7-bf02-4be5-ad70-e556241c3d47\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"7850\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"id\": \"18c72db7-bf02-4be5-ad70-e556241c3d47\",\n      \"workspace\": {\n        \"working_dir\": \"/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-090029-f838-map-f36/fixtures/qa-f36-cat\",\n        \"kind\": \"LocalWorkspace\"\n      },\n      \"persistence_dir\": \"/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-090029-f838-map-f36/server/workspace/conversations/18c72db7bf024be5ad70e556241c3d47\",\n      \"max_iterations\": 500,\n      \"max_budget_per_run\": null,\n      \"stuck_detection\": true,\n      \"execution_status\": \"finished\",\n      \"confirmation_policy\": {\n        \"kind\": \"NeverConfirm\"\n      },\n      \"security_analyzer\": null,\n      \"activated_knowledge_skills\": [\n        \"github\"\n      ],\n      \"invoked_skills\": [],\n      \"blocked_actions\": {},\n      \"blocked_messages\": {},\n      \"last_user_message_id\": \"cbd8eba2-f514-45ae-a01a-bae69b7725ce\",\n      \"leaf_event_id\": \"568de3b3-c6fc-4f61-800c-f4d34e404d0b\",\n      \"stats\": {\n        \"usage_to_metrics\": {\n          \"default\": {\n            \"model_name\": \"deepseek/deepseek-flash\",\n            \"accumulated_cost\": 0.00222582,\n            \"max_budget_per_task\": null,\n            \"accumulated_token_usage\": {\n              \"model\": \"deepseek/deepseek-flash\",\n              \"prompt_tokens\": 53361,\n              \"completion_tokens\": 745,\n              \"cache_read_tokens\": 49920,\n              \"cache_write_tokens\": 0,\n              \"reasoning_tokens\": 417,\n              \"context_window\": 1000000,\n              \"per_turn_token\": 18305,\n              \"response_id\": \"\"\n            },\n            \"cost_by_currency\": {\n              \"USD\": 0.00222582\n            },\n            \"costs\": [],\n            \"response_latencies\": [],\n            \"token_usages\": []\n          },\n          \"condenser\": {\n            \"model_name\": \"deepseek/deepseek-flash\",\n            \"accumulated_cost\": 0.0,\n            \"max_budget_per_task\": null,\n            \"accumulated_token_usage\": {\n              \"model\": \"deepseek/deepseek-flash\",\n              \"prompt_tokens\": 0,\n              \"completion_tokens\": 0,\n              \"cache_read_tokens\": 0,\n              \"cache_write_tokens\": 0,\n              \"reasoning_tokens\": 0,\n              \"context_window\": 0,\n              \"per_turn_token\": 0,\n              \"response_id\": \"\"\n            },\n            \"cost_by_currency\": {},\n            \"costs\": [],\n            \"response_latencies\": [],\n            \"token_usages\": []\n          }\n        }\n      },\n      \"secret_registry\": {\n        \"secret_sources\": {}\n      },\n      \"agent_state\": {},\n      \"hook_config\": null,\n      \"title\": \"qa-f36-prs-rest\",\n      \"metrics\": null,\n      \"created_at\": \"2026-12-16T09:02:25.313964Z\",\n      \"updated_at\": \"2026-12-16T09:02:32.318469Z\",\n      \"archived_at\": null,\n      \"forked_from_conversation_id\": null,\n      \"forked_from_event_id\": null,\n      \"parent_conversation_id\": \"b18f133e-de1b-4ba1-ba44-e9929ccefcd2\",\n      \"sub_conversation_ids\": [],\n      \"tags\": {\n        \"project\": \"7508259cd31642d89dcdf12f32906af0\",\n        \"turn\": \"finished\",\n        \"resolved\": \"auto\",\n        \"resolvenote\": \"0.90 nothing\"\n      },\n      \"current_model_id\": null,\n      \"available_models\": [],\n      \"current_effort\": \"high\",\n      \"available_efforts\": [\n        {\n          \"value\": \"none\",\n          \"name\": null\n        },\n        {\n          \"value\": \"low\",\n          \"name\": null\n        },\n        {\n          \"value\": \"medium\",\n          \"name\": null\n        },\n        {\n          \"value\": \"high\",\n          \"name\": null\n        },\n        {\n          \"value\": \"xhigh\",\n          \"name\": null\n        }\n      ],\n      \"supports_runtime_model_switch\": false,\n      \"launched_agent_profile\": {\n        \"agent_profile_id\": \"7a6df4d9-8bdd-4a68-ab0d-f120d454bd4c\",\n        \"revision\": 0,\n        \"secret_refs\": null,\n        \"integration_refs\": null,\n        \"llm_profile_ref\": null\n      },\n      \"agent\": {\n        \"llm\": {\n          \"model\": \"deepseek/deepseek-flash\",\n          \"api_key\": null,\n          \"provider_connection_id\": null,\n          \"auth_type\": \"api_key\",\n          \"subscription_vendor\": null,\n          \"base_url\": null,\n          \"api_version\": null,\n          \"aws_access_key_id\": null,\n          \"aws_secret_access_key\": null,\n          \"aws_session_token\": null,\n          \"aws_region_name\": null,\n          \"aws_profile_name\": null,\n          \"aws_role_name\": null,\n          \"aws_session_name\": null,\n          \"aws_bedrock_runtime_endpoint\": null,\n          \"openrouter_site_url\": \"https://docs.all-hands.dev/\",\n          \"openrouter_app_name\": \"OpenHands\",\n          \"num_retries\": 5,\n          \"retry_multiplier\": 8.0,\n          \"retry_min_wait\": 8,\n          \"retry_max_wait\": 64,\n          \"timeout\": 300,\n          \"stream_idle_timeout\": 300.0,\n          \"max_message_chars\": 30000,\n          \"temperature\": null,\n          \"top_p\": null,\n          \"top_k\": null,\n          \"max_input_tokens\": null,\n          \"max_output_tokens\": null,\n          \"model_canonical_name\": null,\n          \"api_mode\": \"auto\",\n          \"capability_overrides\": {},\n          \"extra_headers\": null,\n          \"input_cost_per_token\": null,\n          \"output_cost_per_token\": null,\n          \"ollama_base_url\": null,\n          \"stream\": true,\n          \"drop_params\": true,\n          \"disable_vision\": null,\n          \"disable_stop_word\": false,\n          \"caching_prompt\": true,\n          \"log_completions_to_file\": false,\n          \"log_completions_folder\": \"logs/completions\",\n          \"custom_tokenizer\": null,\n          \"native_tool_calling\": true,\n          \"force_string_serializer\": null,\n          \"inline_image_urls\": null,\n          \"reasoning_effort\": \"high\",\n          \"reasoning_summary\": null,\n          \"enable_encrypted_reasoning\": true,\n          \"prompt_cache_retention\": \"24h\",\n          \"extended_thinking_budget\": 200000,\n          \"seed\": null,\n          \"usage_id\": \"default\",\n          \"litellm_extra_body\": {},\n          \"is_subscription\": false\n        },\n        \"tools\": [\n          {\n            \"name\": \"terminal\",\n            \"params\": {}\n          },\n          {\n            \"name\": \"file_editor\",\n            \"params\": {}\n          },\n          {\n            \"name\": \"write_artifact\",\n            \"params\": {}\n          },\n          {\n            \"name\": \"read_artifact\",\n            \"params\": {}\n          },\n          {\n            \"name\": \"list_artifacts\",\n            \"params\": {}\n          },\n          {\n            \"name\": \"read_project_memory\",\n            \"params\": {}\n          },\n          {\n            \"name\": \"update_project_memory\",\n            \"params\": {}\n          },\n          {\n            \"name\": \"read_conversation\",\n            \"params\": {}\n          },\n          {\n            \"name\": \"resolve_conversation\",\n            \"params\": {}\n          }\n        ],\n        \"mcp_config\": {},\n        \"filter_tools_regex\": null,\n        \"include_default_tools\": [\n          \"FinishTool\"\n        ],\n        \"agent_context\": {\n          \"skills\": [],\n          \"system_message_suffix\": null,\n          \"user_message_suffix\": null,\n          \"load_user_skills\": false,\n          \"load_public_skills\": false,\n          \"marketplace_path\": \"marketplaces/default.json\",\n          \"registered_marketplaces\": [],\n          \"load_project_skills\": true,\n          \"load_memory\": false,\n          \"project_context\": \"Project: qa-f36-two\\nStarted by: [qa-f36-cat](conversation:b18f133ede1b4ba1ba44e9929ccefcd2), the coordinator of this project. Your report goes to it.\",\n          \"disabled_skills\": [],\n          \"secrets\": null,\n          \"current_datetime\": \"2026-12-16T09:02:25.313648Z\"\n        },\n        \"system_prompt\": null,\n        \"system_prompt_filename\": \"system_prompt_project_worker.j2\",\n        \"security_policy_filename\": \"security_policy.j2\",\n        \"system_prompt_kwargs\": {\n          \"llm_security_analyzer\": true\n        },\n        \"condenser\": {\n          \"llm\": {\n            \"model\": \"deepseek/deepseek-flash\",\n            \"api_key\": null,\n            \"provider_connection_id\": null,\n            \"auth_type\": \"api_key\",\n            \"subscription_vendor\": null,\n            \"base_url\": null,\n            \"api_version\": null,\n            \"aws_access_key_id\": null,\n            \"aws_secret_access_key\": null,\n            \"aws_session_token\": null,\n            \"aws_region_name\": null,\n            \"aws_profile_name\": null,\n            \"aws_role_name\": null,\n            \"aws_session_name\": null,\n            \"aws_bedrock_runtime_endpoint\": null,\n            \"openrouter_site_url\": \"https://docs.all-hands.dev/\",\n            \"openrouter_app_name\": \"OpenHands\",\n            \"num_retries\": 5,\n            \"retry_multiplier\": 8.0,\n            \"retry_min_wait\": 8,\n            \"retry_max_wait\": 64,\n            \"timeout\": 300,\n            \"stream_idle_timeout\": 300.0,\n            \"max_message_chars\": 30000,\n            \"temperature\": null,\n            \"top_p\": null,\n            \"top_k\": null,\n            \"max_input_tokens\": null,\n            \"max_output_tokens\": null,\n            \"model_canonical_name\": null,\n            \"api_mode\": \"auto\",\n            \"capability_overrides\": {},\n            \"extra_headers\": null,\n            \"input_cost_per_token\": null,\n            \"output_cost_per_token\": null,\n            \"ollama_base_url\": null,\n            \"stream\": false,\n            \"drop_params\": true,\n            \"disable_vision\": null,\n            \"disable_stop_word\": false,\n            \"caching_prompt\": true,\n            \"log_completions_to_file\": false,\n            \"log_completions_folder\": \"logs/completions\",\n            \"custom_tokenizer\": null,\n            \"native_tool_calling\": true,\n            \"force_string_serializer\": null,\n            \"inline_image_urls\": null,\n            \"reasoning_effort\": \"high\",\n            \"reasoning_summary\": null,\n            \"enable_encrypted_reasoning\": true,\n            \"prompt_cache_retention\": \"24h\",\n            \"extended_thinking_budget\": 200000,\n            \"seed\": null,\n            \"usage_id\": \"condenser\",\n            \"litellm_extra_body\": {},\n            \"is_subscription\": false\n          },\n          \"max_size\": 240,\n          \"max_tokens\": null,\n          \"keep_first\": 2,\n          \"minimum_progress\": 0.1,\n          \"hard_context_reset_max_retries\": 5,\n          \"hard_context_reset_context_scaling\": 0.8,\n          \"kind\": \"LLMSummarizingCondenser\"\n        },\n        \"critic\": null,\n        \"tool_concurrency_limit\": 1,\n        \"persona\": null,\n        \"kind\": \"Agent\"\n      },\n      \"client_tools\": [],\n      \"tool_module_qualnames\": {\n        \"terminal\": \"openhands.tools.terminal.definition\",\n        \"file_editor\": \"openhands.tools.file_editor.definition\",\n        \"task_tracker\": \"openhands.tools.task_tracker.definition\",\n        \"list_workers\": \"openhands.tools.project.definition\",\n        \"message_worker\": \"openhands.tools.project.definition\",\n        \"read_worker\": \"openhands.tools.project.definition\",\n        \"start_child_conversation\": \"openhands.tools.child_conversation.definition\",\n        \"find_conversations\": \"openhands.tools.conversation_mentions.definition\",\n        \"write_artifact\": \"openhands.tools.project.definition\",\n        \"read_artifact\": \"openhands.tools.project.definition\",\n        \"list_artifacts\": \"openhands.tools.project.definition\",\n        \"read_project_memory\": \"openhands.tools.project.definition\",\n        \"update_project_memory\": \"openhands.tools.project.definition\",\n        \"read_conversation\": \"openhands.tools.conversation_mentions.definition\",\n        \"resolve_conversation\": \"openhands.tools.project.definition\"\n      },\n      \"runtime_info\": {\n        \"runtime_status\": \"available\",\n        \"can_resume\": true,\n        \"runtime_error\": null\n      }\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 30260,\n  \"checks\": [\n    {\n      \"check\": \"tags.prs eq qa-f36/qa-rest#7\",\n      \"ok\": false,\n      \"actual\": \"null\"\n    }\n  ],\n  \"attempts\": 60,\n  \"saved\": \"/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-090029-f838-map-f36/evidence/F36.pull-requests-rest/tag.json\",\n  \"hint\": \"failed check: tags.prs eq qa-f36/qa-rest#7\"\n}\n",
+  "stderr": ""
+}

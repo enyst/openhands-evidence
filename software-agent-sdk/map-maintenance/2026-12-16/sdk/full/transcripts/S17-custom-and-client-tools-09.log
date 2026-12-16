@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output EXAMPLE_COST -- python examples/01_standalone_sdk/02_custom_tools.py
+{
+  "exit": 0,
+  "seconds": 15.4,
+  "result": null,
+  "stdout_tail": "='assistant' content=[TextContent(cache_prompt=False, type='text', text='Let me check the other directories in the run folder in case the project lives there.')] attempt_id=None tool_calls=[Messag\nMessage 9: role='tool' content=[TextContent(cache_prompt=False, type='text', text='=== conversations ===\\n../conversations\\n=== home ===\\n../home\\n=== openhands ===\\n../openhands\\n../openhands/profiles\\n../openh\nMessage 10: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='I did a thorough check, and there\\'s a problem I should report rather than paper over.\\n\\n**What I found:**\\n- The `grep` t\nMessage 11: role='user' content=[TextContent(cache_prompt=False, type='text', text='Great! Now delete that file.')] attempt_id=None tool_calls=None tool_call_id=None name=None reasoning_content=None thinking_bloc\nMessage 12: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='')] attempt_id=None tool_calls=[MessageToolCall(id='call_00_VpiAMhdG1oIM9r0E9Hj09308', attempt_id='6b64489f613a464387df0d47\nMessage 13: role='tool' content=[TextContent(cache_prompt=False, type='text', text='total 8\\ndrwxr-xr-x 2 root root 4096 Dec 16 09:43 .\\ndrwxr-xr-x 7 root root 4096 Dec 16 09:43 ..\\nexit: 0\\n[The command complete\nMessage 14: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='There\\'s nothing to delete \u2014 **no summary file was ever created**. In my previous turn I found the workspace empty (0 Pytho\nEXAMPLE_COST: 0.003636384\n",
+  "stderr_tail": "[12/16/26 09:43:13] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 16s]

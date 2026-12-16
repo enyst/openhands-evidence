@@ -1,0 +1,71 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/conversations/6e819a25-2c59-4761-8e19-22fb8933de8e/events/search",
+    "query": [
+      [
+        "kind",
+        "ActionEvent"
+      ]
+    ],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "1468",
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "id": "451fe8a2-0b88-4981-bb3c-fdf27756cf42",
+          "timestamp": "2026-12-16T08:52:22.278465+00:00",
+          "source": "agent",
+          "parent_id": "dff8f7bb-bd93-42d0-97fc-3bd984bca26f",
+          "thought": [
+            {
+              "cache_prompt": false,
+              "type": "text",
+              "text": ""
+            }
+          ],
+          "reasoning_content": "The user wants me to ask whether to name it qa-a.txt or qa-b.txt, then stop until they answer. I should use the ask_user tool. Nothing else to do first; just ask.\n\nPer instructions, calling ask_user ends my turn. Let me do that.",
+          "thinking_blocks": [],
+          "action": {
+            "question": "Name the demo file qa-a.txt or qa-b.txt?",
+            "options": [
+              {
+                "label": "qa-a.txt",
+                "consequence": "Creates the demo file named qa-a.txt."
+              },
+              {
+                "label": "qa-b.txt",
+                "consequence": "Creates the demo file named qa-b.txt."
+              }
+            ],
+            "kind": "AskUserAction"
+          },
+          "tool_name": "ask_user",
+          "tool_call_id": "call_00_ncUv3niq9fYnpLielUw64178",
+          "tool_call": {
+            "id": "call_00_ncUv3niq9fYnpLielUw64178",
+            "attempt_id": "9dce06c9a60a445580ef796020e0e04e",
+            "name": "ask_user",
+            "arguments": "{\"summary\": \"Name the demo file qa-a.txt or qa-b.txt\", \"question\": \"Name the demo file qa-a.txt or qa-b.txt?\", \"options\": [{\"label\": \"qa-a.txt\", \"consequence\": \"Creates the demo file named qa-a.txt.\"}, {\"label\": \"qa-b.txt\", \"consequence\": \"Creates the demo file named qa-b.txt.\"}]}",
+            "origin": "completion"
+          },
+          "llm_response_id": "66254513-c5bd-409f-82f9-934f9f03b1d6",
+          "security_risk": "UNKNOWN",
+          "summary": "Name the demo file qa-a.txt or qa-b.txt",
+          "kind": "ActionEvent"
+        }
+      ],
+      "next_page_id": null
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 59
+}

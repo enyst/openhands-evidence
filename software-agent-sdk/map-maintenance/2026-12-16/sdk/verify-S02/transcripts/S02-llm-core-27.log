@@ -1,0 +1,226 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S02/cost_currency \
+  --check run.cost eq 0.28 --check run.cost_by_currency.USD eq 0.28 --check run.cost_by_currency len-eq 1 \
+  --check run.currency eq USD --check run.agent_get_cost_by_currency.USD eq 0.28 --check run.agent_snapshot_currency eq USD \
+  --check nothing_spent.cost_by_currency len-eq 0 --check nothing_spent.currency eq USD \
+  --check reopened.cost_by_currency.USD eq 0.28 --check resumed.cost_by_currency.USD eq 0.42 --check resumed.currency eq USD \
+  --check saved_split.USD eq 0.42 \
+  --check older_store.cost eq 0.42 --check older_store.cost_by_currency.USD eq 0.42 --check older_store.currency eq USD \
+  --check metrics.usd_currency eq USD --check metrics.eur_currency eq EUR \
+  --check metrics.merged_cost_by_currency.USD eq 0.1 --check metrics.merged_cost_by_currency.EUR eq 2 \
+  --check metrics.merged_currency eq null --check metrics.merged_get.EUR eq 2 \
+  --check metrics.diff_cost_by_currency.EUR eq 0.5 --check metrics.diff_cost_by_currency len-eq 1 --check metrics.diff_currency eq EUR
+{
+  "ok": true,
+  "run": {
+    "cost": 0.28,
+    "cost_by_currency": {
+      "USD": 0.28
+    },
+    "currency": "USD",
+    "agent_cost_by_currency": {
+      "USD": 0.28
+    },
+    "agent_get_cost_by_currency": {
+      "USD": 0.28
+    },
+    "agent_snapshot_currency": "USD"
+  },
+  "nothing_spent": {
+    "cost": 0.0,
+    "cost_by_currency": {},
+    "currency": "USD",
+    "agent_cost_by_currency": null,
+    "agent_get_cost_by_currency": null,
+    "agent_snapshot_currency": null
+  },
+  "reopened": {
+    "cost": 0.28,
+    "cost_by_currency": {
+      "USD": 0.28
+    },
+    "currency": "USD",
+    "agent_cost_by_currency": {
+      "USD": 0.28
+    },
+    "agent_get_cost_by_currency": {
+      "USD": 0.28
+    },
+    "agent_snapshot_currency": "USD"
+  },
+  "resumed": {
+    "cost": 0.42,
+    "cost_by_currency": {
+      "USD": 0.42
+    },
+    "currency": "USD",
+    "agent_cost_by_currency": {
+      "USD": 0.42
+    },
+    "agent_get_cost_by_currency": {
+      "USD": 0.42
+    },
+    "agent_snapshot_currency": "USD"
+  },
+  "saved_split": {
+    "USD": 0.42
+  },
+  "older_store": {
+    "cost": 0.42,
+    "cost_by_currency": {
+      "USD": 0.42
+    },
+    "currency": "USD",
+    "agent_cost_by_currency": {
+      "USD": 0.42
+    },
+    "agent_get_cost_by_currency": {
+      "USD": 0.42
+    },
+    "agent_snapshot_currency": "USD"
+  },
+  "metrics": {
+    "usd_currency": "USD",
+    "eur_currency": "EUR",
+    "merged_cost_by_currency": {
+      "USD": 0.1,
+      "EUR": 2.0
+    },
+    "merged_currency": null,
+    "merged_cost": 2.1,
+    "merged_get": {
+      "USD": 0.1,
+      "EUR": 2.0
+    },
+    "diff_cost_by_currency": {
+      "EUR": 0.5
+    },
+    "diff_currency": "EUR"
+  },
+  "_exit": 0,
+  "_seconds": 6.0,
+  "checks": [
+    {
+      "check": "run.cost eq 0.28",
+      "ok": true,
+      "actual": "0.28"
+    },
+    {
+      "check": "run.cost_by_currency.USD eq 0.28",
+      "ok": true,
+      "actual": "0.28"
+    },
+    {
+      "check": "run.cost_by_currency len-eq 1",
+      "ok": true,
+      "actual": "{\"USD\": 0.28}"
+    },
+    {
+      "check": "run.currency eq USD",
+      "ok": true,
+      "actual": "USD"
+    },
+    {
+      "check": "run.agent_get_cost_by_currency.USD eq 0.28",
+      "ok": true,
+      "actual": "0.28"
+    },
+    {
+      "check": "run.agent_snapshot_currency eq USD",
+      "ok": true,
+      "actual": "USD"
+    },
+    {
+      "check": "nothing_spent.cost_by_currency len-eq 0",
+      "ok": true,
+      "actual": "{}"
+    },
+    {
+      "check": "nothing_spent.currency eq USD",
+      "ok": true,
+      "actual": "USD"
+    },
+    {
+      "check": "reopened.cost_by_currency.USD eq 0.28",
+      "ok": true,
+      "actual": "0.28"
+    },
+    {
+      "check": "resumed.cost_by_currency.USD eq 0.42",
+      "ok": true,
+      "actual": "0.42"
+    },
+    {
+      "check": "resumed.currency eq USD",
+      "ok": true,
+      "actual": "USD"
+    },
+    {
+      "check": "saved_split.USD eq 0.42",
+      "ok": true,
+      "actual": "0.42"
+    },
+    {
+      "check": "older_store.cost eq 0.42",
+      "ok": true,
+      "actual": "0.42"
+    },
+    {
+      "check": "older_store.cost_by_currency.USD eq 0.42",
+      "ok": true,
+      "actual": "0.42"
+    },
+    {
+      "check": "older_store.currency eq USD",
+      "ok": true,
+      "actual": "USD"
+    },
+    {
+      "check": "metrics.usd_currency eq USD",
+      "ok": true,
+      "actual": "USD"
+    },
+    {
+      "check": "metrics.eur_currency eq EUR",
+      "ok": true,
+      "actual": "EUR"
+    },
+    {
+      "check": "metrics.merged_cost_by_currency.USD eq 0.1",
+      "ok": true,
+      "actual": "0.1"
+    },
+    {
+      "check": "metrics.merged_cost_by_currency.EUR eq 2",
+      "ok": true,
+      "actual": "2.0"
+    },
+    {
+      "check": "metrics.merged_currency eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "metrics.merged_get.EUR eq 2",
+      "ok": true,
+      "actual": "2.0"
+    },
+    {
+      "check": "metrics.diff_cost_by_currency.EUR eq 0.5",
+      "ok": true,
+      "actual": "0.5"
+    },
+    {
+      "check": "metrics.diff_cost_by_currency len-eq 1",
+      "ok": true,
+      "actual": "{\"EUR\": 0.5}"
+    },
+    {
+      "check": "metrics.diff_currency eq EUR",
+      "ok": true,
+      "actual": "EUR"
+    }
+  ]
+}
+
+[exit 0 after 6s]

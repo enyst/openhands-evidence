@@ -1,0 +1,110 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk program S02/api_compliance \
+  --check patterns len-eq 8 --check rejections_typed eq true \
+  --check results.unmatched_tool_use.error_type eq LLMMalformedConversationHistoryError \
+  --check results.unmatched_tool_result.error_type eq LLMMalformedConversationHistoryError \
+  --check results.duplicate_tool_call_id.error_type eq LLMMalformedConversationHistoryError \
+  --check results.parallel_wrong_order.error_type eq LLMMalformedConversationHistoryError
+{
+  "ok": true,
+  "model": "deepseek/deepseek-flash",
+  "patterns": [
+    "duplicate_tool_call_id",
+    "interleaved_assistant_message",
+    "interleaved_user_message",
+    "parallel_missing_result",
+    "parallel_wrong_order",
+    "unmatched_tool_result",
+    "unmatched_tool_use",
+    "wrong_tool_call_id"
+  ],
+  "results": {
+    "unmatched_tool_use": {
+      "response_type": "rejected",
+      "error_type": "LLMMalformedConversationHistoryError",
+      "error": "litellm.BadRequestError: DeepseekException - {\"error\":{\"message\":\"An assistant message with 'tool_calls' must be followed by tool messages responding to each 'tool_call_id'. (insufficient tool messages following tool_calls message) (request_id: 4e8d03c7-327c-4061-a1b4-72a5930b0049)\",\"type\":\"invalid_"
+    },
+    "unmatched_tool_result": {
+      "response_type": "rejected",
+      "error_type": "LLMMalformedConversationHistoryError",
+      "error": "litellm.BadRequestError: DeepseekException - {\"error\":{\"message\":\"Messages with role 'tool' must be a response to a preceding message with 'tool_calls' (request_id: 9044a4db-7650-482a-a760-aeec712d0056)\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    "interleaved_user_message": {
+      "response_type": "rejected",
+      "error_type": "LLMMalformedConversationHistoryError",
+      "error": "litellm.BadRequestError: DeepseekException - {\"error\":{\"message\":\"An assistant message with 'tool_calls' must be followed by tool messages responding to each 'tool_call_id'. (insufficient tool messages following tool_calls message) (request_id: 8d0530b9-5c72-4e31-90cd-ba2e52a3ef5d)\",\"type\":\"invalid_"
+    },
+    "interleaved_assistant_message": {
+      "response_type": "rejected",
+      "error_type": "LLMMalformedConversationHistoryError",
+      "error": "litellm.BadRequestError: DeepseekException - {\"error\":{\"message\":\"An assistant message with 'tool_calls' must be followed by tool messages responding to each 'tool_call_id'. (insufficient tool messages following tool_calls message) (request_id: 1764c998-d0db-43e9-a29e-5e3da4406061)\",\"type\":\"invalid_"
+    },
+    "duplicate_tool_call_id": {
+      "response_type": "rejected",
+      "error_type": "LLMMalformedConversationHistoryError",
+      "error": "litellm.BadRequestError: DeepseekException - {\"error\":{\"message\":\"Messages with role 'tool' must be a response to a preceding message with 'tool_calls' (request_id: fc336df9-58a3-405f-8188-29ce7541be39)\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    "wrong_tool_call_id": {
+      "response_type": "rejected",
+      "error_type": "LLMMalformedConversationHistoryError",
+      "error": "litellm.BadRequestError: DeepseekException - {\"error\":{\"message\":\"An assistant message with 'tool_calls' must be followed by tool messages responding to each 'tool_call_id', The following tool_call_ids did not have response messages: call_A_ls (request_id: 58c81ba4-9be8-45a1-b4b5-a91d7ba2eba9)\",\"typ"
+    },
+    "parallel_missing_result": {
+      "response_type": "rejected",
+      "error_type": "LLMMalformedConversationHistoryError",
+      "error": "litellm.BadRequestError: DeepseekException - {\"error\":{\"message\":\"An assistant message with 'tool_calls' must be followed by tool messages responding to each 'tool_call_id'. (insufficient tool messages following tool_calls message) (request_id: b7acb47b-9203-4f92-962f-7ead21fb88ce)\",\"type\":\"invalid_"
+    },
+    "parallel_wrong_order": {
+      "response_type": "rejected",
+      "error_type": "LLMMalformedConversationHistoryError",
+      "error": "litellm.BadRequestError: DeepseekException - {\"error\":{\"message\":\"Messages with role 'tool' must be a response to a preceding message with 'tool_calls' (request_id: 08951c94-0c27-458e-872f-bb871c98335c)\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    }
+  },
+  "rejected": [
+    "duplicate_tool_call_id",
+    "interleaved_assistant_message",
+    "interleaved_user_message",
+    "parallel_missing_result",
+    "parallel_wrong_order",
+    "unmatched_tool_result",
+    "unmatched_tool_use",
+    "wrong_tool_call_id"
+  ],
+  "rejections_typed": true,
+  "_exit": 0,
+  "_seconds": 8.0,
+  "checks": [
+    {
+      "check": "patterns len-eq 8",
+      "ok": true,
+      "actual": "[\"duplicate_tool_call_id\", \"interleaved_assistant_message\", \"interleaved_user_message\", \"parallel_missing_result\", \"parallel_wrong_order\", \"unmatched_tool_result\", \"unmatched_tool_use\", \"wrong_tool_ca"
+    },
+    {
+      "check": "rejections_typed eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "results.unmatched_tool_use.error_type eq LLMMalformedConversationHistoryError",
+      "ok": true,
+      "actual": "LLMMalformedConversationHistoryError"
+    },
+    {
+      "check": "results.unmatched_tool_result.error_type eq LLMMalformedConversationHistoryError",
+      "ok": true,
+      "actual": "LLMMalformedConversationHistoryError"
+    },
+    {
+      "check": "results.duplicate_tool_call_id.error_type eq LLMMalformedConversationHistoryError",
+      "ok": true,
+      "actual": "LLMMalformedConversationHistoryError"
+    },
+    {
+      "check": "results.parallel_wrong_order.error_type eq LLMMalformedConversationHistoryError",
+      "ok": true,
+      "actual": "LLMMalformedConversationHistoryError"
+    }
+  ]
+}
+
+[exit 0 after 8s]

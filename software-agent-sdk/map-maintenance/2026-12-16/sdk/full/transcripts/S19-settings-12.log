@@ -1,0 +1,177 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S19/conversation_budget \
+  --check default eq null --check dumped eq 0.2 --check reloaded eq 0.2 \
+  --check refused.zero eq greater_than --check refused.negative eq greater_than --check refused.text eq float_parsing \
+  --check schema.general_fields contains max_iterations --check schema.general_fields contains max_budget_per_run \
+  --check schema.label eq "Default budget per conversation (USD)" --check schema.default eq null \
+  --check schema.prominence eq major --check schema.value_type eq number \
+  --check request.unset eq null --check request.forwarded eq 0.2 \
+  --check request.override_none eq null --check request.override_raise eq 5.0 \
+  --check runs.budgeted.status eq error --check runs.budgeted.codes.0 eq MaxBudgetReached \
+  --check runs.budgeted.llm_calls eq 2 --check runs.budgeted.state_budget eq 0.2 \
+  --check runs.unbudgeted.status eq finished --check runs.unbudgeted.llm_calls eq 4 \
+  --check runs.unbudgeted.state_budget eq null
+{
+  "default": null,
+  "dumped": 0.2,
+  "reloaded": 0.2,
+  "refused": {
+    "zero": "greater_than",
+    "negative": "greater_than",
+    "text": "float_parsing"
+  },
+  "schema": {
+    "general_fields": [
+      "max_budget_per_run",
+      "max_iterations"
+    ],
+    "label": "Default budget per conversation (USD)",
+    "default": null,
+    "prominence": "major",
+    "value_type": "number"
+  },
+  "request": {
+    "unset": null,
+    "forwarded": 0.2,
+    "override_none": null,
+    "override_raise": 5.0
+  },
+  "runs": {
+    "budgeted": {
+      "status": "error",
+      "codes": [
+        "MaxBudgetReached"
+      ],
+      "llm_calls": 2,
+      "state_budget": 0.2
+    },
+    "unbudgeted": {
+      "status": "finished",
+      "codes": [],
+      "llm_calls": 4,
+      "state_budget": null
+    }
+  },
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 5.2,
+  "checks": [
+    {
+      "check": "default eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "dumped eq 0.2",
+      "ok": true,
+      "actual": "0.2"
+    },
+    {
+      "check": "reloaded eq 0.2",
+      "ok": true,
+      "actual": "0.2"
+    },
+    {
+      "check": "refused.zero eq greater_than",
+      "ok": true,
+      "actual": "greater_than"
+    },
+    {
+      "check": "refused.negative eq greater_than",
+      "ok": true,
+      "actual": "greater_than"
+    },
+    {
+      "check": "refused.text eq float_parsing",
+      "ok": true,
+      "actual": "float_parsing"
+    },
+    {
+      "check": "schema.general_fields contains max_iterations",
+      "ok": true,
+      "actual": "[\"max_budget_per_run\", \"max_iterations\"]"
+    },
+    {
+      "check": "schema.general_fields contains max_budget_per_run",
+      "ok": true,
+      "actual": "[\"max_budget_per_run\", \"max_iterations\"]"
+    },
+    {
+      "check": "schema.label eq Default budget per conversation (USD)",
+      "ok": true,
+      "actual": "Default budget per conversation (USD)"
+    },
+    {
+      "check": "schema.default eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "schema.prominence eq major",
+      "ok": true,
+      "actual": "major"
+    },
+    {
+      "check": "schema.value_type eq number",
+      "ok": true,
+      "actual": "number"
+    },
+    {
+      "check": "request.unset eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "request.forwarded eq 0.2",
+      "ok": true,
+      "actual": "0.2"
+    },
+    {
+      "check": "request.override_none eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "request.override_raise eq 5.0",
+      "ok": true,
+      "actual": "5.0"
+    },
+    {
+      "check": "runs.budgeted.status eq error",
+      "ok": true,
+      "actual": "error"
+    },
+    {
+      "check": "runs.budgeted.codes.0 eq MaxBudgetReached",
+      "ok": true,
+      "actual": "MaxBudgetReached"
+    },
+    {
+      "check": "runs.budgeted.llm_calls eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "runs.budgeted.state_budget eq 0.2",
+      "ok": true,
+      "actual": "0.2"
+    },
+    {
+      "check": "runs.unbudgeted.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "runs.unbudgeted.llm_calls eq 4",
+      "ok": true,
+      "actual": "4"
+    },
+    {
+      "check": "runs.unbudgeted.state_budget eq null",
+      "ok": true,
+      "actual": "null"
+    }
+  ]
+}
+
+[exit 0 after 5s]

@@ -1,0 +1,182 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S21/acp_currency \
+  --check status eq finished --check estimate_per_turn gt 0 \
+  --check first.acp_cost_by_currency.EUR eq 0.25 --check first.acp_cost_by_currency len-eq 1 --check first.acp_currency eq EUR \
+  --check first.combined_currency eq EUR \
+  --check mixed.combined_cost_by_currency.EUR eq 0.25 --check mixed.combined_cost_by_currency.USD eq 0.14 \
+  --check mixed.combined_currency eq null \
+  --check free.acp_prompt_tokens eq 200 --check free.acp_cost eq 0.25 --check free.acp_costs eq 1 \
+  --check free.acp_cost_by_currency len-eq 1 --check free.acp_currency eq EUR \
+  --check reopened.usage_ids contains side --check reopened.acp_cost_by_currency.EUR eq 0.25 \
+  --check reopened.combined_cost_by_currency.USD eq 0.14 --check reopened.combined_currency eq null
+{
+  "ok": true,
+  "estimate_per_turn": 4.5e-05,
+  "first": {
+    "usage_ids": [
+      "acp-managed"
+    ],
+    "acp_cost": 0.25,
+    "acp_cost_by_currency": {
+      "EUR": 0.25
+    },
+    "acp_currency": "EUR",
+    "acp_costs": 1,
+    "acp_prompt_tokens": 100,
+    "combined_cost_by_currency": {
+      "EUR": 0.25
+    },
+    "combined_currency": "EUR"
+  },
+  "mixed": {
+    "usage_ids": [
+      "acp-managed",
+      "side"
+    ],
+    "acp_cost": 0.25,
+    "acp_cost_by_currency": {
+      "EUR": 0.25
+    },
+    "acp_currency": "EUR",
+    "acp_costs": 1,
+    "acp_prompt_tokens": 100,
+    "combined_cost_by_currency": {
+      "EUR": 0.25,
+      "USD": 0.14
+    },
+    "combined_currency": null
+  },
+  "free": {
+    "usage_ids": [
+      "acp-managed",
+      "side"
+    ],
+    "acp_cost": 0.25,
+    "acp_cost_by_currency": {
+      "EUR": 0.25
+    },
+    "acp_currency": "EUR",
+    "acp_costs": 1,
+    "acp_prompt_tokens": 200,
+    "combined_cost_by_currency": {
+      "EUR": 0.25,
+      "USD": 0.14
+    },
+    "combined_currency": null
+  },
+  "status": "finished",
+  "reopened": {
+    "usage_ids": [
+      "acp-managed",
+      "side"
+    ],
+    "acp_cost": 0.25,
+    "acp_cost_by_currency": {
+      "EUR": 0.25
+    },
+    "acp_currency": "EUR",
+    "acp_costs": 1,
+    "acp_prompt_tokens": 200,
+    "combined_cost_by_currency": {
+      "EUR": 0.25,
+      "USD": 0.14
+    },
+    "combined_currency": null
+  },
+  "_exit": 0,
+  "_seconds": 7.5,
+  "checks": [
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "estimate_per_turn gt 0",
+      "ok": true,
+      "actual": "4.5e-05"
+    },
+    {
+      "check": "first.acp_cost_by_currency.EUR eq 0.25",
+      "ok": true,
+      "actual": "0.25"
+    },
+    {
+      "check": "first.acp_cost_by_currency len-eq 1",
+      "ok": true,
+      "actual": "{\"EUR\": 0.25}"
+    },
+    {
+      "check": "first.acp_currency eq EUR",
+      "ok": true,
+      "actual": "EUR"
+    },
+    {
+      "check": "first.combined_currency eq EUR",
+      "ok": true,
+      "actual": "EUR"
+    },
+    {
+      "check": "mixed.combined_cost_by_currency.EUR eq 0.25",
+      "ok": true,
+      "actual": "0.25"
+    },
+    {
+      "check": "mixed.combined_cost_by_currency.USD eq 0.14",
+      "ok": true,
+      "actual": "0.14"
+    },
+    {
+      "check": "mixed.combined_currency eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "free.acp_prompt_tokens eq 200",
+      "ok": true,
+      "actual": "200"
+    },
+    {
+      "check": "free.acp_cost eq 0.25",
+      "ok": true,
+      "actual": "0.25"
+    },
+    {
+      "check": "free.acp_costs eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "free.acp_cost_by_currency len-eq 1",
+      "ok": true,
+      "actual": "{\"EUR\": 0.25}"
+    },
+    {
+      "check": "free.acp_currency eq EUR",
+      "ok": true,
+      "actual": "EUR"
+    },
+    {
+      "check": "reopened.usage_ids contains side",
+      "ok": true,
+      "actual": "[\"acp-managed\", \"side\"]"
+    },
+    {
+      "check": "reopened.acp_cost_by_currency.EUR eq 0.25",
+      "ok": true,
+      "actual": "0.25"
+    },
+    {
+      "check": "reopened.combined_cost_by_currency.USD eq 0.14",
+      "ok": true,
+      "actual": "0.14"
+    },
+    {
+      "check": "reopened.combined_currency eq null",
+      "ok": true,
+      "actual": "null"
+    }
+  ]
+}
+
+[exit 0 after 8s]

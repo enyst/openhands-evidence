@@ -1,0 +1,41 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/e2e9a590-4443-4ca4-b0b9-f76ad31c5305/confirmation_policy",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "policy": {
+        "kind": "SometimesConfirm"
+      }
+    },
+    "files": []
+  },
+  "response": {
+    "status": 422,
+    "headers": {
+      "content-length": "474",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": [
+        {
+          "type": "value_error",
+          "loc": [
+            "body",
+            "policy"
+          ],
+          "msg": "Value error, Unknown kind 'SometimesConfirm' for openhands.sdk.security.confirmation_policy.ConfirmationPolicyBase; Expected one of: ['AlwaysConfirm', 'ConfirmRisky', 'NeverConfirm']",
+          "input": {
+            "kind": "SometimesConfirm"
+          },
+          "ctx": {
+            "error": "Unknown kind 'SometimesConfirm' for openhands.sdk.security.confirmation_policy.ConfirmationPolicyBase; Expected one of: ['AlwaysConfirm', 'ConfirmRisky', 'NeverConfirm']"
+          }
+        }
+      ]
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 53
+}

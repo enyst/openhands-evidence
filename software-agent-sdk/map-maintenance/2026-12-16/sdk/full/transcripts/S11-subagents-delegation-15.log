@@ -1,0 +1,21 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/42_file_based_subagents.py
+{
+  "exit": 124,
+  "seconds": 600.1,
+  "result": null,
+  "stdout_tail": ".\n- Explored SDK package layouts:\n  - `openhands-sdk/openhands/sdk`: agent, context, conversation, critic, event, \nhooks, llm, mcp, observability, subagent.\n  - `openhands-tools/openhands/tools`\n  - `openhands-workspace/openhands/workspace`\n  - `openhands-agent-server/openhands/agent_server`\n\n**PENDING:**\n- Recover exact requirements/acceptance criteria for \"both maps\".\n- Locate relevant map definitions (likely TypeScript/SDK map structures or \nconcept maps) and identify intended change.\n- Implement change, run tests, verify against base/target commits.\n- Produce required deliverable/PR.\n\n**CURRENT_STATE:**\n- No code modified yet; agent performing read-only directory listings to build \nrepository mental model.\n- Key discovered paths: `openhands-sdk/openhands/sdk/` subpackages; \n`clients/typescript/config/public-type-budget.json`; `examples/` numbered \nstandalone/remote examples; benchmark and UI scripts.\n\n**CODE_STATE:**\n- No files edited; no function signatures or data structures changed.\n\n**TESTS:**\n- None run; no failures observed.\n\n**CHANGES:**\n- None.\n\n**DEPS:**\n- None modified; `uv sync --dev` environment available.\n\n**VERSION_CONTROL_STATUS:**\n- Working at BASE `df6cba543ebcec55a84c563fe2a4f93d1c0aea2a`; TARGET is \n`9df2299e7174e7cd527bfb5e42c96ee18d3a0584` (`origin/main`). No branch, commit, \nor PR actions taken yet.\n\n\nTokens: \u2191 input 6.15K (total 4.2M) \u2022 cache hit 6.24% (total 66.42%) \u2022  reasoning\n118 (total 84.52K) \u2022 \u2193 output 764 (total 165.08K) \u2022 $ (total 0.6383)\n\n",
+  "stderr_tail": "timed out",
+  "missing_output": [
+    "EXAMPLE_COST"
+  ],
+  "ok": false
+}
+
+[exit 1 after 600s]
+) \u2022 $ (total 0.0549)\n\n\nTotal cost: $0.0549\nEXAMPLE_COST: 0.0549\n",
+  "stderr_tail": "[12/16/26 09:13:13] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 131s]

@@ -1,0 +1,101 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+CID=$(control-sdk conversation new --script S05/write_and_read.json --field id)
+control-sdk conversation send "$CID" --text "Write notes.txt" --run --check execution_status eq finished
+control-sdk program S05/timestamps --arg "$CID" --arg Asia/Kolkata \
+  --check local_offset_hours eq 5.5 --check fresh_tz_utc eq true --check fresh_timestamp matches '[+]00:00$' \
+  --check saved_events eq 10 --check saved_all_utc eq true \
+  --check naive_written not-contains + --check naive_on_disk eq true \
+  --check served_timestamp matches '[+]00:00$' --check served_same_instant_utc eq true
+{
+  "ok": true,
+  "id": "65437228-b3f0-4458-bbff-d2adffaae276",
+  "execution_status": "finished",
+  "event_count": 10,
+  "kinds": [
+    "ActionEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "notes.txt has two lines",
+  "accumulated_cost": 0.0,
+  "tools": [
+    "terminal",
+    "file_editor",
+    "task_tracker"
+  ],
+  "script_left": 0,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    }
+  ]
+}
+{
+  "ok": true,
+  "zone": "Asia/Kolkata",
+  "local_offset_hours": 5.5,
+  "fresh_timestamp": "2026-12-16T08:56:00.659276+00:00",
+  "fresh_tz_utc": true,
+  "fresh_ends_with_offset": true,
+  "saved_events": 10,
+  "saved_all_utc": true,
+  "naive_written": "2026-12-16T14:25:56.029322",
+  "naive_on_disk": true,
+  "original_timestamp": "2026-12-16T08:55:56.029322+00:00",
+  "served_timestamp": "2026-12-16T08:55:56.029322+00:00",
+  "served_same_instant_utc": true,
+  "_exit": 0,
+  "_seconds": 4.7,
+  "checks": [
+    {
+      "check": "local_offset_hours eq 5.5",
+      "ok": true,
+      "actual": "5.5"
+    },
+    {
+      "check": "fresh_tz_utc eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "fresh_timestamp matches [+]00:00$",
+      "ok": true,
+      "actual": "2026-12-16T08:56:00.659276+00:00"
+    },
+    {
+      "check": "saved_events eq 10",
+      "ok": true,
+      "actual": "10"
+    },
+    {
+      "check": "saved_all_utc eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "naive_written not-contains +",
+      "ok": true,
+      "actual": "2026-12-16T14:25:56.029322"
+    },
+    {
+      "check": "naive_on_disk eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "served_timestamp matches [+]00:00$",
+      "ok": true,
+      "actual": "2026-12-16T08:55:56.029322+00:00"
+    },
+    {
+      "check": "served_same_instant_utc eq true",
+      "ok": true,
+      "actual": "true"
+    }
+  ]
+}
+
+[exit 0 after 13s]

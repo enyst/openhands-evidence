@@ -1,0 +1,145 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S04/lifecycle --arg full-disk \
+  --check sync.raised eq ConversationRunError --check sync.cause eq OSError --check sync.cause_errno eq ENOSPC \
+  --check sync.conversation_error eq null --check sync.status eq error --check sync.persisted_status eq running \
+  --check async.raised eq ConversationRunError --check async.cause eq OSError --check async.cause_errno eq ENOSPC \
+  --check async.status eq error --check async.persisted_status eq running \
+  --check read_only_block_error eq null --check raising_block_error eq "ValueError: original error" \
+  --check new_change_error contains "No space left on device" --check read_only_after_change_error eq null \
+  --check after_space_status eq error --check after_space_max_iterations eq 8 \
+  --check reopened_run_error eq null --check reopened_status eq finished --check reopened_duplicate_events eq 0
+{
+  "ok": true,
+  "mode": "full-disk",
+  "sync": {
+    "raised": "ConversationRunError",
+    "cause": "OSError",
+    "cause_errno": "ENOSPC",
+    "conversation_error": null,
+    "status": "error",
+    "persisted_status": "running"
+  },
+  "read_only_block_error": null,
+  "raising_block_error": "ValueError: original error",
+  "new_change_error": "OSError: [Errno 28] No space left on device",
+  "read_only_after_change_error": null,
+  "after_space_status": "error",
+  "after_space_max_iterations": 8,
+  "reopened_run_error": null,
+  "reopened_status": "finished",
+  "reopened_duplicate_events": 0,
+  "async": {
+    "raised": "ConversationRunError",
+    "cause": "OSError",
+    "cause_errno": "ENOSPC",
+    "conversation_error": null,
+    "status": "error",
+    "persisted_status": "running"
+  },
+  "_exit": 0,
+  "_seconds": 9.6,
+  "checks": [
+    {
+      "check": "sync.raised eq ConversationRunError",
+      "ok": true,
+      "actual": "ConversationRunError"
+    },
+    {
+      "check": "sync.cause eq OSError",
+      "ok": true,
+      "actual": "OSError"
+    },
+    {
+      "check": "sync.cause_errno eq ENOSPC",
+      "ok": true,
+      "actual": "ENOSPC"
+    },
+    {
+      "check": "sync.conversation_error eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "sync.status eq error",
+      "ok": true,
+      "actual": "error"
+    },
+    {
+      "check": "sync.persisted_status eq running",
+      "ok": true,
+      "actual": "running"
+    },
+    {
+      "check": "async.raised eq ConversationRunError",
+      "ok": true,
+      "actual": "ConversationRunError"
+    },
+    {
+      "check": "async.cause eq OSError",
+      "ok": true,
+      "actual": "OSError"
+    },
+    {
+      "check": "async.cause_errno eq ENOSPC",
+      "ok": true,
+      "actual": "ENOSPC"
+    },
+    {
+      "check": "async.status eq error",
+      "ok": true,
+      "actual": "error"
+    },
+    {
+      "check": "async.persisted_status eq running",
+      "ok": true,
+      "actual": "running"
+    },
+    {
+      "check": "read_only_block_error eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "raising_block_error eq ValueError: original error",
+      "ok": true,
+      "actual": "ValueError: original error"
+    },
+    {
+      "check": "new_change_error contains No space left on device",
+      "ok": true,
+      "actual": "OSError: [Errno 28] No space left on device"
+    },
+    {
+      "check": "read_only_after_change_error eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "after_space_status eq error",
+      "ok": true,
+      "actual": "error"
+    },
+    {
+      "check": "after_space_max_iterations eq 8",
+      "ok": true,
+      "actual": "8"
+    },
+    {
+      "check": "reopened_run_error eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "reopened_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "reopened_duplicate_events eq 0",
+      "ok": true,
+      "actual": "0"
+    }
+  ]
+}
+
+[exit 0 after 10s]

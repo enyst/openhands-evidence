@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "Tom agent consultation example completed" -- python examples/01_standalone_sdk/30_tom_agent.py
+{
+  "exit": 0,
+  "seconds": 11.1,
+  "result": null,
+  "stdout_tail": " - Performance \u2192 profile first (`python -m cProfile -s cumtime script.py`, \n`py-spy`), don't guess.\n   - Crashes in native code / segfaults \u2192 `faulthandler`, valgrind/ASan.\n   - Test failure \u2192 run the single failing test with `-x -vv`, check for test \npollution/ordering (state leaking between tests).\n\n6. **Write a failing test for the bug** once you've localized it. It confirms \nthe diagnosis and guards against regression.\n\n7. **Fix, then verify the whole suite** \u2014 not just the failing case.\n\n## What would help me be more specific\n\nA few questions would let me point you straight at the likely culprit:\n\n- **What's the symptom?** Error/traceback (paste it), wrong output, hang, crash,\nor flaky behavior?\n- **Where's the code?** Get it into this workspace (or point me to a repo \npath/URL) \u2014 right now the directory is empty.\n- **What did you expect vs. what happened?** And the minimal repro if you have \none.\n- **What's the language/framework and how do you run it?** (e.g., `pytest`, `npm\ntest`, `python app.py`)\n\nPaste the traceback or the failing snippet and I'll help you localize it.\n\nTokens: \u2191 input 7.4K (total 14.5K) \u2022 cache hit 95.15% (total 83.00%) \u2022  \nreasoning 118 (total 145) \u2022 \u2193 output 762 (total 920) \u2022 $ (total 0.0019)\n\n\n================================================================================\nTom agent consultation example completed!\n================================================================================\nEXAMPLE_COST: 0.001915392\nEXAMPLE_COST: 0.001915392\n",
+  "stderr_tail": "",
+  "ok": true
+}
+
+[exit 0 after 11s]

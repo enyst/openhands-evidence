@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/42_file_based_subagents.py
+{
+  "exit": 0,
+  "seconds": 53.0,
+  "result": null,
+  "stdout_tail": ". \nOne very minor punctuation convention could be mentioned \u2014 `(e.g. in Docker or \nKubernetes)` on line 38 omits the comma after \"e.g.\" \u2014 but that is a stylistic \nconvention rather than a genuine grammatical error, so I am not reporting it as \nan error.\n\n**3. Scope reviewed:**\nAll **203 lines** of the file (including the HTML/badge markup, headings, prose,\nand code blocks), roughly 650\u2013700 words of content. No edits were made.\n\nMessage from Orchestrator Agent to User \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nThe grammar-checker agent completed the review.\n\n**File reviewed:** `/home/user/software-agent-sdk/README.md` (203 lines, \n~650\u2013700 words, no edits made)\n\n**Result: No grammatical errors found.** The agent checked subject\u2013verb \nagreement, verb tense, article usage, punctuation, spelling, and capitalization \nthroughout the badges, headings, prose, and code blocks, and found everything \nconsistent and grammatically clean.\n\nOne optional note, which the agent explicitly flagged as a stylistic convention \nrather than an error: line 38 contains `(e.g. in Docker or Kubernetes)`, which \nomits the comma after \"e.g.\" that some style guides require. It's fine as-is \nunless you follow a style guide that mandates `(e.g., ...)`.\n\nNothing needs changing unless you want that comma convention applied.\n\nTokens: \u2191 input 4.9K (total 337K) \u2022 cache hit 88.85% (total 87.05%) \u2022  reasoning\n75 (total 6.8K) \u2022 \u2193 output 245 (total 10.09K) \u2022 $ (total 0.0135)\n\n\nTotal cost: $0.0135\nEXAMPLE_COST: 0.0135\n",
+  "stderr_tail": "[12/16/26 10:00:04] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 53s]

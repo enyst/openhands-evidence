@@ -1,0 +1,78 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S04/title_prompt \
+  --check default.message_kept eq true --check default.sent contains "maximum 50 characters" \
+  --check no_content_placeholder.sent contains "Write a title under 50 characters." \
+  --check no_content_placeholder.sent contains "Conversation content:" \
+  --check no_content_placeholder.message_kept eq true --check content_only.title eq "QA title" \
+  --check content_only.sent eq "Title: Explain f'limit={max_length}' and {conversation_content}." \
+  --check both.sent eq "Limit 50: Explain f'limit={max_length}' and {conversation_content}."
+{
+  "message": "Explain f'limit={max_length}' and {conversation_content}.",
+  "default": {
+    "title": "QA title",
+    "sent": "Generate a title (maximum 50 characters) for a conversation that starts with this message:\n\nExplain f'limit={max_length}' and {conversation_content}.",
+    "message_kept": true
+  },
+  "no_content_placeholder": {
+    "title": "QA title",
+    "sent": "Write a title under 50 characters.\n\nConversation content:\nExplain f'limit={max_length}' and {conversation_content}.",
+    "message_kept": true
+  },
+  "content_only": {
+    "title": "QA title",
+    "sent": "Title: Explain f'limit=50' and {conversation_content}.",
+    "message_kept": false
+  },
+  "both": {
+    "title": "QA title",
+    "sent": "Limit 50: Explain f'limit=50' and {conversation_content}.",
+    "message_kept": false
+  },
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 4.4,
+  "checks": [
+    {
+      "check": "default.message_kept eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "default.sent contains maximum 50 characters",
+      "ok": true,
+      "actual": "Generate a title (maximum 50 characters) for a conversation that starts with this message:\n\nExplain f'limit={max_length}' and {conversation_content}."
+    },
+    {
+      "check": "no_content_placeholder.sent contains Write a title under 50 characters.",
+      "ok": true,
+      "actual": "Write a title under 50 characters.\n\nConversation content:\nExplain f'limit={max_length}' and {conversation_content}."
+    },
+    {
+      "check": "no_content_placeholder.sent contains Conversation content:",
+      "ok": true,
+      "actual": "Write a title under 50 characters.\n\nConversation content:\nExplain f'limit={max_length}' and {conversation_content}."
+    },
+    {
+      "check": "no_content_placeholder.message_kept eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "content_only.title eq QA title",
+      "ok": true,
+      "actual": "QA title"
+    },
+    {
+      "check": "content_only.sent eq Title: Explain f'limit={max_length}' and {conversation_content}.",
+      "ok": false,
+      "actual": "Title: Explain f'limit=50' and {conversation_content}."
+    },
+    {
+      "check": "both.sent eq Limit 50: Explain f'limit={max_length}' and {conversation_content}.",
+      "ok": false,
+      "actual": "Limit 50: Explain f'limit=50' and {conversation_content}."
+    }
+  ]
+}
+
+[exit 1 after 5s]

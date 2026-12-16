@@ -1,0 +1,38 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "workspace": {
+        "working_dir": "/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-084156-57b9-map-f21/fixtures/qa-f21-routes"
+      },
+      "agent_profile_id": "630658ec-2d26-42ac-a0b0-76a055c95bdb"
+    },
+    "files": []
+  },
+  "response": {
+    "status": 422,
+    "headers": {
+      "content-length": "322",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": {
+        "code": "unresolved_profile_references",
+        "message": "LLM profile(s) not found: qa-f21-gone-a, qa-f21-gone-b",
+        "dangling_llm_profile_ref": "qa-f21-gone-a",
+        "dangling_llm_profile_refs": [
+          "qa-f21-gone-a",
+          "qa-f21-gone-b"
+        ],
+        "dangling_mcp_server_refs": [],
+        "dangling_meta_profile_ref": null,
+        "dangling_meta_profile_llm_refs": []
+      }
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 57
+}

@@ -1,0 +1,17 @@
+{
+  "file": "F32-webhooks-and-telemetry.md",
+  "bullet": "Events published during an in-flight batch (`F32.buffer-stranded`).",
+  "ids": [
+    "F32.buffer-stranded"
+  ],
+  "line": 270,
+  "script": "control-agent-server conversation events \"$BID\" --kinds MessageEvent --contains QA_F32_BUFFER --expect-count 1\ncontrol-agent-server conversation events \"$BID\" --key last_user_message_id --expect-count 1\ncontrol-agent-server sink read --path \"/qa-f32-b/events/${BID//-/}\" --contains QA_F32_BUFFER --expect-min 1 --wait 10 --save F32.buffer-stranded/after-wait\n",
+  "exit_code": 0,
+  "elapsed_ms": 732,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"id\": \"4a2f1cb9-68a0-401e-9203-6f802410c005\",\n  \"total\": 3,\n  \"kinds\": {\n    \"SystemPromptEvent\": 1,\n    \"MessageEvent\": 1,\n    \"ConversationStateUpdateEvent\": 1\n  },\n  \"matching\": 1,\n  \"events\": [\n    {\n      \"id\": \"930c4ca5-2ae9-49da-bf27-8d5cc3e0b5d9\",\n      \"kind\": \"MessageEvent\",\n      \"source\": \"user\",\n      \"timestamp\": \"2026-12-16T08:23:32.372799+00:00\",\n      \"llm_message\": \"{\\\"role\\\": \\\"user\\\", \\\"content\\\": [{\\\"cache_prompt\\\": false, \\\"type\\\": \\\"text\\\", \\\"text\\\": \\\"QA_F32_BUFFER\\\"}], \\\"thinking_blocks\\\": []}\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"id\": \"4a2f1cb9-68a0-401e-9203-6f802410c005\",\n  \"total\": 3,\n  \"kinds\": {\n    \"SystemPromptEvent\": 1,\n    \"MessageEvent\": 1,\n    \"ConversationStateUpdateEvent\": 1\n  },\n  \"matching\": 1,\n  \"events\": [\n    {\n      \"id\": \"bb535560-e48b-426b-a255-97799a68eddb\",\n      \"kind\": \"ConversationStateUpdateEvent\",\n      \"source\": \"environment\",\n      \"timestamp\": \"2026-12-16T08:23:32.377567+00:00\",\n      \"key\": \"last_user_message_id\",\n      \"value\": \"930c4ca5-2ae9-49da-bf27-8d5cc3e0b5d9\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"requests\": 1,\n  \"paths\": {\n    \"/qa-f32-b/events/4a2f1cb968a0401e92036f802410c005\": 1\n  },\n  \"last\": [\n    \"{\\\"at\\\": \\\"2026-12-16T08:23:32Z\\\", \\\"method\\\": \\\"POST\\\", \\\"path\\\": \\\"/qa-f32-b/events/4a2f1cb968a0401e92036f802410c005\\\", \\\"headers\\\": {\\\"Host\\\": \\\"127.0.0.1:46623\\\", \\\"Accept\\\": \\\"*/*\\\", \\\"Accept-Encoding\\\": \\\"gzip, deflate\\\", \\\"Connection\\\": \\\"keep-alive\\\", \\\"User-Agent\\\": \\\"python-httpx/0.29.0\\\", \\\"X-QA-F32\\\": \\\"qa-f32-header\\\", \\\"X-Session-API-Key\\\": \\\"<redacted:session-api-key>\\\", \\\"Content-Length\\\": \\\"796\\\", \\\"Content-Type\\\": \\\"appli\\u2026\"\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-082238-200c-map-f32/evidence/F32.buffer-stranded/after-wait.json\"\n}\n",
+  "stderr": ""
+}

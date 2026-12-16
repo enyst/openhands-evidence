@@ -1,0 +1,20 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S19/profile_case --arg variant \
+  --check case_insensitive eq true --check second_save eq FileExistsError \
+  --check second_save_message eq 'Profile `QA-CASE` collides with an existing profile whose name differs only in case' \
+  --check lower.same_id eq true --check lower.revision eq 0 --check lower.name eq qa-case \
+  --check lower.llm_profile_ref eq fast --check lower.persona eq lower --check files len-eq 1 --check upper missing
+{
+  "ok": false,
+  "exit": 3,
+  "error": "blocked: needs the profile store on a case-insensitive filesystem; /tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/sdk/full/work/S19-settings-10/block1/runs/20261216-094704-590333/openhands/agent-profiles is case-sensitive",
+  "seconds": 3.8,
+  "result": {
+    "ok": false,
+    "blocked": "needs the profile store on a case-insensitive filesystem; /tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/sdk/full/work/S19-settings-10/block1/runs/20261216-094704-590333/openhands/agent-profiles is case-sensitive"
+  },
+  "stdout_tail": "{\"ok\": false, \"blocked\": \"needs the profile store on a case-insensitive filesystem; /tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/sdk/full/work/S19-settings-10/block1/runs/20261216-094704-590333/openhands/agent-profiles is case-sensitive\"}\n",
+  "stderr_tail": ""
+}
+
+[exit 3 after 4s]

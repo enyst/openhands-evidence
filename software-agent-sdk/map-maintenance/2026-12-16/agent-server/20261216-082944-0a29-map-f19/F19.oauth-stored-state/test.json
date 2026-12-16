@@ -1,0 +1,110 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/mcp/test",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "server": {
+        "type": "http",
+        "url": "http://127.0.0.1:42977/mcp",
+        "auth": {
+          "strategy": "oauth2",
+          "authentication": {
+            "type": "oauth",
+            "client_auth_method": "none",
+            "scopes": [
+              "mail.read"
+            ]
+          },
+          "state": {
+            "tokens": {
+              "access_token": "<redacted:encrypted>",
+              "refresh_token": "<redacted:encrypted>",
+              "token_type": "Bearer",
+              "expires_in": 3600,
+              "scope": "mail.read"
+            },
+            "client_info": {
+              "response_types": [
+                "code"
+              ],
+              "scope": "mail.read",
+              "client_name": "FastMCP Client",
+              "redirect_uris": [
+                "http://localhost:60265/callback"
+              ],
+              "token_endpoint_auth_method": "none",
+              "grant_types": [
+                "authorization_code",
+                "refresh_token"
+              ],
+              "application_type": "native",
+              "client_id": "7bb73649-b377-44ea-83a0-7734390a1d8d",
+              "client_id_issued_at": 1797409805,
+              "issuer": "http://127.0.0.1:42977/"
+            },
+            "token_expires_at": 1797413407.874016
+          }
+        }
+      },
+      "timeout": 15,
+      "tool_call": {
+        "name": "read_subject",
+        "arguments": {
+          "subject": "again"
+        }
+      }
+    },
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "1060",
+      "content-type": "application/json"
+    },
+    "body": {
+      "ok": true,
+      "tools": [
+        "read_subject",
+        "qa_wait"
+      ],
+      "tool_result": {
+        "is_error": false,
+        "text": "QA_HTTP_SUBJECT:again"
+      },
+      "oauth_state": {
+        "tokens": {
+          "access_token": "<redacted:encrypted>",
+          "refresh_token": "<redacted:encrypted>",
+          "token_type": "Bearer",
+          "expires_in": 3600,
+          "scope": "mail.read"
+        },
+        "client_info": {
+          "response_types": [
+            "code"
+          ],
+          "scope": "mail.read",
+          "client_name": "FastMCP Client",
+          "redirect_uris": [
+            "http://localhost:60265/callback"
+          ],
+          "token_endpoint_auth_method": "none",
+          "grant_types": [
+            "authorization_code",
+            "refresh_token"
+          ],
+          "application_type": "native",
+          "client_id": "7bb73649-b377-44ea-83a0-7734390a1d8d",
+          "client_id_issued_at": 1797409805,
+          "issuer": "http://127.0.0.1:42977/"
+        },
+        "token_expires_at": 1797413407.874016
+      }
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 130
+}

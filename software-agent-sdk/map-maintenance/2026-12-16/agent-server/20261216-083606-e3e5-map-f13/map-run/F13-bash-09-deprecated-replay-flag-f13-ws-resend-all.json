@@ -1,0 +1,17 @@
+{
+  "file": "F13-bash.md",
+  "bullet": "Deprecated replay flag (`F13.ws-resend-all`).",
+  "ids": [
+    "F13.ws-resend-all"
+  ],
+  "line": 283,
+  "script": "NDEP=$(control-agent-server logs --grep 'resend_all is deprecated' | jq .total_matching)\ncontrol-agent-server ws listen /sockets/bash-events --query resend_all=true --until-kind BashOutput \\\n  --until command_id=\"$EXEC_CMD\" --duration 10 --show 0 --save F13.ws-resend-all/replay\ncontrol-agent-server logs --grep 'resend_all is deprecated' --expect-min $((NDEP + 1))\ncontrol-agent-server ws listen /sockets/bash-events --send '{\"command\": \"echo QA_F13_NO_REPLAY\"}' \\\n  --until-kind BashOutput --until exit_code=0 --expect-frames 2 --duration 15 --save F13.ws-resend-all/no-replay\n",
+  "exit_code": 0,
+  "elapsed_ms": 5065,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"path\": \"/sockets/bash-events\",\n  \"opened\": true,\n  \"frames\": 2,\n  \"kinds\": {\n    \"BashCommand\": 1,\n    \"BashOutput\": 1\n  },\n  \"stopped\": \"until-kind BashOutput\",\n  \"close\": null,\n  \"saved\": \"/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-083606-e3e5-map-f13/evidence/F13.ws-resend-all/replay.json\",\n  \"first_frames\": []\n}\n{\n  \"ok\": true,\n  \"log\": \"/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-083606-e3e5-map-f13/private/server.log\",\n  \"lines\": [\n    \"[12/16/26 08:37:39] WARNING  resend_all is deprecated, use        sockets.py:421\"\n  ],\n  \"total_matching\": 1\n}\n{\n  \"ok\": true,\n  \"path\": \"/sockets/bash-events\",\n  \"opened\": true,\n  \"frames\": 2,\n  \"kinds\": {\n    \"BashCommand\": 1,\n    \"BashOutput\": 1\n  },\n  \"stopped\": \"until-kind BashOutput\",\n  \"close\": null,\n  \"saved\": \"/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-083606-e3e5-map-f13/evidence/F13.ws-resend-all/no-replay.json\",\n  \"first_frames\": [\n    {\n      \"kind\": \"BashCommand\",\n      \"frame\": {\n        \"command\": \"echo QA_F13_NO_REPLAY\",\n        \"cwd\": null,\n        \"timeout\": 300,\n        \"id\": \"d15964ae828d4afea3a769b051e48255\",\n        \"timestamp\": \"2026-12-16T08:37:42.854476Z\",\n        \"kind\": \"BashCommand\"\n      }\n    },\n    {\n      \"kind\": \"BashOutput\",\n      \"frame\": {\n        \"id\": \"8eebafa99ad541dcba178706215b81aa\",\n        \"timestamp\": \"2026-12-16T08:37:42.866204Z\",\n        \"command_id\": \"d15964ae828d4afea3a769b051e48255\",\n        \"order\": 0,\n        \"exit_code\": 0,\n        \"stdout\": \"QA_F13_NO_REPLAY\\n\",\n        \"stderr\": null,\n        \"kind\": \"BashOutput\"\n      }\n    }\n  ]\n}\n",
+  "stderr": ""
+}

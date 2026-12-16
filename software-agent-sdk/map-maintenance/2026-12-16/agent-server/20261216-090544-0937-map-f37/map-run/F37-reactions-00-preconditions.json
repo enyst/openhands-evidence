@@ -1,0 +1,15 @@
+{
+  "file": "F37-reactions.md",
+  "bullet": "Preconditions",
+  "ids": [],
+  "line": 69,
+  "script": "control-agent-server llm preset deepseek\nRC=$(control-agent-server conversation start --no-autotitle --tools none --print-id)\ncontrol-agent-server api POST \"/api/conversations/$RC/events\" \\\n  --json '{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"QA_F37 hello\"}],\"run\":false}' --expect 200\nRM=$(control-agent-server api GET \"/api/conversations/$RC/events/search\" --query body=QA_F37 --field items.0.id)\n",
+  "exit_code": 0,
+  "elapsed_ms": 2585,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"via\": \"provider\",\n  \"profiles\": [\n    {\n      \"profile\": \"deepseek-flash\",\n      \"model\": \"deepseek/deepseek-flash\",\n      \"validate\": {\n        \"status\": 200,\n        \"body\": {\n          \"valid\": true,\n          \"error\": null\n        }\n      },\n      \"saved\": 201,\n      \"activated\": 200\n    },\n    {\n      \"profile\": \"deepseek-pro\",\n      \"model\": \"deepseek/deepseek-v4-pro\",\n      \"saved\": 201\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/conversations/7cef3b1b-c7c2-432e-b985-6c308e4e1f84/events\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"QA_F37 hello\"\n        }\n      ],\n      \"run\": false\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"16\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"success\": true\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 78\n}\n",
+  "stderr": ""
+}

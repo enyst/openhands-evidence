@@ -1,0 +1,237 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S03/switching --arg reasoning-effort \
+  --check default_effort eq high --check available contains xhigh \
+  --check after_low.agent eq low --check after_low.state eq low --check after_low.usage_id eq agent \
+  --check after_low.registry eq low --check after_low.persisted eq low \
+  --check invalid eq "Reasoning effort 'ultra' is not supported for the current model. Available efforts: none, low, medium, high, xhigh" \
+  --check after_invalid eq low --check after_clear eq null --check after_clear_persisted eq null \
+  --check sent.0 eq low --check sent.1 eq absent --check sent.2 eq xhigh --check status eq finished \
+  --check profile.usage_id eq profile:effort-p --check profile.agent eq none --check profile.saved eq medium --check profile.sent.0 eq none \
+  --check unsupported eq 'The current model does not support configurable reasoning effort.' \
+  --check unsupported_null eq 'The current model does not support configurable reasoning effort.' \
+  --check router_unpinned eq 'Pin a model route before switching reasoning effort.' \
+  --check router.is_router eq true --check router.pinned eq second --check router.second eq low --check router.first eq high \
+  --check router.registry_second eq low --check router.sent_second.0 eq low --check router.requests_first eq 0 \
+  --check acp_null eq 'ACP reasoning effort requires a non-empty value.' --check acp.acp_effort eq high --check acp.hint eq high
+{
+  "ok": true,
+  "mode": "reasoning-effort",
+  "default_effort": "high",
+  "available": [
+    "none",
+    "low",
+    "medium",
+    "high",
+    "xhigh"
+  ],
+  "after_low": {
+    "agent": "low",
+    "state": "low",
+    "usage_id": "agent",
+    "registry": "low",
+    "persisted": "low"
+  },
+  "invalid": "Reasoning effort 'ultra' is not supported for the current model. Available efforts: none, low, medium, high, xhigh",
+  "after_invalid": "low",
+  "after_clear": null,
+  "after_clear_persisted": null,
+  "sent": [
+    "low",
+    "absent",
+    "xhigh"
+  ],
+  "status": "finished",
+  "profile": {
+    "usage_id": "profile:effort-p",
+    "agent": "none",
+    "saved": "medium",
+    "sent": [
+      "none"
+    ]
+  },
+  "unsupported": "The current model does not support configurable reasoning effort.",
+  "unsupported_null": "The current model does not support configurable reasoning effort.",
+  "router_unpinned": "Pin a model route before switching reasoning effort.",
+  "router": {
+    "is_router": true,
+    "pinned": "second",
+    "second": "low",
+    "first": "high",
+    "registry_second": "low",
+    "sent_second": [
+      "low"
+    ],
+    "requests_first": 0
+  },
+  "acp_null": "ACP reasoning effort requires a non-empty value.",
+  "acp": {
+    "acp_effort": "high",
+    "hint": "high"
+  },
+  "_exit": 0,
+  "_seconds": 5.6,
+  "checks": [
+    {
+      "check": "default_effort eq high",
+      "ok": true,
+      "actual": "high"
+    },
+    {
+      "check": "available contains xhigh",
+      "ok": true,
+      "actual": "[\"none\", \"low\", \"medium\", \"high\", \"xhigh\"]"
+    },
+    {
+      "check": "after_low.agent eq low",
+      "ok": true,
+      "actual": "low"
+    },
+    {
+      "check": "after_low.state eq low",
+      "ok": true,
+      "actual": "low"
+    },
+    {
+      "check": "after_low.usage_id eq agent",
+      "ok": true,
+      "actual": "agent"
+    },
+    {
+      "check": "after_low.registry eq low",
+      "ok": true,
+      "actual": "low"
+    },
+    {
+      "check": "after_low.persisted eq low",
+      "ok": true,
+      "actual": "low"
+    },
+    {
+      "check": "invalid eq Reasoning effort 'ultra' is not supported for the current model. Available efforts: none, low, medium, high, xhigh",
+      "ok": true,
+      "actual": "Reasoning effort 'ultra' is not supported for the current model. Available efforts: none, low, medium, high, xhigh"
+    },
+    {
+      "check": "after_invalid eq low",
+      "ok": true,
+      "actual": "low"
+    },
+    {
+      "check": "after_clear eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "after_clear_persisted eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "sent.0 eq low",
+      "ok": true,
+      "actual": "low"
+    },
+    {
+      "check": "sent.1 eq absent",
+      "ok": true,
+      "actual": "absent"
+    },
+    {
+      "check": "sent.2 eq xhigh",
+      "ok": true,
+      "actual": "xhigh"
+    },
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "profile.usage_id eq profile:effort-p",
+      "ok": true,
+      "actual": "profile:effort-p"
+    },
+    {
+      "check": "profile.agent eq none",
+      "ok": true,
+      "actual": "none"
+    },
+    {
+      "check": "profile.saved eq medium",
+      "ok": true,
+      "actual": "medium"
+    },
+    {
+      "check": "profile.sent.0 eq none",
+      "ok": true,
+      "actual": "none"
+    },
+    {
+      "check": "unsupported eq The current model does not support configurable reasoning effort.",
+      "ok": true,
+      "actual": "The current model does not support configurable reasoning effort."
+    },
+    {
+      "check": "unsupported_null eq The current model does not support configurable reasoning effort.",
+      "ok": true,
+      "actual": "The current model does not support configurable reasoning effort."
+    },
+    {
+      "check": "router_unpinned eq Pin a model route before switching reasoning effort.",
+      "ok": true,
+      "actual": "Pin a model route before switching reasoning effort."
+    },
+    {
+      "check": "router.is_router eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "router.pinned eq second",
+      "ok": true,
+      "actual": "second"
+    },
+    {
+      "check": "router.second eq low",
+      "ok": true,
+      "actual": "low"
+    },
+    {
+      "check": "router.first eq high",
+      "ok": true,
+      "actual": "high"
+    },
+    {
+      "check": "router.registry_second eq low",
+      "ok": true,
+      "actual": "low"
+    },
+    {
+      "check": "router.sent_second.0 eq low",
+      "ok": true,
+      "actual": "low"
+    },
+    {
+      "check": "router.requests_first eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "acp_null eq ACP reasoning effort requires a non-empty value.",
+      "ok": true,
+      "actual": "ACP reasoning effort requires a non-empty value."
+    },
+    {
+      "check": "acp.acp_effort eq high",
+      "ok": true,
+      "actual": "high"
+    },
+    {
+      "check": "acp.hint eq high",
+      "ok": true,
+      "actual": "high"
+    }
+  ]
+}
+
+[exit 0 after 6s]

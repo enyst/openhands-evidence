@@ -1,0 +1,61 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+CID=$(control-sdk conversation new --field id)
+control-sdk conversation send "$CID" --run \
+  --text "Using the terminal, create facts.txt containing the line 'loop ok', then finish." \
+  --check execution_status eq finished
+control-sdk exec --expect-output "loop ok" -- cat facts.txt
+control-sdk exec --model-env --expect-output "All done" -- python examples/01_standalone_sdk/01_hello_world.py
+control-sdk exec --model-env --expect-output EXAMPLE_COST -- python examples/01_standalone_sdk/28_ask_agent_example.py
+{
+  "ok": true,
+  "id": "3cb89971-2978-4e15-9dec-c91f1fe94e5a",
+  "execution_status": "finished",
+  "event_count": 6,
+  "kinds": [
+    "ActionEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "Created facts.txt in the workspace containing the line `loop ok` and verified its contents.",
+  "accumulated_cost": 0.0008261519999999999,
+  "tools": [
+    "terminal",
+    "file_editor",
+    "task_tracker"
+  ],
+  "script_left": null,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    }
+  ]
+}
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "loop ok\n",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 14.3,
+  "result": null,
+  "stdout_tail": ".74% (total 94.43%) \u2022  reasoning\n5 (total 279) \u2022 \u2193 output 151 (total 1.08K) \u2022 $ (total 0.0023)\n\nObservation \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nTool: terminal\nResult:\ncat > facts.txt <<'EOF'\n1. The workspace contains only a single file, facts.txt, and has no source code,\nconfiguration files, or git repository.\n2. facts.txt held the text \"loop ok\" before this update.\n3. The available Python interpreter is /usr/local/bin/python.\nEOF\n\n\n\ncat facts.txt\n1. The workspace contains only a single file, facts.txt, and has no source code,\nconfiguration files, or git repository.\n2. facts.txt held the text \"loop ok\" before this update.\n3. The available Python interpreter is /usr/local/bin/python.\n\n\ud83d\udcc1 Working directory: \n/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/sdk/ful\nl/work/S01-agent-loop-24/block1/runs/20261216-082700-50c664/workspace\n\ud83d\udc0d Python interpreter: /usr/local/bin/python\n\u2705 Exit code: 0\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nWrote three facts about the project into `facts.txt`:\n\n1. The workspace contains only a single file, `facts.txt`, and has no source \ncode, configuration files, or git repository.\n2. `facts.txt` held the text \"loop ok\" before this update.\n3. The available Python interpreter is `/usr/local/bin/python`.\n\nTokens: \u2191 input 8.9K (total 53.9K) \u2022 cache hit 94.94% (total 94.51%) \u2022  \nreasoning 0 (total 279) \u2022 \u2193 output 71 (total 1.15K) \u2022 $ (total 0.0026)\n\nAll done!\n",
+  "stderr_tail": "[12/16/26 08:27:18] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 18.8,
+  "result": null,
+  "stdout_tail": "guration files (`pyproject.toml`, `package.json`, `requirements.txt`, etc.), no README, docs, tests, or build scripts.\n- The directory is a **scratch/working directory** (path includes `.../scratchpad/sdk/full/work/S01-agent-loop-24/block1/runs/...`), containing only a self-describing notes file.\n- I noted that any expected codebase likely lives in a parent directory or hasn't been checked out here, and offered to look upward in the directory tree or scaffold a structure if desired.\n\n**Net result:** No files were created or modified. The exploration was read-only and concluded that the workspace is effectively empty of project code, so the \"architecture\" is simply a single notes file with no software components.\n\n============================================================\nSUMMARY OF ASK_AGENT DEMONSTRATION\n============================================================\n\nQuestions and Responses:\n\n1. Q: Summarize the activity so far in 1 sentence.\n   A: No exploration or tool calls have been executed yet\u2014the only activity so far is the request itself, ...\n\n2. Q: How's the progress?\n   A: Progress so far is minimal because there's almost nothing to explore:\n\n**What I found:**\n- The works...\n\n3. Q: Have you finished running?\n   A: Yes \u2014 I've finished running. My exploration is complete: I listed the directory, found only `facts.t...\n\nFinal Question Response: ## Summary of This Conversation\n\n**Task requested:** Explore the current directory and describe its ...\nEXAMPLE_COST: 0.0012\n",
+  "stderr_tail": "[12/16/26 08:27:34] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n[12/16/26 08:27:37] WARNING  Property <class                          view.py:93\n                             'openhands.sdk.context.view.properties.t           \n                             ool_call_matching.ToolCallMatchingProper           \n                             ty'> enforced, 1 events dropped.                   \n",
+  "ok": true
+}
+
+[exit 0 after 48s]

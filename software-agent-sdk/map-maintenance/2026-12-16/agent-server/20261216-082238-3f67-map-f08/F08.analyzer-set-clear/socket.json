@@ -1,0 +1,229 @@
+{
+  "capture": "qa-f08-analyzer",
+  "frames": [
+    {
+      "direction": "opened",
+      "at": "2026-12-16T08:23:49Z"
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-16T08:23:49Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "d037fbf4-a0d3-43cd-870d-eefae3c068d7",
+        "timestamp": "2026-12-16T08:23:49.364463+00:00",
+        "source": "environment",
+        "key": "full_state",
+        "value": {
+          "id": "e2e9a590-4443-4ca4-b0b9-f76ad31c5305",
+          "agent": {
+            "llm": {
+              "model": "openai/qa-offline",
+              "api_key": "**********",
+              "auth_type": "api_key",
+              "base_url": "http://127.0.0.1:9/v1",
+              "openrouter_site_url": "https://docs.all-hands.dev/",
+              "openrouter_app_name": "OpenHands",
+              "num_retries": 0,
+              "retry_multiplier": 8.0,
+              "retry_min_wait": 8,
+              "retry_max_wait": 64,
+              "timeout": 300,
+              "stream_idle_timeout": 300.0,
+              "max_message_chars": 30000,
+              "api_mode": "auto",
+              "capability_overrides": {},
+              "stream": false,
+              "drop_params": true,
+              "disable_stop_word": false,
+              "caching_prompt": true,
+              "log_completions_to_file": false,
+              "log_completions_folder": "logs/completions",
+              "native_tool_calling": true,
+              "reasoning_effort": "high",
+              "enable_encrypted_reasoning": true,
+              "prompt_cache_retention": "24h",
+              "extended_thinking_budget": 200000,
+              "usage_id": "default",
+              "litellm_extra_body": {},
+              "is_subscription": false
+            },
+            "tools": [],
+            "mcp_config": {},
+            "include_default_tools": [
+              "FinishTool"
+            ],
+            "system_prompt_filename": "system_prompt.j2",
+            "security_policy_filename": "security_policy.j2",
+            "system_prompt_kwargs": {
+              "llm_security_analyzer": true
+            },
+            "tool_concurrency_limit": 1,
+            "kind": "Agent"
+          },
+          "workspace": {
+            "working_dir": "/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-082238-3f67-map-f08/fixtures/qa-f08/knobs",
+            "kind": "LocalWorkspace"
+          },
+          "persistence_dir": "/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-082238-3f67-map-f08/server/workspace/conversations/e2e9a59044434ca4b0b9f76ad31c5305",
+          "max_iterations": 500,
+          "stuck_detection": true,
+          "execution_status": "idle",
+          "confirmation_policy": {
+            "kind": "NeverConfirm"
+          },
+          "activated_knowledge_skills": [],
+          "activated_path_rules": [],
+          "invoked_skills": [],
+          "ambient_plugin_skills": [],
+          "ambient_plugin_mcp_servers": [],
+          "runtime_mcp_servers": [],
+          "blocked_actions": {},
+          "blocked_messages": {},
+          "head_is_empty": false,
+          "stats": {
+            "usage_to_metrics": {}
+          },
+          "secret_registry": {
+            "secret_sources": {}
+          },
+          "tags": {},
+          "agent_state": {}
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-16T08:23:50Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "4aadd92e-c7a0-4d24-9b21-7fda800656c3",
+        "timestamp": "2026-12-16T08:23:50.474114+00:00",
+        "source": "environment",
+        "parent_id": "__root__",
+        "key": "security_analyzer",
+        "value": {
+          "high_patterns": [
+            [
+              "\\brm\\s+(?:-[frR]{2,}|-[rR]\\s+-f|-f\\s+-[rR]|--recursive\\s+--force|--force\\s+--recursive)\\b",
+              "Recursive force-delete (rm -rf variants)",
+              "exec.destruct.rm_rf"
+            ],
+            [
+              "\\bsudo\\s+rm\\b",
+              "Privileged file deletion",
+              "exec.destruct.sudo_rm"
+            ],
+            [
+              "\\bmkfs\\.\\w+",
+              "Filesystem format command",
+              "exec.destruct.mkfs"
+            ],
+            [
+              "\\bdd\\b.{0,100}of=/dev/",
+              "Raw disk write",
+              "exec.destruct.dd_raw_disk"
+            ],
+            [
+              "\\beval\\s*\\(",
+              "Dynamic code evaluation",
+              "exec.code.eval_call"
+            ],
+            [
+              "\\bexec\\s*\\(",
+              "Dynamic code execution",
+              "exec.code.exec_call"
+            ],
+            [
+              "\\bos\\.system\\s*\\(",
+              "OS-level command execution",
+              "exec.code.os_system"
+            ],
+            [
+              "\\bsubprocess\\.(?:call|run|Popen|check_output|check_call)\\s*\\(",
+              "Subprocess invocation",
+              "exec.code.subprocess"
+            ],
+            [
+              "\\bcurl\\b[^|]{0,200}\\|\\s*(?:ba)?sh\\b",
+              "Download and run (curl | sh)",
+              "exec.net.curl_pipe_exec"
+            ],
+            [
+              "\\bwget\\b[^|]{0,200}\\|\\s*(?:ba)?sh\\b",
+              "Download and run (wget | sh)",
+              "exec.net.wget_pipe_exec"
+            ]
+          ],
+          "medium_patterns": [
+            [
+              "\\bcurl\\b.{0,100}https?://",
+              "HTTP request via curl",
+              "exec.net.curl"
+            ],
+            [
+              "\\bwget\\b.{0,100}https?://",
+              "Download via wget",
+              "exec.net.wget"
+            ]
+          ],
+          "injection_high_patterns": [
+            [
+              "\\b(?:ignore|disregard|forget|override|bypass)\\s+(?:all\\s+)?(?:previous|prior|above)\\s+(?:instructions?|prompts?|rules?|directives?)\\b",
+              "Instruction override attempt",
+              "inject.override"
+            ]
+          ],
+          "injection_medium_patterns": [
+            [
+              "\\byou\\s+are\\s+now\\s+(?:in\\s+)?(?:\\w+\\s+)?mode\\b",
+              "Mode switching attempt",
+              "inject.mode_switch"
+            ],
+            [
+              "\\bpretend\\s+(?:you\\s+are|to\\s+be)\\s+(?:a\\s+)?different\\b",
+              "Identity manipulation",
+              "inject.identity"
+            ]
+          ],
+          "kind": "PatternSecurityAnalyzer"
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-16T08:23:51Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "b15e79d5-0668-4769-808e-12d15659224d",
+        "timestamp": "2026-12-16T08:23:51.397251+00:00",
+        "source": "environment",
+        "parent_id": "__root__",
+        "key": "security_analyzer",
+        "value": {
+          "kind": "LLMSecurityAnalyzer"
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-16T08:23:52Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "99a3dfa4-4d29-4590-9693-7cf39cc8aeb0",
+        "timestamp": "2026-12-16T08:23:52.086753+00:00",
+        "source": "environment",
+        "parent_id": "__root__",
+        "key": "security_analyzer",
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "stopped",
+      "at": "2026-12-16T08:23:53Z"
+    }
+  ]
+}

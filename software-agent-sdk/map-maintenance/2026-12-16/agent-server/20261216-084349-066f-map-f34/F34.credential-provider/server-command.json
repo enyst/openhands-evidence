@@ -1,0 +1,45 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/bash/bash_events/search",
+    "query": [
+      [
+        "kind__eq",
+        "BashCommand"
+      ],
+      [
+        "sort_order",
+        "TIMESTAMP_DESC"
+      ],
+      [
+        "limit",
+        "1"
+      ]
+    ],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "391",
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "command": "echo qa-f34-cred-after",
+          "cwd": "/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-084349-066f-map-f34/fixtures/qa-f34/work",
+          "timeout": 30,
+          "id": "c50ad5be99064fe490504cc130b4cddd",
+          "timestamp": "2026-12-16T08:47:17.288662Z",
+          "kind": "BashCommand"
+        }
+      ],
+      "next_page_id": "20261216084709441186_BashCommand_87b06caec4704b968df94a041674381b"
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 50
+}

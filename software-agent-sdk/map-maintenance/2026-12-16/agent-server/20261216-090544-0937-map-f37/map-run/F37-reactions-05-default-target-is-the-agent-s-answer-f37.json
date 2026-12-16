@@ -1,0 +1,17 @@
+{
+  "file": "F37-reactions.md",
+  "bullet": "Default target is the agent's answer (`F37.rest-default`).",
+  "ids": [
+    "F37.rest-default"
+  ],
+  "line": 134,
+  "script": "LAST_ACTION=$(control-agent-server api GET \"/api/conversations/$AC/events/search\" --query source=agent --query sort_order=TIMESTAMP_DESC \\\n  --query kind=ActionEvent --field items.0.id)\n# An agent that answered with `finish` has no MessageEvent: --field then\n# prints an error, so fall back to a value that matches nothing.\nLAST_MESSAGE=$(control-agent-server api GET \"/api/conversations/$AC/events/search\" --query source=agent --query sort_order=TIMESTAMP_DESC \\\n  --query kind=MessageEvent --field items.0.id 2>/dev/null) || LAST_MESSAGE=none\ncontrol-agent-server api POST \"/api/conversations/$AC/reactions\" --json '{\"emoji\": \"+1\"}' --expect 200 \\\n  --check source eq user --check target_event_id matches \"^($LAST_ACTION|$LAST_MESSAGE)\\$\" --save F37.rest-default/add\n",
+  "exit_code": 0,
+  "elapsed_ms": 1001,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/conversations/424938f6-4ee1-4ff1-9d2d-c2aa2b3ffbc8/reactions\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"emoji\": \"+1\"\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"322\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"id\": \"d5d44cbc-ad77-4486-8f79-6d0e565d83f0\",\n      \"timestamp\": \"2026-12-16T09:06:04.435954+00:00\",\n      \"source\": \"user\",\n      \"parent_id\": \"b14a018a-7a4c-4a5d-ad9f-858b547a7a4a\",\n      \"target_event_id\": \"b14a018a-7a4c-4a5d-ad9f-858b547a7a4a\",\n      \"emoji\": \"+1\",\n      \"removed\": false,\n      \"target_text_ending\": \"ok\",\n      \"target_text_clipped\": false,\n      \"kind\": \"ReactionEvent\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 65,\n  \"checks\": [\n    {\n      \"check\": \"source eq user\",\n      \"ok\": true,\n      \"actual\": \"user\"\n    },\n    {\n      \"check\": \"target_event_id matches ^(13066c65-051f-4d17-b30a-4c7d4bbd51db|b14a018a-7a4c-4a5d-ad9f-858b547a7a4a)$\",\n      \"ok\": true,\n      \"actual\": \"b14a018a-7a4c-4a5d-ad9f-858b547a7a4a\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-090544-0937-map-f37/evidence/F37.rest-default/add.json\"\n}\n",
+  "stderr": ""
+}

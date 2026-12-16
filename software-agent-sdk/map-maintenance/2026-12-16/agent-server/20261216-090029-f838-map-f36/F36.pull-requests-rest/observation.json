@@ -1,0 +1,98 @@
+{
+  "events": [
+    {
+      "id": "849044be-aa67-4d59-b286-f38cc9734e77",
+      "timestamp": "2026-12-16T09:02:27.775100+00:00",
+      "source": "environment",
+      "parent_id": "08f42215-0e79-4800-acc1-40483aeb9e7a",
+      "tool_name": "terminal",
+      "tool_call_id": "call_00_PUcaqE4K8Zwdx5nuZ16V1625",
+      "observation": {
+        "content": [
+          {
+            "cache_prompt": false,
+            "type": "text",
+            "text": "/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-090029-f838-map-f36/fixtures/qa-f36-cat\ntotal 16\ndrwxr-xr-x 4 root root 4096 Dec 16 09:02 .\ndrwxr-xr-x 4 root root 4096 Dec 16 09:00 ..\ndrwxr-xr-x 7 root root 4096 Dec 16 09:00 .git\ndrwxr-xr-x 2 root root 4096 Dec 16 09:02 qa-bin\n---\ntotal 20\ndrwxr-xr-x 2 root root 4096 Dec 16 09:02 .\ndrwxr-xr-x 4 root root 4096 Dec 16 09:02 ..\n-rwxr-xr-x 1 root root  166 Dec 16 09:02 curl\n-rwxr-xr-x 1 root root  140 Dec 16 09:02 gh\n-rw-r--r-- 1 root root    3 Dec 16 09:02 gh.count\n---\nqa-bin/curl: POSIX shell script, ASCII text executable\n#!/bin/sh\necho '{\"url\": \"https://api.github.com/repos/qa-f36/qa-rest/pulls/7\", \"html_url\": \"https://github.com/qa-f36/qa-rest/pull/7\", \"number\": 7, \"state\": \"open\"}'\n\n---"
+          }
+        ],
+        "is_error": false,
+        "command": "pwd; ls -la; echo '---'; ls -la qa-bin 2>/dev/null; echo '---'; file qa-bin/curl 2>/dev/null; head -c 500 qa-bin/curl 2>/dev/null; echo; echo '---'; cat pr.json 2>/dev/null",
+        "exit_code": 1,
+        "timeout": false,
+        "metadata": {
+          "exit_code": 1,
+          "pid": -1,
+          "username": "root",
+          "hostname": "vm",
+          "working_dir": "/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-090029-f838-map-f36/fixtures/qa-f36-cat",
+          "py_interpreter_path": "/usr/local/bin/python",
+          "prefix": "",
+          "suffix": "\n[The command completed with exit code 1.]"
+        },
+        "full_output_save_dir": "/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-090029-f838-map-f36/server/workspace/conversations/18c72db7bf024be5ad70e556241c3d47/observations",
+        "kind": "TerminalObservation"
+      },
+      "action_id": "08f42215-0e79-4800-acc1-40483aeb9e7a",
+      "extended_content": [],
+      "kind": "ObservationEvent"
+    },
+    {
+      "id": "b2233d56-864c-4749-88f5-5e4867cb1b50",
+      "timestamp": "2026-12-16T09:02:29.079551+00:00",
+      "source": "environment",
+      "parent_id": "27a64bf3-7450-4069-bdfe-fd62267bca82",
+      "tool_name": "terminal",
+      "tool_call_id": "call_00_8zqP7unZCVwSJMR6ASJ65635",
+      "observation": {
+        "content": [
+          {
+            "cache_prompt": false,
+            "type": "text",
+            "text": "{\"url\": \"https://api.github.com/repos/qa-f36/qa-rest/pulls/7\", \"html_url\": \"https://github.com/qa-f36/qa-rest/pull/7\", \"number\": 7, \"state\": \"open\"}"
+          }
+        ],
+        "is_error": false,
+        "command": "qa-bin/curl -s -X POST https://api.github.com/repos/qa-f36/qa-rest/pulls -d @pr.json",
+        "exit_code": 0,
+        "timeout": false,
+        "metadata": {
+          "exit_code": 0,
+          "pid": -1,
+          "username": "root",
+          "hostname": "vm",
+          "working_dir": "/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-090029-f838-map-f36/fixtures/qa-f36-cat",
+          "py_interpreter_path": "/usr/local/bin/python",
+          "prefix": "",
+          "suffix": "\n[The command completed with exit code 0.]"
+        },
+        "full_output_save_dir": "/tmp/claude-0/-home-user/7191fd81-9cbd-5cba-a5a7-e5ed8b1e80f5/scratchpad/agent-server/20261216-090029-f838-map-f36/server/workspace/conversations/18c72db7bf024be5ad70e556241c3d47/observations",
+        "kind": "TerminalObservation"
+      },
+      "action_id": "27a64bf3-7450-4069-bdfe-fd62267bca82",
+      "extended_content": [],
+      "kind": "ObservationEvent"
+    },
+    {
+      "id": "568de3b3-c6fc-4f61-800c-f4d34e404d0b",
+      "timestamp": "2026-12-16T09:02:30.146906+00:00",
+      "source": "environment",
+      "parent_id": "dd545dca-35fe-4598-a31a-7340768a6374",
+      "tool_name": "finish",
+      "tool_call_id": "call_00_rLJ7vSUu6ZAM8kILULr12071",
+      "observation": {
+        "content": [
+          {
+            "cache_prompt": false,
+            "type": "text",
+            "text": "https://github.com/qa-f36/qa-rest/pull/7"
+          }
+        ],
+        "is_error": false,
+        "kind": "FinishObservation"
+      },
+      "action_id": "dd545dca-35fe-4598-a31a-7340768a6374",
+      "extended_content": [],
+      "kind": "ObservationEvent"
+    }
+  ]
+}

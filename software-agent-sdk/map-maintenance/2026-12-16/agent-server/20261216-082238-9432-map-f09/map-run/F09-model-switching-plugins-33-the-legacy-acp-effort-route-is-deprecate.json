@@ -1,0 +1,17 @@
+{
+  "file": "F09-model-switching-plugins.md",
+  "bullet": "The legacy ACP effort route is deprecated (`F09.acp-effort-deprecated`).",
+  "ids": [
+    "F09.acp-effort-deprecated"
+  ],
+  "line": 862,
+  "script": "control-agent-server api GET /openapi.json --auth none --expect 200 --field paths > \"$AGENT_SERVER_VERIFY_RUN/f09-openapi-paths.json\"\njq -e '.\"/api/conversations/{conversation_id}/switch_acp_effort\".post.deprecated == true' \"$AGENT_SERVER_VERIFY_RUN/f09-openapi-paths.json\"\njq -e '.\"/api/conversations/{conversation_id}/switch_acp_effort\".post.description | contains(\"scheduled for removal in v1.74.0\") and contains(\"Use ``switch_reasoning_effort`` instead.\")' \"$AGENT_SERVER_VERIFY_RUN/f09-openapi-paths.json\"\njq -e '.\"/api/conversations/{conversation_id}/switch_reasoning_effort\".post | (.deprecated // false) == false' \"$AGENT_SERVER_VERIFY_RUN/f09-openapi-paths.json\"\n",
+  "exit_code": 0,
+  "elapsed_ms": 525,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "true\ntrue\ntrue\n",
+  "stderr": ""
+}
