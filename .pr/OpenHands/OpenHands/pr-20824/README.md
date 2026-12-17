@@ -57,3 +57,7 @@ The real UI sample covers plugins and settings; the aside-free shell is covered 
 Reproduce with control-openhands on baseline and head separately: launch --new; doctor; onboard --skip; browser goto /plugins; install the bundled magic-test plugin; browser goto /settings/app; choose Color Theme Paper then OpenHands-Neutral, returning to /plugins for the pill. For scroll geometry use browser viewport phone, fill the plugin search with zz-no-match, then clear it. Read computed scrollbar-gutter and element bounds. No verification map/driver/fixture modifications.
 
 Log files preserve actual output with temporary checkout paths normalized and trailing whitespace removed.
+
+## Combined proposals
+
+All three final branches merge cleanly in a private local worktree at `14edf702ed403f8b7dac3aa2a2e633b10fed9423`. The combined tree passes 194 guard/CSS tests across five files and full lint with 24 existing warnings, zero errors. This verification does not merge an upstream PR.

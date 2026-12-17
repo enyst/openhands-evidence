@@ -33,3 +33,7 @@ Current GitHub CI and bot review are separate live gates, not inferred from thes
 No product TS/TSX, CSS, backend, dependency, lock or workflow changes. No running-UI change is claimed; the authoritative new behavior is the actual lint diagnostic. The new guard cases fail on baseline. This branch is independent from the shared-recipe CSS migration.
 
 Log files preserve actual output with temporary checkout paths normalized and trailing whitespace removed.
+
+## Combined proposals
+
+All three final branches merge cleanly in a private local worktree at `14edf702ed403f8b7dac3aa2a2e633b10fed9423`. The combined tree passes 194 guard/CSS tests across five files and full lint with 24 existing warnings, zero errors. This verification does not merge an upstream PR.
