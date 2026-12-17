@@ -21,7 +21,9 @@ Final evidence inspected: `.pr/OpenHands/OpenHands/pr-20836/{before.png,after.pn
 
 ## #20837 — Virtual message geometry
 
-Head: `faafc50bfe5445cdad0b6e9e4a41d2c94d3773e7`.
+Final reviewed head: `32c94de1167333896639aa956b694dbfd17fe393`.
+
+Capture and focused-test source pin: `faafc50bfe5445cdad0b6e9e4a41d2c94d3773e7`. The later commit only relocates the unchanged guide section; it does not change the exercised product, tests, or configuration.
 
 **Code and completed local evidence verdict: APPROVE. No material findings.**
 
@@ -37,7 +39,9 @@ Final evidence copies under `.pr/OpenHands/OpenHands/pr-20837/` were checked: bo
 
 ## #20838 — Run-log tab variable
 
-Head: `db9bdd8f633b1cb6339bebfa2a1df51a20728c7e`.
+Final reviewed head: `7282f19b024f1f1011390415c1da1206ce82647a`.
+
+Capture and focused-test source pin: `db9bdd8f633b1cb6339bebfa2a1df51a20728c7e`. The later commit only relocates the unchanged guide section; it does not change the exercised product, tests, or configuration.
 
 **Code and completed local evidence verdict: APPROVE. No material findings.**
 
@@ -53,6 +57,18 @@ Final evidence inspected: all four Output/Error before/after screenshots and bot
 
 All three changes belong to Canvas frontend/contributor lint policy. No dependencies, package locks, install hooks, network calls, commands in production, credentials, permissions, SDK/API contracts, prompts, automation execution, or verification-skill expectations changed. Guide additions describe the local CSS invariants; no material prompt-injection or supply-chain change was found. Agent/evaluation risk is low: these are presentation and contributor-lint migrations, with no change to model inputs or execution.
 
-GitHub read-only metadata confirmed all three exact heads, the expected base, open draft state, mergeability, and no existing review submissions or review threads at inspection time. A final local HEAD recheck confirms the same three commits. The completed local evidence is adequate for these scoped CSS/lint migrations, and no material privacy or provenance issue was found. Reported stack stop records show browser/launcher stopped and all owned ports closed. No GitHub review was posted.
+GitHub read-only metadata initially confirmed the original three exact heads, the expected base, open draft state, mergeability, and no existing review submissions or review threads at inspection time. The completed local evidence is adequate for these scoped CSS/lint migrations, and no material privacy or provenance issue was found. Reported stack stop records show browser/launcher stopped and all owned ports closed. No GitHub review was posted.
 
-CI and attaching the finished evidence to the PR descriptions are still being handled by the author. These are separate publication/readiness checks: this report approves the reviewed code and local evidence, does not certify unfinished CI, and does not authorize or perform a merge.
+## Final-head relocation check
+
+Read-only inspection of both complete old-to-new diffs confirms that the only changed file is `.agents/skills/frontend-development/references/guide.md`. The identical Virtual message geometry section moves before Inline LLM editor; the identical Run-log tab variable section moves before Shared class-recipe values. There are no wording, runtime, test, dependency, execution, or configuration changes.
+
+- #20837: `faafc50bfe5445cdad0b6e9e4a41d2c94d3773e7` → `32c94de1167333896639aa956b694dbfd17fe393`. The complete `src` tree remains `a64d8d9d3a41fc328135299fbc64d954fbb13360`; the complete `__tests__` tree remains `609f5e84623f81c90226166c0c4e572868bf6859`.
+- #20838: `db9bdd8f633b1cb6339bebfa2a1df51a20728c7e` → `7282f19b024f1f1011390415c1da1206ce82647a`. The complete `src` tree remains `6cca6018615919b80eac9ef8b815a3be6ed0ad97`; the complete `__tests__` tree remains `e037de4bbc651d0ee026b79468a3c98bd925ba22`.
+- #20836 remains `ca8bf2be141cc1ce77713cc36e5aa825b794b147`.
+
+The code and completed local evidence APPROVE verdicts above apply to these final heads. Test results and captures retain their original source pins rather than being described as freshly rerun or captured on the documentation-only follow-ups.
+
+CI and attaching the finished evidence to the PR descriptions are being handled by the author. The author reports #20836 CI green and its requested bot review; this reviewer did not mutate GitHub. Preserve #20838's original Ubuntu failure history: the author reported two failures in automation-events cases outside this diff. The inspected local follow-up log `/tmp/agentic-lint-dec17b/log-tab/ci-failed-suite-local.log` records all 16 cases passing, but that local result does not erase the CI failure or certify the new-head CI. New-head CI was still running when this relocation review was requested.
+
+These are separate publication/readiness checks: this report approves the reviewed code and local evidence, does not certify unfinished CI, and does not authorize or perform a merge.

@@ -4,7 +4,7 @@ AI-generated verification report on Engel Nyst's behalf,2026-12-17.
 
 PR: https://github.com/OpenHands/OpenHands/pull/20838 · Issue: https://github.com/OpenHands/OpenHands/issues/20835
 
-Baseline production source: `62f5a57719549fab4098c8a32fc8443c8d0d0e07`. Exact tested PR source: `db9bdd8f633b1cb6339bebfa2a1df51a20728c7e`. Independent worktree, pinned npm11.12.1, unchanged manifest/lock/dependencies. Verification maps, drivers and fixtures remain unchanged. No hidden/system instructions from this Codex conversation appear in the evidence.
+Baseline production source: `62f5a57719549fab4098c8a32fc8443c8d0d0e07`. Runtime captures and focused checks use `db9bdd8f633b1cb6339bebfa2a1df51a20728c7e`. Current PR head is `7282f19b024f1f1011390415c1da1206ce82647a`; the only later change relocates an unchanged contributor-guide section to avoid inter-PR conflicts. source-identity.json proves identical product source, tests, config and dependency blobs. Independent worktree, pinned npm11.12.1, unchanged manifest/lock/dependencies. Verification maps, drivers and fixtures remain unchanged. No hidden/system instructions from this Codex conversation appear in the evidence.
 
 ## Checks
 
@@ -32,3 +32,7 @@ The screenshots are static border/output evidence. They show RUNNING because cap
 Use the committed lock with npm11.12.1. Run npm run make-i18n, the test files listed in checks.json, then npm run lint. The baseline CSS contract runs temporarily copied only the new consumer test into an isolated baseline worktree, restored it afterwards, and left baseline production source intact. Tests skipped by the focused -t filter are explicitly shown in css-baseline.log.
 
 For live checks use the repository's control-openhands launch → doctor → browser start → onboard --skip flow in separate baseline/head worktrees, targeting Google Chrome. No direct state/DOM modifications. Captures use browser screenshot/record. All owned verification stacks were stopped after capture; no shared/personal services were touched. Onboarding was intentionally skipped and is not claimed verified. This is a lint migration preserving appearance, not a reproduced UI bug fix.
+
+## CI follow-up
+
+Original Ubuntu run https://github.com/OpenHands/OpenHands/actions/runs/50042559225/job/154268306877 failed two unrelated automation-events cases after12749 passing tests. The complete unchanged16-case automation-events suite passes locally (ci-failed-suite-local.log); no test expectations, timeouts or gates were weakened. Windows and the other original checks passed. The guide-only head receives its normal new CI run; the earlier failure is preserved, not reclassified as a pass.

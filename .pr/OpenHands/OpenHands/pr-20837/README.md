@@ -4,7 +4,7 @@ AI-generated verification report on Engel Nyst's behalf,2026-12-17.
 
 PR: https://github.com/OpenHands/OpenHands/pull/20837 · Issue: https://github.com/OpenHands/OpenHands/issues/20834
 
-Baseline production source: `62f5a57719549fab4098c8a32fc8443c8d0d0e07`. Exact tested PR source: `faafc50bfe5445cdad0b6e9e4a41d2c94d3773e7`. Independent worktree, pinned npm11.12.1, unchanged manifest/lock/dependencies. Verification maps, drivers and fixtures remain unchanged. No hidden/system instructions from this Codex conversation appear in the evidence.
+Baseline production source: `62f5a57719549fab4098c8a32fc8443c8d0d0e07`. Runtime captures and focused checks use `faafc50bfe5445cdad0b6e9e4a41d2c94d3773e7`. Current PR head is `32c94de1167333896639aa956b694dbfd17fe393`; the only later change relocates an unchanged contributor-guide section to avoid inter-PR conflicts. source-identity.json proves identical product source, tests, config and dependency blobs. Independent worktree, pinned npm11.12.1, unchanged manifest/lock/dependencies. Verification maps, drivers and fixtures remain unchanged. No hidden/system instructions from this Codex conversation appear in the evidence.
 
 ## Checks
 
