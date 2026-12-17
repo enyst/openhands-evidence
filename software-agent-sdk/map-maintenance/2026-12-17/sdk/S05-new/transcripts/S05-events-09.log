@@ -1,0 +1,218 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S05/tool_module_gone --arg replace \
+  --check start.status eq finished --check start.events_after eq 6 \
+  --check resume.first_kind eq SystemPromptEvent --check same_prompt eq true \
+  --check resume.prompt_tools eq '["finish"]' --check warned_left_out eq true \
+  --check resume.status eq finished --check resume.events_after eq 9
+control-sdk program S05/tool_module_gone --arg keep \
+  --check resume.first_kind eq SystemPromptEvent --check same_prompt eq true --check warned_left_out eq true \
+  --check resume.error_in eq send_message --check resume.run_error contains "'qa_echo' is not registered"
+control-sdk program S05/tool_module_gone --arg drop \
+  --check resume.load_error contains "tools were removed mid-conversation" --check warned_left_out eq true
+{
+  "ok": true,
+  "variant": "replace",
+  "start": {
+    "phase": "start",
+    "events": 0,
+    "first_kind": null,
+    "first_id": "52b469d6-b7c5-4bf4-b582-19e3a6910001",
+    "qa_echo_actions": 0,
+    "qa_echo_observations": 0,
+    "status": "finished",
+    "events_after": 6,
+    "agent_tools": [
+      "qa_echo"
+    ],
+    "warnings": [],
+    "exit": 0
+  },
+  "resume": {
+    "phase": "resume",
+    "events": 6,
+    "first_kind": "SystemPromptEvent",
+    "first_id": "52b469d6-b7c5-4bf4-b582-19e3a6910001",
+    "prompt_tools": [
+      "finish"
+    ],
+    "qa_echo_actions": 0,
+    "qa_echo_observations": 0,
+    "status": "finished",
+    "events_after": 9,
+    "agent_tools": [
+      "qa_echo"
+    ],
+    "warnings": [
+      "Event file events/event-00003-22e15edf-5f2e-44c6-bc6c-d5b6af47f0b6.json is unreadable (Value error, Unknown kind 'QaEchoObservation' for openhands.sdk.tool.schema.Observation; Expected one of: ['MCPToolObservation', 'ClassifyAndSwitchLLMObservation', 'FinishObservation', 'InvokeSkillObservation', 'SwitchLLMObservation', 'ThinkObservation', 'VisionInspectObservation', 'ClientToolObservation', 'QaEchoStandInObservation']); using a stand-in, the other events stay readable.",
+      "Event file events/event-00002-79e28ffc-4a39-49f6-b492-caa5b9050432.json is unreadable (Value error, Unknown kind 'QaEchoAction' for openhands.sdk.tool.schema.Action; Expected one of: ['MCPToolAction', 'ClassifyAndSwitchLLMAction', 'FinishAction', 'InvokeSkillAction', 'SwitchLLMAction', 'ThinkAction', 'VisionInspectAction', 'QaEchoStandInAction']); using a stand-in, the other events stay readable.",
+      "SystemPromptEvent leaves out stored tool 'qa_echo' (kind 'QaEchoTool'): Value error, Unexpected kind 'QaEchoTool' for ToolDefinition. Expected one of: ClassifyAndSwitchLLMTool, ClientTool, FinishTool, InvokeSkillTool, MCPToolDefinition, QaEchoStandInTool, SwitchLLMTool, ThinkTool, VisionInspectTool. If you receive this error when trying to wrap a DiscriminatedUnion instance inside another pydantic model, you may need to use OpenHandsModel instead of BaseModel to make sure that an invalid schema has not been cached."
+    ],
+    "exit": 0
+  },
+  "same_prompt": true,
+  "warned_left_out": true,
+  "_exit": 0,
+  "_seconds": 23.3,
+  "checks": [
+    {
+      "check": "start.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "start.events_after eq 6",
+      "ok": true,
+      "actual": "6"
+    },
+    {
+      "check": "resume.first_kind eq SystemPromptEvent",
+      "ok": true,
+      "actual": "SystemPromptEvent"
+    },
+    {
+      "check": "same_prompt eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "resume.prompt_tools eq [\"finish\"]",
+      "ok": true,
+      "actual": "[\"finish\"]"
+    },
+    {
+      "check": "warned_left_out eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "resume.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "resume.events_after eq 9",
+      "ok": true,
+      "actual": "9"
+    }
+  ]
+}
+{
+  "ok": true,
+  "variant": "keep",
+  "start": {
+    "phase": "start",
+    "events": 0,
+    "first_kind": null,
+    "first_id": "fa7e3b8e-2f9a-46e8-9b4e-ce29028d6e4f",
+    "qa_echo_actions": 0,
+    "qa_echo_observations": 0,
+    "status": "finished",
+    "events_after": 6,
+    "agent_tools": [
+      "qa_echo"
+    ],
+    "warnings": [],
+    "exit": 0
+  },
+  "resume": {
+    "phase": "resume",
+    "events": 6,
+    "first_kind": "SystemPromptEvent",
+    "first_id": "fa7e3b8e-2f9a-46e8-9b4e-ce29028d6e4f",
+    "prompt_tools": [
+      "finish"
+    ],
+    "qa_echo_actions": 0,
+    "qa_echo_observations": 0,
+    "error_in": "send_message",
+    "run_error": "KeyError: \"ToolDefinition 'qa_echo' is not registered\"",
+    "events_after": 6,
+    "agent_tools": [
+      "qa_echo"
+    ],
+    "warnings": [
+      "Event file events/event-00003-4f55f65c-580b-41ba-9eec-96c4397697e3.json is unreadable (Value error, Unknown kind 'QaEchoObservation' for openhands.sdk.tool.schema.Observation; Expected one of: ['MCPToolObservation', 'ClassifyAndSwitchLLMObservation', 'FinishObservation', 'InvokeSkillObservation', 'SwitchLLMObservation', 'ThinkObservation', 'VisionInspectObservation', 'ClientToolObservation']); using a stand-in, the other events stay readable.",
+      "Event file events/event-00002-64e66e37-5ba5-4c45-b15e-8816e7b779e1.json is unreadable (Value error, Unknown kind 'QaEchoAction' for openhands.sdk.tool.schema.Action; Expected one of: ['MCPToolAction', 'ClassifyAndSwitchLLMAction', 'FinishAction', 'InvokeSkillAction', 'SwitchLLMAction', 'ThinkAction', 'VisionInspectAction']); using a stand-in, the other events stay readable.",
+      "SystemPromptEvent leaves out stored tool 'qa_echo' (kind 'QaEchoTool'): Value error, Unexpected kind 'QaEchoTool' for ToolDefinition. Expected one of: ClassifyAndSwitchLLMTool, ClientTool, FinishTool, InvokeSkillTool, MCPToolDefinition, SwitchLLMTool, ThinkTool, VisionInspectTool. If you receive this error when trying to wrap a DiscriminatedUnion instance inside another pydantic model, you may need to use OpenHandsModel instead of BaseModel to make sure that an invalid schema has not been cached."
+    ],
+    "exit": 0
+  },
+  "same_prompt": true,
+  "warned_left_out": true,
+  "_exit": 0,
+  "_seconds": 20.1,
+  "checks": [
+    {
+      "check": "resume.first_kind eq SystemPromptEvent",
+      "ok": true,
+      "actual": "SystemPromptEvent"
+    },
+    {
+      "check": "same_prompt eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "warned_left_out eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "resume.error_in eq send_message",
+      "ok": true,
+      "actual": "send_message"
+    },
+    {
+      "check": "resume.run_error contains 'qa_echo' is not registered",
+      "ok": true,
+      "actual": "KeyError: \"ToolDefinition 'qa_echo' is not registered\""
+    }
+  ]
+}
+{
+  "ok": true,
+  "variant": "drop",
+  "start": {
+    "phase": "start",
+    "events": 0,
+    "first_kind": null,
+    "first_id": "f5e84e80-7ae6-4008-a9a5-07f1eacf7d2a",
+    "qa_echo_actions": 0,
+    "qa_echo_observations": 0,
+    "status": "finished",
+    "events_after": 6,
+    "agent_tools": [
+      "qa_echo"
+    ],
+    "warnings": [],
+    "exit": 0
+  },
+  "resume": {
+    "phase": "resume",
+    "load_error": "ValueError: Cannot resume conversation: tools were removed mid-conversation (removed: ['qa_echo']). To use different tools, start a new conversation.",
+    "warnings": [
+      "Event file events/event-00003-34fb5f92-a150-435c-9495-704c0f8b9d1f.json is unreadable (Value error, Unknown kind 'QaEchoObservation' for openhands.sdk.tool.schema.Observation; Expected one of: ['MCPToolObservation', 'ClassifyAndSwitchLLMObservation', 'FinishObservation', 'InvokeSkillObservation', 'SwitchLLMObservation', 'ThinkObservation', 'VisionInspectObservation', 'ClientToolObservation']); using a stand-in, the other events stay readable.",
+      "Event file events/event-00002-fdbf18ad-0a58-4243-828d-faadd5766598.json is unreadable (Value error, Unknown kind 'QaEchoAction' for openhands.sdk.tool.schema.Action; Expected one of: ['MCPToolAction', 'ClassifyAndSwitchLLMAction', 'FinishAction', 'InvokeSkillAction', 'SwitchLLMAction', 'ThinkAction', 'VisionInspectAction']); using a stand-in, the other events stay readable.",
+      "SystemPromptEvent leaves out stored tool 'qa_echo' (kind 'QaEchoTool'): Value error, Unexpected kind 'QaEchoTool' for ToolDefinition. Expected one of: ClassifyAndSwitchLLMTool, ClientTool, FinishTool, InvokeSkillTool, MCPToolDefinition, SwitchLLMTool, ThinkTool, VisionInspectTool. If you receive this error when trying to wrap a DiscriminatedUnion instance inside another pydantic model, you may need to use OpenHandsModel instead of BaseModel to make sure that an invalid schema has not been cached."
+    ],
+    "exit": 0
+  },
+  "same_prompt": false,
+  "warned_left_out": true,
+  "_exit": 0,
+  "_seconds": 20.8,
+  "checks": [
+    {
+      "check": "resume.load_error contains tools were removed mid-conversation",
+      "ok": true,
+      "actual": "ValueError: Cannot resume conversation: tools were removed mid-conversation (removed: ['qa_echo']). To use different tools, start a new conversation."
+    },
+    {
+      "check": "warned_left_out eq true",
+      "ok": true,
+      "actual": "true"
+    }
+  ]
+}
+
+[exit 0 after 65s]

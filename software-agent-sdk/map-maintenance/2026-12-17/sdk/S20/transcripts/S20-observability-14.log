@@ -1,0 +1,96 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S20/trajectory --arg alias \
+  --check separate.exit eq 0 --check separate.rows ge 1 --check separate.journal_unchanged eq true \
+  --check same.exit ne 0 --check same.journal_unchanged eq true \
+  --check symlink.exit ne 0 --check symlink.journal_unchanged eq true \
+  --check hardlink.exit ne 0 --check hardlink.journal_unchanged eq true
+{
+  "ok": true,
+  "mode": "alias",
+  "same": {
+    "exit": 2,
+    "size_before": 45056,
+    "size_after": 0,
+    "journal_unchanged": false,
+    "stderr": [
+      "python -m openhands.sdk.trajectory: error: Cannot read /tmp/claude-0/-home-user/7fbb225d-0555-50f3-9ca6-6140dfa884db/scratchpad/sdk/S20/work/S20-observability-14/block1/runs/20261217-105331-63a3d9/trajectory-alias-same/scratch.sqlite3: no such table: rows"
+    ]
+  },
+  "symlink": {
+    "exit": 2,
+    "size_before": 45056,
+    "size_after": 0,
+    "journal_unchanged": false,
+    "stderr": [
+      "python -m openhands.sdk.trajectory: error: Cannot read /tmp/claude-0/-home-user/7fbb225d-0555-50f3-9ca6-6140dfa884db/scratchpad/sdk/S20/work/S20-observability-14/block1/runs/20261217-105331-63a3d9/trajectory-alias-symlink/scratch.sqlite3: no such table: rows"
+    ]
+  },
+  "hardlink": {
+    "exit": 2,
+    "size_before": 45056,
+    "size_after": 0,
+    "journal_unchanged": false,
+    "stderr": [
+      "python -m openhands.sdk.trajectory: error: Cannot read /tmp/claude-0/-home-user/7fbb225d-0555-50f3-9ca6-6140dfa884db/scratchpad/sdk/S20/work/S20-observability-14/block1/runs/20261217-105331-63a3d9/trajectory-alias-hardlink/scratch.sqlite3: no such table: rows"
+    ]
+  },
+  "separate": {
+    "exit": 0,
+    "size_before": 45056,
+    "size_after": 45056,
+    "journal_unchanged": true,
+    "stderr": [],
+    "rows": 10
+  },
+  "_exit": 0,
+  "_seconds": 40.3,
+  "checks": [
+    {
+      "check": "separate.exit eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "separate.rows ge 1",
+      "ok": true,
+      "actual": "10"
+    },
+    {
+      "check": "separate.journal_unchanged eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "same.exit ne 0",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "same.journal_unchanged eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "symlink.exit ne 0",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "symlink.journal_unchanged eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "hardlink.exit ne 0",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "hardlink.journal_unchanged eq true",
+      "ok": false,
+      "actual": "false"
+    }
+  ]
+}
+
+[exit 1 after 41s]
