@@ -1,0 +1,313 @@
+{
+  "repository": "OpenHands/OpenHands",
+  "pr": "https://github.com/OpenHands/OpenHands/pull/20822",
+  "issue": "https://github.com/OpenHands/OpenHands/issues/20819",
+  "base": "600819f5ebcd99d6bdc63421817b6f2c40c36981",
+  "head": "01ed653545631384dc8922225fb94159b5480df3",
+  "date": "2026-12-17",
+  "sourceSHA256": {
+    ".agents/skills/frontend-development/references/guide.md": "0f7a8f41a0fc61d629241f2ec8381041478d38a760f1c20c07af6e746b0e8540",
+    "__tests__/scripts/restyle-lint.test.ts": "818f3df204ec362dc617dac8086544085778a57c5a892f8028e9a27d74715218",
+    "eslint.config.js": "6275648f5cad20f8da37df9ed94ea385d42f5644a2d31af78de25f5613fc508c"
+  },
+  "scope": {
+    "base": "600819f5ebcd99d6bdc63421817b6f2c40c36981",
+    "target": "shadcn/no-restyle",
+    "trackedSourceFiles": 1671,
+    "trackedPathSHA256": "d996e1ae2adc0640fd6017962aebcd95b877f69fca89eecf2d313a5742b07bed",
+    "changedConfigs": 1671,
+    "nonTargetChanges": 0,
+    "downgrades": 0,
+    "recipeFiles": [
+      "src/utils/dropdown-classes.ts",
+      "src/utils/extension-module-card-classes.ts",
+      "src/utils/form-control-classes.ts",
+      "src/utils/hover-reveal-classes.ts",
+      "src/utils/mobile-top-bar-icon-button-classes.ts",
+      "src/utils/modal-classes.ts",
+      "src/utils/pill-toggle-classes.ts",
+      "src/utils/settings-like-page-layout-classes.ts",
+      "src/utils/settings-list-classes.ts",
+      "src/utils/status-tone-classes.ts"
+    ],
+    "changedConfigGroups": [
+      {
+        "before": [
+          2,
+          {
+            "componentImports": [
+              "^#/ui/(divider|toggle-switch|combobox-caret)$",
+              "^#/components/features/automations/toggle-switch$"
+            ],
+            "allow": [
+              "layout"
+            ],
+            "contracts": [
+              {
+                "pattern": "^ToggleSwitch$",
+                "allow": [
+                  "layout",
+                  "opacity"
+                ]
+              },
+              {
+                "pattern": "^ComboboxCaretIcon$",
+                "allow": [
+                  "layout",
+                  "text-color"
+                ],
+                "message": "Keep caret classes to layout and text color; the SVG owns its appearance."
+              },
+              {
+                "pattern": "^ComboboxCaret(Button|Inline)$",
+                "allow": [
+                  "layout",
+                  "text-color"
+                ],
+                "deny": [
+                  "rotate-*"
+                ],
+                "message": "Use isOpen for caret rotation; keep caller classes to layout and text color."
+              }
+            ]
+          }
+        ],
+        "after": [
+          2,
+          {
+            "componentImports": [
+              "^#/ui/(divider|toggle-switch|combobox-caret|context-menu|help-link)$",
+              "^#/components/features/automations/toggle-switch$"
+            ],
+            "allow": [
+              "layout"
+            ],
+            "contracts": [
+              {
+                "pattern": "^ContextMenu$",
+                "allow": [
+                  "layout",
+                  "gap-*"
+                ],
+                "message": "Use ContextMenu variants for its surface, shape, padding and text; caller classes control placement, scrolling and row gaps."
+              },
+              {
+                "pattern": "^HelpLink$",
+                "allow": [
+                  "layout",
+                  "text-color"
+                ],
+                "message": "Use HelpLink size for typography; keep caller classes to layout and text color, including suffix text."
+              },
+              {
+                "pattern": "^ToggleSwitch$",
+                "allow": [
+                  "layout",
+                  "opacity"
+                ]
+              },
+              {
+                "pattern": "^ComboboxCaretIcon$",
+                "allow": [
+                  "layout",
+                  "text-color"
+                ],
+                "message": "Keep caret classes to layout and text color; the SVG owns its appearance."
+              },
+              {
+                "pattern": "^ComboboxCaret(Button|Inline)$",
+                "allow": [
+                  "layout",
+                  "text-color"
+                ],
+                "deny": [
+                  "rotate-*"
+                ],
+                "message": "Use isOpen for caret rotation; keep caller classes to layout and text color."
+              }
+            ]
+          }
+        ],
+        "count": 1657,
+        "pathExamples": [
+          "src/api/acp-service/acp-service.api.ts",
+          "src/api/agent-canvas-updates.test.ts",
+          "src/api/agent-canvas-updates.ts",
+          "src/api/agent-profiles-service/agent-profiles-service.api.ts",
+          "src/api/agent-profiles-service/profile-behavior.ts"
+        ],
+        "changedPathSHA256": "1bba27f4d481041901fb8455a22f739b003d0a3abee64a10e0968769caf6fa72"
+      },
+      {
+        "before": [
+          0,
+          {
+            "componentImports": [
+              "^#/ui/(divider|toggle-switch|combobox-caret)$",
+              "^#/components/features/automations/toggle-switch$"
+            ],
+            "allow": [
+              "layout"
+            ],
+            "contracts": [
+              {
+                "pattern": "^ToggleSwitch$",
+                "allow": [
+                  "layout",
+                  "opacity"
+                ]
+              },
+              {
+                "pattern": "^ComboboxCaretIcon$",
+                "allow": [
+                  "layout",
+                  "text-color"
+                ],
+                "message": "Keep caret classes to layout and text color; the SVG owns its appearance."
+              },
+              {
+                "pattern": "^ComboboxCaret(Button|Inline)$",
+                "allow": [
+                  "layout",
+                  "text-color"
+                ],
+                "deny": [
+                  "rotate-*"
+                ],
+                "message": "Use isOpen for caret rotation; keep caller classes to layout and text color."
+              }
+            ]
+          }
+        ],
+        "after": [
+          0,
+          {
+            "componentImports": [
+              "^#/ui/(divider|toggle-switch|combobox-caret|context-menu|help-link)$",
+              "^#/components/features/automations/toggle-switch$"
+            ],
+            "allow": [
+              "layout"
+            ],
+            "contracts": [
+              {
+                "pattern": "^ContextMenu$",
+                "allow": [
+                  "layout",
+                  "gap-*"
+                ],
+                "message": "Use ContextMenu variants for its surface, shape, padding and text; caller classes control placement, scrolling and row gaps."
+              },
+              {
+                "pattern": "^HelpLink$",
+                "allow": [
+                  "layout",
+                  "text-color"
+                ],
+                "message": "Use HelpLink size for typography; keep caller classes to layout and text color, including suffix text."
+              },
+              {
+                "pattern": "^ToggleSwitch$",
+                "allow": [
+                  "layout",
+                  "opacity"
+                ]
+              },
+              {
+                "pattern": "^ComboboxCaretIcon$",
+                "allow": [
+                  "layout",
+                  "text-color"
+                ],
+                "message": "Keep caret classes to layout and text color; the SVG owns its appearance."
+              },
+              {
+                "pattern": "^ComboboxCaret(Button|Inline)$",
+                "allow": [
+                  "layout",
+                  "text-color"
+                ],
+                "deny": [
+                  "rotate-*"
+                ],
+                "message": "Use isOpen for caret rotation; keep caller classes to layout and text color."
+              }
+            ]
+          }
+        ],
+        "count": 14,
+        "pathExamples": [
+          "src/ui/combobox-caret.tsx",
+          "src/ui/context-menu.tsx",
+          "src/ui/divider.tsx",
+          "src/ui/dropdown/clear-button.tsx",
+          "src/ui/dropdown/dropdown-input.tsx"
+        ],
+        "changedPathSHA256": "26a8b339f1a45daa336ae38beaa527f3350813665cad2bc7b3c9223271214839"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "format",
+      "returncode": 0,
+      "cmd": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "__tests__/scripts/restyle-lint.test.ts",
+        "eslint.config.js"
+      ]
+    },
+    {
+      "name": "i18n",
+      "returncode": 0,
+      "cmd": [
+        "npm",
+        "run",
+        "make-i18n"
+      ]
+    },
+    {
+      "name": "guards",
+      "returncode": 0,
+      "cmd": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "__tests__/scripts/arbitrary-values-lint.test.ts",
+        "__tests__/scripts/inline-styles-lint.test.ts",
+        "__tests__/scripts/raw-colors-lint.test.ts",
+        "__tests__/scripts/restyle-lint.test.ts",
+        "--maxWorkers=2"
+      ]
+    },
+    {
+      "name": "lint",
+      "returncode": 0,
+      "cmd": [
+        "npm",
+        "run",
+        "lint"
+      ]
+    }
+  ],
+  "cliProof": {
+    "filename": "src/routes/new-menu-owner.tsx",
+    "source": "import { ContextMenu } from \"#/ui/context-menu\";\nexport function Probe() {\n  return <ContextMenu className=\"p-4\" />;\n}\n",
+    "runs": [
+      {
+        "label": "before",
+        "exitCode": 0
+      },
+      {
+        "label": "after",
+        "exitCode": 1
+      }
+    ]
+  },
+  "testCount": 188,
+  "existingWarnings": 24,
+  "newDependencies": false,
+  "verificationSkillChanged": false
+}

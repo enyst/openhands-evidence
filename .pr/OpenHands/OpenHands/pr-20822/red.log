@@ -1,0 +1,44 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vitest.node-suites" without a file extension (vite.config.ts:13:34). Add the file extension
+  - import "./vitest.fork-suites" without a file extension (vite.config.ts:14:34). Add the file extension
+  - import "./src/styles/agent-server-ui-style-scope" without a file extension (vite.config.ts:18:8). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 <worktree>
+
+ ❯ |node-forks| __tests__/scripts/restyle-lint.test.ts (19 tests | 1 failed) 1686ms
+   ❯ Menu and help-link appearance contracts (2)
+     × keeps placement, scrolling, row gaps and help text colors public while rejecting appearance overrides 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node-forks| __tests__/scripts/restyle-lint.test.ts > Menu and help-link appearance contracts > keeps placement, scrolling, row gaps and help text colors public while rejecting appearance overrides
+AssertionError: expected Set{} to deeply equal Set{ 1, 2, 4, 5, 6 }
+
+- Expected
++ Received
+
+- Set {
+-   1,
+-   2,
+-   4,
+-   5,
+-   6,
+- }
++ Set {}
+
+ ❯ __tests__/scripts/restyle-lint.test.ts:357:59
+    355|     expect(result.fatalErrorCount).toBe(0);
+    356|     const findings = result.messages.filter(({ ruleId }) => ruleId ===…
+    357|     expect(new Set(findings.map(({ line }) => line - 4))).toEqual(new …
+       |                                                           ^
+    358|     expect(findings.every(({ severity }) => severity === 2)).toBe(true…
+    359|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  08:00:43
+   Duration  1.91s (tests 93%, import 6%, transform 1%)

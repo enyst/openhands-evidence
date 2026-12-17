@@ -1,0 +1,146 @@
+{
+  "repository": "OpenHands/OpenHands",
+  "pr": "https://github.com/OpenHands/OpenHands/pull/20823",
+  "issue": "https://github.com/OpenHands/OpenHands/issues/20820",
+  "base": "600819f5ebcd99d6bdc63421817b6f2c40c36981",
+  "head": "bd6d556b6f8886ee856d952f614e96b1ce23e491",
+  "date": "2026-12-17",
+  "sourceSHA256": {
+    ".agents/skills/frontend-development/references/guide.md": "c610081a654ffd1dba44c567a64feed1bf26b22f67d0ed88f579f43d3768df7c",
+    "__tests__/scripts/restyle-lint.test.ts": "3a51b4d1f3e1d546901b2dbd3b76416b622a673c52143c09d03a352b2c158583",
+    "eslint.config.js": "9309102a33a256feecadaf96214a9e73e4417480ce6ef4d61f3ae5a2833cd1c5"
+  },
+  "scope": {
+    "base": "600819f5ebcd99d6bdc63421817b6f2c40c36981",
+    "target": "shadcn/no-unknown-classes",
+    "trackedSourceFiles": 1671,
+    "trackedPathSHA256": "d996e1ae2adc0640fd6017962aebcd95b877f69fca89eecf2d313a5742b07bed",
+    "changedConfigs": 1671,
+    "nonTargetChanges": 0,
+    "downgrades": 0,
+    "recipeFiles": [
+      "src/utils/dropdown-classes.ts",
+      "src/utils/extension-module-card-classes.ts",
+      "src/utils/form-control-classes.ts",
+      "src/utils/hover-reveal-classes.ts",
+      "src/utils/mobile-top-bar-icon-button-classes.ts",
+      "src/utils/modal-classes.ts",
+      "src/utils/pill-toggle-classes.ts",
+      "src/utils/settings-like-page-layout-classes.ts",
+      "src/utils/settings-list-classes.ts",
+      "src/utils/status-tone-classes.ts"
+    ],
+    "changedConfigGroups": [
+      {
+        "before": [
+          2,
+          {
+            "allow": [
+              "environment-switch-overlay",
+              "conversation-overview-diffs-git-action"
+            ]
+          }
+        ],
+        "after": [
+          2
+        ],
+        "count": 1670,
+        "pathExamples": [
+          "src/api/acp-service/acp-service.api.ts",
+          "src/api/agent-canvas-updates.test.ts",
+          "src/api/agent-canvas-updates.ts",
+          "src/api/agent-profiles-service/agent-profiles-service.api.ts",
+          "src/api/agent-profiles-service/profile-behavior.ts"
+        ],
+        "changedPathSHA256": "77642476c1f6ef545d0c22f4b4c56b5f8602cf5147b1e1385a0a38f102eebe49"
+      },
+      {
+        "before": [
+          2,
+          {
+            "allow": [
+              "environment-switch-overlay",
+              "conversation-overview-diffs-git-action"
+            ]
+          }
+        ],
+        "after": [
+          2,
+          {
+            "allow": [
+              "conversation-overview-diffs-git-action"
+            ]
+          }
+        ],
+        "count": 1,
+        "pathExamples": [
+          "src/components/features/conversation/conversation-overview-diffs-row.tsx"
+        ],
+        "changedPathSHA256": "09c136b29bc7594ea82fc7755e3c3813b3a1afe3539b5082ee8aef475a22a8c9"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "format",
+      "returncode": 0,
+      "cmd": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "__tests__/scripts/restyle-lint.test.ts",
+        "eslint.config.js"
+      ]
+    },
+    {
+      "name": "i18n",
+      "returncode": 0,
+      "cmd": [
+        "npm",
+        "run",
+        "make-i18n"
+      ]
+    },
+    {
+      "name": "guards",
+      "returncode": 0,
+      "cmd": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "__tests__/scripts/arbitrary-values-lint.test.ts",
+        "__tests__/scripts/inline-styles-lint.test.ts",
+        "__tests__/scripts/raw-colors-lint.test.ts",
+        "__tests__/scripts/restyle-lint.test.ts",
+        "--maxWorkers=2"
+      ]
+    },
+    {
+      "name": "lint",
+      "returncode": 0,
+      "cmd": [
+        "npm",
+        "run",
+        "lint"
+      ]
+    }
+  ],
+  "cliProof": {
+    "filename": "src/routes/new-selector-owner.tsx",
+    "source": "export function Probe() {\n  return <div className=\"conversation-overview-diffs-git-action\" />;\n}\n",
+    "runs": [
+      {
+        "label": "before",
+        "exitCode": 0
+      },
+      {
+        "label": "after",
+        "exitCode": 1
+      }
+    ]
+  },
+  "testCount": 190,
+  "existingWarnings": 24,
+  "newDependencies": false,
+  "verificationSkillChanged": false
+}

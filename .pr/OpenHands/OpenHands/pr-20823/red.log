@@ -1,0 +1,42 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vitest.node-suites" without a file extension (vite.config.ts:13:34). Add the file extension
+  - import "./vitest.fork-suites" without a file extension (vite.config.ts:14:34). Add the file extension
+  - import "./src/styles/agent-server-ui-style-scope" without a file extension (vite.config.ts:18:8). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 <worktree>
+
+ ❯ |node-forks| __tests__/scripts/restyle-lint.test.ts (21 tests | 2 failed) 1701ms
+   ❯ Owner-scoped selector hooks (4)
+     × allows the non-utility selector marker only in its owner: src/routes/selector-probe.tsx 11ms
+     × allows the non-utility selector marker only in its owner: src/components/features/conversation/new-diffs-row.tsx 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node-forks| __tests__/scripts/restyle-lint.test.ts > Owner-scoped selector hooks > allows the non-utility selector marker only in its owner: src/routes/selector-probe.tsx
+ FAIL  |node-forks| __tests__/scripts/restyle-lint.test.ts > Owner-scoped selector hooks > allows the non-utility selector marker only in its owner: src/components/features/conversation/new-diffs-row.tsx
+AssertionError: expected [] to deeply equal [ 2 ]
+
+- Expected
++ Received
+
+- [
+-   2,
+- ]
++ []
+
+ ❯ __tests__/scripts/restyle-lint.test.ts:344:124
+    342|     const [result] = await eslint.lintText('export function Probe() { …
+    343|     expect(result.fatalErrorCount).toBe(0);
+    344|     expect(result.messages.filter(({ ruleId }) => ruleId === "shadcn/n…
+       |                                                                                                                            ^
+    345|   });
+    346|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 19 passed (21)
+   Start at  08:00:43
+   Duration  1.93s (tests 93%, import 6%, transform 1%)

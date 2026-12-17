@@ -1,0 +1,143 @@
+{
+  "repository": "OpenHands/OpenHands",
+  "pr": "https://github.com/OpenHands/OpenHands/pull/20824",
+  "issue": "https://github.com/OpenHands/OpenHands/issues/20821",
+  "base": "600819f5ebcd99d6bdc63421817b6f2c40c36981",
+  "head": "3d5e94a18828fa17404106b79a6e666c110ef70e",
+  "date": "2026-12-17",
+  "sourceSHA256": {
+    ".agents/skills/frontend-development/references/guide.md": "62e7b6a1d2306f1308408a1deb8b81d8a790f67e7bcc8705eb899da00025442f",
+    "__tests__/scripts/arbitrary-values-lint.test.ts": "04901a2349b488ddac71cc7cc1dbbe53dd0f0a7fbfcb9141f11c3b2462fc8144",
+    "eslint.config.js": "0333a6c9577facdbe210276ff693c9bc4f041ec01cd89a71f8952a84a4079da4",
+    "src/tailwind.css": "b794821215750e46aecb21fe94be3cfb0304bea6e4dfa506430c679bfc33399c",
+    "src/utils/extension-module-card-classes.ts": "1d940eea0fae10e90e21feda6d0f2443cd9a0bfe498cf82ca2c67d3dddd22b25",
+    "src/utils/settings-like-page-layout-classes.ts": "a332234b3cb15fbc46f39a7880da7eb1b9d39c162e6d6b1be479db0c2d1edde0",
+    "vitest.fork-suites.ts": "72acdaf74e721876d342ca53ce1bbdbcdd4739390b7601b6e2325fcea5636b73",
+    "__tests__/themes/shared-recipes.test.ts": "f43d7e0be21b79484986113521e7a75dd962b664297d4fa18be78501fd55c6f6"
+  },
+  "scope": {
+    "base": "600819f5ebcd99d6bdc63421817b6f2c40c36981",
+    "target": "shadcn/no-arbitrary-values",
+    "trackedSourceFiles": 1671,
+    "trackedPathSHA256": "d996e1ae2adc0640fd6017962aebcd95b877f69fca89eecf2d313a5742b07bed",
+    "changedConfigs": 2,
+    "nonTargetChanges": 0,
+    "downgrades": 0,
+    "recipeFiles": [
+      "src/utils/dropdown-classes.ts",
+      "src/utils/extension-module-card-classes.ts",
+      "src/utils/form-control-classes.ts",
+      "src/utils/hover-reveal-classes.ts",
+      "src/utils/mobile-top-bar-icon-button-classes.ts",
+      "src/utils/modal-classes.ts",
+      "src/utils/pill-toggle-classes.ts",
+      "src/utils/settings-like-page-layout-classes.ts",
+      "src/utils/settings-list-classes.ts",
+      "src/utils/status-tone-classes.ts"
+    ],
+    "changedConfigGroups": [
+      {
+        "before": [
+          2
+        ],
+        "after": [
+          2,
+          {
+            "scanAllStrings": true
+          }
+        ],
+        "count": 2,
+        "pathExamples": [
+          "src/utils/extension-module-card-classes.ts",
+          "src/utils/settings-like-page-layout-classes.ts"
+        ],
+        "changedPathSHA256": "70557d48ce7bf63fc66740ecfab1612d80fe81b24cbcdadaa76a9f66ac300777"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "format",
+      "returncode": 0,
+      "cmd": [
+        "node",
+        "node_modules/prettier/bin/prettier.cjs",
+        "--write",
+        "__tests__/scripts/arbitrary-values-lint.test.ts",
+        "eslint.config.js",
+        "src/tailwind.css",
+        "src/utils/extension-module-card-classes.ts",
+        "src/utils/settings-like-page-layout-classes.ts",
+        "vitest.fork-suites.ts",
+        "__tests__/themes/shared-recipes.test.ts"
+      ]
+    },
+    {
+      "name": "i18n",
+      "returncode": 0,
+      "cmd": [
+        "npm",
+        "run",
+        "make-i18n"
+      ]
+    },
+    {
+      "name": "guards",
+      "returncode": 0,
+      "cmd": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "__tests__/scripts/arbitrary-values-lint.test.ts",
+        "__tests__/scripts/inline-styles-lint.test.ts",
+        "__tests__/scripts/raw-colors-lint.test.ts",
+        "__tests__/scripts/restyle-lint.test.ts",
+        "__tests__/themes/shared-recipes.test.ts",
+        "__tests__/components/features/settings/settings-layout.test.tsx",
+        "__tests__/themes/color-themes.test.tsx",
+        "--maxWorkers=2"
+      ]
+    },
+    {
+      "name": "lint",
+      "returncode": 0,
+      "cmd": [
+        "npm",
+        "run",
+        "lint"
+      ]
+    }
+  ],
+  "cliProof": {
+    "filename": "src/utils/extension-module-card-classes.ts",
+    "source": "export const recipe = \"w-[137px]\";\n",
+    "runs": [
+      {
+        "label": "before",
+        "exitCode": 0
+      },
+      {
+        "label": "after",
+        "exitCode": 1
+      }
+    ]
+  },
+  "testCount": 225,
+  "existingWarnings": 24,
+  "newDependencies": false,
+  "verificationSkillChanged": false,
+  "live": {
+    "baseline": "600819f5ebcd99d6bdc63421817b6f2c40c36981",
+    "head": "3d5e94a18828fa17404106b79a6e666c110ef70e",
+    "backend": "Agent Server1.71.1",
+    "browser": "Google Chrome via control-openhands",
+    "model": "none; static UI, no model execution",
+    "themes": [
+      "Paper",
+      "OpenHands-Neutral"
+    ],
+    "layoutBeforeEqualsAfter": true,
+    "darkBeforeAfterPNGEqual": true,
+    "phoneBeforeAfterPNGEqual": true
+  }
+}
