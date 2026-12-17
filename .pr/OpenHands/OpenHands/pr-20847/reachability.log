@@ -1,0 +1,29 @@
+$ git grep -n confirmExitConversationModalVisible\|setConfirmExitConversationModalVisible c4c494a0bbb8472da8a44802b2c454f6c502dedc -- src
+c4c494a0bbb8472da8a44802b2c454f6c502dedc:src/components/features/conversation-panel/conversation-panel.tsx:151:    confirmExitConversationModalVisible,
+c4c494a0bbb8472da8a44802b2c454f6c502dedc:src/components/features/conversation-panel/conversation-panel.tsx:152:    setConfirmExitConversationModalVisible,
+c4c494a0bbb8472da8a44802b2c454f6c502dedc:src/components/features/conversation-panel/conversation-panel.tsx:2030:      {confirmExitConversationModalVisible && (
+c4c494a0bbb8472da8a44802b2c454f6c502dedc:src/components/features/conversation-panel/conversation-panel.tsx:2035:          onClose={() => setConfirmExitConversationModalVisible(false)}
+c4c494a0bbb8472da8a44802b2c454f6c502dedc:src/components/features/conversation-panel/conversation-panel.tsx:2036:          onCancel={() => setConfirmExitConversationModalVisible(false)}
+
+exit=0
+
+$ git grep -n exit-conversation-modal c4c494a0bbb8472da8a44802b2c454f6c502dedc -- src
+c4c494a0bbb8472da8a44802b2c454f6c502dedc:src/components/features/conversation-panel/conversation-panel.tsx:25:import { ExitConversationModal } from "./exit-conversation-modal";
+
+exit=0
+
+$ git grep -n exit-conversation-modal\|confirmExitConversationModalVisible\|setConfirmExitConversationModalVisible 3051a2337ddb6df0866692b540361758b01ca960 -- src
+
+exit=1
+
+
+Selected baseline state initializer lines (numbered source excerpt):
+148:   const [confirmStopModalVisible, setConfirmStopModalVisible] =
+149:     React.useState(false);
+150:   const [
+151:     confirmExitConversationModalVisible,
+152:     setConfirmExitConversationModalVisible,
+153:   ] = React.useState(false);
+154:   const [confirmDeleteAllVisible, setConfirmDeleteAllVisible] =
+155:     React.useState(false);
+156:   const [deleteAllPreparation, setDeleteAllPreparation] = React.useState<

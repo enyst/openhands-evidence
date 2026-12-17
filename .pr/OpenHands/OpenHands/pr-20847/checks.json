@@ -1,0 +1,48 @@
+[
+  {
+    "name": "format",
+    "returncode": 0,
+    "cmd": [
+      "node",
+      "node_modules/prettier/bin/prettier.cjs",
+      "--write",
+      "__tests__/scripts/arbitrary-values-lint.test.ts",
+      "eslint.config.js",
+      "src/components/features/conversation-panel/conversation-panel.tsx"
+    ]
+  },
+  {
+    "name": "i18n",
+    "returncode": 0,
+    "cmd": [
+      "npm",
+      "run",
+      "make-i18n"
+    ]
+  },
+  {
+    "name": "guards",
+    "returncode": 0,
+    "cmd": [
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "__tests__/scripts/arbitrary-values-lint.test.ts",
+      "__tests__/scripts/inline-styles-lint.test.ts",
+      "__tests__/scripts/raw-colors-lint.test.ts",
+      "__tests__/scripts/restyle-lint.test.ts",
+      "__tests__/components/features/conversation-panel/conversation-panel-actions.test.tsx",
+      "__tests__/components/features/conversation-panel/local-new-conversation-menu.test.tsx",
+      "--maxWorkers=2"
+    ]
+  },
+  {
+    "name": "lint",
+    "returncode": 0,
+    "cmd": [
+      "npm",
+      "run",
+      "lint"
+    ]
+  }
+]
