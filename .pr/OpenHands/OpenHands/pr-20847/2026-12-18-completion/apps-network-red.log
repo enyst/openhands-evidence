@@ -1,0 +1,43 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./vitest.node-suites" without a file extension (vite.config.ts:13:34). Add the file extension
+  - import "./vitest.fork-suites" without a file extension (vite.config.ts:14:34). Add the file extension
+  - import "./src/styles/agent-server-ui-style-scope" without a file extension (vite.config.ts:18:8). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v5.1.2 <checkout>
+
+ ❯ |forks| __tests__/components/features/skills/extensions-mobile-hub.test.tsx (7 tests | 1 failed) 553ms
+   ❯ ExtensionsMobileHub (7)
+     ❯ cloud backend (2)
+       × shows the Apps item on an instance that serves organization-approved Apps 491ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |forks| __tests__/components/features/skills/extensions-mobile-hub.test.tsx > ExtensionsMobileHub > cloud backend > shows the Apps item on an instance that serves organization-approved Apps
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array []
+
+
+Number of calls: 1
+
+ ❯ __tests__/components/features/skills/extensions-mobile-hub.test.tsx:186:33
+    184|       ).not.toBeInTheDocument();
+    185|       server.events.removeListener("request:unhandled", observeUnhandl…
+    186|       expect(unhandledApps).not.toHaveBeenCalled();
+       |                                 ^
+    187|     });
+    188|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  02:00:18
+   Duration  2.20s (import 33%, tests 26%, setup 18%, environment 16%, transform 7%)
+
