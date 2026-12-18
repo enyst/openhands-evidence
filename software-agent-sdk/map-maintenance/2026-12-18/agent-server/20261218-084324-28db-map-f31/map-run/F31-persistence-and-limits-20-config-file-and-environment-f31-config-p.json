@@ -1,0 +1,17 @@
+{
+  "file": "F31-persistence-and-limits.md",
+  "bullet": "Config file and environment (`F31.config-precedence`).",
+  "ids": [
+    "F31.config-precedence"
+  ],
+  "line": 657,
+  "script": "control-agent-server restart --reset-config --config-json '{\"lease_ttl_seconds\": 30}'\ncontrol-agent-server config | jq -e '.config_file.lease_ttl_seconds == 30 and .server_env.OH_LEASE_TTL_SECONDS == null'\nP1=$(control-agent-server conversation start --tools none --no-autotitle --print-id)\nNOW=$(date +%s)\ncontrol-agent-server state cat owner_lease.json --conversation \"$P1\" --check expires_at gt \"$((NOW + 25))\" --check expires_at le \"$((NOW + 31))\"\ncontrol-agent-server restart --env OH_LEASE_TTL_SECONDS=90\ncontrol-agent-server config | jq -e '.config_file.lease_ttl_seconds == 30 and .server_env.OH_LEASE_TTL_SECONDS == \"90\"'\nP2=$(control-agent-server conversation start --tools none --no-autotitle --print-id)\nNOW=$(date +%s)\ncontrol-agent-server state cat owner_lease.json --conversation \"$P2\" --check expires_at gt \"$((NOW + 85))\" --check expires_at le \"$((NOW + 91))\"\n",
+  "exit_code": 0,
+  "elapsed_ms": 19162,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"run\": \"/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/agent-server/20261218-084324-28db-map-f31\",\n  \"url\": \"http://127.0.0.1:34559\",\n  \"rotated_key\": false,\n  \"hard\": false,\n  \"rotated_secret_key\": false,\n  \"kept_previous_secret_key\": false,\n  \"ready_ms\": 5833,\n  \"ready_path\": \"/ready\"\n}\ntrue\n{\n  \"ok\": true,\n  \"path\": \"owner_lease.json\",\n  \"bytes\": 177,\n  \"mode\": \"0o644\",\n  \"content\": {\n    \"owner_instance_id\": \"d34619d83d264a0a84b1ee56034d9f58\",\n    \"generation\": 1,\n    \"expires_at\": 1797583820.1308587,\n    \"owner_host\": \"vm\",\n    \"owner_pid\": 1908,\n    \"owner_started_at\": \"176156\"\n  },\n  \"checks\": [\n    {\n      \"check\": \"expires_at gt 1797583815\",\n      \"ok\": true,\n      \"actual\": \"1797583820.1308587\"\n    },\n    {\n      \"check\": \"expires_at le 1797583821\",\n      \"ok\": true,\n      \"actual\": \"1797583820.1308587\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"run\": \"/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/agent-server/20261218-084324-28db-map-f31\",\n  \"url\": \"http://127.0.0.1:34559\",\n  \"rotated_key\": false,\n  \"hard\": false,\n  \"rotated_secret_key\": false,\n  \"kept_previous_secret_key\": false,\n  \"ready_ms\": 6832,\n  \"ready_path\": \"/ready\"\n}\ntrue\n{\n  \"ok\": true,\n  \"path\": \"owner_lease.json\",\n  \"bytes\": 177,\n  \"mode\": \"0o644\",\n  \"content\": {\n    \"owner_instance_id\": \"a180a6d1ea7d40cbb0d48dae2ff8649b\",\n    \"generation\": 1,\n    \"expires_at\": 1797583890.0877173,\n    \"owner_host\": \"vm\",\n    \"owner_pid\": 1981,\n    \"owner_started_at\": \"177055\"\n  },\n  \"checks\": [\n    {\n      \"check\": \"expires_at gt 1797583885\",\n      \"ok\": true,\n      \"actual\": \"1797583890.0877173\"\n    },\n    {\n      \"check\": \"expires_at le 1797583891\",\n      \"ok\": true,\n      \"actual\": \"1797583890.0877173\"\n    }\n  ]\n}\n",
+  "stderr": ""
+}

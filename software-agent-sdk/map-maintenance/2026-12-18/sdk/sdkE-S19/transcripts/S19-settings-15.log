@@ -1,0 +1,135 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S19/profile_permission_level \
+  --check old_payload_level eq null --check old_payload_sandbox eq null \
+  --check variants.openhands.level eq qa-s19-workspace-write --check variants.openhands.sandbox eq null \
+  --check variants.openhands.dumped_level eq qa-s19-workspace-write --check variants.openhands.round_trip eq true \
+  --check variants.acp.type eq ACPAgentProfile --check variants.acp.level eq qa-s19-workspace-write \
+  --check variants.acp.sandbox eq null --check variants.acp.round_trip eq true \
+  --check refused.empty eq string_too_short --check refused.number eq string_type \
+  --check store.level eq qa-s19-workspace-write --check store.sandbox eq null --check store.on_disk eq 1 \
+  --check resolve.same_settings eq true --check resolve.settings_mention_level eq false
+{
+  "ok": true,
+  "old_payload_level": null,
+  "old_payload_sandbox": null,
+  "variants": {
+    "openhands": {
+      "type": "OpenHandsAgentProfile",
+      "level": "qa-s19-workspace-write",
+      "sandbox": null,
+      "dumped_level": "qa-s19-workspace-write",
+      "round_trip": true
+    },
+    "acp": {
+      "type": "ACPAgentProfile",
+      "level": "qa-s19-workspace-write",
+      "sandbox": null,
+      "dumped_level": "qa-s19-workspace-write",
+      "round_trip": true
+    }
+  },
+  "refused": {
+    "empty": "string_too_short",
+    "number": "string_type"
+  },
+  "store": {
+    "level": "qa-s19-workspace-write",
+    "sandbox": null,
+    "on_disk": 1
+  },
+  "resolve": {
+    "same_settings": true,
+    "settings_mention_level": false
+  },
+  "_exit": 0,
+  "_seconds": 4.7,
+  "checks": [
+    {
+      "check": "old_payload_level eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "old_payload_sandbox eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "variants.openhands.level eq qa-s19-workspace-write",
+      "ok": true,
+      "actual": "qa-s19-workspace-write"
+    },
+    {
+      "check": "variants.openhands.sandbox eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "variants.openhands.dumped_level eq qa-s19-workspace-write",
+      "ok": true,
+      "actual": "qa-s19-workspace-write"
+    },
+    {
+      "check": "variants.openhands.round_trip eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "variants.acp.type eq ACPAgentProfile",
+      "ok": true,
+      "actual": "ACPAgentProfile"
+    },
+    {
+      "check": "variants.acp.level eq qa-s19-workspace-write",
+      "ok": true,
+      "actual": "qa-s19-workspace-write"
+    },
+    {
+      "check": "variants.acp.sandbox eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "variants.acp.round_trip eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "refused.empty eq string_too_short",
+      "ok": true,
+      "actual": "string_too_short"
+    },
+    {
+      "check": "refused.number eq string_type",
+      "ok": true,
+      "actual": "string_type"
+    },
+    {
+      "check": "store.level eq qa-s19-workspace-write",
+      "ok": true,
+      "actual": "qa-s19-workspace-write"
+    },
+    {
+      "check": "store.sandbox eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "store.on_disk eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "resolve.same_settings eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "resolve.settings_mention_level eq false",
+      "ok": true,
+      "actual": "false"
+    }
+  ]
+}
+
+[exit 0 after 5s]

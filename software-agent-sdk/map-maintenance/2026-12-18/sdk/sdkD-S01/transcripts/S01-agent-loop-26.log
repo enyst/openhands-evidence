@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --env MAX_ITERATIONS=2 --env PHASE_MAX_ITERATIONS=15 --expect-output EXAMPLE_COST -- python examples/01_standalone_sdk/31_iterative_refinement.py
+{
+  "exit": 0,
+  "seconds": 70.7,
+  "result": null,
+  "stdout_tail": "od split |\n| Completeness | 23/25 | All COBOL constructs present are converted with correct\ntype/range modelling (`PIC 9(11)`\u2192`long`+bound, `PIC S9(13)V99`\u2192`BigDecimal`); \nonly picture-clause rendering and numeric truncation semantics are missing |\n| Best Practices | 22/25 | Good constructor injection of `Scanner`, but \n`System.out` is hard-wired, no setters exist for status/balance/name so the \ndisplay branch can't be tested with real data, a broad `catch \n(RuntimeException)` swallows I/O errors, and no unit tests accompany the \nconversion |\n\n**File Score: 91/100 \u2192 Average 91.0/100 \u2192 Recommendation: PASS**\n\nTop priorities: (1) reproduce fixed-width `PIC` output formatting, (2) inject an\noutput sink and add state setters + JUnit tests, (3) distinguish malformed input\nfrom a genuine zero account number and stop swallowing generic \n`RuntimeException`.\n\nTokens: \u2191 input 15.75K (total 76.35K) \u2022 cache hit 89.39% (total 87.18%) \u2022  \nreasoning 0 (total 2.57K) \u2022 \u2193 output 423 (total 5.66K) \u2022 $ (total 0.0101)\n\nCritique phase complete.\n\nCurrent Score: 91.0%\n\n\u2713 Quality threshold (90.0%) met!\n\n================================================================================\nITERATIVE REFINEMENT COMPLETE\n================================================================================\nTotal iterations: 1\nFinal score: 91.0%\nWorkspace: /tmp/tmpngonuw0a\n\nCreated Java files:\n  - CBACT01C.java\n\nFinal critique report: /tmp/tmpngonuw0a/critiques/critique_report.md\n\nEXAMPLE_COST: 0.018322176000000003\n",
+  "stderr_tail": "[12/18/26 08:33:57] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n[12/18/26 08:34:26] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 71s]

@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output EXAMPLE_COST -- python examples/01_standalone_sdk/02_custom_tools.py
+{
+  "exit": 0,
+  "seconds": 25.3,
+  "result": null,
+  "stdout_tail": "'assistant' content=[TextContent(cache_prompt=False, type='text', text='')] attempt_id=None tool_calls=[MessageToolCall(id='call_00_J615YAUV84ghUC2Pv0sn8372', attempt_id='59c348b248dd4946a5554c1c\nMessage 25: role='tool' content=[TextContent(cache_prompt=False, type='text', text='total 32\\ndrwxr-xr-x 7 root root 4096 Dec 18 09:07 .\\ndrwxr-xr-x 3 root root 4096 Dec 18 09:07 ..\\ndrwxr-xr-x 2 root root 4096 D\nMessage 26: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='Let me double-check the workspace directory specifically, since the file was created there via the editor.')] attempt_id=No\nMessage 27: role='tool' content=[TextContent(cache_prompt=False, type='text', text='total 12\\ndrwxr-xr-x 2 root root 4096 Dec 18 09:07 .\\ndrwxr-xr-x 7 root root 4096 Dec 18 09:07 ..\\n-rw------- 1 root root  395 D\nMessage 28: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='The file was actually in `workspace/`. Let me remove it there.')] attempt_id=None tool_calls=[MessageToolCall(id='call_00_8\nMessage 29: role='tool' content=[TextContent(cache_prompt=False, type='text', text='--- workspace after ---\\ntotal 8\\ndrwxr-xr-x 2 root root 4096 Dec 18 09:07 .\\ndrwxr-xr-x 7 root root 4096 Dec 18 09:07 ..\\n--- f\nMessage 30: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='Deleted. \u2705\\n\\nA small correction on my first attempt: the file was located at `workspace/class_search_summary.txt`, not in \nEXAMPLE_COST: 0.007562688\n",
+  "stderr_tail": "[12/18/26 09:07:34] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 26s]

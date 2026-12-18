@@ -1,0 +1,92 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk program S02/api_compliance \
+  --check patterns len-eq 8 --check rejections_typed eq true \
+  --check results.unmatched_tool_use.error_type eq LLMMalformedConversationHistoryError
+{
+  "ok": true,
+  "model": "deepseek/deepseek-flash",
+  "patterns": [
+    "duplicate_tool_call_id",
+    "interleaved_assistant_message",
+    "interleaved_user_message",
+    "parallel_missing_result",
+    "parallel_wrong_order",
+    "unmatched_tool_result",
+    "unmatched_tool_use",
+    "wrong_tool_call_id"
+  ],
+  "results": {
+    "unmatched_tool_use": {
+      "response_type": "rejected",
+      "error_type": "LLMMalformedConversationHistoryError",
+      "error": "litellm.BadRequestError: DeepseekException - {\"error\":{\"message\":\"An assistant message with 'tool_calls' must be followed by tool messages responding to each 'tool_call_id'. (insufficient tool messages following tool_calls message) (request_id: c266f8d4-ed57-44fc-8807-1d4575a0f91c)\",\"type\":\"invalid_"
+    },
+    "unmatched_tool_result": {
+      "response_type": "rejected",
+      "error_type": "LLMMalformedConversationHistoryError",
+      "error": "litellm.BadRequestError: DeepseekException - {\"error\":{\"message\":\"Messages with role 'tool' must be a response to a preceding message with 'tool_calls' (request_id: bf441c19-202c-4770-8d3d-b87c6ca6b425)\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    "interleaved_user_message": {
+      "response_type": "rejected",
+      "error_type": "LLMMalformedConversationHistoryError",
+      "error": "litellm.BadRequestError: DeepseekException - {\"error\":{\"message\":\"An assistant message with 'tool_calls' must be followed by tool messages responding to each 'tool_call_id'. (insufficient tool messages following tool_calls message) (request_id: fc0e069f-36a7-47a6-b473-85b914cb204a)\",\"type\":\"invalid_"
+    },
+    "interleaved_assistant_message": {
+      "response_type": "rejected",
+      "error_type": "LLMMalformedConversationHistoryError",
+      "error": "litellm.BadRequestError: DeepseekException - {\"error\":{\"message\":\"An assistant message with 'tool_calls' must be followed by tool messages responding to each 'tool_call_id'. (insufficient tool messages following tool_calls message) (request_id: 915c50b5-ecee-480d-a739-f6ab20d5b1d6)\",\"type\":\"invalid_"
+    },
+    "duplicate_tool_call_id": {
+      "response_type": "rejected",
+      "error_type": "LLMMalformedConversationHistoryError",
+      "error": "litellm.BadRequestError: DeepseekException - {\"error\":{\"message\":\"Messages with role 'tool' must be a response to a preceding message with 'tool_calls' (request_id: 76dec782-a868-4de9-8953-7f6a6bdb9ac8)\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    },
+    "wrong_tool_call_id": {
+      "response_type": "rejected",
+      "error_type": "LLMMalformedConversationHistoryError",
+      "error": "litellm.BadRequestError: DeepseekException - {\"error\":{\"message\":\"An assistant message with 'tool_calls' must be followed by tool messages responding to each 'tool_call_id', The following tool_call_ids did not have response messages: call_A_ls (request_id: 913bf79f-c974-4285-8017-7899338c3b2c)\",\"typ"
+    },
+    "parallel_missing_result": {
+      "response_type": "rejected",
+      "error_type": "LLMMalformedConversationHistoryError",
+      "error": "litellm.BadRequestError: DeepseekException - {\"error\":{\"message\":\"An assistant message with 'tool_calls' must be followed by tool messages responding to each 'tool_call_id'. (insufficient tool messages following tool_calls message) (request_id: 2256a70e-961a-459e-a0f2-e0413d15cc52)\",\"type\":\"invalid_"
+    },
+    "parallel_wrong_order": {
+      "response_type": "rejected",
+      "error_type": "LLMMalformedConversationHistoryError",
+      "error": "litellm.BadRequestError: DeepseekException - {\"error\":{\"message\":\"Messages with role 'tool' must be a response to a preceding message with 'tool_calls' (request_id: 9502e065-0c2f-4b63-bc2a-e9b576a286b4)\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+    }
+  },
+  "rejected": [
+    "duplicate_tool_call_id",
+    "interleaved_assistant_message",
+    "interleaved_user_message",
+    "parallel_missing_result",
+    "parallel_wrong_order",
+    "unmatched_tool_result",
+    "unmatched_tool_use",
+    "wrong_tool_call_id"
+  ],
+  "rejections_typed": true,
+  "_exit": 0,
+  "_seconds": 8.2,
+  "checks": [
+    {
+      "check": "patterns len-eq 8",
+      "ok": true,
+      "actual": "[\"duplicate_tool_call_id\", \"interleaved_assistant_message\", \"interleaved_user_message\", \"parallel_missing_result\", \"parallel_wrong_order\", \"unmatched_tool_result\", \"unmatched_tool_use\", \"wrong_tool_ca"
+    },
+    {
+      "check": "rejections_typed eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "results.unmatched_tool_use.error_type eq LLMMalformedConversationHistoryError",
+      "ok": true,
+      "actual": "LLMMalformedConversationHistoryError"
+    }
+  ]
+}
+
+[exit 0 after 8s]

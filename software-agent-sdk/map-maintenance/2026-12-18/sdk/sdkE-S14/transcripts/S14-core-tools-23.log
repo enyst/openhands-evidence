@@ -1,0 +1,39 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec -- git init -q .
+control-sdk exec --model-env -- python examples/04_llm_specific_tools/01_gpt5_apply_patch_preset.py
+control-sdk exec --expect-output GPT5 -- ls
+control-sdk exec --model-env -- python examples/04_llm_specific_tools/02_gemini_file_tools.py
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 25.4,
+  "result": null,
+  "stdout_tail": "8\n}../openhands:\nprofiles\nprovider-connections\n\n../state:\nexec.log\n\n\ud83d\udcc1 Working directory: \n/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/sdk/sdk\nE-S14/work/S14-core-tools-23/block1/runs/20261218-083349-365885/workspace\n\ud83d\udc0d Python interpreter: /usr/local/bin/python\n\u2705 Exit code: 0\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nI explored the workspace before writing, for context:\n\n```\n$ ls -la && git log --oneline\ntotal 12\ndrwxr-xr-x 3 root root 4096 .git\nfatal: your current branch 'master' does not have any commits yet\n```\n\nThe repo root (`.../workspace`) is an initialized but empty Git repository: no \ncommits, no remotes, no README, no tracked files. So the only factual \ndescription available is of that state itself, which is what I wrote.\n\nCreated `GPT5_DEMO.txt` at the repo root:\n\n```\nThis repository is an initialized Git workspace with no commits yet.\nIt currently contains only a .git directory, with no source files, docs, or \nremote configured.\n```\n\nNote: there were no existing files to describe, so the two lines describe the \nrepository's current empty state. If you intended this to describe a specific \nproject, the actual code/remote isn't present in this workspace \u2014 tell me where \nit lives and I'll rewrite the lines to match.\n\nTokens: \u2191 input 11.34K (total 80.94K) \u2022 cache hit 95.93% (total 96.15%) \u2022  \nreasoning 74 (total 487) \u2022 \u2193 output 290 (total 1.47K) \u2022 $ (total 0.0032)\n\nEXAMPLE_COST: 0.0031615439999999996\n",
+  "stderr_tail": "[12/18/26 08:33:56] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n[12/18/26 08:33:58] WARNING  Running as root - disabling Chromium    impl.py:514\n                             sandbox (required for root). This                  \n                             reduces security isolation.                        \n",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "GPT5_DEMO.txt\n",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 20.8,
+  "result": null,
+  "stdout_tail": "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nNow delete the FACTS.txt file you just created.\n\nTokens: \u2191 input (total 55.31K) \u2022 cache hit (total 91.65%) \u2022  reasoning (total \n179) \u2022 \u2193 output (total 1.04K) \u2022 $ (total 0.0029)\n\nAgent Action \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: Delete FACTS.txt and verify removal\n\nReasoning:\nSimple: delete FACTS.txt.\n\n$ rm FACTS.txt && ls -la\n\nTokens: \u2191 input 8.96K (total 64.27K) \u2022 cache hit 97.10% (total 92.41%) \u2022  \nreasoning 7 (total 186) \u2022 \u2193 output 92 (total 1.13K) \u2022 $ (total 0.0032)\n\nObservation \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nTool: terminal\nResult:\ntotal 20\ndrwxr-xr-x 4 root root 4096 Dec 18 08:34 .\ndrwxr-xr-x 7 root root 4096 Dec 18 08:33 ..\ndrwxr-xr-x 7 root root 4096 Dec 18 08:34 .git\n-rw-r--r-- 1 root root  164 Dec 18 08:34 GPT5_DEMO.txt\ndrwxr-xr-x 3 root root 4096 Dec 18 08:34 logs\n\n\ud83d\udcc1 Working directory: \n/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/sdk/sdk\nE-S14/work/S14-core-tools-23/block1/runs/20261218-083349-365885/workspace\n\ud83d\udc0d Python interpreter: /usr/local/bin/python\n\u2705 Exit code: 0\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nDeleted `FACTS.txt`; the workspace is back to its original state (`.git`, \n`GPT5_DEMO.txt`, `logs/`).\n\nTokens: \u2191 input 9.29K (total 73.56K) \u2022 cache hit 96.50% (total 92.92%) \u2022  \nreasoning 0 (total 186) \u2022 \u2193 output 34 (total 1.17K) \u2022 $ (total 0.0034)\n\nEXAMPLE_COST: 0.0033699119999999996\n",
+  "stderr_tail": "[12/18/26 08:34:21] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 47s]

@@ -1,0 +1,61 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+CID=$(control-sdk conversation new --field id)
+control-sdk conversation send "$CID" --run \
+  --text "Using the terminal, create facts.txt containing the line 'loop ok', then finish." \
+  --check execution_status eq finished
+control-sdk exec --expect-output "loop ok" -- cat facts.txt
+control-sdk exec --model-env --expect-output "All done" -- python examples/01_standalone_sdk/01_hello_world.py
+control-sdk exec --model-env --expect-output EXAMPLE_COST -- python examples/01_standalone_sdk/28_ask_agent_example.py
+{
+  "ok": true,
+  "id": "db8a2789-9e70-47b8-b220-de2dd7cc191d",
+  "execution_status": "finished",
+  "event_count": 6,
+  "kinds": [
+    "ActionEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "Created facts.txt in the working directory containing the single line 'loop ok'.",
+  "accumulated_cost": 0.0008249519999999999,
+  "tools": [
+    "terminal",
+    "file_editor",
+    "task_tracker"
+  ],
+  "script_left": null,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    }
+  ]
+}
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "loop ok\n",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 15.9,
+  "result": null,
+  "stdout_tail": "this environment is \n/usr/local/bin/python.\ntotal 16\ndrwxr-xr-x 2 root root 4096 Dec 18 08:32 .\ndrwxr-xr-x 7 root root 4096 Dec 18 08:31 ..\n-rw------- 1 root root  304 Dec 18 08:32 FACTS.txt\n-rw-r--r-- 1 root root    8 Dec 18 08:31 facts.txt\n\n\ud83d\udcc1 Working directory: \n/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/sdk/sdk\nD-S01/work/S01-agent-loop-24/block1/runs/20261218-083138-72d1b8/workspace\n\ud83d\udc0d Python interpreter: /usr/local/bin/python\n\u2705 Exit code: 0\n\nAgent Action \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: finish: {\"message\": \"Created FACTS.txt in the workspace with three \nfacts about the project:\\n1. The project directory contains no source code \n\\u2014 its only file is facts.txt (containing \\\"loop ok\\\").\\n2. The environment \nprovides the terminal, file_editor, and task_tracker tools, with a maximum of 50\niterations per run.\\n3. The Python interpreter available is \n/usr/local/bin/python.\"}\n\nFinish with message:\nCreated FACTS.txt in the workspace with three facts about the project:\n1. The project directory contains no source code \u2014 its only file is facts.txt \n(containing \"loop ok\").\n2. The environment provides the terminal, file_editor, and task_tracker tools, \nwith a maximum of 50 iterations per run.\n3. The Python interpreter available is /usr/local/bin/python.\n\nTokens: \u2191 input 8.62K (total 45.4K) \u2022 cache hit 95.07% (total 93.89%) \u2022  \nreasoning 0 (total 294) \u2022 \u2193 output 115 (total 1.07K) \u2022 $ (total 0.0024)\n\nAll done!\n",
+  "stderr_tail": "[12/18/26 08:31:59] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 20.3,
+  "result": null,
+  "stdout_tail": " the directory is a scratch/sandbox workspace with no source code, no subdirectories, no dependencies, no config, and no entry points.\n   - Noted the permission/timestamp difference between the two files (`facts.txt` is `-rw-r--r--` from 08:31, `FACTS.txt` is `-rw-------` from 08:32).\n   - Pointed out that `FACTS.txt`'s own claim that the directory's only file is `facts.txt` is slightly stale, since `FACTS.txt` itself is now present.\n   - Suggested that if a real project was expected, the path is a nested run/scratchpad directory and I'd need the actual source tree location.\n\n**Net result:** a read-only survey and an accurate description of a nearly empty environment; nothing was implemented, tested, or changed.\n\n============================================================\nSUMMARY OF ASK_AGENT DEMONSTRATION\n============================================================\n\nQuestions and Responses:\n\n1. Q: Summarize the activity so far in 1 sentence.\n   A: No prior activity has occurred yet \u2014 this is the first message, so there's nothing to summarize beyo...\n\n2. Q: How's the progress?\n   A: Progress so far: the exploration is essentially complete, and the finding is that there isn't much o...\n\n3. Q: Have you finished running?\n   A: Yes \u2014 I'm done. The exploration is complete and no further commands are needed.\n\nWhat I found in the...\n\nFinal Question Response: In this conversation I explored the workspace and reported what I found \u2014 no code was written or mod...\nEXAMPLE_COST: 0.0020\n",
+  "stderr_tail": "[12/18/26 08:32:17] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n[12/18/26 08:32:19] WARNING  Property <class                          view.py:93\n                             'openhands.sdk.context.view.properties.t           \n                             ool_call_matching.ToolCallMatchingProper           \n                             ty'> enforced, 1 events dropped.                   \n",
+  "ok": true
+}
+
+[exit 0 after 53s]

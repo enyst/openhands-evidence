@@ -1,0 +1,17 @@
+{
+  "file": "F33-sdk-remote-client.md",
+  "bullet": "Deltas kept out of `state.events` (`F33.conversation-streaming-state`).",
+  "ids": [
+    "F33.conversation-streaming-state"
+  ],
+  "line": 1040,
+  "script": "test \"$(jq '.local.MessageEvent // 0' \"$F33/stream.json\")\" -eq \"$(control-agent-server conversation events \"$STREAM\" --kinds MessageEvent | jq .matching)\"\ncontrol-agent-server assert --json \"$F33/stream.json\" --check local.StreamingDeltaEvent missing\n",
+  "exit_code": 0,
+  "elapsed_ms": 699,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"value\": {\n    \"cid\": \"8cef8bd7-d1d1-4a8e-9966-8ca8f28e450c\",\n    \"deltas\": 38,\n    \"local\": {\n      \"MessageEvent\": 2,\n      \"SystemPromptEvent\": 1\n    },\n    \"tokens\": 38\n  },\n  \"checks\": [\n    {\n      \"check\": \"local.StreamingDeltaEvent missing\",\n      \"ok\": true,\n      \"actual\": \"null\"\n    }\n  ]\n}\n",
+  "stderr": ""
+}

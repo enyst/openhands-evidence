@@ -1,0 +1,248 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S21/acp_conversation --arg errors \
+  --check cases.auth_required.errors.0.code eq ACPAuthRequired --check cases.auth_required.status eq error \
+  --check cases.auth_required.raised contains "Authentication required" \
+  --check cases.auth_required.retry_error missing --check cases.auth_required.retry_status eq finished \
+  --check cases.missing_binary.errors.0.code eq ACPSpawnError --check cases.missing_binary.raised contains FileNotFoundError \
+  --check cases.missing_binary.errors len-eq 1 --check cases.auth_required.errors len-eq 1 \
+  --check cases.startup_timeout.errors.0.code eq ACPStartupTimeout --check cases.startup_timeout.errors len-eq 1 \
+  --check cases.startup_timeout.errors.0.detail contains "ACP startup timed out after 2s during initialize (server: " \
+  --check cases.startup_timeout.raised contains "during initialize (server: " \
+  --check cases.startup_timeout.server_starts eq 2 --check cases.startup_timeout.prompts_sent eq 0 \
+  --check cases.startup_timeout.seconds ge 3.5 --check cases.startup_timeout.seconds lt 10 \
+  --check cases.startup_stall_once.status eq finished --check cases.startup_stall_once.raised eq null \
+  --check cases.startup_stall_once.errors len-eq 0 --check cases.startup_stall_once.server_starts eq 2 \
+  --check cases.startup_stall_once.startup_retries eq 1 --check cases.startup_stall_once.prompts_sent eq 1 \
+  --check cases.startup_stall_once.finishes eq 1 --check cases.startup_stall_once.leftover_processes eq 0 \
+  --check cases.startup_timeout.leftover_processes eq 0 --check cases.auth_required.leftover_processes eq 0 \
+  --check cases.custom_tools.raised contains NotImplementedError
+{
+  "ok": true,
+  "mode": "errors",
+  "cases": {
+    "auth_required": {
+      "raised": "RequestError: Authentication required",
+      "errors": [
+        {
+          "code": "ACPAuthRequired",
+          "detail": "[-32000] Authentication required"
+        }
+      ],
+      "seconds": 0.0,
+      "status": "error",
+      "server_starts": 1,
+      "initializes": 1,
+      "prompts_sent": 0,
+      "finishes": 0,
+      "startup_retries": 0,
+      "retry_error": null,
+      "retry_status": "finished",
+      "retry_finishes": 1,
+      "leftover_processes": 0
+    },
+    "missing_binary": {
+      "raised": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/sdk/indep-S21/work/S21-acp-agent-06/block1/runs/20261218-091012-57ed41/acp/errors/no-such",
+      "errors": [
+        {
+          "code": "ACPSpawnError",
+          "detail": "[Errno 2] No such file or directory: '/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/sdk/indep-S21/work/S21-acp-agent-06/block1/runs/20261218-091012-57ed41/acp/errors/no-such-acp-binary'"
+        }
+      ],
+      "seconds": 0.0,
+      "status": "error",
+      "server_starts": 0,
+      "initializes": 0,
+      "prompts_sent": 0,
+      "finishes": 0,
+      "startup_retries": 0,
+      "leftover_processes": 0
+    },
+    "startup_timeout": {
+      "raised": "TimeoutError: ACP startup timed out after 2s during initialize (server: python) waiting for the ACP server to spawn, authenticate, and create/load a session",
+      "errors": [
+        {
+          "code": "ACPStartupTimeout",
+          "detail": "ACP startup timed out after 2s during initialize (server: python) waiting for the ACP server to spawn, authenticate, and create/load a session"
+        }
+      ],
+      "seconds": 4.0,
+      "status": "error",
+      "server_starts": 2,
+      "initializes": 2,
+      "prompts_sent": 0,
+      "finishes": 0,
+      "startup_retries": 1,
+      "leftover_processes": 0
+    },
+    "startup_stall_once": {
+      "raised": null,
+      "errors": [],
+      "seconds": 2.1,
+      "status": "finished",
+      "server_starts": 2,
+      "initializes": 2,
+      "prompts_sent": 1,
+      "finishes": 1,
+      "startup_retries": 1,
+      "leftover_processes": 0
+    },
+    "custom_tools": {
+      "raised": "NotImplementedError: ACPAgent does not support custom tools; the ACP server manages its own tools",
+      "errors": [],
+      "seconds": 0.0,
+      "status": "idle",
+      "server_starts": 0,
+      "initializes": 0,
+      "prompts_sent": 0,
+      "finishes": 0,
+      "startup_retries": 0,
+      "leftover_processes": 0
+    }
+  },
+  "_exit": 0,
+  "_seconds": 10.3,
+  "checks": [
+    {
+      "check": "cases.auth_required.errors.0.code eq ACPAuthRequired",
+      "ok": true,
+      "actual": "ACPAuthRequired"
+    },
+    {
+      "check": "cases.auth_required.status eq error",
+      "ok": true,
+      "actual": "error"
+    },
+    {
+      "check": "cases.auth_required.raised contains Authentication required",
+      "ok": true,
+      "actual": "RequestError: Authentication required"
+    },
+    {
+      "check": "cases.auth_required.retry_error missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "cases.auth_required.retry_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "cases.missing_binary.errors.0.code eq ACPSpawnError",
+      "ok": true,
+      "actual": "ACPSpawnError"
+    },
+    {
+      "check": "cases.missing_binary.raised contains FileNotFoundError",
+      "ok": true,
+      "actual": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/sdk/indep-S21/work/S21-acp-agent-06/block1/runs/20261218-091012-57ed41"
+    },
+    {
+      "check": "cases.missing_binary.errors len-eq 1",
+      "ok": true,
+      "actual": "[{\"code\": \"ACPSpawnError\", \"detail\": \"[Errno 2] No such file or directory: '/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/sdk/indep-S21/work/S21-acp-agent-06/block1/runs/202"
+    },
+    {
+      "check": "cases.auth_required.errors len-eq 1",
+      "ok": true,
+      "actual": "[{\"code\": \"ACPAuthRequired\", \"detail\": \"[-32000] Authentication required\"}]"
+    },
+    {
+      "check": "cases.startup_timeout.errors.0.code eq ACPStartupTimeout",
+      "ok": true,
+      "actual": "ACPStartupTimeout"
+    },
+    {
+      "check": "cases.startup_timeout.errors len-eq 1",
+      "ok": true,
+      "actual": "[{\"code\": \"ACPStartupTimeout\", \"detail\": \"ACP startup timed out after 2s during initialize (server: python) waiting for the ACP server to spawn, authenticate, and create/load a session\"}]"
+    },
+    {
+      "check": "cases.startup_timeout.errors.0.detail contains ACP startup timed out after 2s during initialize (server: ",
+      "ok": true,
+      "actual": "ACP startup timed out after 2s during initialize (server: python) waiting for the ACP server to spawn, authenticate, and create/load a session"
+    },
+    {
+      "check": "cases.startup_timeout.raised contains during initialize (server: ",
+      "ok": true,
+      "actual": "TimeoutError: ACP startup timed out after 2s during initialize (server: python) waiting for the ACP server to spawn, authenticate, and create/load a session"
+    },
+    {
+      "check": "cases.startup_timeout.server_starts eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "cases.startup_timeout.prompts_sent eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "cases.startup_timeout.seconds ge 3.5",
+      "ok": true,
+      "actual": "4.0"
+    },
+    {
+      "check": "cases.startup_timeout.seconds lt 10",
+      "ok": true,
+      "actual": "4.0"
+    },
+    {
+      "check": "cases.startup_stall_once.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "cases.startup_stall_once.raised eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "cases.startup_stall_once.errors len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "cases.startup_stall_once.server_starts eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "cases.startup_stall_once.startup_retries eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "cases.startup_stall_once.prompts_sent eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "cases.startup_stall_once.finishes eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "cases.startup_stall_once.leftover_processes eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "cases.startup_timeout.leftover_processes eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "cases.auth_required.leftover_processes eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "cases.custom_tools.raised contains NotImplementedError",
+      "ok": true,
+      "actual": "NotImplementedError: ACPAgent does not support custom tools; the ACP server manages its own tools"
+    }
+  ]
+}
+
+[exit 0 after 10s]

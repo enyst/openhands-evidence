@@ -1,0 +1,94 @@
+{
+  "file": "F09-model-switching-plugins.md",
+  "bullet": "ACP startup failures report once (`F09.acp-startup-failure`).",
+  "ids": [
+    "F09.acp-startup-failure"
+  ],
+  "line": 1655,
+  "script": "FS=\"$AGENT_SERVER_VERIFY_RUN/qa-f09-acp-stall\"; mkdir -p \"$FS\"\ncat > \"$FS/stall.py\" <<'PY'\nimport json, sys\nfrom pathlib import Path\ncalls = Path(sys.argv[1])\nfor line in sys.stdin:\n    with calls.open(\"a\") as f: f.write(json.loads(line).get(\"method\", \"\") + \"\\n\")\nPY\nSBODY=$(jq -cn '{agent_settings: {agent_kind: \"acp\", acp_server: \"custom\", acp_command: [\"/nonexistent/qa-f09-acp\"]}}')\nSP=$(control-agent-server conversation start --no-autotitle --body-json \"$SBODY\" --prompt 'hello' --wait --until finished,error --timeout 120 --print-id)\ncontrol-agent-server api GET \"/api/conversations/$SP\" --quiet --check execution_status eq error\ncontrol-agent-server api GET \"/api/conversations/$SP/events/search\" --query kind=ConversationErrorEvent \\\n  --check items len-eq 1 --check items.0.code eq ACPSpawnError --check items.0.detail contains /nonexistent/qa-f09-acp \\\n  --save F09.acp-startup-failure/spawn\nSTBODY=$(jq -cn --arg s \"$FS/stall.py\" --arg c \"$FS/calls\" '{agent_settings: {agent_kind: \"acp\", acp_server: \"custom\", acp_command: [\"python3\", $s, $c], acp_startup_timeout: 3}}')\nT0=$SECONDS\nST=$(control-agent-server conversation start --no-autotitle --body-json \"$STBODY\" --prompt 'hello' --wait --until finished,error --timeout 120 --print-id)\nELAPSED=$((SECONDS - T0)); test \"$ELAPSED\" -ge 6; test \"$ELAPSED\" -le 60\ncontrol-agent-server api GET \"/api/conversations/$ST\" --quiet --check execution_status eq error\ncontrol-agent-server api GET \"/api/conversations/$ST/events/search\" --query kind=ConversationErrorEvent \\\n  --check items len-eq 1 --check items.0.code eq ACPStartupTimeout \\\n  --check items.0.detail contains 'ACP startup timed out after 3s during initialize (server: custom)' \\\n  --save F09.acp-startup-failure/timeout\ntest \"$(grep -c '^initialize$' \"$FS/calls\")\" = 2\ntest \"$(grep -c '^session/new$' \"$FS/calls\" || true)\" = 0\n",
+  "exit_code": 1,
+  "elapsed_ms": 2500,
+  "failed_line": 12,
+  "failed_command": "control-agent-server api GET \"/api/conversations/$SP/events/search\" --query kind=ConversationErrorEvent --check items len-eq 1 --check items.0.code eq ACPSpawnError --check items.0.detail contains /nonexistent/qa-f09-acp --save F09.acp-startup-failure/spawn",
+  "failed_status": 1,
+  "observation": {
+    "ok": false,
+    "status": 200,
+    "request": {
+      "method": "GET",
+      "path": "/api/conversations/7aba99e1-e094-431b-8b75-e47a0fcfce39/events/search",
+      "query": [
+        [
+          "kind",
+          "ConversationErrorEvent"
+        ]
+      ],
+      "auth": "header",
+      "body": null,
+      "files": []
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-length": "774",
+        "content-type": "application/json"
+      },
+      "body": {
+        "items": [
+          {
+            "id": "a2c0918a-b2d6-4892-b129-e69ffa85f703",
+            "timestamp": "2026-12-18T08:35:10.353025+00:00",
+            "source": "agent",
+            "parent_id": "ed479d38-749a-44a4-b450-81cd19f10749",
+            "code": "ACPSpawnError",
+            "detail": "[Errno 2] No such file or directory: '/nonexistent/qa-f09-acp'",
+            "classification": {
+              "kind": "config",
+              "retryable": false,
+              "user_action": "settings"
+            },
+            "kind": "ConversationErrorEvent"
+          },
+          {
+            "id": "a2fa4a66-35fd-4ca5-981c-d91c2a1b16b8",
+            "timestamp": "2026-12-18T08:35:10.413035+00:00",
+            "source": "environment",
+            "parent_id": "a2c0918a-b2d6-4892-b129-e69ffa85f703",
+            "code": "FileNotFoundError",
+            "detail": "[Errno 2] No such file or directory: '/nonexistent/qa-f09-acp'",
+            "classification": {
+              "kind": "unknown",
+              "retryable": false,
+              "user_action": "none"
+            },
+            "kind": "ConversationErrorEvent"
+          }
+        ],
+        "next_page_id": null
+      },
+      "truncated": false
+    },
+    "elapsed_ms": 66,
+    "checks": [
+      {
+        "check": "items len-eq 1",
+        "ok": false,
+        "actual": "[{\"id\": \"a2c0918a-b2d6-4892-b129-e69ffa85f703\", \"timestamp\": \"2026-12-18T08:35:10.353025+00:00\", \"source\": \"agent\", \"parent_id\": \"ed479d38-749a-44a4-b450-81cd19f10749\", \"code\": \"ACPSpawnError\", \"detai\u2026"
+      },
+      {
+        "check": "items.0.code eq ACPSpawnError",
+        "ok": true,
+        "actual": "ACPSpawnError"
+      },
+      {
+        "check": "items.0.detail contains /nonexistent/qa-f09-acp",
+        "ok": true,
+        "actual": "[Errno 2] No such file or directory: '/nonexistent/qa-f09-acp'"
+      }
+    ],
+    "saved": "/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/agent-server/20261218-083421-2aa6-map-f09/evidence/F09.acp-startup-failure/spawn.json",
+    "hint": "failed check: items len-eq 1"
+  },
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/7aba99e1-e094-431b-8b75-e47a0fcfce39\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"4147\",\n      \"content-type\": \"application/json\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 106,\n  \"checks\": [\n    {\n      \"check\": \"execution_status eq error\",\n      \"ok\": true,\n      \"actual\": \"error\"\n    }\n  ]\n}\n{\n  \"ok\": false,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/7aba99e1-e094-431b-8b75-e47a0fcfce39/events/search\",\n    \"query\": [\n      [\n        \"kind\",\n        \"ConversationErrorEvent\"\n      ]\n    ],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"774\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"items\": [\n        {\n          \"id\": \"a2c0918a-b2d6-4892-b129-e69ffa85f703\",\n          \"timestamp\": \"2026-12-18T08:35:10.353025+00:00\",\n          \"source\": \"agent\",\n          \"parent_id\": \"ed479d38-749a-44a4-b450-81cd19f10749\",\n          \"code\": \"ACPSpawnError\",\n          \"detail\": \"[Errno 2] No such file or directory: '/nonexistent/qa-f09-acp'\",\n          \"classification\": {\n            \"kind\": \"config\",\n            \"retryable\": false,\n            \"user_action\": \"settings\"\n          },\n          \"kind\": \"ConversationErrorEvent\"\n        },\n        {\n          \"id\": \"a2fa4a66-35fd-4ca5-981c-d91c2a1b16b8\",\n          \"timestamp\": \"2026-12-18T08:35:10.413035+00:00\",\n          \"source\": \"environment\",\n          \"parent_id\": \"a2c0918a-b2d6-4892-b129-e69ffa85f703\",\n          \"code\": \"FileNotFoundError\",\n          \"detail\": \"[Errno 2] No such file or directory: '/nonexistent/qa-f09-acp'\",\n          \"classification\": {\n            \"kind\": \"unknown\",\n            \"retryable\": false,\n            \"user_action\": \"none\"\n          },\n          \"kind\": \"ConversationErrorEvent\"\n        }\n      ],\n      \"next_page_id\": null\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 66,\n  \"checks\": [\n    {\n      \"check\": \"items len-eq 1\",\n      \"ok\": false,\n      \"actual\": \"[{\\\"id\\\": \\\"a2c0918a-b2d6-4892-b129-e69ffa85f703\\\", \\\"timestamp\\\": \\\"2026-12-18T08:35:10.353025+00:00\\\", \\\"source\\\": \\\"agent\\\", \\\"parent_id\\\": \\\"ed479d38-749a-44a4-b450-81cd19f10749\\\", \\\"code\\\": \\\"ACPSpawnError\\\", \\\"detai\\u2026\"\n    },\n    {\n      \"check\": \"items.0.code eq ACPSpawnError\",\n      \"ok\": true,\n      \"actual\": \"ACPSpawnError\"\n    },\n    {\n      \"check\": \"items.0.detail contains /nonexistent/qa-f09-acp\",\n      \"ok\": true,\n      \"actual\": \"[Errno 2] No such file or directory: '/nonexistent/qa-f09-acp'\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/agent-server/20261218-083421-2aa6-map-f09/evidence/F09.acp-startup-failure/spawn.json\",\n  \"hint\": \"failed check: items len-eq 1\"\n}\n",
+  "stderr": ""
+}

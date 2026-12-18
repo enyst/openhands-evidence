@@ -1,0 +1,39 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec -- git init -q .
+control-sdk exec --model-env -- python examples/04_llm_specific_tools/01_gpt5_apply_patch_preset.py
+control-sdk exec --expect-output GPT5 -- ls
+control-sdk exec --model-env -- python examples/04_llm_specific_tools/02_gemini_file_tools.py
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 13.9,
+  "result": null,
+  "stdout_tail": "ed as a scratch area for running an agent task in \nisolation.\\n' > GPT5_DEMO.txt && cat GPT5_DEMO.txt && wc -l GPT5_DEMO.txt\n\nTokens: \u2191 input 10.02K (total 38.03K) \u2022 cache hit 95.81% (total 96.59%) \u2022  \nreasoning 85 (total 155) \u2022 \u2193 output 226 (total 595) \u2022 $ (total 0.0013)\n\nObservation \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nTool: terminal\nResult:\nThis repository is a fresh Git workspace with no commits or source files yet.\nIt is intended as a scratch area for running an agent task in isolation.\n2 GPT5_DEMO.txt\n\n\ud83d\udcc1 Working directory: \n/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/sdk/ind\nep-S14/work/S14-core-tools-24/block1/runs/20261218-090508-45d0cd/workspace\n\ud83d\udc0d Python interpreter: /usr/local/bin/python\n\u2705 Exit code: 0\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nCreated `GPT5_DEMO.txt` at the repo root with two lines:\n\n```\nThis repository is a fresh Git workspace with no commits or source files yet.\nIt is intended as a scratch area for running an agent task in isolation.\n```\n\nNote: the workspace contains only an empty `.git` directory (no commits, no \ntracked files, no README or remotes), so the descriptions are based on that \nobservation \u2014 tell me if you'd like different wording once the repo has real \ncontent.\n\nTokens: \u2191 input 10.32K (total 48.35K) \u2022 cache hit 96.74% (total 96.62%) \u2022  \nreasoning 19 (total 174) \u2022 \u2193 output 120 (total 715) \u2022 $ (total 0.0016)\n\nEXAMPLE_COST: 0.00162852\n",
+  "stderr_tail": "[12/18/26 09:05:12] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n[12/18/26 09:05:13] WARNING  Running as root - disabling Chromium    impl.py:514\n                             sandbox (required for root). This                  \n                             reduces security isolation.                        \n",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "GPT5_DEMO.txt\n",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 11.6,
+  "result": null,
+  "stdout_tail": " no source \nfiles.\n3. `GPT5_DEMO.txt` describes it as a fresh scratch workspace for an isolated \nagent task.\n\nTokens: \u2191 input 7.69K (total 28.98K) \u2022 cache hit 96.52% (total 88.78%) \u2022  \nreasoning 0 (total 44) \u2022 \u2193 output 81 (total 509) \u2022 $ (total 0.0017)\n\nMessage from User \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nNow delete the FACTS.txt file you just created.\n\nTokens: \u2191 input (total 28.98K) \u2022 cache hit (total 88.78%) \u2022  reasoning (total \n44) \u2022 \u2193 output (total 509) \u2022 $ (total 0.0017)\n\nAgent Action \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: Delete FACTS.txt and list workspace\n\n$ rm FACTS.txt && ls\n\nTokens: \u2191 input 7.79K (total 36.77K) \u2022 cache hit 96.96% (total 90.51%) \u2022  \nreasoning 0 (total 44) \u2022 \u2193 output 83 (total 592) \u2022 $ (total 0.0020)\n\nObservation \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nTool: terminal\nResult:\nGPT5_DEMO.txt  logs\n\n\ud83d\udcc1 Working directory: \n/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/sdk/ind\nep-S14/work/S14-core-tools-24/block1/runs/20261218-090508-45d0cd/workspace\n\ud83d\udc0d Python interpreter: /usr/local/bin/python\n\u2705 Exit code: 0\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nDeleted `FACTS.txt`. The workspace now contains only `GPT5_DEMO.txt` and \n`logs/`.\n\nTokens: \u2191 input 8K (total 44.77K) \u2022 cache hit 95.98% (total 91.49%) \u2022  reasoning\n0 (total 44) \u2022 \u2193 output 26 (total 618) \u2022 $ (total 0.0021)\n\nEXAMPLE_COST: 0.00213096\n",
+  "stderr_tail": "[12/18/26 09:05:26] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 26s]

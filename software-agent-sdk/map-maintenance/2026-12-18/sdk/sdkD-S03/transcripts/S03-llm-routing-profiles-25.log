@@ -1,0 +1,31 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "Same LLM instance: True" -- python examples/01_standalone_sdk/05_use_llm_registry.py
+control-sdk exec --model-env --expect-output "EXAMPLE_COST: 0" -- python examples/01_standalone_sdk/37_llm_profile_store/main.py
+control-sdk exec --model-env --env LLM_FALLBACK_MODEL_1=deepseek/deepseek-flash --env LLM_FALLBACK_MODEL_2=deepseek/deepseek-flash \
+  --expect-output "including fallbacks" -- python examples/01_standalone_sdk/39_llm_fallback.py
+{
+  "exit": 0,
+  "seconds": 7.5,
+  "result": null,
+  "stdout_tail": "ssage 0: role='system' content=[TextContent(cache_prompt=False, type='text', text='<SOUL>\\nYou are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\\n</SOUL>\\n\\n<ROLE>\\n\nMessage 1: role='user' content=[TextContent(cache_prompt=False, type='text', text=\"Please echo 'Hello!'\")] attempt_id=None tool_calls=None tool_call_id=None name=None reasoning_content=None thinking_blocks=[] re\nMessage 2: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='')] attempt_id=None tool_calls=[MessageToolCall(id='call_00_lRow8Wbb3GtjQD92jL5n3677', attempt_id='7c5f49eae7da4a9cabd60677\nMessage 3: role='tool' content=[TextContent(cache_prompt=False, type='text', text='Hello!\\n[The command completed with exit code 0.]\\n[Current working directory: /tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-\nMessage 4: role='assistant' content=[TextContent(cache_prompt=False, type='text', text='')] attempt_id=None tool_calls=[MessageToolCall(id='call_00_ET_LgNAQ8E8ptrtCWNKmeYo7902', attempt_id='11a3d679977c40babeea6\nMessage 5: role='tool' content=[TextContent(cache_prompt=False, type='text', text='Hello!')] attempt_id=None tool_calls=None tool_call_id='call_00_ET_LgNAQ8E8ptrtCWNKmeYo7902' name='finish' reasoning_content=Non\n====================================================================================================\nLLM Registry usage IDs: ['agent']\nSame LLM instance: True\nDirect completion response: Hello\nEXAMPLE_COST: 0.00043976400000000004\n",
+  "stderr_tail": "[12/18/26 08:45:00] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 4.1,
+  "result": null,
+  "stdout_tail": "Seeded profiles: ['fast.json']\nStored profiles: ['fast.json', 'creative.json']\nLoaded fast profile. usage: fast, model: gpt-5.5, temperature: 0.0.\nLoaded creative profile. usage: creative, model: deepseek/deepseek-flash, temperature: 0.9.\nAfter deletion: ['fast.json']\nEXAMPLE_COST: 0\n",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 10.1,
+  "result": null,
+  "stdout_tail": "spring(1) climbs(1) through(1) the(1) frost(1) = 5. Good.\n\nVerify file.\n\n$ cat HAIKU.txt\n\nTokens: \u2191 input 6.51K (total 18.75K) \u2022 cache hit 94.31% (total 90.81%) \u2022  \nreasoning 112 (total 196) \u2022 \u2193 output 192 (total 537) \u2022 $ (total 0.0013)\n\nObservation \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nTool: terminal\nResult:\nStorm bends the tall oak\nroots hold fast beneath the snow\nspring climbs through the frost\n\n\ud83d\udcc1 Working directory: \n/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/sdk/sdk\nD-S03/work/S03-llm-routing-profiles-25/block1/runs/20261218-084458-d2a144/worksp\nace\n\ud83d\udc0d Python interpreter: /usr/local/bin/python\n\u2705 Exit code: 0\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nWritten to `HAIKU.txt`:\n\n```\nStorm bends the tall oak\nroots hold fast beneath the snow\nspring climbs through the frost\n```\n\n(5\u20137\u20135 syllables: \"Storm bends the tall oak\" / \"roots hold fast beneath the \nsnow\" / \"spring climbs through the frost\".)\n\nTokens: \u2191 input 6.74K (total 25.48K) \u2022 cache hit 94.98% (total 91.92%) \u2022  \nreasoning 0 (total 196) \u2022 \u2193 output 64 (total 601) \u2022 $ (total 0.0015)\n\nTotal cost (including fallbacks): $0.001480\nToken usage records: 4\n  model=deepseek/deepseek-flash  prompt=5985  completion=91\n  model=deepseek/deepseek-flash  prompt=6246  completion=254\n  model=deepseek/deepseek-flash  prompt=6515  completion=192\n  model=deepseek/deepseek-flash  prompt=6738  completion=64\nEXAMPLE_COST: 0.0014797439999999999\n",
+  "stderr_tail": "[12/18/26 08:45:13] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 22s]

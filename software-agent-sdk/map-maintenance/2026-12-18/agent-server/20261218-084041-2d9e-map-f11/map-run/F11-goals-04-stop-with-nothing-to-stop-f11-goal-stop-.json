@@ -1,0 +1,17 @@
+{
+  "file": "F11-goals.md",
+  "bullet": "Stop with nothing to stop (`F11.goal-stop-noop`).",
+  "ids": [
+    "F11.goal-stop-noop"
+  ],
+  "line": 208,
+  "script": "N=$(control-agent-server api GET \"/api/conversations/$X/events/count\" --field .)\ncontrol-agent-server api POST \"/api/conversations/$X/goal/stop\" --expect 200 --check success eq true --save F11.goal-stop-noop/stop\ncontrol-agent-server api GET \"/api/conversations/$X/events/count\" --check . eq \"$N\"\ncontrol-agent-server conversation events \"$X\" --key goal --expect-count 0 --save F11.goal-stop-noop/goal-events\n",
+  "exit_code": 0,
+  "elapsed_ms": 2115,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/conversations/e4f5a834-347c-4e69-9080-9bd45085b72f/goal/stop\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"16\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"success\": true\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 75,\n  \"checks\": [\n    {\n      \"check\": \"success eq true\",\n      \"ok\": true,\n      \"actual\": \"true\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/agent-server/20261218-084041-2d9e-map-f11/evidence/F11.goal-stop-noop/stop.json\"\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/e4f5a834-347c-4e69-9080-9bd45085b72f/events/count\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"1\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": 0,\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 124,\n  \"checks\": [\n    {\n      \"check\": \". eq 0\",\n      \"ok\": true,\n      \"actual\": \"0\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"id\": \"e4f5a834-347c-4e69-9080-9bd45085b72f\",\n  \"total\": 0,\n  \"kinds\": {},\n  \"matching\": 0,\n  \"events\": [],\n  \"saved\": \"/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/agent-server/20261218-084041-2d9e-map-f11/evidence/F11.goal-stop-noop/goal-events.json\"\n}\n",
+  "stderr": ""
+}

@@ -1,0 +1,17 @@
+{
+  "file": "F10-fork-navigate-condense-ask.md",
+  "bullet": "Final response after navigating back (`F10.navigate-final-response`).",
+  "ids": [
+    "F10.navigate-final-response"
+  ],
+  "line": 362,
+  "script": "AN=$(control-agent-server api POST \"/api/conversations/$A/fork\" --expect 201 --field id)\nU1=$(control-agent-server api GET \"/api/conversations/$AN/events/search\" --query kind=$MSG --query source=user --check items len-eq 1 --field items.0.id)\ncontrol-agent-server api GET \"/api/conversations/$AN/agent_final_response\" --check response matches '\\S'\ncontrol-agent-server api POST \"/api/conversations/$AN/navigate\" --json \"{\\\"event_id\\\": \\\"$U1\\\"}\" --expect 200 --quiet --check leaf_event_id eq \"$U1\"\ncontrol-agent-server api GET \"/api/conversations/$AN/agent_final_response\" --check response eq '' --save F10.navigate-final-response/after-navigate\n",
+  "exit_code": 0,
+  "elapsed_ms": 3334,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/3fa5286d-12cb-43bb-8990-59b3e287af85/agent_final_response\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"17\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"response\": \"OK\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 97,\n  \"checks\": [\n    {\n      \"check\": \"response matches \\\\S\",\n      \"ok\": true,\n      \"actual\": \"OK\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/conversations/3fa5286d-12cb-43bb-8990-59b3e287af85/navigate\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"5334\",\n      \"content-type\": \"application/json\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 118,\n  \"checks\": [\n    {\n      \"check\": \"leaf_event_id eq 1c241d6d-0de7-44a9-a9ee-c005beaaa793\",\n      \"ok\": true,\n      \"actual\": \"1c241d6d-0de7-44a9-a9ee-c005beaaa793\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/3fa5286d-12cb-43bb-8990-59b3e287af85/agent_final_response\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"15\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"response\": \"\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 107,\n  \"checks\": [\n    {\n      \"check\": \"response eq \",\n      \"ok\": true,\n      \"actual\": \"\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/agent-server/20261218-083425-a2d9-map-f10/evidence/F10.navigate-final-response/after-navigate.json\"\n}\n",
+  "stderr": ""
+}

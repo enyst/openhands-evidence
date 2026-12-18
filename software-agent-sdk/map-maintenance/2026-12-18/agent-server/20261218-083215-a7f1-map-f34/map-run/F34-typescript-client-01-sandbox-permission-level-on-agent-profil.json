@@ -1,0 +1,91 @@
+{
+  "file": "F34-typescript-client.md",
+  "bullet": "Sandbox permission level on agent profiles (`F34.agent-profile-permission-level`).",
+  "ids": [
+    "F34.agent-profile-permission-level"
+  ],
+  "line": 1246,
+  "script": "cat > \"$F34/permission-level.mjs\" <<'JS'\nimport { writeFileSync } from 'node:fs';\nimport { m, host, apiKey, F34, assert } from './lib.mjs';\nconst manager = new m.ConversationManager({ host, apiKey });\nconst profiles = manager.agentProfiles;\nconst oh = { agent_kind: 'openhands', llm_profile_ref: 'deepseek-flash', tools: [], mcp_server_refs: [], sandbox_permission_level: 'qa-read-only' };\nconst acp = { agent_kind: 'acp', acp_server: 'codex', mcp_server_refs: [], sandbox_permission_level: 'qa-full' };\nawait profiles.saveAgentProfile('qa-f34-perm', oh);\nawait profiles.saveAgentProfile('qa-f34-perm-acp', acp);\nconst ohRead = (await profiles.getAgentProfile('qa-f34-perm')).profile;\nconst acpRead = (await profiles.getAgentProfile('qa-f34-perm-acp')).profile;\nassert.deepEqual([ohRead.agent_kind, ohRead.sandbox_permission_level], ['openhands', 'qa-read-only']);\nassert.deepEqual([acpRead.agent_kind, acpRead.sandbox_permission_level], ['acp', 'qa-full']);\nawait assert.rejects(profiles.saveAgentProfile('qa-f34-perm', { ...oh, sandbox_permission_level: '' }),\n  (err) => err.name === 'HttpError' && err.status === 422);\nassert.equal((await profiles.getAgentProfile('qa-f34-perm')).profile.sandbox_permission_level, 'qa-read-only');\nawait profiles.saveAgentProfile('qa-f34-perm', { ...oh, sandbox_permission_level: null });\nconst cleared = (await profiles.getAgentProfile('qa-f34-perm')).profile.sandbox_permission_level;\nassert.equal(cleared, null);\nconst dist = process.cwd() + '/clients/typescript/dist';\nconst read = JSON.stringify(ohRead.sandbox_permission_level);\nwriteFileSync(`${F34}/perm-types.mts`, `import type { AgentProfileSaveInput, OpenHandsAgentProfile, ACPAgentProfile } from '${dist}/index.js';\\n` +\n  `export const save: AgentProfileSaveInput = { agent_kind: 'openhands', sandbox_permission_level: ${read} };\\n` +\n  `export const cleared: OpenHandsAgentProfile['sandbox_permission_level'] = ${JSON.stringify(cleared)};\\n` +\n  `export const acp: ACPAgentProfile['sandbox_permission_level'] = ${JSON.stringify(acpRead.sandbox_permission_level)};\\n`);\nwriteFileSync(`${F34}/perm-contract.mts`, `import type { OpenHandsAgentProfile, AcpAgentProfile } from '${dist}/generated/agent-server-schema.js';\\n` +\n  `export const oh: OpenHandsAgentProfile['sandbox_permission_level'] = ${read};\\n` +\n  `export const acp: AcpAgentProfile['sandbox_permission_level'] = ${JSON.stringify(acpRead.sandbox_permission_level)};\\n`);\nwriteFileSync(`${F34}/perm-bad.mts`, `import type { AgentProfileSaveInput } from '${dist}/index.js';\\n` +\n  `export const save: AgentProfileSaveInput = { agent_kind: 'openhands', sandbox_permission_level: 3 };\\n`);\nmanager.close();\nconsole.log('QA_F34_PERMISSION_LEVEL_OK');\nJS\ncontrol-agent-server exec --timeout 60 --expect-output QA_F34_PERMISSION_LEVEL_OK --save F34.agent-profile-permission-level/program \\\n  -- node \"$F34/permission-level.mjs\"\ncontrol-agent-server api GET /api/agent-profiles/qa-f34-perm-acp --check profile.sandbox_permission_level eq qa-full \\\n  --save F34.agent-profile-permission-level/acp\ncontrol-agent-server api GET /api/agent-profiles/qa-f34-perm --check profile.sandbox_permission_level eq null \\\n  --save F34.agent-profile-permission-level/openhands\nTSC=\"node clients/typescript/node_modules/typescript/bin/tsc --noEmit --strict --skipLibCheck --module nodenext --moduleResolution nodenext --target es2022\"\n$TSC \"$F34/perm-types.mts\"\n$TSC \"$F34/perm-contract.mts\"\n! $TSC \"$F34/perm-bad.mts\" > \"$F34/perm-bad.tsc\" 2>&1\ngrep -q \"sandbox_permission_level\" \"$F34/perm-bad.tsc\"\ncontrol-agent-server api DELETE /api/agent-profiles/qa-f34-perm --expect 200\ncontrol-agent-server api DELETE /api/agent-profiles/qa-f34-perm-acp --expect 200\n",
+  "exit_code": 1,
+  "elapsed_ms": 10828,
+  "failed_line": 44,
+  "failed_command": "grep -q \"sandbox_permission_level\" \"$F34/perm-bad.tsc\"",
+  "failed_status": 1,
+  "observation": {
+    "ok": true,
+    "status": 200,
+    "request": {
+      "method": "GET",
+      "path": "/api/agent-profiles/qa-f34-perm",
+      "query": [],
+      "auth": "header",
+      "body": null,
+      "files": []
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "content-length": "1009",
+        "content-type": "application/json"
+      },
+      "body": {
+        "name": "qa-f34-perm",
+        "profile": {
+          "schema_version": 4,
+          "agent_kind": "openhands",
+          "id": "c2c42c8a-1559-48f5-8669-8728dd0e700f",
+          "name": "qa-f34-perm",
+          "revision": 1,
+          "mcp_server_refs": [],
+          "secret_refs": null,
+          "integration_refs": null,
+          "sandbox": null,
+          "sandbox_grouping_strategy": null,
+          "sandbox_permission_level": null,
+          "llm_profile_ref": "deepseek-flash",
+          "available_llm_profile_refs": null,
+          "agent": "CodeActAgent",
+          "tools": [],
+          "persona": null,
+          "system_message_suffix": null,
+          "disabled_skills": [],
+          "public_skills": null,
+          "condenser": {
+            "condenser_kind": "llm_summarizing",
+            "enabled": true,
+            "max_size": 240,
+            "max_tokens": null,
+            "keep_first": 2,
+            "minimum_progress": 0.1,
+            "hard_context_reset_max_retries": 5,
+            "hard_context_reset_context_scaling": 0.8
+          },
+          "verification": {
+            "critic_enabled": false,
+            "critic_mode": "finish_and_message",
+            "enable_iterative_refinement": false,
+            "critic_threshold": 0.6,
+            "max_refinement_iterations": 3,
+            "critic_server_url": null,
+            "critic_model_name": null
+          },
+          "enable_classify_and_switch_llm_tool": false,
+          "meta_profile_ref": null,
+          "tool_concurrency_limit": 1
+        }
+      },
+      "truncated": false
+    },
+    "elapsed_ms": 118,
+    "checks": [
+      {
+        "check": "profile.sandbox_permission_level eq null",
+        "ok": true,
+        "actual": "null"
+      }
+    ],
+    "saved": "/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/agent-server/20261218-083215-a7f1-map-f34/evidence/F34.agent-profile-permission-level/openhands.json"
+  },
+  "stdout": "{\n  \"ok\": true,\n  \"exit_code\": 0,\n  \"elapsed_ms\": 2794,\n  \"stdout_tail\": \"QA_F34_PERMISSION_LEVEL_OK\\n\",\n  \"stderr_tail\": \"\",\n  \"saved\": \"/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/agent-server/20261218-083215-a7f1-map-f34/evidence/F34.agent-profile-permission-level/program.json\"\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/agent-profiles/qa-f34-perm-acp\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"477\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"name\": \"qa-f34-perm-acp\",\n      \"profile\": {\n        \"schema_version\": 4,\n        \"agent_kind\": \"acp\",\n        \"id\": \"e889b540-9a75-435a-9445-264bdcd32645\",\n        \"name\": \"qa-f34-perm-acp\",\n        \"revision\": 0,\n        \"mcp_server_refs\": [],\n        \"secret_refs\": null,\n        \"integration_refs\": null,\n        \"sandbox\": null,\n        \"sandbox_grouping_strategy\": null,\n        \"sandbox_permission_level\": \"qa-full\",\n        \"acp_server\": \"codex\",\n        \"acp_model\": null,\n        \"acp_effort\": null,\n        \"acp_session_mode\": null,\n        \"acp_prompt_timeout\": 1800.0,\n        \"acp_startup_timeout\": 90.0,\n        \"acp_command\": null,\n        \"acp_args\": null\n      }\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 120,\n  \"checks\": [\n    {\n      \"check\": \"profile.sandbox_permission_level eq qa-full\",\n      \"ok\": true,\n      \"actual\": \"qa-full\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/agent-server/20261218-083215-a7f1-map-f34/evidence/F34.agent-profile-permission-level/acp.json\"\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/agent-profiles/qa-f34-perm\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"1009\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"name\": \"qa-f34-perm\",\n      \"profile\": {\n        \"schema_version\": 4,\n        \"agent_kind\": \"openhands\",\n        \"id\": \"c2c42c8a-1559-48f5-8669-8728dd0e700f\",\n        \"name\": \"qa-f34-perm\",\n        \"revision\": 1,\n        \"mcp_server_refs\": [],\n        \"secret_refs\": null,\n        \"integration_refs\": null,\n        \"sandbox\": null,\n        \"sandbox_grouping_strategy\": null,\n        \"sandbox_permission_level\": null,\n        \"llm_profile_ref\": \"deepseek-flash\",\n        \"available_llm_profile_refs\": null,\n        \"agent\": \"CodeActAgent\",\n        \"tools\": [],\n        \"persona\": null,\n        \"system_message_suffix\": null,\n        \"disabled_skills\": [],\n        \"public_skills\": null,\n        \"condenser\": {\n          \"condenser_kind\": \"llm_summarizing\",\n          \"enabled\": true,\n          \"max_size\": 240,\n          \"max_tokens\": null,\n          \"keep_first\": 2,\n          \"minimum_progress\": 0.1,\n          \"hard_context_reset_max_retries\": 5,\n          \"hard_context_reset_context_scaling\": 0.8\n        },\n        \"verification\": {\n          \"critic_enabled\": false,\n          \"critic_mode\": \"finish_and_message\",\n          \"enable_iterative_refinement\": false,\n          \"critic_threshold\": 0.6,\n          \"max_refinement_iterations\": 3,\n          \"critic_server_url\": null,\n          \"critic_model_name\": null\n        },\n        \"enable_classify_and_switch_llm_tool\": false,\n        \"meta_profile_ref\": null,\n        \"tool_concurrency_limit\": 1\n      }\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 118,\n  \"checks\": [\n    {\n      \"check\": \"profile.sandbox_permission_level eq null\",\n      \"ok\": true,\n      \"actual\": \"null\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/agent-server/20261218-083215-a7f1-map-f34/evidence/F34.agent-profile-permission-level/openhands.json\"\n}\n",
+  "stderr": ""
+}

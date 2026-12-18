@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/42_file_based_subagents.py
+{
+  "exit": 0,
+  "seconds": 33.0,
+  "result": null,
+  "stdout_tail": "rking directory: \n`.../S11-subagents-delegation-15/block1/runs/20261218-091209-896c6c/workspace` \u2014\n**completely empty**, no files and no subdirectories.\n- It recursed upward through the parent tree (`.../sdk/`, `.../scratchpad/`, and\nsiblings) \u2014 only `.log`, `.json`, `.jsonl`, and a few unrelated `.md` files \n(e.g. `brief.md`, `perm.md`, `f33-bullet.md`), none named README.\n- It probed likely locations directly (`./README.md`, `./repo/README.md`, \n`./project/README.md`, `./docs/README.md`, `../README.md` through \n`../../../../README.md`, plus `openhands/`, `conversations/`, `home/`, `state/`,\n`transcripts/`) \u2014 all did not exist.\n\n**Caveat:** the grammar-checker subagent has only a file editor / directory \nviewer (no shell), and that viewer lists only ~2 levels deep and skips hidden \nentries. So a README nested deeper or inside a hidden directory wouldn't be \nvisible to it. I also don't have a shell tool available in this session, so I \ncan't run `find . -name README.md` myself to confirm.\n\n**To proceed, could you tell me:**\n1. The path to the README.md you want reviewed (if it exists elsewhere on the \nmachine), or\n2. Whether the file needs to be created / the repo checked out into the \nworkspace first.\n\nOnce I know where the file is, I'll resume the grammar-checker on it right away.\n\nTokens: \u2191 input 5.92K (total 124.93K) \u2022 cache hit 82.18% (total 74.69%) \u2022  \nreasoning 182 (total 2.14K) \u2022 \u2193 output 578 (total 6.76K) \u2022 $ (total 0.0182)\n\n\nTotal cost: $0.0182\nEXAMPLE_COST: 0.0182\n",
+  "stderr_tail": "[12/18/26 09:12:12] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 33s]

@@ -1,0 +1,55 @@
+{
+  "file": "F21-agent-profiles.md",
+  "bullet": "Sandbox permission level (`F21.sandbox-permission-level`).",
+  "ids": [
+    "F21.sandbox-permission-level"
+  ],
+  "line": 1135,
+  "script": "control-agent-server llm set --profile qa-f21-perm-llm --model openai/qa-f21-perm --base-url http://127.0.0.1:9/v1 \\\n  --no-api-key --no-validate --no-activate --num-retries 0\ncontrol-agent-server api POST /api/agent-profiles/qa-f21-perm --expect 201 \\\n  --json '{\"llm_profile_ref\": \"qa-f21-perm-llm\", \"tools\": [], \"mcp_server_refs\": [], \"sandbox_permission_level\": \"qa-f21-level-read\"}'\nPERM=$(control-agent-server api GET /api/agent-profiles/qa-f21-perm --check profile.sandbox_permission_level eq qa-f21-level-read \\\n  --check profile.sandbox eq null --check profile.sandbox_grouping_strategy eq null --check profile.revision eq 0 \\\n  --save F21.sandbox-permission-level/get --field profile.id)\ncontrol-agent-server state cat home/.openhands/agent-profiles/qa-f21-perm.json --check sandbox_permission_level eq qa-f21-level-read\ncontrol-agent-server api POST /api/agent-profiles/qa-f21-perm-acp --expect 201 \\\n  --json '{\"agent_kind\": \"acp\", \"acp_server\": \"codex\", \"sandbox_permission_level\": \"qa-f21-level-read\", \"sandbox_grouping_strategy\": \"qa-f21-group-by-repo\", \"sandbox\": {\"spec_id\": \"qa-f21-img\"}}'\ncontrol-agent-server api GET /api/agent-profiles/qa-f21-perm-acp --check profile.agent_kind eq acp \\\n  --check profile.sandbox_permission_level eq qa-f21-level-read --check profile.sandbox_grouping_strategy eq qa-f21-group-by-repo \\\n  --check profile.sandbox.spec_id eq qa-f21-img --save F21.sandbox-permission-level/acp\ncontrol-agent-server state cat home/.openhands/agent-profiles/qa-f21-perm-acp.json --check sandbox_permission_level eq qa-f21-level-read\ncontrol-agent-server api POST /api/agent-profiles/qa-f21-noperm --expect 201 --json '{\"llm_profile_ref\": \"qa-f21-perm-llm\", \"tools\": [], \"mcp_server_refs\": []}'\ncontrol-agent-server api GET /api/agent-profiles/qa-f21-noperm --check profile.sandbox_permission_level eq null \\\n  --save F21.sandbox-permission-level/default-null\ncontrol-agent-server api POST /api/agent-profiles/qa-f21-perm-bad --json '{\"llm_profile_ref\": \"qa-f21-perm-llm\", \"sandbox_permission_level\": \"\"}' \\\n  --expect 422 --check detail.0.type eq string_too_short --check detail.0.loc contains sandbox_permission_level \\\n  --save F21.sandbox-permission-level/empty\ncontrol-agent-server api POST /api/agent-profiles/qa-f21-perm-bad --json '{\"agent_kind\": \"acp\", \"acp_server\": \"codex\", \"sandbox_permission_level\": \"\"}' \\\n  --expect 422 --check detail.0.type eq string_too_short --check detail.0.loc contains sandbox_permission_level\ncontrol-agent-server api POST /api/agent-profiles/qa-f21-perm-bad --json '{\"llm_profile_ref\": \"qa-f21-perm-llm\", \"sandbox_permission_level\": 7}' \\\n  --expect 422 --check detail.0.type eq string_type --check detail.0.loc contains sandbox_permission_level\ncontrol-agent-server api GET /api/agent-profiles/qa-f21-perm-bad --expect 404\ncontrol-agent-server state ls 'home/.openhands/agent-profiles/qa-f21-perm-bad*' --expect-count 0\nPERM_DIR=\"$AGENT_SERVER_VERIFY_RUN/fixtures/qa-f21-perm\"\nmkdir -p \"$PERM_DIR\"\ncat > \"$PERM_DIR/ts_level.mjs\" <<'JS'\nimport assert from 'node:assert/strict';\nimport { resolve } from 'node:path';\nimport { pathToFileURL } from 'node:url';\n\nconst { AgentProfilesClient } = await import(pathToFileURL(resolve('clients/typescript/dist/clients.js')).href);\nconst client = new AgentProfilesClient({ host: process.env.AGENT_SERVER_URL, apiKey: process.env.SESSION_API_KEY });\nconst body = { agent_kind: 'openhands', llm_profile_ref: 'qa-f21-perm-llm', tools: [], mcp_server_refs: [],\n  sandbox_permission_level: 'qa-f21-level-write' };\nawait client.saveAgentProfile('qa-f21-perm', body);\nconst saved = (await client.getAgentProfile('qa-f21-perm')).profile;\nassert.equal(saved.sandbox_permission_level, 'qa-f21-level-write');\nassert.equal(saved.revision, 1);\nawait assert.rejects(client.saveAgentProfile('qa-f21-perm-bad', { ...body, sandbox_permission_level: '' }),\n  (err) => err.name === 'HttpError' && err.status === 422);\nclient.close();\nconsole.log('QA_F21_PERM_TS_OK');\nJS\ntest -f clients/typescript/dist/clients.js || (cd clients/typescript && npm ci && npm run build)\ncontrol-agent-server exec --timeout 120 --expect-output QA_F21_PERM_TS_OK --save F21.sandbox-permission-level/ts-client \\\n  -- node \"$PERM_DIR/ts_level.mjs\"\ncontrol-agent-server api GET /api/agent-profiles/qa-f21-perm --check profile.id eq \"$PERM\" --check profile.revision eq 1 \\\n  --check profile.sandbox_permission_level eq qa-f21-level-write --save F21.sandbox-permission-level/overwritten\ncontrol-agent-server api GET /api/agent-profiles/qa-f21-perm-bad --expect 404\nNOPERM=$(control-agent-server api GET /api/agent-profiles/qa-f21-noperm --field profile.id)\ncontrol-agent-server api POST /api/agent-profiles/qa-f21-perm/materialize --expect 200 --quiet --check valid eq true \\\n  --check resolved_settings.llm.model eq openai/qa-f21-perm --raw-out \"$PERM_DIR/with.json\" --save F21.sandbox-permission-level/materialize\ncontrol-agent-server api POST /api/agent-profiles/qa-f21-noperm/materialize --expect 200 --quiet --check valid eq true \\\n  --raw-out \"$PERM_DIR/without.json\"\njq -e -s '[.[] | .resolved_settings | del(.agent_context.current_datetime)] | (.[0] == .[1]) and ((.[0] | tostring | contains(\"qa-f21-level\")) | not)' \\\n  \"$PERM_DIR/with.json\" \"$PERM_DIR/without.json\"\nPERM_CONV=$(control-agent-server api POST /api/conversations \\\n  --json \"{\\\"workspace\\\": {\\\"working_dir\\\": \\\"$PERM_DIR\\\"}, \\\"agent_profile_id\\\": \\\"$PERM\\\", \\\"autotitle\\\": false}\" \\\n  --expect 201 --check launched_agent_profile.agent_profile_id eq \"$PERM\" --check agent.llm.model eq openai/qa-f21-perm \\\n  --check execution_status eq idle --raw-out \"$PERM_DIR/conv-with.json\" --save F21.sandbox-permission-level/conversation --field id)\nNOPERM_CONV=$(control-agent-server api POST /api/conversations \\\n  --json \"{\\\"workspace\\\": {\\\"working_dir\\\": \\\"$PERM_DIR\\\"}, \\\"agent_profile_id\\\": \\\"$NOPERM\\\", \\\"autotitle\\\": false}\" \\\n  --expect 201 --raw-out \"$PERM_DIR/conv-without.json\" --field id)\njq -e -s '[.[] | .agent | del(.agent_context.current_datetime)] | (.[0] == .[1]) and ((.[0] | tostring | contains(\"qa-f21-level\")) | not)' \\\n  \"$PERM_DIR/conv-with.json\" \"$PERM_DIR/conv-without.json\"\ntest \"$(grep -c qa-f21-level \"$PERM_DIR/conv-with.json\")\" = 0\ncontrol-agent-server api DELETE \"/api/conversations/$PERM_CONV\" --expect 200\ncontrol-agent-server api DELETE \"/api/conversations/$NOPERM_CONV\" --expect 200\ncontrol-agent-server api DELETE /api/agent-profiles/qa-f21-perm --expect 200\ncontrol-agent-server api DELETE /api/agent-profiles/qa-f21-perm-acp --expect 200\ncontrol-agent-server api DELETE /api/agent-profiles/qa-f21-noperm --expect 200\ncontrol-agent-server api DELETE /api/profiles/qa-f21-perm-llm --expect 200\n",
+  "exit_code": 1,
+  "elapsed_ms": 1143,
+  "failed_line": 3,
+  "failed_command": "control-agent-server api POST /api/agent-profiles/qa-f21-perm --expect 201 --json '{\"llm_profile_ref\": \"qa-f21-perm-llm\", \"tools\": [], \"mcp_server_refs\": [], \"sandbox_permission_level\": \"qa-f21-level-read\"}'",
+  "failed_status": 1,
+  "observation": {
+    "ok": false,
+    "status": 422,
+    "request": {
+      "method": "POST",
+      "path": "/api/agent-profiles/qa-f21-perm",
+      "query": [],
+      "auth": "header",
+      "body": {
+        "llm_profile_ref": "qa-f21-perm-llm",
+        "tools": [],
+        "mcp_server_refs": [],
+        "sandbox_permission_level": "qa-f21-level-read"
+      },
+      "files": []
+    },
+    "response": {
+      "status": 422,
+      "headers": {
+        "content-length": "125",
+        "content-type": "application/json"
+      },
+      "body": {
+        "detail": [
+          {
+            "loc": [
+              "openhands",
+              "sandbox_permission_level"
+            ],
+            "type": "extra_forbidden",
+            "msg": "Extra inputs are not permitted"
+          }
+        ]
+      },
+      "truncated": false
+    },
+    "elapsed_ms": 72,
+    "hint": "expected 201, got 422"
+  },
+  "stdout": "{\n  \"ok\": true,\n  \"profile\": {\n    \"profile\": \"qa-f21-perm-llm\",\n    \"model\": \"openai/qa-f21-perm\",\n    \"saved\": 201\n  }\n}\n{\n  \"ok\": false,\n  \"status\": 422,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/agent-profiles/qa-f21-perm\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"llm_profile_ref\": \"qa-f21-perm-llm\",\n      \"tools\": [],\n      \"mcp_server_refs\": [],\n      \"sandbox_permission_level\": \"qa-f21-level-read\"\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 422,\n    \"headers\": {\n      \"content-length\": \"125\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": [\n        {\n          \"loc\": [\n            \"openhands\",\n            \"sandbox_permission_level\"\n          ],\n          \"type\": \"extra_forbidden\",\n          \"msg\": \"Extra inputs are not permitted\"\n        }\n      ]\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 72,\n  \"hint\": \"expected 201, got 422\"\n}\n",
+  "stderr": ""
+}

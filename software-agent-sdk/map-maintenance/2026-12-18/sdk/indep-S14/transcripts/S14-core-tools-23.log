@@ -1,0 +1,42 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+CID=$(control-sdk conversation new --tools terminal,file_editor --field id)
+control-sdk conversation send "$CID" --run \
+  --text "Create hello.sh in the current directory that prints 'hello from sh', make it executable, run it with the terminal, then finish." \
+  --check execution_status eq finished
+control-sdk exec --expect-output "hello from sh" -- sh ./hello.sh
+{
+  "ok": true,
+  "id": "22943618-f646-46a7-bae6-db0a695a8b6f",
+  "execution_status": "finished",
+  "event_count": 8,
+  "kinds": [
+    "ActionEvent",
+    "MessageEvent",
+    "ObservationEvent",
+    "SystemPromptEvent"
+  ],
+  "last_agent_message": "Created `hello.sh` in the current directory with a `#!/bin/sh` shebang and `echo 'hello from sh'`, made it executable with `chmod +x`, and ran `./hello.sh` \u2014 it output `hello from sh` (exit code 0).",
+  "accumulated_cost": 0.0010728119999999998,
+  "tools": [
+    "terminal",
+    "file_editor"
+  ],
+  "script_left": null,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    }
+  ]
+}
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "hello from sh\n",
+  "stderr_tail": "",
+  "ok": true
+}
+
+[exit 0 after 13s]

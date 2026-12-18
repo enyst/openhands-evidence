@@ -1,0 +1,17 @@
+{
+  "file": "F39-message-edits.md",
+  "bullet": "A reaction quotes the edited text (`F39.reaction-quotes-edit`).",
+  "ids": [
+    "F39.reaction-quotes-edit"
+  ],
+  "line": 130,
+  "script": "ASK=$(control-agent-server api GET \"/api/conversations/$SC/events/search\" --query kind=MessageEditEvent --field items.0.target_event_id)\ncontrol-agent-server api POST \"/api/conversations/$SC/reactions\" --json \"{\\\"emoji\\\": \\\"+1\\\", \\\"target_event_id\\\": \\\"$ASK\\\"}\" \\\n  --expect 200 --check target_text_ending eq 'QA_F39_ASK ~~Should I use port 8080?~~ [Edit: Using 8080.]' \\\n  --save F39.reaction-quotes-edit/reaction\n",
+  "exit_code": 0,
+  "elapsed_ms": 1595,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/conversations/a5671aa4-6718-4f86-b30c-0e897db9c8ad/reactions\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"emoji\": \"+1\",\n      \"target_event_id\": \"e39e4b85-2276-452b-98d2-5bcbb3b2cf11\"\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"378\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"id\": \"a4b884bc-64a0-4713-89af-9f5a9a63962a\",\n      \"timestamp\": \"2026-12-18T08:26:24.835921+00:00\",\n      \"source\": \"user\",\n      \"parent_id\": \"b32403dc-b74e-43da-a5d6-9047f858807a\",\n      \"target_event_id\": \"e39e4b85-2276-452b-98d2-5bcbb3b2cf11\",\n      \"emoji\": \"+1\",\n      \"removed\": false,\n      \"target_text_ending\": \"QA_F39_ASK ~~Should I use port 8080?~~ [Edit: Using 8080.]\",\n      \"target_text_clipped\": false,\n      \"kind\": \"ReactionEvent\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 104,\n  \"checks\": [\n    {\n      \"check\": \"target_text_ending eq QA_F39_ASK ~~Should I use port 8080?~~ [Edit: Using 8080.]\",\n      \"ok\": true,\n      \"actual\": \"QA_F39_ASK ~~Should I use port 8080?~~ [Edit: Using 8080.]\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/agent-server/20261218-082534-7792-map-f39/evidence/F39.reaction-quotes-edit/reaction.json\"\n}\n",
+  "stderr": ""
+}

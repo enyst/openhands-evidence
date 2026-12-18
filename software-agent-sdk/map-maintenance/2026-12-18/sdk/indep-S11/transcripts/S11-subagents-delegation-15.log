@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/42_file_based_subagents.py
+{
+  "exit": 0,
+  "seconds": 380.6,
+  "result": null,
+  "stdout_tail": "ent Canvas` (definite article inconsistent \nwith the previous sentence)\n\n**Word choice & redundancy**\n- **L34** \u2014 `optionally choose` is redundant\n- **L58** \u2014 `multiple different` is redundant\n- **L184** \u2014 `replay the committed lockfile` \u2192 `reproduce from` / `install \nexactly from`\n- **L204** \u2014 `listeners bind loopback only` \u2192 missing preposition (`bind to`)\n- **L74** \u2014 `split it` / `run pieces` have ambiguous antecedents\n- **L206** \u2014 `inject its session key` has no clear antecedent for `its`; \n`enables injection` lacks its object; `follow [self-hosting]` needs an object \nnoun (e.g. \"the self-hosting guide\")\n\n**Missing words / series punctuation**\n- **L42** \u2014 `Run on a schedule...` lacks an object and terminal punctuation\n- **L180** \u2014 missing `and` before the final prerequisite\n- **L59** \u2014 capitalized `E.g.` opening a sentence \u2192 `For example,`\n- **L240** \u2014 misplaced `once` (`once next to the component imports`)\n\n## Deliberately not flagged\nCode blocks, badges, table fragments, product names, contractions, and heading \ncapitalization. The agent also noted one **non-grammatical** issue it was out of\nscope to address: **L128** claims `docker volume inspect` backs up a volume, \nwhich it does not \u2014 worth a separate fix.\n\nLet me know if you'd like me to apply these 18 fixes to `README.md`.\n\nTokens: \u2191 input 6.62K (total 1.63M) \u2022 cache hit 65.73% (total 94.19%) \u2022  \nreasoning 9 (total 88.87K) \u2022 \u2193 output 555 (total 100.71K) \u2022 $ (total 0.1584)\n\n\nTotal cost: $0.1584\nEXAMPLE_COST: 0.1584\n",
+  "stderr_tail": "[12/18/26 09:25:33] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 381s]

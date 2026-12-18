@@ -1,0 +1,198 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S02/sync_stream \
+  --check async.ok.text eq "Hello world!" --check async.ok.first_callback_before_second_yield eq true \
+  --check async.provider_error.error contains "provider stopped" --check async.provider_error.callbacks contains "callback:Hello" \
+  --check async.callback_error.error contains "callback stopped" --check async.callback_error.chunks_made eq 1 \
+  --check sync.ok.transport_calls eq 1 --check sync.ok.stream_requested eq true \
+  --check sync.ok.text eq "Hello world!" --check sync.ok.first_callback_before_second_yield eq true \
+  --check sync.provider_error.error contains "provider stopped" --check sync.provider_error.callbacks contains "callback:Hello" \
+  --check sync.callback_error.error contains "callback stopped" --check sync.callback_error.chunks_made eq 1
+{
+  "ok": true,
+  "async": {
+    "ok": {
+      "events": [
+        "yield:0",
+        "callback:Hello",
+        "yield:1",
+        "callback: world",
+        "yield:2",
+        "callback:!",
+        "end"
+      ],
+      "transport_calls": 1,
+      "stream_requested": true,
+      "text": "Hello world!",
+      "error": null,
+      "callbacks": [
+        "callback:Hello",
+        "callback: world",
+        "callback:!"
+      ],
+      "first_callback_before_second_yield": true,
+      "chunks_made": 3
+    },
+    "provider_error": {
+      "events": [
+        "yield:0",
+        "callback:Hello",
+        "provider_error"
+      ],
+      "transport_calls": 1,
+      "stream_requested": true,
+      "text": null,
+      "error": "RuntimeError: provider stopped",
+      "callbacks": [
+        "callback:Hello"
+      ],
+      "first_callback_before_second_yield": true,
+      "chunks_made": 1
+    },
+    "callback_error": {
+      "events": [
+        "yield:0",
+        "callback:Hello"
+      ],
+      "transport_calls": 1,
+      "stream_requested": true,
+      "text": null,
+      "error": "RuntimeError: callback stopped",
+      "callbacks": [
+        "callback:Hello"
+      ],
+      "first_callback_before_second_yield": true,
+      "chunks_made": 1
+    }
+  },
+  "sync": {
+    "ok": {
+      "events": [
+        "yield:0",
+        "yield:1",
+        "yield:2",
+        "end",
+        "callback:Hello",
+        "callback: world",
+        "callback:!"
+      ],
+      "transport_calls": 1,
+      "stream_requested": true,
+      "text": "Hello world!",
+      "error": null,
+      "callbacks": [
+        "callback:Hello",
+        "callback: world",
+        "callback:!"
+      ],
+      "first_callback_before_second_yield": false,
+      "chunks_made": 3
+    },
+    "provider_error": {
+      "events": [
+        "yield:0",
+        "provider_error"
+      ],
+      "transport_calls": 1,
+      "stream_requested": true,
+      "text": null,
+      "error": "RuntimeError: provider stopped",
+      "callbacks": [],
+      "first_callback_before_second_yield": false,
+      "chunks_made": 1
+    },
+    "callback_error": {
+      "events": [
+        "yield:0",
+        "yield:1",
+        "yield:2",
+        "end",
+        "callback:Hello"
+      ],
+      "transport_calls": 1,
+      "stream_requested": true,
+      "text": null,
+      "error": "RuntimeError: callback stopped",
+      "callbacks": [
+        "callback:Hello"
+      ],
+      "first_callback_before_second_yield": false,
+      "chunks_made": 3
+    }
+  },
+  "_exit": 0,
+  "_seconds": 6.4,
+  "checks": [
+    {
+      "check": "async.ok.text eq Hello world!",
+      "ok": true,
+      "actual": "Hello world!"
+    },
+    {
+      "check": "async.ok.first_callback_before_second_yield eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "async.provider_error.error contains provider stopped",
+      "ok": true,
+      "actual": "RuntimeError: provider stopped"
+    },
+    {
+      "check": "async.provider_error.callbacks contains callback:Hello",
+      "ok": true,
+      "actual": "[\"callback:Hello\"]"
+    },
+    {
+      "check": "async.callback_error.error contains callback stopped",
+      "ok": true,
+      "actual": "RuntimeError: callback stopped"
+    },
+    {
+      "check": "async.callback_error.chunks_made eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "sync.ok.transport_calls eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "sync.ok.stream_requested eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "sync.ok.text eq Hello world!",
+      "ok": true,
+      "actual": "Hello world!"
+    },
+    {
+      "check": "sync.ok.first_callback_before_second_yield eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "sync.provider_error.error contains provider stopped",
+      "ok": true,
+      "actual": "RuntimeError: provider stopped"
+    },
+    {
+      "check": "sync.provider_error.callbacks contains callback:Hello",
+      "ok": false,
+      "actual": "[]"
+    },
+    {
+      "check": "sync.callback_error.error contains callback stopped",
+      "ok": true,
+      "actual": "RuntimeError: callback stopped"
+    },
+    {
+      "check": "sync.callback_error.chunks_made eq 1",
+      "ok": false,
+      "actual": "3"
+    }
+  ]
+}
+
+[exit 1 after 7s]

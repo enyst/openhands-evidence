@@ -1,0 +1,415 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S02/chat_replay --arg openrouter \
+  --check execution_status eq finished --check requests_a eq 4 --check requests_b eq 1 \
+  --check action_tool eq terminal --check action_chat_replay.route_len eq 64 \
+  --check action_chat_replay.reasoning_details eq 2 --check action_chat_replay.details_data.0 eq ENC-OR-1 \
+  --check dumped_has_chat_replay eq true \
+  --check same_route.reasoning_details eq 2 --check same_route.details_data.0 eq ENC-OR-1 \
+  --check same_route.reasoning_content missing \
+  --check other_route.found eq true --check other_route.reasoning_details missing --check other_route.reasoning_content missing \
+  --check back_on_a.reasoning_details eq 2 \
+  --check capability_off.found eq true --check capability_off.reasoning_details missing \
+  --check capability_off.reasoning_content missing
+control-sdk program S02/chat_replay --arg openrouter-stream \
+  --check execution_status eq finished --check requests_a eq 4 --check requests_b eq 1 \
+  --check action_tool eq terminal --check action_chat_replay.route_len eq 64 \
+  --check action_chat_replay.reasoning_details eq 2 --check action_chat_replay.details_data.0 eq ENC-OR-1 \
+  --check dumped_has_chat_replay eq true \
+  --check same_route.reasoning_details eq 2 --check same_route.details_data.0 eq ENC-OR-1 \
+  --check same_route.reasoning_content missing \
+  --check other_route.found eq true --check other_route.reasoning_details missing --check other_route.reasoning_content missing \
+  --check back_on_a.reasoning_details eq 2 \
+  --check capability_off.found eq true --check capability_off.reasoning_details missing \
+  --check capability_off.reasoning_content missing
+control-sdk program S02/chat_replay --arg reasoning-content \
+  --check execution_status eq finished --check action_reasoning_content eq "think about echo" \
+  --check action_chat_replay.route_len eq 64 --check action_chat_replay.reasoning_details eq 0 \
+  --check same_route.reasoning_content eq "think about echo" --check same_route.reasoning_details missing \
+  --check other_route.found eq true --check other_route.reasoning_content missing \
+  --check back_on_a.reasoning_content eq "think about echo" \
+  --check capability_off.found eq true --check capability_off.reasoning_content missing
+{
+  "ok": true,
+  "mode": "openrouter",
+  "execution_status": "finished",
+  "requests_a": 4,
+  "requests_b": 1,
+  "action_tool": "terminal",
+  "action_chat_replay": {
+    "route_len": 64,
+    "reasoning_details": 2,
+    "details_data": [
+      "ENC-OR-1"
+    ],
+    "details_text": [
+      "plan the echo"
+    ]
+  },
+  "action_reasoning_content": null,
+  "dumped_has_chat_replay": true,
+  "same_route": {
+    "found": true,
+    "reasoning_details": 2,
+    "details_data": [
+      "ENC-OR-1"
+    ],
+    "reasoning_content": null
+  },
+  "other_route": {
+    "found": true,
+    "reasoning_details": null,
+    "details_data": [],
+    "reasoning_content": null
+  },
+  "back_on_a": {
+    "found": true,
+    "reasoning_details": 2,
+    "details_data": [
+      "ENC-OR-1"
+    ],
+    "reasoning_content": null
+  },
+  "capability_off": {
+    "found": true,
+    "reasoning_details": null,
+    "details_data": [],
+    "reasoning_content": null
+  },
+  "_exit": 0,
+  "_seconds": 10.1,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "requests_a eq 4",
+      "ok": true,
+      "actual": "4"
+    },
+    {
+      "check": "requests_b eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "action_tool eq terminal",
+      "ok": true,
+      "actual": "terminal"
+    },
+    {
+      "check": "action_chat_replay.route_len eq 64",
+      "ok": true,
+      "actual": "64"
+    },
+    {
+      "check": "action_chat_replay.reasoning_details eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "action_chat_replay.details_data.0 eq ENC-OR-1",
+      "ok": true,
+      "actual": "ENC-OR-1"
+    },
+    {
+      "check": "dumped_has_chat_replay eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "same_route.reasoning_details eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "same_route.details_data.0 eq ENC-OR-1",
+      "ok": true,
+      "actual": "ENC-OR-1"
+    },
+    {
+      "check": "same_route.reasoning_content missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "other_route.found eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "other_route.reasoning_details missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "other_route.reasoning_content missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "back_on_a.reasoning_details eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "capability_off.found eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "capability_off.reasoning_details missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "capability_off.reasoning_content missing",
+      "ok": true,
+      "actual": "null"
+    }
+  ]
+}
+{
+  "ok": true,
+  "mode": "openrouter-stream",
+  "execution_status": "finished",
+  "requests_a": 4,
+  "requests_b": 1,
+  "action_tool": "terminal",
+  "action_chat_replay": {
+    "route_len": 64,
+    "reasoning_details": 2,
+    "details_data": [
+      "ENC-OR-1"
+    ],
+    "details_text": [
+      "plan the echo"
+    ]
+  },
+  "action_reasoning_content": "plan the echo",
+  "dumped_has_chat_replay": true,
+  "same_route": {
+    "found": true,
+    "reasoning_details": 2,
+    "details_data": [
+      "ENC-OR-1"
+    ],
+    "reasoning_content": null
+  },
+  "other_route": {
+    "found": true,
+    "reasoning_details": null,
+    "details_data": [],
+    "reasoning_content": null
+  },
+  "back_on_a": {
+    "found": true,
+    "reasoning_details": 2,
+    "details_data": [
+      "ENC-OR-1"
+    ],
+    "reasoning_content": null
+  },
+  "capability_off": {
+    "found": true,
+    "reasoning_details": null,
+    "details_data": [],
+    "reasoning_content": null
+  },
+  "_exit": 0,
+  "_seconds": 10.3,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "requests_a eq 4",
+      "ok": true,
+      "actual": "4"
+    },
+    {
+      "check": "requests_b eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "action_tool eq terminal",
+      "ok": true,
+      "actual": "terminal"
+    },
+    {
+      "check": "action_chat_replay.route_len eq 64",
+      "ok": true,
+      "actual": "64"
+    },
+    {
+      "check": "action_chat_replay.reasoning_details eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "action_chat_replay.details_data.0 eq ENC-OR-1",
+      "ok": true,
+      "actual": "ENC-OR-1"
+    },
+    {
+      "check": "dumped_has_chat_replay eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "same_route.reasoning_details eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "same_route.details_data.0 eq ENC-OR-1",
+      "ok": true,
+      "actual": "ENC-OR-1"
+    },
+    {
+      "check": "same_route.reasoning_content missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "other_route.found eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "other_route.reasoning_details missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "other_route.reasoning_content missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "back_on_a.reasoning_details eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "capability_off.found eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "capability_off.reasoning_details missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "capability_off.reasoning_content missing",
+      "ok": true,
+      "actual": "null"
+    }
+  ]
+}
+{
+  "ok": true,
+  "mode": "reasoning-content",
+  "execution_status": "finished",
+  "requests_a": 4,
+  "requests_b": 1,
+  "action_tool": "terminal",
+  "action_chat_replay": {
+    "route_len": 64,
+    "reasoning_details": 0,
+    "details_data": [],
+    "details_text": []
+  },
+  "action_reasoning_content": "think about echo",
+  "dumped_has_chat_replay": true,
+  "same_route": {
+    "found": true,
+    "reasoning_details": null,
+    "details_data": [],
+    "reasoning_content": "think about echo"
+  },
+  "other_route": {
+    "found": true,
+    "reasoning_details": null,
+    "details_data": [],
+    "reasoning_content": null
+  },
+  "back_on_a": {
+    "found": true,
+    "reasoning_details": null,
+    "details_data": [],
+    "reasoning_content": "think about echo"
+  },
+  "capability_off": {
+    "found": true,
+    "reasoning_details": null,
+    "details_data": [],
+    "reasoning_content": null
+  },
+  "_exit": 0,
+  "_seconds": 8.3,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "action_reasoning_content eq think about echo",
+      "ok": true,
+      "actual": "think about echo"
+    },
+    {
+      "check": "action_chat_replay.route_len eq 64",
+      "ok": true,
+      "actual": "64"
+    },
+    {
+      "check": "action_chat_replay.reasoning_details eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "same_route.reasoning_content eq think about echo",
+      "ok": true,
+      "actual": "think about echo"
+    },
+    {
+      "check": "same_route.reasoning_details missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "other_route.found eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "other_route.reasoning_content missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "back_on_a.reasoning_content eq think about echo",
+      "ok": true,
+      "actual": "think about echo"
+    },
+    {
+      "check": "capability_off.found eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "capability_off.reasoning_content missing",
+      "ok": true,
+      "actual": "null"
+    }
+  ]
+}
+
+[exit 0 after 29s]

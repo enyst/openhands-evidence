@@ -1,0 +1,17 @@
+{
+  "file": "F27-hooks-subagents-tools.md",
+  "bullet": "Hooks are not loaded implicitly (`F27.hooks-not-automatic`).",
+  "ids": [
+    "F27.hooks-not-automatic"
+  ],
+  "line": 557,
+  "script": "NCID=$(control-agent-server conversation start --workspace \"$P\" --tools terminal --no-autotitle \\\n  --prompt 'Run this exact shell command with the terminal tool: ls' --wait --timeout 300 --print-id)\ncontrol-agent-server conversation events \"$NCID\" --kinds ObservationEvent --contains AGENTS.md --expect-kind ObservationEvent\ncontrol-agent-server conversation events \"$NCID\" --kinds HookExecutionEvent --expect-count 0 --save F27.hooks-not-automatic/no-hooks\ncontrol-agent-server api GET \"/api/conversations/$NCID\" --expect 200 --check hook_config missing --quiet\n",
+  "exit_code": 0,
+  "elapsed_ms": 7507,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"id\": \"9bcd8368-f751-45a5-bf1f-6b7765abfe93\",\n  \"total\": 10,\n  \"kinds\": {\n    \"SystemPromptEvent\": 1,\n    \"MessageEvent\": 2,\n    \"ConversationStateUpdateEvent\": 5,\n    \"ActionEvent\": 1,\n    \"ObservationEvent\": 1\n  },\n  \"matching\": 1,\n  \"events\": [\n    {\n      \"id\": \"0805a5c1-d053-4758-9594-e5c69fac3d3b\",\n      \"kind\": \"ObservationEvent\",\n      \"source\": \"environment\",\n      \"timestamp\": \"2026-12-18T08:33:04.467548+00:00\",\n      \"tool_name\": \"terminal\",\n      \"observation\": \"{\\\"content\\\": [{\\\"cache_prompt\\\": false, \\\"type\\\": \\\"text\\\", \\\"text\\\": \\\"AGENTS.md\\\"}], \\\"is_error\\\": false, \\\"command\\\": \\\"ls\\\", \\\"exit_code\\\": 0, \\\"timeout\\\": false, \\\"metadata\\\": {\\\"exit_code\\\": 0, \\\"pid\\\": -1, \\\"username\\\": \\\"root\\\", \\\"hostname\\\": \\\"vm\\\", \\\"working_dir\\\": \\\"/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1\\u2026\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"id\": \"9bcd8368-f751-45a5-bf1f-6b7765abfe93\",\n  \"total\": 10,\n  \"kinds\": {\n    \"SystemPromptEvent\": 1,\n    \"MessageEvent\": 2,\n    \"ConversationStateUpdateEvent\": 5,\n    \"ActionEvent\": 1,\n    \"ObservationEvent\": 1\n  },\n  \"matching\": 0,\n  \"events\": [],\n  \"saved\": \"/tmp/claude-0/-home-user/d7c31668-f874-5253-9bd3-0fa07f4c2d1b/scratchpad/agent-server/20261218-083127-1006-map-f27/evidence/F27.hooks-not-automatic/no-hooks.json\"\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/9bcd8368-f751-45a5-bf1f-6b7765abfe93\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"6320\",\n      \"content-type\": \"application/json\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 116,\n  \"checks\": [\n    {\n      \"check\": \"hook_config missing\",\n      \"ok\": true,\n      \"actual\": \"null\"\n    }\n  ]\n}\n",
+  "stderr": ""
+}

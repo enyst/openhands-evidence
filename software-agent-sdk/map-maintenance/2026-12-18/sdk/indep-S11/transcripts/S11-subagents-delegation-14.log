@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/25_agent_delegation.py
+{
+  "exit": 0,
+  "seconds": 33.0,
+  "result": null,
+  "stdout_tail": ".\n\n- **Accommodation:** mostly boutique and mid-range chain hotels, some upscale. \nHostels and no-frills rooms are scarce, and what exists is small and pricey. \nRates run noticeably above Zone 2/3, especially weekends and show nights.\n- **Transport/walkability:** a genuine strength \u2014 Covent Garden (Piccadilly), \nLeicester Square, Charing Cross, and Holborn are all a short walk away, and \nTrafalgar Square, the National Gallery, the British Museum, the Thames, and the \nSouth Bank are walkable. Caveat: the station itself is tiny and gets crushingly \ncrowded, with lifts rather than escalators.\n- **Tradeoffs:** heavy foot traffic, street-performer and late-night theater/pub\nnoise, and weak value per pound \u2014 you're buying convenience, not space or \nquality. Main-street-facing rooms are noisy.\n- **Better alternatives:** Bloomsbury/Holborn and King's Cross are still \ncentral, often walkable to Covent Garden, quieter and cheaper. Waterloo/Lambeth \nacross the river has more budget chain hotels within a short walk or one stop.\n\nWorth noting: several of the free sights on your itinerary (National Gallery, \nBritish Museum, Leake Street Tunnel) are walkable from Covent Garden, so it's a \nfine *place to spend the day* \u2014 just not where to book a room. Want me to add \nthese notes to `london_trip_report.txt`?\n\nTokens: \u2191 input 8.71K (total 65.44K) \u2022 cache hit 92.62% (total 80.98%) \u2022  \nreasoning 6 (total 1.05K) \u2022 \u2193 output 342 (total 6.01K) \u2022 $ (total 0.0113)\n\nEXAMPLE_COST: 0.011266452\nAll done!\n",
+  "stderr_tail": "[12/18/26 09:25:00] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 33s]

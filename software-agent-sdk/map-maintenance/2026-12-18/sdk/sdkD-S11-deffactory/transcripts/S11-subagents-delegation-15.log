@@ -1,0 +1,12 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/42_file_based_subagents.py
+{
+  "exit": 0,
+  "seconds": 236.5,
+  "result": null,
+  "stdout_tail": "erver\" \n(lines 85, 87)\n\n**Punctuation / typography**\n- Line 37: `(e.g. in Docker or Kubernetes)` \u2192 `e.g.,` in American style (the \nREADME otherwise uses American spelling)\n- Line 37: optional comma remove before \"or\" in the \"either \u2026 or\" construction\n- Lines 40 vs 47: mixed curly (`it\u2019s`) and straight (`Here's`) apostrophes\n- Lines 96\u2013108, 126\u2013128: spaced hyphens used as separators; en/em dashes or \ncolons would be stronger\n- Headings mix title case and sentence case (\"Quick Start\" vs \"Repository \nboundaries\")\n- Line 5: trailing space before `</h1>`; lines 134/140: trailing whitespace on \nBibTeX lines\n\n**Awkward phrasing (minor)**\n- Line 85: \"consumes the TypeScript client as Agent Canvas\" \u2192 \"uses the \nTypeScript client to power Agent Canvas\"\n- Line 99: \"API Reference - REST API reference\" is redundant\n- Line 114\u2013115: lockfiles described as \"markers like `uv.lock`\" \u2192 \"files such \nas\"\n- Line 117: \"turns on public skill loading\" \u2192 \"enables\"\n- Line 126: \"Join Slack\" \u2192 \"Join us on Slack\"\n- Line 130: heading \"Cite\" \u2192 \"Citation\"\n- Line 151: \"Trusted by Engineers at\" is a fragment completed by logos \n(acceptable as display text)\n\n**Overall:** the README is well written, clear, and grammatically sound; the \nissues are editorial polish, none impeding comprehension. The file was not \nmodified.\n\nTokens: \u2191 input 9.16K (total 1.69M) \u2022 cache hit 76.86% (total 78.96%) \u2022  \nreasoning 99 (total 37.21K) \u2022 \u2193 output 738 (total 66.37K) \u2022 $ (total 0.1944)\n\n\nTotal cost: $0.1944\nEXAMPLE_COST: 0.1944\n",
+  "stderr_tail": "[12/18/26 08:31:17] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 237s]

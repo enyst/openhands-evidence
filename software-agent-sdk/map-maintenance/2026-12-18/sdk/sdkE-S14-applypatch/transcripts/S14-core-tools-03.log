@@ -1,0 +1,111 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S14/apply_patch_responses \
+  --check default.path eq /v1/responses --check default.status eq finished --check default.error eq null \
+  --check default.apply_patch_properties eq '["patch"]' --check default.terminal_properties contains summary \
+  --check default.hello eq "patched in" \
+  --check off.status eq finished --check off.error eq null \
+  --check off.apply_patch_properties eq '["patch"]' --check off.terminal_properties not-contains summary \
+  --check off.terminal_properties not-contains security_risk --check off.hello eq "patched in"
+{
+  "ok": true,
+  "default": {
+    "path": "/v1/responses",
+    "error": null,
+    "status": "finished",
+    "requests": 2,
+    "apply_patch_properties": [
+      "patch"
+    ],
+    "terminal_properties": [
+      "security_risk",
+      "summary",
+      "command",
+      "is_input",
+      "timeout",
+      "reset"
+    ],
+    "hello": "patched in"
+  },
+  "off": {
+    "path": "/v1/responses",
+    "error": null,
+    "status": "finished",
+    "requests": 2,
+    "apply_patch_properties": [
+      "patch"
+    ],
+    "terminal_properties": [
+      "command",
+      "is_input",
+      "timeout",
+      "reset"
+    ],
+    "hello": "patched in"
+  },
+  "_exit": 0,
+  "_seconds": 5.4,
+  "checks": [
+    {
+      "check": "default.path eq /v1/responses",
+      "ok": true,
+      "actual": "/v1/responses"
+    },
+    {
+      "check": "default.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "default.error eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "default.apply_patch_properties eq [\"patch\"]",
+      "ok": true,
+      "actual": "[\"patch\"]"
+    },
+    {
+      "check": "default.terminal_properties contains summary",
+      "ok": true,
+      "actual": "[\"security_risk\", \"summary\", \"command\", \"is_input\", \"timeout\", \"reset\"]"
+    },
+    {
+      "check": "default.hello eq patched in",
+      "ok": true,
+      "actual": "patched in"
+    },
+    {
+      "check": "off.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "off.error eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "off.apply_patch_properties eq [\"patch\"]",
+      "ok": true,
+      "actual": "[\"patch\"]"
+    },
+    {
+      "check": "off.terminal_properties not-contains summary",
+      "ok": true,
+      "actual": "[\"command\", \"is_input\", \"timeout\", \"reset\"]"
+    },
+    {
+      "check": "off.terminal_properties not-contains security_risk",
+      "ok": true,
+      "actual": "[\"command\", \"is_input\", \"timeout\", \"reset\"]"
+    },
+    {
+      "check": "off.hello eq patched in",
+      "ok": true,
+      "actual": "patched in"
+    }
+  ]
+}
+
+[exit 0 after 5s]
