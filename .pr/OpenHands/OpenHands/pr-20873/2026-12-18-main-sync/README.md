@@ -1,0 +1,7 @@
+# Current-head managed menu refresh
+
+PR https://github.com/OpenHands/OpenHands/pull/20873. Recorded2026-12-18, AI-generated on Engel Nyst’s behalf. Current head `1f5d47c2768dfd797fd02ba2fdb45af7ccdad7ad` merges main `9089fe57e3966accd289eeb1eae315780ad4848c` and resolves adjacent migrated-owner deletions, retaining both changes. A fresh restricted reviewer approved the exact new head. The existing bot approval is retained; no re-request was made.
+
+Actual production Canvas/real Agent Server1.73.1 plus official loopback DigitalOcean stand-in (NOT live DigitalOcean). Same15-agent fixture, same Paper desktop1440x1000 and phone390x844 user flows as earlier evidence. Rebuilt/launched/doctored this exact head and repeated both captures. Width299px over289px,40vh maxheight400px/337.6px,scrollHeight643px and Escape dismissal match earlier baseline exactly. No DOM/events/metrics were fabricated.
+
+The managed component’s blob is unchanged between old captured headc8a6ee2 and current head; baseline component blob is unchanged between7eb3c2 and current main9089fe5. Source hashes are recorded in current-head-proof.json. Earlier baseline captures/reproduction remain pinned at [original evidence](https://github.com/enyst/openhands-evidence/tree/a1375690c2c2b81af406bb380f38b852e3f7d047/.pr/OpenHands/OpenHands/pr-20873/2026-12-18); this update adds only new-head captures, avoiding duplicated media.126 combined focused/build tests and full lint passed after conflict resolution.
