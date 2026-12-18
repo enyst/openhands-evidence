@@ -21,8 +21,8 @@ Phone trigger x41 y317 width297 height36; menu x41 y357 width297 height60; gap4p
 
 | Theme | Desktop | Phone |
 |---|---|---|
-| Paper | [PNG](event-paper-desktop.png) | [PNG](event-paper-phone.png) |
-| Neutral | [PNG](event-neutral-desktop.png) | [PNG](event-neutral-phone.png) |
+| Paper | `event-paper-desktop.png` (local only) | [PNG](event-paper-phone.png) |
+| Neutral | [PNG](event-neutral-desktop.png) | `event-neutral-phone.png` (local only) |
 
 Only the real supplied All events option exists locally. Long-list scrolling, additional viewport heights and selection-change behavior are outside this representative refresh; no fabricated options were inserted.
 
@@ -39,10 +39,10 @@ Retry68.4375×40px, radius8px, type14px/600. All panel/description/button rectan
 
 | Theme | Desktop | Phone |
 |---|---|---|
-| Paper | [PNG](head-paper-desktop.png) | [PNG](head-paper-phone.png) |
-| Neutral | [PNG](head-dark-desktop.png) | [PNG](head-dark-phone.png) |
+| Paper | `head-paper-desktop.png` (local only) | `head-paper-phone.png` (local only) |
+| Neutral | `head-dark-desktop.png` (local only) | `head-dark-phone.png` (local only) |
 
-[Real admission](extension-positive.png), [real Retry recovery](extension-recovered-screen.png). Fixture's plain diagnostic text is not a responsive-layout specification. Open in new tab was **not exercised**: supported stop rejects before session admission; that action needs post-admission error/timeout. No fake events, DOM/style changes, route interception, unsupported signals or alternative source execution used.
+`extension-positive.png` (local only), `extension-recovered-screen.png` (local only). Fixture's plain diagnostic text is not a responsive-layout specification. Open in new tab was **not exercised**: supported stop rejects before session admission; that action needs post-admission error/timeout. No fake events, DOM/style changes, route interception, unsupported signals or alternative source execution used.
 
 ## Evidence and cleanup
 
