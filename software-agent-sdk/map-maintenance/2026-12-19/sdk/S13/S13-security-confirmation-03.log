@@ -1,0 +1,60 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk program S13/confirmation_decisions --arg live --timeout 400 \
+  --check live.first_wait eq waiting_for_confirmation --check live.status eq finished --check live.decisions ge 1 \
+  --check live.approved eq true --check live.first_names_pending eq true --check live.all_ran eq true \
+  --check live.file eq qa-s13-live
+{
+  "ok": true,
+  "mode": "live",
+  "live": {
+    "first_wait": "waiting_for_confirmation",
+    "status": "finished",
+    "answers": 1,
+    "decisions": 1,
+    "approved": true,
+    "first_names_pending": true,
+    "all_ran": true,
+    "file": "qa-s13-live"
+  },
+  "_exit": 0,
+  "_seconds": 8.5,
+  "checks": [
+    {
+      "check": "live.first_wait eq waiting_for_confirmation",
+      "ok": true,
+      "actual": "waiting_for_confirmation"
+    },
+    {
+      "check": "live.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "live.decisions ge 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "live.approved eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "live.first_names_pending eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "live.all_ran eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "live.file eq qa-s13-live",
+      "ok": true,
+      "actual": "qa-s13-live"
+    }
+  ]
+}
+
+[exit 0 after 9s]

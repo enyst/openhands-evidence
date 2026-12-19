@@ -1,0 +1,428 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S13/confirmation_decisions --timeout 300 \
+  --check approve.status_waiting eq waiting_for_confirmation --check approve.pending eq 2 --check approve.decisions_before eq 0 \
+  --check approve.decisions len-eq 1 --check approve.decisions.0.decision eq approved --check approve.decisions.0.source eq user \
+  --check approve.decisions.0.covers_pending eq true --check approve.decision_before_observations eq true \
+  --check approve.ran eq true --check approve.files len-eq 2 --check approve.status eq finished \
+  --check approve.llm_convertible eq false --check approve.llm_roles len-eq 2 --check approve.llm_roles.1 len-eq 5 \
+  --check approve.llm_roles.1.4 eq tool \
+  --check approve.nothing_pending_new_decisions eq 0 --check approve.nothing_pending_rejections eq 0 \
+  --check reject.status_waiting eq waiting_for_confirmation --check reject.pending eq 2 --check reject.status eq idle \
+  --check reject.decisions len-eq 1 --check reject.decisions.0.decision eq rejected --check reject.decisions.0.source eq user \
+  --check reject.decisions.0.covers_pending eq true --check reject.decision_before_rejections eq true \
+  --check reject.rejections len-eq 2 --check reject.rejections.0.reason eq "QA_S13 not safe" \
+  --check reject.rejections.1.reason eq "QA_S13 not safe" --check reject.rejections.0.source eq user \
+  --check reject.rejections_cover_pending eq true \
+  --check reject.duplicate_new_decisions eq 0 --check reject.duplicate_new_rejections eq 0 \
+  --check reject.final eq finished --check reject.victim_kept eq true --check reject.r_written eq false \
+  --check reject.llm_roles.1 len-eq 5 \
+  --check none.plain.status eq finished --check none.plain.ran eq true --check none.plain.decisions eq 0 \
+  --check none.run_approve.status_waiting eq waiting_for_confirmation --check none.run_approve.ran eq true \
+  --check none.run_approve.decisions eq 0 \
+  --check none.reject_pending.status eq idle --check none.reject_pending.rejections.0 eq "QA_S13 rejected pending" \
+  --check none.reject_pending.decisions len-eq 0 --check none.reject_pending.ran eq false \
+  --check reload.approve.same eq true --check reload.approve.decisions len-eq 1 \
+  --check reload.reject.same eq true --check reload.reject.decisions len-eq 1
+{
+  "ok": true,
+  "mode": "local",
+  "approve": {
+    "cid": "a240eaa2-23cf-4563-a2b3-bf811cf6b813",
+    "status_waiting": "waiting_for_confirmation",
+    "pending": 2,
+    "decisions_before": 0,
+    "status": "finished",
+    "decisions": [
+      {
+        "decision": "approved",
+        "source": "user",
+        "covers_pending": true,
+        "action_ids": [
+          "21ee5ec1-a2f6-4af6-85fb-a3fd8cce81be",
+          "f077ed67-fdca-4a20-acd2-2bac7b467041"
+        ],
+        "id": "e9a345de-9627-4cb5-9bc2-c6ea33425cf0"
+      }
+    ],
+    "ran": true,
+    "decision_before_observations": true,
+    "llm_convertible": false,
+    "files": [
+      "a.txt",
+      "b.txt"
+    ],
+    "nothing_pending_new_decisions": 0,
+    "nothing_pending_rejections": 0,
+    "final": "finished",
+    "llm_roles": [
+      [
+        "system",
+        "user"
+      ],
+      [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "tool"
+      ]
+    ]
+  },
+  "reject": {
+    "cid": "ae60485e-2c39-4562-8478-9cc97088d81a",
+    "status_waiting": "waiting_for_confirmation",
+    "pending": 2,
+    "status_immediate": "idle",
+    "status": "idle",
+    "decisions": [
+      {
+        "decision": "rejected",
+        "source": "user",
+        "covers_pending": true,
+        "action_ids": [
+          "f8d8c697-6ecf-469b-b328-d68d2470373a",
+          "fc21d9ce-a7c6-4d56-a2b2-c369559d1756"
+        ],
+        "id": "85492038-91d0-42e5-ae9e-abeba7ceadb1"
+      }
+    ],
+    "rejections": [
+      {
+        "reason": "QA_S13 not safe",
+        "source": "user"
+      },
+      {
+        "reason": "QA_S13 not safe",
+        "source": "user"
+      }
+    ],
+    "rejections_cover_pending": true,
+    "decision_before_rejections": true,
+    "duplicate_new_decisions": 0,
+    "duplicate_new_rejections": 0,
+    "final": "finished",
+    "victim_kept": true,
+    "r_written": false,
+    "llm_roles": [
+      [
+        "system",
+        "user"
+      ],
+      [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "tool"
+      ]
+    ]
+  },
+  "none": {
+    "plain": {
+      "status": "finished",
+      "decisions": 0,
+      "ran": true,
+      "cid": "24404a5d-be3a-4066-83d7-744f3afbfb35"
+    },
+    "run_approve": {
+      "status_waiting": "waiting_for_confirmation",
+      "status": "finished",
+      "decisions": 0,
+      "ran": true
+    },
+    "reject_pending": {
+      "status_waiting": "waiting_for_confirmation",
+      "status_immediate": "idle",
+      "status": "idle",
+      "decisions": [],
+      "rejections": [
+        "QA_S13 rejected pending"
+      ],
+      "ran": false
+    }
+  },
+  "reload": {
+    "approve": {
+      "decisions": [
+        {
+          "id": "e9a345de-9627-4cb5-9bc2-c6ea33425cf0",
+          "decision": "approved",
+          "action_ids": [
+            "21ee5ec1-a2f6-4af6-85fb-a3fd8cce81be",
+            "f077ed67-fdca-4a20-acd2-2bac7b467041"
+          ]
+        }
+      ],
+      "same": true
+    },
+    "reject": {
+      "decisions": [
+        {
+          "id": "85492038-91d0-42e5-ae9e-abeba7ceadb1",
+          "decision": "rejected",
+          "action_ids": [
+            "f8d8c697-6ecf-469b-b328-d68d2470373a",
+            "fc21d9ce-a7c6-4d56-a2b2-c369559d1756"
+          ]
+        }
+      ],
+      "same": true
+    }
+  },
+  "_exit": 0,
+  "_seconds": 7.2,
+  "checks": [
+    {
+      "check": "approve.status_waiting eq waiting_for_confirmation",
+      "ok": true,
+      "actual": "waiting_for_confirmation"
+    },
+    {
+      "check": "approve.pending eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "approve.decisions_before eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "approve.decisions len-eq 1",
+      "ok": true,
+      "actual": "[{\"decision\": \"approved\", \"source\": \"user\", \"covers_pending\": true, \"action_ids\": [\"21ee5ec1-a2f6-4af6-85fb-a3fd8cce81be\", \"f077ed67-fdca-4a20-acd2-2bac7b467041\"], \"id\": \"e9a345de-9627-4cb5-9bc2-c6ea3"
+    },
+    {
+      "check": "approve.decisions.0.decision eq approved",
+      "ok": true,
+      "actual": "approved"
+    },
+    {
+      "check": "approve.decisions.0.source eq user",
+      "ok": true,
+      "actual": "user"
+    },
+    {
+      "check": "approve.decisions.0.covers_pending eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "approve.decision_before_observations eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "approve.ran eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "approve.files len-eq 2",
+      "ok": true,
+      "actual": "[\"a.txt\", \"b.txt\"]"
+    },
+    {
+      "check": "approve.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "approve.llm_convertible eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "approve.llm_roles len-eq 2",
+      "ok": true,
+      "actual": "[[\"system\", \"user\"], [\"system\", \"user\", \"assistant\", \"tool\", \"tool\"]]"
+    },
+    {
+      "check": "approve.llm_roles.1 len-eq 5",
+      "ok": true,
+      "actual": "[\"system\", \"user\", \"assistant\", \"tool\", \"tool\"]"
+    },
+    {
+      "check": "approve.llm_roles.1.4 eq tool",
+      "ok": true,
+      "actual": "tool"
+    },
+    {
+      "check": "approve.nothing_pending_new_decisions eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "approve.nothing_pending_rejections eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "reject.status_waiting eq waiting_for_confirmation",
+      "ok": true,
+      "actual": "waiting_for_confirmation"
+    },
+    {
+      "check": "reject.pending eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "reject.status eq idle",
+      "ok": true,
+      "actual": "idle"
+    },
+    {
+      "check": "reject.decisions len-eq 1",
+      "ok": true,
+      "actual": "[{\"decision\": \"rejected\", \"source\": \"user\", \"covers_pending\": true, \"action_ids\": [\"f8d8c697-6ecf-469b-b328-d68d2470373a\", \"fc21d9ce-a7c6-4d56-a2b2-c369559d1756\"], \"id\": \"85492038-91d0-42e5-ae9e-abeba"
+    },
+    {
+      "check": "reject.decisions.0.decision eq rejected",
+      "ok": true,
+      "actual": "rejected"
+    },
+    {
+      "check": "reject.decisions.0.source eq user",
+      "ok": true,
+      "actual": "user"
+    },
+    {
+      "check": "reject.decisions.0.covers_pending eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "reject.decision_before_rejections eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "reject.rejections len-eq 2",
+      "ok": true,
+      "actual": "[{\"reason\": \"QA_S13 not safe\", \"source\": \"user\"}, {\"reason\": \"QA_S13 not safe\", \"source\": \"user\"}]"
+    },
+    {
+      "check": "reject.rejections.0.reason eq QA_S13 not safe",
+      "ok": true,
+      "actual": "QA_S13 not safe"
+    },
+    {
+      "check": "reject.rejections.1.reason eq QA_S13 not safe",
+      "ok": true,
+      "actual": "QA_S13 not safe"
+    },
+    {
+      "check": "reject.rejections.0.source eq user",
+      "ok": true,
+      "actual": "user"
+    },
+    {
+      "check": "reject.rejections_cover_pending eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "reject.duplicate_new_decisions eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "reject.duplicate_new_rejections eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "reject.final eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "reject.victim_kept eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "reject.r_written eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "reject.llm_roles.1 len-eq 5",
+      "ok": true,
+      "actual": "[\"system\", \"user\", \"assistant\", \"tool\", \"tool\"]"
+    },
+    {
+      "check": "none.plain.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "none.plain.ran eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "none.plain.decisions eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "none.run_approve.status_waiting eq waiting_for_confirmation",
+      "ok": true,
+      "actual": "waiting_for_confirmation"
+    },
+    {
+      "check": "none.run_approve.ran eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "none.run_approve.decisions eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "none.reject_pending.status eq idle",
+      "ok": true,
+      "actual": "idle"
+    },
+    {
+      "check": "none.reject_pending.rejections.0 eq QA_S13 rejected pending",
+      "ok": true,
+      "actual": "QA_S13 rejected pending"
+    },
+    {
+      "check": "none.reject_pending.decisions len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "none.reject_pending.ran eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "reload.approve.same eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "reload.approve.decisions len-eq 1",
+      "ok": true,
+      "actual": "[{\"id\": \"e9a345de-9627-4cb5-9bc2-c6ea33425cf0\", \"decision\": \"approved\", \"action_ids\": [\"21ee5ec1-a2f6-4af6-85fb-a3fd8cce81be\", \"f077ed67-fdca-4a20-acd2-2bac7b467041\"]}]"
+    },
+    {
+      "check": "reload.reject.same eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "reload.reject.decisions len-eq 1",
+      "ok": true,
+      "actual": "[{\"id\": \"85492038-91d0-42e5-ae9e-abeba7ceadb1\", \"decision\": \"rejected\", \"action_ids\": [\"f8d8c697-6ecf-469b-b328-d68d2470373a\", \"fc21d9ce-a7c6-4d56-a2b2-c369559d1756\"]}]"
+    }
+  ]
+}
+
+[exit 0 after 7s]
