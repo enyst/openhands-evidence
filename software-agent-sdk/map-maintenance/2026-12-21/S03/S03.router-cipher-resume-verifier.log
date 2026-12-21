@@ -1,0 +1,148 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S03/router_cipher \
+  --check fresh_status eq finished --check on_disk.primary eq encrypted --check on_disk.secondary eq encrypted \
+  --check reopened_router_type eq MultimodalRouter --check control_plain_llm.is_plain eq true \
+  --check dump_encrypted.primary eq encrypted --check dump_encrypted.secondary eq encrypted \
+  --check reopened_status eq finished --check secondary_requests eq 2 --check authorization_is_plain.0 eq true \
+  --check on_disk_after_reopen.secondary eq encrypted \
+  --check reopened.primary.is_plain eq true --check reopened.secondary.is_plain eq true \
+  --check authorization_is_plain.1 eq true \
+  --check model_validate.primary.is_plain eq true --check model_validate.secondary.is_plain eq true
+{
+  "ok": true,
+  "fresh_status": "finished",
+  "on_disk": {
+    "primary": "encrypted",
+    "secondary": "encrypted"
+  },
+  "reopened_router_type": "MultimodalRouter",
+  "reopened": {
+    "primary": {
+      "is_plain": false,
+      "is_fernet": true,
+      "length": 120
+    },
+    "secondary": {
+      "is_plain": false,
+      "is_fernet": true,
+      "length": 120
+    }
+  },
+  "reopened_status": "finished",
+  "secondary_requests": 2,
+  "authorization_is_plain": [
+    true,
+    false
+  ],
+  "on_disk_after_reopen": {
+    "primary": "encrypted",
+    "secondary": "encrypted"
+  },
+  "dump_encrypted": {
+    "primary": "encrypted",
+    "secondary": "encrypted"
+  },
+  "model_validate": {
+    "primary": {
+      "is_plain": false,
+      "is_fernet": true,
+      "length": 120
+    },
+    "secondary": {
+      "is_plain": false,
+      "is_fernet": true,
+      "length": 120
+    }
+  },
+  "control_plain_llm": {
+    "is_plain": true,
+    "is_fernet": false,
+    "length": 21
+  },
+  "_exit": 0,
+  "_seconds": 5.1,
+  "checks": [
+    {
+      "check": "fresh_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "on_disk.primary eq encrypted",
+      "ok": true,
+      "actual": "encrypted"
+    },
+    {
+      "check": "on_disk.secondary eq encrypted",
+      "ok": true,
+      "actual": "encrypted"
+    },
+    {
+      "check": "reopened_router_type eq MultimodalRouter",
+      "ok": true,
+      "actual": "MultimodalRouter"
+    },
+    {
+      "check": "control_plain_llm.is_plain eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "dump_encrypted.primary eq encrypted",
+      "ok": true,
+      "actual": "encrypted"
+    },
+    {
+      "check": "dump_encrypted.secondary eq encrypted",
+      "ok": true,
+      "actual": "encrypted"
+    },
+    {
+      "check": "reopened_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "secondary_requests eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "authorization_is_plain.0 eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "on_disk_after_reopen.secondary eq encrypted",
+      "ok": true,
+      "actual": "encrypted"
+    },
+    {
+      "check": "reopened.primary.is_plain eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "reopened.secondary.is_plain eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "authorization_is_plain.1 eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "model_validate.primary.is_plain eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "model_validate.secondary.is_plain eq true",
+      "ok": false,
+      "actual": "false"
+    }
+  ]
+}
+
+[exit 1 after 5s]

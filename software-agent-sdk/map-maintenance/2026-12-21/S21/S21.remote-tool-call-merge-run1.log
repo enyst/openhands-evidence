@@ -1,0 +1,161 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S21/remote_events_merge \
+  --check page2_fails.before.0.status eq completed \
+  --check page2_fails.after.0.status eq completed --check page2_fails.after.0.raw_output eq 42 \
+  --check page2_fails.entries eq 1 --check page2_fails.added eq 0 \
+  --check page2_fails_failed.after.0.status eq failed --check page2_fails_failed.after.0.raw_output eq boom \
+  --check all_pages.after.0.status eq completed --check all_pages.after.0.raw_output eq 42 --check all_pages.added eq 0 \
+  --check new_call.after.0.status eq completed --check new_call.after.0.raw_output eq 7 --check new_call.entries eq 1
+{
+  "page2_fails": {
+    "before": [
+      {
+        "status": "completed",
+        "raw_output": "42"
+      }
+    ],
+    "after": [
+      {
+        "status": "in_progress",
+        "raw_output": null
+      }
+    ],
+    "entries": 1,
+    "added": 1,
+    "pages_requested": [
+      "first",
+      "bbba86f7-dc1d-4321-aaa1-7c43ba4f3d2d"
+    ],
+    "cached_total": 100
+  },
+  "page2_fails_failed": {
+    "before": [
+      {
+        "status": "failed",
+        "raw_output": "boom"
+      }
+    ],
+    "after": [
+      {
+        "status": "in_progress",
+        "raw_output": null
+      }
+    ],
+    "entries": 1,
+    "added": 1,
+    "pages_requested": [
+      "first",
+      "36f938d7-9fb7-4f70-adb3-f5392324ffc1"
+    ],
+    "cached_total": 100
+  },
+  "all_pages": {
+    "before": [
+      {
+        "status": "completed",
+        "raw_output": "42"
+      }
+    ],
+    "after": [
+      {
+        "status": "completed",
+        "raw_output": "42"
+      }
+    ],
+    "entries": 1,
+    "added": 2,
+    "pages_requested": [
+      "first",
+      "f54f1e0a-7237-4e0b-b676-87b467ccabe2"
+    ],
+    "cached_total": 100
+  },
+  "new_call": {
+    "before": [],
+    "after": [
+      {
+        "status": "completed",
+        "raw_output": "7"
+      }
+    ],
+    "entries": 1,
+    "added": 2,
+    "pages_requested": [
+      "first",
+      "9b082ff1-253d-432b-a5ea-3797447905df"
+    ],
+    "cached_total": 100
+  },
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 4.0,
+  "checks": [
+    {
+      "check": "page2_fails.before.0.status eq completed",
+      "ok": true,
+      "actual": "completed"
+    },
+    {
+      "check": "page2_fails.after.0.status eq completed",
+      "ok": false,
+      "actual": "in_progress"
+    },
+    {
+      "check": "page2_fails.after.0.raw_output eq 42",
+      "ok": false,
+      "actual": "null"
+    },
+    {
+      "check": "page2_fails.entries eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "page2_fails.added eq 0",
+      "ok": false,
+      "actual": "1"
+    },
+    {
+      "check": "page2_fails_failed.after.0.status eq failed",
+      "ok": false,
+      "actual": "in_progress"
+    },
+    {
+      "check": "page2_fails_failed.after.0.raw_output eq boom",
+      "ok": false,
+      "actual": "null"
+    },
+    {
+      "check": "all_pages.after.0.status eq completed",
+      "ok": true,
+      "actual": "completed"
+    },
+    {
+      "check": "all_pages.after.0.raw_output eq 42",
+      "ok": true,
+      "actual": "42"
+    },
+    {
+      "check": "all_pages.added eq 0",
+      "ok": false,
+      "actual": "2"
+    },
+    {
+      "check": "new_call.after.0.status eq completed",
+      "ok": true,
+      "actual": "completed"
+    },
+    {
+      "check": "new_call.after.0.raw_output eq 7",
+      "ok": true,
+      "actual": "7"
+    },
+    {
+      "check": "new_call.entries eq 1",
+      "ok": true,
+      "actual": "1"
+    }
+  ]
+}
+
+[exit 1 after 4s]

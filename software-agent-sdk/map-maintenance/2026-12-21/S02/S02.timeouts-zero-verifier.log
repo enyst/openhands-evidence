@@ -1,0 +1,98 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S02/llm_calls --arg zero-timeout \
+  --check none.completion.text eq "slow ok" --check none.acompletion.text eq "slow ok" \
+  --check zero.completion.text eq "slow ok" --check zero.completion.requests eq 1 \
+  --check zero.acompletion.text eq "slow ok" --check zero.acompletion.requests eq 1 \
+  --check zero_idle.acompletion.text eq "slow ok"
+{
+  "ok": true,
+  "mode": "zero-timeout",
+  "none": {
+    "completion": {
+      "text": "slow ok",
+      "error": null,
+      "message": null,
+      "seconds": 0.7,
+      "requests": 1
+    },
+    "acompletion": {
+      "text": "slow ok",
+      "error": null,
+      "message": null,
+      "seconds": 0.5,
+      "requests": 1
+    },
+    "timeout": null,
+    "stream_idle_timeout": null
+  },
+  "zero": {
+    "completion": {
+      "text": null,
+      "error": "LLMServiceUnavailableError",
+      "message": "litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.",
+      "seconds": 0.1,
+      "requests": 0
+    },
+    "acompletion": {
+      "text": null,
+      "error": "LLMTimeoutError",
+      "message": "litellm.Timeout: LLM hard timeout after 0 seconds",
+      "seconds": 0.0,
+      "requests": 0
+    },
+    "timeout": 0,
+    "stream_idle_timeout": 0.0
+  },
+  "zero_idle": {
+    "acompletion": {
+      "text": null,
+      "error": "LLMTimeoutError",
+      "message": "litellm.Timeout: LLM stream idle timeout after 0 seconds",
+      "seconds": 0.2,
+      "requests": 1
+    },
+    "timeout": null,
+    "stream_idle_timeout": 0.0
+  },
+  "_exit": 0,
+  "_seconds": 9.2,
+  "checks": [
+    {
+      "check": "none.completion.text eq slow ok",
+      "ok": true,
+      "actual": "slow ok"
+    },
+    {
+      "check": "none.acompletion.text eq slow ok",
+      "ok": true,
+      "actual": "slow ok"
+    },
+    {
+      "check": "zero.completion.text eq slow ok",
+      "ok": false,
+      "actual": "null"
+    },
+    {
+      "check": "zero.completion.requests eq 1",
+      "ok": false,
+      "actual": "0"
+    },
+    {
+      "check": "zero.acompletion.text eq slow ok",
+      "ok": false,
+      "actual": "null"
+    },
+    {
+      "check": "zero.acompletion.requests eq 1",
+      "ok": false,
+      "actual": "0"
+    },
+    {
+      "check": "zero_idle.acompletion.text eq slow ok",
+      "ok": false,
+      "actual": "null"
+    }
+  ]
+}
+
+[exit 1 after 9s]
