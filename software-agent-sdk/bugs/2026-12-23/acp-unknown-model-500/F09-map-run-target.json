@@ -1,0 +1,53 @@
+{
+  "file": "F09-model-switching-plugins.md",
+  "bullet": "Unknown model on a live session (`F09.acp-model-live-unknown`).",
+  "ids": [
+    "F09.acp-model-live-unknown"
+  ],
+  "line": 583,
+  "script": "control-agent-server api GET \"/api/conversations/$LID\" --quiet --check supports_runtime_model_switch eq true \\\n  --check available_models contains '\"model_id\": \"sonnet\"' --check available_models not-contains qa-f09-nope\ncontrol-agent-server api POST \"/api/conversations/$LID/switch_acp_model\" --json '{\"model\": \"qa-f09-nope\"}' --expect 400 \\\n  --check detail contains 'Invalid value for config option model: qa-f09-nope' --save F09.acp-model-live-unknown/switch\ncontrol-agent-server api GET \"/api/conversations/$LID\" --quiet --check current_model_id eq haiku --check agent.acp_model eq haiku\n",
+  "exit_code": 1,
+  "elapsed_ms": 3375,
+  "failed_line": 3,
+  "failed_command": "control-agent-server api POST \"/api/conversations/$LID/switch_acp_model\" --json '{\"model\": \"qa-f09-nope\"}' --expect 400 --check detail contains 'Invalid value for config option model: qa-f09-nope' --save F09.acp-model-live-unknown/switch",
+  "failed_status": 1,
+  "observation": {
+    "ok": false,
+    "status": 500,
+    "request": {
+      "method": "POST",
+      "path": "/api/conversations/967be87d-11b8-4074-9b33-7bf7d37b782a/switch_acp_model",
+      "query": [],
+      "auth": "header",
+      "body": {
+        "model": "qa-f09-nope"
+      },
+      "files": []
+    },
+    "response": {
+      "status": 500,
+      "headers": {
+        "content-length": "109",
+        "content-type": "application/json"
+      },
+      "body": {
+        "detail": "Internal Server Error",
+        "exception": "Internal error",
+        "error_id": "f4639ae435344d428f05fb063822a3c2"
+      },
+      "truncated": false
+    },
+    "elapsed_ms": 2019,
+    "checks": [
+      {
+        "check": "detail contains Invalid value for config option model: qa-f09-nope",
+        "ok": false,
+        "actual": "Internal Server Error"
+      }
+    ],
+    "saved": "/tmp/claude-0/-home-user/ee43af71-25b4-53cf-9126-06559c0c908a/scratchpad/agent-server/20261223-082559-8ff6-map-f09/evidence/F09.acp-model-live-unknown/switch.json",
+    "hint": "expected 400, got 500"
+  },
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/967be87d-11b8-4074-9b33-7bf7d37b782a\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"7131\",\n      \"content-type\": \"application/json\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 104,\n  \"checks\": [\n    {\n      \"check\": \"supports_runtime_model_switch eq true\",\n      \"ok\": true,\n      \"actual\": \"true\"\n    },\n    {\n      \"check\": \"available_models contains \\\"model_id\\\": \\\"sonnet\\\"\",\n      \"ok\": true,\n      \"actual\": \"[{\\\"model_id\\\": \\\"default\\\", \\\"name\\\": \\\"Default (recommended)\\\", \\\"description\\\": \\\"Opus 5.6\\\"}, {\\\"model_id\\\": \\\"opus\\\", \\\"name\\\": \\\"Opus 5.6\\\", \\\"description\\\": \\\"Opus 5.6 \\\\u00b7 For complex work and everyday tasks \\\\u00b\\u2026\"\n    },\n    {\n      \"check\": \"available_models not-contains qa-f09-nope\",\n      \"ok\": true,\n      \"actual\": \"[{\\\"model_id\\\": \\\"default\\\", \\\"name\\\": \\\"Default (recommended)\\\", \\\"description\\\": \\\"Opus 5.6\\\"}, {\\\"model_id\\\": \\\"opus\\\", \\\"name\\\": \\\"Opus 5.6\\\", \\\"description\\\": \\\"Opus 5.6 \\\\u00b7 For complex work and everyday tasks \\\\u00b\\u2026\"\n    }\n  ]\n}\n{\n  \"ok\": false,\n  \"status\": 500,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/conversations/967be87d-11b8-4074-9b33-7bf7d37b782a/switch_acp_model\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"model\": \"qa-f09-nope\"\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 500,\n    \"headers\": {\n      \"content-length\": \"109\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": \"Internal Server Error\",\n      \"exception\": \"Internal error\",\n      \"error_id\": \"f4639ae435344d428f05fb063822a3c2\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 2019,\n  \"checks\": [\n    {\n      \"check\": \"detail contains Invalid value for config option model: qa-f09-nope\",\n      \"ok\": false,\n      \"actual\": \"Internal Server Error\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/ee43af71-25b4-53cf-9126-06559c0c908a/scratchpad/agent-server/20261223-082559-8ff6-map-f09/evidence/F09.acp-model-live-unknown/switch.json\",\n  \"hint\": \"expected 400, got 500\"\n}\n",
+  "stderr": ""
+}
