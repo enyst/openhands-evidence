@@ -1,0 +1,75 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/conversations/76112a78-530c-4860-bd11-4bc0c97001b2/events/search",
+    "query": [
+      [
+        "kind",
+        "ActionEvent"
+      ]
+    ],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "2071",
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "id": "6c9ce053-052c-4c00-be51-78fa481cd686",
+          "timestamp": "2026-12-23T08:36:48.456963+00:00",
+          "source": "agent",
+          "parent_id": "b300215b-0734-4286-81e6-fa1f113e595f",
+          "thought": [
+            {
+              "cache_prompt": false,
+              "type": "text",
+              "text": ""
+            }
+          ],
+          "chat_replay": {
+            "route": "fa4956c6064aa75f0e2729b0966a861e6bcaa1dd5bc10b5583d542f6598ce695",
+            "reasoning_details": []
+          },
+          "reasoning_content": "The user wants me to ask them a question about naming the demo file, and stop until they answer. I should use the ask_user tool with two options.\n\nShould I create the file first? No \u2014 the instruction is to ask whether to name it qa-a.txt or qa-b.txt, then stop until they answer. The naming depends on the answer, so I can create nothing yet. Just ask.\n\nThe ask_user tool: question verb first, ~12 words, 2-4 options each with one sentence on consequence, recommend one when I have a view. No \"Other\" needed.\n\nMaybe I could prepare the demo content? Creating a file before knowing the name would violate the intent. Just ask.",
+          "thinking_blocks": [],
+          "action": {
+            "question": "Name the demo file qa-a.txt or qa-b.txt?",
+            "options": [
+              {
+                "label": "qa-a.txt",
+                "consequence": "I'll create the demo file as qa-a.txt in the workspace root."
+              },
+              {
+                "label": "qa-b.txt",
+                "consequence": "I'll create the demo file as qa-b.txt in the workspace root."
+              }
+            ],
+            "kind": "AskUserAction"
+          },
+          "tool_name": "ask_user",
+          "tool_call_id": "call_00_Z4ryHjNx6C9eCYm6GeTz7329",
+          "tool_call": {
+            "id": "call_00_Z4ryHjNx6C9eCYm6GeTz7329",
+            "attempt_id": "f743cf498fb648d29fe03b32c4c1b4f0",
+            "name": "ask_user",
+            "arguments": "{\"summary\": \"Ask which name to use for demo file\", \"question\": \"Name the demo file qa-a.txt or qa-b.txt?\", \"options\": [{\"label\": \"qa-a.txt\", \"consequence\": \"I'll create the demo file as qa-a.txt in the workspace root.\"}, {\"label\": \"qa-b.txt\", \"consequence\": \"I'll create the demo file as qa-b.txt in the workspace root.\"}]}",
+            "origin": "completion"
+          },
+          "llm_response_id": "85a28333-adf0-487b-9a95-34fe845c1d82",
+          "security_risk": "UNKNOWN",
+          "summary": "Ask which name to use for demo file",
+          "kind": "ActionEvent"
+        }
+      ],
+      "next_page_id": null
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 83
+}

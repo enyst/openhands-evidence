@@ -1,0 +1,172 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S21/acp_close_mid_prompt --timeout 300 \
+  --check hang.prompts_sent eq 1 --check hang.run_returned eq true --check hang.seconds_after_close lt 2 \
+  --check hang.raised.0.type eq ConversationRunError --check hang.raised.1.type eq ACPAgentClosedError \
+  --check hang.raised.1.is_runtime_error eq true --check hang.status eq error \
+  --check hang.error_codes eq '["ACPAgentClosed"]' \
+  --check backoff.prompts_sent eq 1 --check backoff.run_returned eq true --check backoff.seconds_after_close lt 2 \
+  --check backoff.raised.1.type eq ACPAgentClosedError --check backoff.status eq error \
+  --check backoff.error_codes eq '["ACPAgentClosed"]'
+{
+  "ok": true,
+  "hang": {
+    "prompt_reached_server": true,
+    "prompts_sent": 1,
+    "close_seconds": 0.01,
+    "run_returned": true,
+    "seconds_after_close": 0.01,
+    "raised": [
+      {
+        "type": "ConversationRunError",
+        "is_runtime_error": true,
+        "msg": "Conversation run failed for id=a4fac804-8bd7-487b-9462-6d31e8540518: ACP agent was closed while a prompt was in flight"
+      },
+      {
+        "type": "ACPAgentClosedError",
+        "is_runtime_error": true,
+        "msg": "ACP agent was closed while a prompt was in flight"
+      },
+      {
+        "type": "ACPTransportClosedError",
+        "is_runtime_error": false,
+        "msg": "Connection closed"
+      },
+      {
+        "type": "ConnectionError",
+        "is_runtime_error": false,
+        "msg": "Connection closed"
+      }
+    ],
+    "raised_types": [
+      "ConversationRunError",
+      "ACPAgentClosedError",
+      "ACPTransportClosedError",
+      "ConnectionError"
+    ],
+    "status": "error",
+    "errors": [
+      {
+        "code": "ACPAgentClosed",
+        "detail": "ACP agent was closed while a prompt was in flight"
+      }
+    ],
+    "error_codes": [
+      "ACPAgentClosed"
+    ]
+  },
+  "backoff": {
+    "prompt_reached_server": true,
+    "prompts_sent": 1,
+    "close_seconds": 0.01,
+    "run_returned": true,
+    "seconds_after_close": 0.0,
+    "raised": [
+      {
+        "type": "ConversationRunError",
+        "is_runtime_error": true,
+        "msg": "Conversation run failed for id=4193b2ea-2c08-4741-804c-88410dbcd337: ACP agent was closed while waiting to retry a prompt"
+      },
+      {
+        "type": "ACPAgentClosedError",
+        "is_runtime_error": true,
+        "msg": "ACP agent was closed while waiting to retry a prompt"
+      },
+      {
+        "type": "RequestError",
+        "is_runtime_error": false,
+        "msg": "Internal error (flaky)"
+      }
+    ],
+    "raised_types": [
+      "ConversationRunError",
+      "ACPAgentClosedError",
+      "RequestError"
+    ],
+    "status": "error",
+    "errors": [
+      {
+        "code": "ACPAgentClosed",
+        "detail": "ACP agent was closed while waiting to retry a prompt"
+      }
+    ],
+    "error_codes": [
+      "ACPAgentClosed"
+    ]
+  },
+  "_exit": 0,
+  "_seconds": 8.9,
+  "checks": [
+    {
+      "check": "hang.prompts_sent eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "hang.run_returned eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "hang.seconds_after_close lt 2",
+      "ok": true,
+      "actual": "0.01"
+    },
+    {
+      "check": "hang.raised.0.type eq ConversationRunError",
+      "ok": true,
+      "actual": "ConversationRunError"
+    },
+    {
+      "check": "hang.raised.1.type eq ACPAgentClosedError",
+      "ok": true,
+      "actual": "ACPAgentClosedError"
+    },
+    {
+      "check": "hang.raised.1.is_runtime_error eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "hang.status eq error",
+      "ok": true,
+      "actual": "error"
+    },
+    {
+      "check": "hang.error_codes eq [\"ACPAgentClosed\"]",
+      "ok": true,
+      "actual": "[\"ACPAgentClosed\"]"
+    },
+    {
+      "check": "backoff.prompts_sent eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "backoff.run_returned eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "backoff.seconds_after_close lt 2",
+      "ok": true,
+      "actual": "0.0"
+    },
+    {
+      "check": "backoff.raised.1.type eq ACPAgentClosedError",
+      "ok": true,
+      "actual": "ACPAgentClosedError"
+    },
+    {
+      "check": "backoff.status eq error",
+      "ok": true,
+      "actual": "error"
+    },
+    {
+      "check": "backoff.error_codes eq [\"ACPAgentClosed\"]",
+      "ok": true,
+      "actual": "[\"ACPAgentClosed\"]"
+    }
+  ]
+}
+
+[exit 0 after 9s]

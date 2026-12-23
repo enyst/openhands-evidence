@@ -1,0 +1,75 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/conversations/42d218e1-4e87-42e2-87a8-b6c6e0a97050/events/search",
+    "query": [
+      [
+        "kind",
+        "ActionEvent"
+      ]
+    ],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "1515",
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "id": "372c515b-d5fd-4da7-9f22-a197d993e542",
+          "timestamp": "2026-12-23T08:37:22.493792+00:00",
+          "source": "agent",
+          "parent_id": "25dbb59c-2876-49e6-a020-2d2c5c480f3b",
+          "thought": [
+            {
+              "cache_prompt": false,
+              "type": "text",
+              "text": ""
+            }
+          ],
+          "chat_replay": {
+            "route": "fa4956c6064aa75f0e2729b0966a861e6bcaa1dd5bc10b5583d542f6598ce695",
+            "reasoning_details": []
+          },
+          "reasoning_content": "The user wants me to ask them whether to name the demo file qa-a.txt or qa-b.txt, then stop until they answer. So I should use the ask_user tool.",
+          "thinking_blocks": [],
+          "action": {
+            "question": "Name the demo file qa-a.txt or qa-b.txt?",
+            "options": [
+              {
+                "label": "qa-a.txt",
+                "consequence": "Creates the demo file as qa-a.txt."
+              },
+              {
+                "label": "qa-b.txt",
+                "consequence": "Creates the demo file as qa-b.txt."
+              }
+            ],
+            "kind": "AskUserAction"
+          },
+          "tool_name": "ask_user",
+          "tool_call_id": "call_00_2B1t4baU8QqADLCYy2De1104",
+          "tool_call": {
+            "id": "call_00_2B1t4baU8QqADLCYy2De1104",
+            "attempt_id": "2d78c3fb29734d17bf73a32ed5594ac3",
+            "name": "ask_user",
+            "arguments": "{\"summary\": \"Ask whether to name the demo file qa-a.txt or qa-b.txt\", \"question\": \"Name the demo file qa-a.txt or qa-b.txt?\", \"options\": [{\"label\": \"qa-a.txt\", \"consequence\": \"Creates the demo file as qa-a.txt.\"}, {\"label\": \"qa-b.txt\", \"consequence\": \"Creates the demo file as qa-b.txt.\"}]}",
+            "origin": "completion"
+          },
+          "llm_response_id": "1c166463-d4a7-4644-b03b-33b21f99e1a7",
+          "security_risk": "UNKNOWN",
+          "summary": "Ask whether to name the demo file qa-a.txt or qa-b.txt",
+          "kind": "ActionEvent"
+        }
+      ],
+      "next_page_id": null
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 86
+}

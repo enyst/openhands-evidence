@@ -1,0 +1,76 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/conversations/a882d66b-17aa-4e41-9236-55c21db15001/events/search",
+    "query": [
+      [
+        "body",
+        "QA_F06_SECOND"
+      ]
+    ],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "1491",
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "id": "cf689b7f-c4f1-4b0f-a60a-14f746dc09f5",
+          "timestamp": "2026-12-23T08:32:14.409437+00:00",
+          "source": "user",
+          "parent_id": "92d1affd-3c71-455a-ab4f-e7853e290289",
+          "llm_message": {
+            "role": "user",
+            "content": [
+              {
+                "cache_prompt": false,
+                "type": "text",
+                "text": "QA_F06_SECOND again"
+              }
+            ],
+            "thinking_blocks": []
+          },
+          "activated_skills": [],
+          "extended_content": [],
+          "kind": "MessageEvent"
+        },
+        {
+          "id": "09b2a0d9-e4f7-4ca9-bb58-7cc18033e0b2",
+          "timestamp": "2026-12-23T08:33:51.631401+00:00",
+          "source": "agent",
+          "parent_id": "b722a679-80ad-4931-8082-5e5486dcccdc",
+          "llm_message": {
+            "chat_replay": {
+              "route": "fa4956c6064aa75f0e2729b0966a861e6bcaa1dd5bc10b5583d542f6598ce695",
+              "reasoning_details": []
+            },
+            "role": "assistant",
+            "content": [
+              {
+                "cache_prompt": false,
+                "type": "text",
+                "text": "ok"
+              }
+            ],
+            "attempt_id": "661bc265e0544f0da01ee44b8b448fe5",
+            "reasoning_content": "The user sent: \"QA_F06_FIRST helloQA_F06_SECOND againQA_F06_WS: reply with the single word ok\"\n\nThis looks like a test prompt. The last part says \"reply with the single word ok\". There's no actual repository task. I should just reply \"ok\".\n\nHmm, but should I use the finish tool? The finish tool signals completion. Probably just reply \"ok\" directly. Let me reply with the single word ok.\n\nMaybe use finish tool with message \"ok\"? The instruction says reply with the single word ok. I'll just output ok.",
+            "thinking_blocks": []
+          },
+          "llm_response_id": "70d2c0d3-b2ff-447c-a58f-492829cdac4e",
+          "activated_skills": [],
+          "extended_content": [],
+          "kind": "MessageEvent"
+        }
+      ],
+      "next_page_id": null
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 61
+}

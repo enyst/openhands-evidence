@@ -1,0 +1,17 @@
+{
+  "file": "F10-fork-navigate-condense-ask.md",
+  "bullet": "Metrics on a fork (`F10.fork-metrics`).",
+  "ids": [
+    "F10.fork-metrics"
+  ],
+  "line": 185,
+  "script": "control-agent-server api GET \"/api/conversations/$A\" --quiet --check stats.usage_to_metrics.default.accumulated_cost gt 0\nFK=$(control-agent-server api POST \"/api/conversations/$A/fork\" --json '{\"reset_metrics\": false}' --expect 201 --quiet \\\n  --check stats.usage_to_metrics.default.accumulated_cost gt 0 --save F10.fork-metrics/kept --field id)\ncontrol-agent-server api GET \"/api/conversations/$FK\" --quiet --check stats.usage_to_metrics.default.accumulated_cost gt 0\nFR=$(control-agent-server api POST \"/api/conversations/$A/fork\" --expect 201 --quiet \\\n  --check stats.usage_to_metrics len-eq 0 --save F10.fork-metrics/reset --field id)\ncontrol-agent-server api GET \"/api/conversations/$FR\" --quiet --check stats.usage_to_metrics len-eq 0\n",
+  "exit_code": 0,
+  "elapsed_ms": 2221,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/48cfb502-7d04-4b69-898d-5f18d408d985\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"6242\",\n      \"content-type\": \"application/json\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 58,\n  \"checks\": [\n    {\n      \"check\": \"stats.usage_to_metrics.default.accumulated_cost gt 0\",\n      \"ok\": true,\n      \"actual\": \"0.000205368\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/467b547f-017b-455b-82ce-85aa74dc48d0\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"6238\",\n      \"content-type\": \"application/json\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 79,\n  \"checks\": [\n    {\n      \"check\": \"stats.usage_to_metrics.default.accumulated_cost gt 0\",\n      \"ok\": true,\n      \"actual\": \"0.000205368\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/cf012ca2-9605-4ae4-8d56-624f0af4a211\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"5399\",\n      \"content-type\": \"application/json\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 70,\n  \"checks\": [\n    {\n      \"check\": \"stats.usage_to_metrics len-eq 0\",\n      \"ok\": true,\n      \"actual\": \"{}\"\n    }\n  ]\n}\n",
+  "stderr": ""
+}

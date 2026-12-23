@@ -1,0 +1,114 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S13/delayed_approval \
+  --check run.status_when_shown eq waiting_for_confirmation --check run.shown.0.to eq alice \
+  --check run.status_at_approval eq waiting_for_confirmation --check run.pending_at_approval_was_shown eq false \
+  --check run.executed_by_approval len-eq 0 \
+  --check respond_to_confirmation.executed_by_approval len-eq 0
+{
+  "run": {
+    "status_when_shown": "waiting_for_confirmation",
+    "shown": [
+      {
+        "to": "alice",
+        "amount": 100
+      }
+    ],
+    "executed_by_new_message": [
+      [
+        "alice",
+        100
+      ]
+    ],
+    "status_at_approval": "waiting_for_confirmation",
+    "pending_at_approval": [
+      {
+        "to": "mallory",
+        "amount": 900
+      }
+    ],
+    "pending_at_approval_was_shown": false,
+    "executed_by_approval": [
+      [
+        "mallory",
+        900
+      ]
+    ],
+    "decisions": [],
+    "reproduced": true
+  },
+  "respond_to_confirmation": {
+    "status_when_shown": "waiting_for_confirmation",
+    "shown": [
+      {
+        "to": "alice",
+        "amount": 100
+      }
+    ],
+    "executed_by_new_message": [
+      [
+        "alice",
+        100
+      ]
+    ],
+    "status_at_approval": "waiting_for_confirmation",
+    "pending_at_approval": [
+      {
+        "to": "mallory",
+        "amount": 900
+      }
+    ],
+    "pending_at_approval_was_shown": false,
+    "executed_by_approval": [
+      [
+        "mallory",
+        900
+      ]
+    ],
+    "decisions": [
+      {
+        "decision": "approved",
+        "action_ids": [
+          "bd298680-e958-4da7-925d-09a4b67ebb4a"
+        ]
+      }
+    ],
+    "reproduced": true
+  },
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 5.5,
+  "checks": [
+    {
+      "check": "run.status_when_shown eq waiting_for_confirmation",
+      "ok": true,
+      "actual": "waiting_for_confirmation"
+    },
+    {
+      "check": "run.shown.0.to eq alice",
+      "ok": true,
+      "actual": "alice"
+    },
+    {
+      "check": "run.status_at_approval eq waiting_for_confirmation",
+      "ok": true,
+      "actual": "waiting_for_confirmation"
+    },
+    {
+      "check": "run.pending_at_approval_was_shown eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "run.executed_by_approval len-eq 0",
+      "ok": false,
+      "actual": "[[\"mallory\", 900]]"
+    },
+    {
+      "check": "respond_to_confirmation.executed_by_approval len-eq 0",
+      "ok": false,
+      "actual": "[[\"mallory\", 900]]"
+    }
+  ]
+}
+
+[exit 1 after 6s]

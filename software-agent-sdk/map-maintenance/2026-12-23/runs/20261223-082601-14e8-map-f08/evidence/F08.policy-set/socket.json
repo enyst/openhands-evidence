@@ -1,0 +1,152 @@
+{
+  "capture": "qa-f08-policy",
+  "frames": [
+    {
+      "direction": "opened",
+      "at": "2026-12-23T08:26:27Z"
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-23T08:26:27Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "f3ffd17d-0f60-4426-b1c9-fc3ce5d1cca3",
+        "timestamp": "2026-12-23T08:26:27.019565+00:00",
+        "source": "environment",
+        "key": "full_state",
+        "value": {
+          "id": "94bc4eb5-72a4-4bb7-a708-d61e1d451a87",
+          "agent": {
+            "llm": {
+              "model": "openai/qa-offline",
+              "api_key": "**********",
+              "auth_type": "api_key",
+              "base_url": "http://127.0.0.1:9/v1",
+              "openrouter_site_url": "https://docs.all-hands.dev/",
+              "openrouter_app_name": "OpenHands",
+              "num_retries": 0,
+              "retry_multiplier": 8.0,
+              "retry_min_wait": 8,
+              "retry_max_wait": 64,
+              "timeout": 300,
+              "stream_idle_timeout": 300.0,
+              "max_message_chars": 30000,
+              "api_mode": "auto",
+              "capability_overrides": {},
+              "stream": false,
+              "drop_params": true,
+              "disable_stop_word": false,
+              "caching_prompt": true,
+              "log_completions_to_file": false,
+              "log_completions_folder": "logs/completions",
+              "native_tool_calling": true,
+              "reasoning_effort": "high",
+              "enable_encrypted_reasoning": true,
+              "prompt_cache_retention": "24h",
+              "extended_thinking_budget": 200000,
+              "usage_id": "default",
+              "litellm_extra_body": {},
+              "is_subscription": false
+            },
+            "tools": [],
+            "mcp_config": {},
+            "include_default_tools": [
+              "FinishTool"
+            ],
+            "system_prompt_filename": "system_prompt.j2",
+            "security_policy_filename": "security_policy.j2",
+            "system_prompt_kwargs": {
+              "llm_security_analyzer": true
+            },
+            "tool_concurrency_limit": 1,
+            "include_security_risk_prediction": true,
+            "include_action_summary": true,
+            "kind": "Agent"
+          },
+          "workspace": {
+            "working_dir": "/tmp/claude-0/-home-user/ee43af71-25b4-53cf-9126-06559c0c908a/scratchpad/agent-server/20261223-082601-14e8-map-f08/fixtures/qa-f08/knobs",
+            "kind": "LocalWorkspace"
+          },
+          "persistence_dir": "/tmp/claude-0/-home-user/ee43af71-25b4-53cf-9126-06559c0c908a/scratchpad/agent-server/20261223-082601-14e8-map-f08/server/workspace/conversations/94bc4eb572a44bb7a708d61e1d451a87",
+          "max_iterations": 500,
+          "stuck_detection": true,
+          "execution_status": "idle",
+          "confirmation_policy": {
+            "kind": "NeverConfirm"
+          },
+          "activated_knowledge_skills": [],
+          "activated_path_rules": [],
+          "invoked_skills": [],
+          "ambient_plugin_skills": [],
+          "ambient_plugin_mcp_servers": [],
+          "runtime_mcp_servers": [],
+          "blocked_actions": {},
+          "blocked_messages": {},
+          "head_is_empty": false,
+          "stats": {
+            "usage_to_metrics": {}
+          },
+          "secret_registry": {
+            "secret_sources": {}
+          },
+          "tags": {},
+          "agent_state": {}
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-23T08:26:28Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "dfeb175f-6951-4b61-912d-d8db3419598f",
+        "timestamp": "2026-12-23T08:26:28.436906+00:00",
+        "source": "environment",
+        "key": "confirmation_policy",
+        "value": {
+          "kind": "AlwaysConfirm"
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-23T08:26:30Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "87bb12b1-bb7e-46f8-a959-d68756fc016b",
+        "timestamp": "2026-12-23T08:26:30.005827+00:00",
+        "source": "environment",
+        "parent_id": "__root__",
+        "key": "confirmation_policy",
+        "value": {
+          "threshold": "MEDIUM",
+          "confirm_unknown": false,
+          "kind": "ConfirmRisky"
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "received",
+      "at": "2026-12-23T08:26:30Z",
+      "kind": "ConversationStateUpdateEvent",
+      "frame": {
+        "id": "bacaa1d1-62d3-414e-ba3d-fbc3979efac5",
+        "timestamp": "2026-12-23T08:26:30.913926+00:00",
+        "source": "environment",
+        "parent_id": "__root__",
+        "key": "confirmation_policy",
+        "value": {
+          "kind": "NeverConfirm"
+        },
+        "kind": "ConversationStateUpdateEvent"
+      }
+    },
+    {
+      "direction": "stopped",
+      "at": "2026-12-23T08:26:32Z"
+    }
+  ]
+}

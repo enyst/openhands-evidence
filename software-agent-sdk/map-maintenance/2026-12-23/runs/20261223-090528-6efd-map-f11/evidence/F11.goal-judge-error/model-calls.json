@@ -1,0 +1,58 @@
+{
+  "requests": [
+    {
+      "at": "2026-12-23T09:07:22Z",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "call": 1,
+      "step": {
+        "status": 500
+      },
+      "body": {
+        "model": "qa-stub",
+        "messages": [
+          {
+            "content": [
+              {
+                "type": "text",
+                "text": "You are auditing whether a long-running GOAL has been COMPLETED by an AI software agent.\n\nDerive the concrete requirements implied by the objective. For EACH requirement,\nlook for authoritative evidence in the transcript: file contents, command\noutput, or test results produced by the agent. Treat missing, uncertain, or\nmerely-claimed-but-unverified evidence as NOT satisfied.\n\nRespond with STRICT JSONand nothing else, in exactly this shape:\n{\"score\": <float 0.0-1.0, probability the FULL objective is provably done>, \"complete\": <true|false>, \"missing\": \"<concise description of what remains, or an empty string if complete>\"}"
+              }
+            ],
+            "role": "system"
+          },
+          {
+            "content": [
+              {
+                "type": "text",
+                "text": "<objective>\nQA_F11 judge objective\n</objective>\n\n<transcript>\nuser: QA_F11 judge objective\n\nassistant: QA_F11_ROUND_DONE\n</transcript>"
+              }
+            ],
+            "role": "user"
+          }
+        ],
+        "max_completion_tokens": 16384
+      },
+      "headers": {
+        "host": "127.0.0.1:35433",
+        "accept-encoding": "gzip, deflate",
+        "connection": "keep-alive",
+        "accept": "application/json",
+        "content-type": "application/json",
+        "user-agent": "OpenAI/Python 2.33.0",
+        "x-stainless-lang": "python",
+        "x-stainless-package-version": "2.33.0",
+        "x-stainless-os": "Linux",
+        "x-stainless-arch": "x64",
+        "x-stainless-runtime": "CPython",
+        "x-stainless-runtime-version": "3.13.18",
+        "x-stainless-async": "false",
+        "http-referer": "https://docs.all-hands.dev/",
+        "x-title": "OpenHands",
+        "x-stainless-raw-response": "true",
+        "x-stainless-retry-count": "0",
+        "x-stainless-read-timeout": "300.0",
+        "content-length": "959"
+      }
+    }
+  ]
+}

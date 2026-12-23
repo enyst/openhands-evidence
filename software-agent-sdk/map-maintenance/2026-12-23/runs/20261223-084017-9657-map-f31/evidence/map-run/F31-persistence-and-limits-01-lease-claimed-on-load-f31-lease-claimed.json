@@ -1,0 +1,17 @@
+{
+  "file": "F31-persistence-and-limits.md",
+  "bullet": "Lease claimed on load (`F31.lease-claimed`).",
+  "ids": [
+    "F31.lease-claimed"
+  ],
+  "line": 129,
+  "script": "L=$(control-agent-server conversation start --tools none --no-autotitle --print-id)\nNOW=$(date +%s)\nPID=$(jq -r .pid \"$AGENT_SERVER_VERIFY_RUN/run.json\")\ncontrol-agent-server state cat owner_lease.json --conversation \"$L\" --check generation eq 1 --check owner_pid eq \"$PID\" \\\n  --check owner_host eq \"$(hostname)\" --check owner_instance_id matches '^[0-9a-f]{32}$' \\\n  --check expires_at gt \"$((NOW + 40))\" --check expires_at le \"$((NOW + 46))\"\n",
+  "exit_code": 0,
+  "elapsed_ms": 740,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"path\": \"owner_lease.json\",\n  \"bytes\": 178,\n  \"mode\": \"0o644\",\n  \"content\": {\n    \"owner_instance_id\": \"9047498208ce4e2abd2b2e367acbdc83\",\n    \"generation\": 1,\n    \"expires_at\": 1798015276.9468713,\n    \"owner_host\": \"vm\",\n    \"owner_pid\": 29335,\n    \"owner_started_at\": \"118283\"\n  },\n  \"checks\": [\n    {\n      \"check\": \"generation eq 1\",\n      \"ok\": true,\n      \"actual\": \"1\"\n    },\n    {\n      \"check\": \"owner_pid eq 29335\",\n      \"ok\": true,\n      \"actual\": \"29335\"\n    },\n    {\n      \"check\": \"owner_host eq vm\",\n      \"ok\": true,\n      \"actual\": \"vm\"\n    },\n    {\n      \"check\": \"owner_instance_id matches ^[0-9a-f]{32}$\",\n      \"ok\": true,\n      \"actual\": \"9047498208ce4e2abd2b2e367acbdc83\"\n    },\n    {\n      \"check\": \"expires_at gt 1798015272\",\n      \"ok\": true,\n      \"actual\": \"1798015276.9468713\"\n    },\n    {\n      \"check\": \"expires_at le 1798015278\",\n      \"ok\": true,\n      \"actual\": \"1798015276.9468713\"\n    }\n  ]\n}\n",
+  "stderr": ""
+}

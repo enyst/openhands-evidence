@@ -1,0 +1,17 @@
+{
+  "file": "F11-goals.md",
+  "bullet": "Goal status on the socket (`F11.goal-ws`).",
+  "ids": [
+    "F11.goal-ws"
+  ],
+  "line": 251,
+  "script": "control-agent-server ws read f11-g --kinds ConversationStateUpdateEvent --contains '\"key\": \"goal\", \"value\": {\"active\": true, \"status\": \"running\", \"iteration\": 0'\ncontrol-agent-server ws stop f11-g --kinds ConversationStateUpdateEvent --contains '\"key\": \"goal\", \"value\": {\"active\": false, \"status\": \"complete\"' --expect-min 1 --save F11.goal-ws/frames\n",
+  "exit_code": 0,
+  "elapsed_ms": 1025,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"capture\": \"f11-g\",\n  \"out\": \"/tmp/claude-0/-home-user/ee43af71-25b4-53cf-9126-06559c0c908a/scratchpad/agent-server/20261223-090528-6efd-map-f11/captures/f11-g.jsonl\",\n  \"opened\": true,\n  \"stopped\": null,\n  \"frames\": 28,\n  \"kinds\": {\n    \"ConversationStateUpdateEvent\": 19,\n    \"SystemPromptEvent\": 1,\n    \"MessageEvent\": 4,\n    \"ActionEvent\": 2,\n    \"ObservationEvent\": 2\n  },\n  \"close\": null,\n  \"matching\": 1,\n  \"matching_kinds\": [\n    \"ConversationStateUpdateEvent\"\n  ],\n  \"frames_shown\": [\n    {\n      \"kind\": \"ConversationStateUpdateEvent\",\n      \"frame\": \"{\\\"id\\\": \\\"b12bb486-422e-4752-bd84-f30d43a7c985\\\", \\\"timestamp\\\": \\\"2026-12-23T09:06:10.838152+00:00\\\", \\\"source\\\": \\\"environment\\\", \\\"key\\\": \\\"goal\\\", \\\"value\\\": {\\\"active\\\": true, \\\"status\\\": \\\"running\\\", \\\"iteration\\\": 0, \\\"max_iterations\\\": 3, \\\"objective\\\": \\\"Create a file named qa-goal.txt in the current directory containing exactly: hi. Then show its contents with cat.\\\", \\\"verdict\\\": null}, \\\"kind\\\": \\\"ConversationStateUpdate\\u2026\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"capture\": \"f11-g\",\n  \"out\": \"/tmp/claude-0/-home-user/ee43af71-25b4-53cf-9126-06559c0c908a/scratchpad/agent-server/20261223-090528-6efd-map-f11/captures/f11-g.jsonl\",\n  \"opened\": true,\n  \"stopped\": \"stopped\",\n  \"frames\": 28,\n  \"kinds\": {\n    \"ConversationStateUpdateEvent\": 19,\n    \"SystemPromptEvent\": 1,\n    \"MessageEvent\": 4,\n    \"ActionEvent\": 2,\n    \"ObservationEvent\": 2\n  },\n  \"close\": null,\n  \"matching\": 1,\n  \"matching_kinds\": [\n    \"ConversationStateUpdateEvent\"\n  ],\n  \"frames_shown\": [\n    {\n      \"kind\": \"ConversationStateUpdateEvent\",\n      \"frame\": \"{\\\"id\\\": \\\"f9f8385f-ad0d-4fbb-913d-24275ea484da\\\", \\\"timestamp\\\": \\\"2026-12-23T09:06:20.583401+00:00\\\", \\\"source\\\": \\\"environment\\\", \\\"parent_id\\\": \\\"7fe7d25e-1daa-4a1c-a566-7ee75b592788\\\", \\\"key\\\": \\\"goal\\\", \\\"value\\\": {\\\"active\\\": false, \\\"status\\\": \\\"complete\\\", \\\"iteration\\\": 2, \\\"max_iterations\\\": 3, \\\"objective\\\": \\\"Create a file named qa-goal.txt in the current directory containing exactly: hi. Then show its contents with ca\\u2026\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/ee43af71-25b4-53cf-9126-06559c0c908a/scratchpad/agent-server/20261223-090528-6efd-map-f11/evidence/F11.goal-ws/frames.json\"\n}\n",
+  "stderr": ""
+}

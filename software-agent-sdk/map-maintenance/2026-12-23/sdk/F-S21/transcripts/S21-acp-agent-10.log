@@ -1,0 +1,189 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S21/acp_conversation --arg transport-lost \
+  --check cases.sync.first.status eq finished --check cases.async.first.status eq finished \
+  --check cases.sync.died.status eq error --check cases.sync.died.errors.0.code eq ACPPromptError \
+  --check cases.sync.died.prompts_sent eq 1 --check cases.sync.died.seconds lt 10 \
+  --check cases.sync.next.server_starts eq 1 --check cases.sync.next.session_loads eq 1 \
+  --check cases.sync.next.status eq finished --check cases.sync.next.finished eq true \
+  --check cases.async.died.status eq error --check cases.async.died.errors.0.code eq ACPPromptError \
+  --check cases.async.died.prompts_sent eq 1 --check cases.async.died.seconds lt 10 \
+  --check cases.async.next.server_starts eq 1 --check cases.async.next.session_loads eq 1 \
+  --check cases.async.next.status eq finished --check cases.async.next.finished eq true
+{
+  "ok": true,
+  "mode": "transport-lost",
+  "cases": {
+    "sync": {
+      "first": {
+        "raised": null,
+        "seconds": 0.1,
+        "status": "finished",
+        "prompts_sent": 1,
+        "server_starts": 1,
+        "session_loads": 0,
+        "finished": true,
+        "errors": []
+      },
+      "died": {
+        "raised": "ConversationRunError: Conversation run failed for id=4d7ccd13-7a53-4d2a-adcc-040559db67cb: Connection closed\n\nConversation logs are stored at: /tmp/claude-0/-home-user/ee43af71-25b4-53cf-9126-06559c0c908a/scratchpad/sdk/F-",
+        "seconds": 0.0,
+        "status": "error",
+        "prompts_sent": 1,
+        "server_starts": 0,
+        "session_loads": 0,
+        "finished": false,
+        "errors": [
+          {
+            "code": "ACPPromptError",
+            "detail": "Connection closed"
+          }
+        ]
+      },
+      "next": {
+        "raised": null,
+        "seconds": 0.1,
+        "status": "finished",
+        "prompts_sent": 1,
+        "server_starts": 1,
+        "session_loads": 1,
+        "finished": true,
+        "errors": []
+      },
+      "dying_logged": 1
+    },
+    "async": {
+      "first": {
+        "raised": null,
+        "seconds": 0.1,
+        "status": "finished",
+        "prompts_sent": 1,
+        "server_starts": 1,
+        "session_loads": 0,
+        "finished": true,
+        "errors": []
+      },
+      "died": {
+        "raised": "ConversationRunError: Conversation run failed for id=a2fce382-d1f9-4feb-9fc4-47512ef8b7f8: Connection closed\n\nConversation logs are stored at: /tmp/claude-0/-home-user/ee43af71-25b4-53cf-9126-06559c0c908a/scratchpad/sdk/F-",
+        "seconds": 0.0,
+        "status": "error",
+        "prompts_sent": 1,
+        "server_starts": 0,
+        "session_loads": 0,
+        "finished": false,
+        "errors": [
+          {
+            "code": "ACPPromptError",
+            "detail": "Connection closed"
+          }
+        ]
+      },
+      "next": {
+        "raised": null,
+        "seconds": 0.1,
+        "status": "finished",
+        "prompts_sent": 1,
+        "server_starts": 1,
+        "session_loads": 1,
+        "finished": true,
+        "errors": []
+      },
+      "dying_logged": 2
+    }
+  },
+  "_exit": 0,
+  "_seconds": 5.4,
+  "checks": [
+    {
+      "check": "cases.sync.first.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "cases.async.first.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "cases.sync.died.status eq error",
+      "ok": true,
+      "actual": "error"
+    },
+    {
+      "check": "cases.sync.died.errors.0.code eq ACPPromptError",
+      "ok": true,
+      "actual": "ACPPromptError"
+    },
+    {
+      "check": "cases.sync.died.prompts_sent eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "cases.sync.died.seconds lt 10",
+      "ok": true,
+      "actual": "0.0"
+    },
+    {
+      "check": "cases.sync.next.server_starts eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "cases.sync.next.session_loads eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "cases.sync.next.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "cases.sync.next.finished eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "cases.async.died.status eq error",
+      "ok": true,
+      "actual": "error"
+    },
+    {
+      "check": "cases.async.died.errors.0.code eq ACPPromptError",
+      "ok": true,
+      "actual": "ACPPromptError"
+    },
+    {
+      "check": "cases.async.died.prompts_sent eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "cases.async.died.seconds lt 10",
+      "ok": true,
+      "actual": "0.0"
+    },
+    {
+      "check": "cases.async.next.server_starts eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "cases.async.next.session_loads eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "cases.async.next.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "cases.async.next.finished eq true",
+      "ok": true,
+      "actual": "true"
+    }
+  ]
+}
+
+[exit 0 after 6s]

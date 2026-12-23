@@ -1,0 +1,17 @@
+{
+  "file": "F07-session-socket.md",
+  "bullet": "Seq is the on-disk index (`F07.seq-on-disk`).",
+  "ids": [
+    "F07.seq-on-disk"
+  ],
+  "line": 160,
+  "script": "control-agent-server state cat \"server/workspace/conversations/${CID//-/}/events/event-00001-$E1.json\" --check id eq \"$E1\" --contains QA_F07_ONE\ncontrol-agent-server state cat \"server/workspace/conversations/${CID//-/}/events/event-00003-$E3.json\" --check id eq \"$E3\" --contains QA_F07_TWO\n",
+  "exit_code": 0,
+  "elapsed_ms": 1177,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"path\": \"server/workspace/conversations/a27d787deb394ae2b0fa974a050ca9e4/events/event-00001-f0c07636-1bae-44d9-a3b7-efc3b15b5822.json\",\n  \"bytes\": 345,\n  \"mode\": \"0o600\",\n  \"content\": {\n    \"id\": \"f0c07636-1bae-44d9-a3b7-efc3b15b5822\",\n    \"timestamp\": \"2026-12-23T08:36:17.851899+00:00\",\n    \"source\": \"user\",\n    \"parent_id\": \"d0fe9548-f1df-4843-9900-a1b2695e7d76\",\n    \"llm_message\": {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"cache_prompt\": false,\n          \"type\": \"text\",\n          \"text\": \"QA_F07_ONE\"\n        }\n      ],\n      \"thinking_blocks\": []\n    },\n    \"activated_skills\": [],\n    \"extended_content\": [],\n    \"kind\": \"MessageEvent\"\n  },\n  \"checks\": [\n    {\n      \"check\": \"id eq f0c07636-1bae-44d9-a3b7-efc3b15b5822\",\n      \"ok\": true,\n      \"actual\": \"f0c07636-1bae-44d9-a3b7-efc3b15b5822\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"path\": \"server/workspace/conversations/a27d787deb394ae2b0fa974a050ca9e4/events/event-00003-94e6507f-fc3d-4c7c-950e-e3346b22194e.json\",\n  \"bytes\": 345,\n  \"mode\": \"0o600\",\n  \"content\": {\n    \"id\": \"94e6507f-fc3d-4c7c-950e-e3346b22194e\",\n    \"timestamp\": \"2026-12-23T08:36:18.375641+00:00\",\n    \"source\": \"user\",\n    \"parent_id\": \"f0c07636-1bae-44d9-a3b7-efc3b15b5822\",\n    \"llm_message\": {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"cache_prompt\": false,\n          \"type\": \"text\",\n          \"text\": \"QA_F07_TWO\"\n        }\n      ],\n      \"thinking_blocks\": []\n    },\n    \"activated_skills\": [],\n    \"extended_content\": [],\n    \"kind\": \"MessageEvent\"\n  },\n  \"checks\": [\n    {\n      \"check\": \"id eq 94e6507f-fc3d-4c7c-950e-e3346b22194e\",\n      \"ok\": true,\n      \"actual\": \"94e6507f-fc3d-4c7c-950e-e3346b22194e\"\n    }\n  ]\n}\n",
+  "stderr": ""
+}

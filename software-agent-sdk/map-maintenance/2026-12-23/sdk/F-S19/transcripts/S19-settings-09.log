@@ -1,0 +1,98 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S19/profile_case --arg names \
+  --check case_insensitive eq false --check second_save eq saved \
+  --check upper.name eq QA-CASE --check upper.llm_profile_ref eq smart --check upper.distinct_id eq true \
+  --check lower.same_id eq true --check lower.llm_profile_ref eq fast --check lower.persona eq lower \
+  --check files len-eq 2 --check files contains QA-CASE.json --check files contains qa-case.json --check files_after_delete len-eq 0
+{
+  "ok": true,
+  "case_insensitive": false,
+  "second_save": "saved",
+  "lower": {
+    "same_id": true,
+    "revision": 0,
+    "llm_profile_ref": "fast",
+    "persona": "lower",
+    "name": "qa-case"
+  },
+  "upper": {
+    "name": "QA-CASE",
+    "llm_profile_ref": "smart",
+    "distinct_id": true
+  },
+  "files": [
+    "QA-CASE.json",
+    "qa-case.json"
+  ],
+  "list": [
+    "QA-CASE.json",
+    "qa-case.json"
+  ],
+  "files_after_delete": [],
+  "_exit": 0,
+  "_seconds": 7.9,
+  "checks": [
+    {
+      "check": "case_insensitive eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "second_save eq saved",
+      "ok": true,
+      "actual": "saved"
+    },
+    {
+      "check": "upper.name eq QA-CASE",
+      "ok": true,
+      "actual": "QA-CASE"
+    },
+    {
+      "check": "upper.llm_profile_ref eq smart",
+      "ok": true,
+      "actual": "smart"
+    },
+    {
+      "check": "upper.distinct_id eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "lower.same_id eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "lower.llm_profile_ref eq fast",
+      "ok": true,
+      "actual": "fast"
+    },
+    {
+      "check": "lower.persona eq lower",
+      "ok": true,
+      "actual": "lower"
+    },
+    {
+      "check": "files len-eq 2",
+      "ok": true,
+      "actual": "[\"QA-CASE.json\", \"qa-case.json\"]"
+    },
+    {
+      "check": "files contains QA-CASE.json",
+      "ok": true,
+      "actual": "[\"QA-CASE.json\", \"qa-case.json\"]"
+    },
+    {
+      "check": "files contains qa-case.json",
+      "ok": true,
+      "actual": "[\"QA-CASE.json\", \"qa-case.json\"]"
+    },
+    {
+      "check": "files_after_delete len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    }
+  ]
+}
+
+[exit 0 after 8s]

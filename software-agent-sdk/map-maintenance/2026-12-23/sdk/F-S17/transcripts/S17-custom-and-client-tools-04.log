@@ -1,0 +1,519 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S17/schema_opt_out --timeout 300 \
+  --check default.status eq finished --check default.sent_tools contains echo \
+  --check default.sent_tools contains show_notification \
+  --check default.with_security_risk contains add_note --check default.with_security_risk contains terminal \
+  --check default.with_security_risk contains echo --check default.with_security_risk contains show_notification \
+  --check default.with_security_risk not-contains word_count \
+  --check default.with_summary contains word_count --check default.with_summary contains echo \
+  --check default.with_summary contains show_notification --check default.with_summary contains finish \
+  --check default.system_mentions_security_risk eq true \
+  --check off.status eq finished --check off.sent_tools contains echo --check off.sent_tools contains show_notification \
+  --check off.with_security_risk len-eq 0 --check off.with_summary len-eq 0 \
+  --check off.properties.add_note eq '["text", "priority", "tags", "outline"]' \
+  --check off.properties.echo eq '["text"]' --check off.properties.show_notification eq '["message"]' \
+  --check off.system_mentions_security_risk eq false \
+  --check off.roundtrip.include_security_risk_prediction eq false --check off.roundtrip.include_action_summary eq false \
+  --check risk_off.with_security_risk len-eq 0 --check risk_off.with_summary contains echo \
+  --check risk_off.system_mentions_security_risk eq false \
+  --check summary_off.with_summary len-eq 0 --check summary_off.with_security_risk contains add_note \
+  --check summary_off.system_mentions_security_risk eq true
+{
+  "ok": true,
+  "default": {
+    "status": "finished",
+    "sent_tools": [
+      "add",
+      "add_note",
+      "counter",
+      "die",
+      "echo",
+      "fail",
+      "finish",
+      "getenv",
+      "headers",
+      "kind_echo",
+      "list_notes",
+      "nested",
+      "picture",
+      "register_extra",
+      "register_late",
+      "remove_extra",
+      "reverse",
+      "session",
+      "show_notification",
+      "slow",
+      "structured",
+      "terminal",
+      "word_count"
+    ],
+    "with_security_risk": [
+      "add",
+      "add_note",
+      "counter",
+      "die",
+      "echo",
+      "fail",
+      "getenv",
+      "headers",
+      "kind_echo",
+      "nested",
+      "picture",
+      "register_extra",
+      "register_late",
+      "remove_extra",
+      "reverse",
+      "session",
+      "show_notification",
+      "slow",
+      "structured",
+      "terminal"
+    ],
+    "with_summary": [
+      "add",
+      "add_note",
+      "counter",
+      "die",
+      "echo",
+      "fail",
+      "finish",
+      "getenv",
+      "headers",
+      "kind_echo",
+      "list_notes",
+      "nested",
+      "picture",
+      "register_extra",
+      "register_late",
+      "remove_extra",
+      "reverse",
+      "session",
+      "show_notification",
+      "slow",
+      "structured",
+      "terminal",
+      "word_count"
+    ],
+    "properties": {
+      "add_note": [
+        "security_risk",
+        "summary",
+        "text",
+        "priority",
+        "tags",
+        "outline"
+      ],
+      "word_count": [
+        "summary",
+        "path"
+      ],
+      "terminal": [
+        "security_risk",
+        "summary",
+        "command",
+        "is_input",
+        "timeout",
+        "reset"
+      ],
+      "echo": [
+        "security_risk",
+        "summary",
+        "text"
+      ],
+      "show_notification": [
+        "security_risk",
+        "summary",
+        "message"
+      ]
+    },
+    "system_mentions_security_risk": true,
+    "roundtrip": {
+      "include_security_risk_prediction": true,
+      "include_action_summary": true
+    }
+  },
+  "off": {
+    "status": "finished",
+    "sent_tools": [
+      "add",
+      "add_note",
+      "counter",
+      "die",
+      "echo",
+      "fail",
+      "finish",
+      "getenv",
+      "headers",
+      "kind_echo",
+      "list_notes",
+      "nested",
+      "picture",
+      "register_extra",
+      "register_late",
+      "remove_extra",
+      "reverse",
+      "session",
+      "show_notification",
+      "slow",
+      "structured",
+      "terminal",
+      "word_count"
+    ],
+    "with_security_risk": [],
+    "with_summary": [],
+    "properties": {
+      "add_note": [
+        "text",
+        "priority",
+        "tags",
+        "outline"
+      ],
+      "word_count": [
+        "path"
+      ],
+      "terminal": [
+        "command",
+        "is_input",
+        "timeout",
+        "reset"
+      ],
+      "echo": [
+        "text"
+      ],
+      "show_notification": [
+        "message"
+      ]
+    },
+    "system_mentions_security_risk": false,
+    "roundtrip": {
+      "include_security_risk_prediction": false,
+      "include_action_summary": false
+    }
+  },
+  "risk_off": {
+    "status": "finished",
+    "sent_tools": [
+      "add",
+      "add_note",
+      "counter",
+      "die",
+      "echo",
+      "fail",
+      "finish",
+      "getenv",
+      "headers",
+      "kind_echo",
+      "list_notes",
+      "nested",
+      "picture",
+      "register_extra",
+      "register_late",
+      "remove_extra",
+      "reverse",
+      "session",
+      "show_notification",
+      "slow",
+      "structured",
+      "terminal",
+      "word_count"
+    ],
+    "with_security_risk": [],
+    "with_summary": [
+      "add",
+      "add_note",
+      "counter",
+      "die",
+      "echo",
+      "fail",
+      "finish",
+      "getenv",
+      "headers",
+      "kind_echo",
+      "list_notes",
+      "nested",
+      "picture",
+      "register_extra",
+      "register_late",
+      "remove_extra",
+      "reverse",
+      "session",
+      "show_notification",
+      "slow",
+      "structured",
+      "terminal",
+      "word_count"
+    ],
+    "properties": {
+      "add_note": [
+        "summary",
+        "text",
+        "priority",
+        "tags",
+        "outline"
+      ],
+      "word_count": [
+        "summary",
+        "path"
+      ],
+      "terminal": [
+        "summary",
+        "command",
+        "is_input",
+        "timeout",
+        "reset"
+      ],
+      "echo": [
+        "summary",
+        "text"
+      ],
+      "show_notification": [
+        "summary",
+        "message"
+      ]
+    },
+    "system_mentions_security_risk": false,
+    "roundtrip": {
+      "include_security_risk_prediction": false,
+      "include_action_summary": true
+    }
+  },
+  "summary_off": {
+    "status": "finished",
+    "sent_tools": [
+      "add",
+      "add_note",
+      "counter",
+      "die",
+      "echo",
+      "fail",
+      "finish",
+      "getenv",
+      "headers",
+      "kind_echo",
+      "list_notes",
+      "nested",
+      "picture",
+      "register_extra",
+      "register_late",
+      "remove_extra",
+      "reverse",
+      "session",
+      "show_notification",
+      "slow",
+      "structured",
+      "terminal",
+      "word_count"
+    ],
+    "with_security_risk": [
+      "add",
+      "add_note",
+      "counter",
+      "die",
+      "echo",
+      "fail",
+      "getenv",
+      "headers",
+      "kind_echo",
+      "nested",
+      "picture",
+      "register_extra",
+      "register_late",
+      "remove_extra",
+      "reverse",
+      "session",
+      "show_notification",
+      "slow",
+      "structured",
+      "terminal"
+    ],
+    "with_summary": [],
+    "properties": {
+      "add_note": [
+        "security_risk",
+        "text",
+        "priority",
+        "tags",
+        "outline"
+      ],
+      "word_count": [
+        "path"
+      ],
+      "terminal": [
+        "security_risk",
+        "command",
+        "is_input",
+        "timeout",
+        "reset"
+      ],
+      "echo": [
+        "security_risk",
+        "text"
+      ],
+      "show_notification": [
+        "security_risk",
+        "message"
+      ]
+    },
+    "system_mentions_security_risk": true,
+    "roundtrip": {
+      "include_security_risk_prediction": true,
+      "include_action_summary": false
+    }
+  },
+  "_exit": 0,
+  "_seconds": 12.0,
+  "checks": [
+    {
+      "check": "default.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "default.sent_tools contains echo",
+      "ok": true,
+      "actual": "[\"add\", \"add_note\", \"counter\", \"die\", \"echo\", \"fail\", \"finish\", \"getenv\", \"headers\", \"kind_echo\", \"list_notes\", \"nested\", \"picture\", \"register_extra\", \"register_late\", \"remove_extra\", \"reverse\", \"sess"
+    },
+    {
+      "check": "default.sent_tools contains show_notification",
+      "ok": true,
+      "actual": "[\"add\", \"add_note\", \"counter\", \"die\", \"echo\", \"fail\", \"finish\", \"getenv\", \"headers\", \"kind_echo\", \"list_notes\", \"nested\", \"picture\", \"register_extra\", \"register_late\", \"remove_extra\", \"reverse\", \"sess"
+    },
+    {
+      "check": "default.with_security_risk contains add_note",
+      "ok": true,
+      "actual": "[\"add\", \"add_note\", \"counter\", \"die\", \"echo\", \"fail\", \"getenv\", \"headers\", \"kind_echo\", \"nested\", \"picture\", \"register_extra\", \"register_late\", \"remove_extra\", \"reverse\", \"session\", \"show_notification"
+    },
+    {
+      "check": "default.with_security_risk contains terminal",
+      "ok": true,
+      "actual": "[\"add\", \"add_note\", \"counter\", \"die\", \"echo\", \"fail\", \"getenv\", \"headers\", \"kind_echo\", \"nested\", \"picture\", \"register_extra\", \"register_late\", \"remove_extra\", \"reverse\", \"session\", \"show_notification"
+    },
+    {
+      "check": "default.with_security_risk contains echo",
+      "ok": true,
+      "actual": "[\"add\", \"add_note\", \"counter\", \"die\", \"echo\", \"fail\", \"getenv\", \"headers\", \"kind_echo\", \"nested\", \"picture\", \"register_extra\", \"register_late\", \"remove_extra\", \"reverse\", \"session\", \"show_notification"
+    },
+    {
+      "check": "default.with_security_risk contains show_notification",
+      "ok": true,
+      "actual": "[\"add\", \"add_note\", \"counter\", \"die\", \"echo\", \"fail\", \"getenv\", \"headers\", \"kind_echo\", \"nested\", \"picture\", \"register_extra\", \"register_late\", \"remove_extra\", \"reverse\", \"session\", \"show_notification"
+    },
+    {
+      "check": "default.with_security_risk not-contains word_count",
+      "ok": true,
+      "actual": "[\"add\", \"add_note\", \"counter\", \"die\", \"echo\", \"fail\", \"getenv\", \"headers\", \"kind_echo\", \"nested\", \"picture\", \"register_extra\", \"register_late\", \"remove_extra\", \"reverse\", \"session\", \"show_notification"
+    },
+    {
+      "check": "default.with_summary contains word_count",
+      "ok": true,
+      "actual": "[\"add\", \"add_note\", \"counter\", \"die\", \"echo\", \"fail\", \"finish\", \"getenv\", \"headers\", \"kind_echo\", \"list_notes\", \"nested\", \"picture\", \"register_extra\", \"register_late\", \"remove_extra\", \"reverse\", \"sess"
+    },
+    {
+      "check": "default.with_summary contains echo",
+      "ok": true,
+      "actual": "[\"add\", \"add_note\", \"counter\", \"die\", \"echo\", \"fail\", \"finish\", \"getenv\", \"headers\", \"kind_echo\", \"list_notes\", \"nested\", \"picture\", \"register_extra\", \"register_late\", \"remove_extra\", \"reverse\", \"sess"
+    },
+    {
+      "check": "default.with_summary contains show_notification",
+      "ok": true,
+      "actual": "[\"add\", \"add_note\", \"counter\", \"die\", \"echo\", \"fail\", \"finish\", \"getenv\", \"headers\", \"kind_echo\", \"list_notes\", \"nested\", \"picture\", \"register_extra\", \"register_late\", \"remove_extra\", \"reverse\", \"sess"
+    },
+    {
+      "check": "default.with_summary contains finish",
+      "ok": true,
+      "actual": "[\"add\", \"add_note\", \"counter\", \"die\", \"echo\", \"fail\", \"finish\", \"getenv\", \"headers\", \"kind_echo\", \"list_notes\", \"nested\", \"picture\", \"register_extra\", \"register_late\", \"remove_extra\", \"reverse\", \"sess"
+    },
+    {
+      "check": "default.system_mentions_security_risk eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "off.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "off.sent_tools contains echo",
+      "ok": true,
+      "actual": "[\"add\", \"add_note\", \"counter\", \"die\", \"echo\", \"fail\", \"finish\", \"getenv\", \"headers\", \"kind_echo\", \"list_notes\", \"nested\", \"picture\", \"register_extra\", \"register_late\", \"remove_extra\", \"reverse\", \"sess"
+    },
+    {
+      "check": "off.sent_tools contains show_notification",
+      "ok": true,
+      "actual": "[\"add\", \"add_note\", \"counter\", \"die\", \"echo\", \"fail\", \"finish\", \"getenv\", \"headers\", \"kind_echo\", \"list_notes\", \"nested\", \"picture\", \"register_extra\", \"register_late\", \"remove_extra\", \"reverse\", \"sess"
+    },
+    {
+      "check": "off.with_security_risk len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "off.with_summary len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "off.properties.add_note eq [\"text\", \"priority\", \"tags\", \"outline\"]",
+      "ok": true,
+      "actual": "[\"text\", \"priority\", \"tags\", \"outline\"]"
+    },
+    {
+      "check": "off.properties.echo eq [\"text\"]",
+      "ok": true,
+      "actual": "[\"text\"]"
+    },
+    {
+      "check": "off.properties.show_notification eq [\"message\"]",
+      "ok": true,
+      "actual": "[\"message\"]"
+    },
+    {
+      "check": "off.system_mentions_security_risk eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "off.roundtrip.include_security_risk_prediction eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "off.roundtrip.include_action_summary eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "risk_off.with_security_risk len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "risk_off.with_summary contains echo",
+      "ok": true,
+      "actual": "[\"add\", \"add_note\", \"counter\", \"die\", \"echo\", \"fail\", \"finish\", \"getenv\", \"headers\", \"kind_echo\", \"list_notes\", \"nested\", \"picture\", \"register_extra\", \"register_late\", \"remove_extra\", \"reverse\", \"sess"
+    },
+    {
+      "check": "risk_off.system_mentions_security_risk eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "summary_off.with_summary len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "summary_off.with_security_risk contains add_note",
+      "ok": true,
+      "actual": "[\"add\", \"add_note\", \"counter\", \"die\", \"echo\", \"fail\", \"getenv\", \"headers\", \"kind_echo\", \"nested\", \"picture\", \"register_extra\", \"register_late\", \"remove_extra\", \"reverse\", \"session\", \"show_notification"
+    },
+    {
+      "check": "summary_off.system_mentions_security_risk eq true",
+      "ok": true,
+      "actual": "true"
+    }
+  ]
+}
+
+[exit 0 after 12s]

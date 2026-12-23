@@ -1,0 +1,134 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+P=$(control-sdk program S21/acp_estimate --field price.all_buckets)
+control-sdk program S21/acp_estimate \
+  --check priced.status eq finished --check priced.cost eq "$P" --check priced.costs eq 1 \
+  --check priced.currency eq USD --check priced.cache_read_tokens eq 1000 \
+  --check priced.cache_write_tokens eq 200 --check priced.reasoning_tokens eq 30 \
+  --check priced.pricing_warnings len-eq 0 \
+  --check after_reported.cost eq 0.25 --check after_reported.costs eq 1 \
+  --check unpriced.status eq finished --check unpriced.cost eq 0 --check unpriced.costs eq 0 \
+  --check unpriced.reasoning_tokens eq 30 \
+  --check unpriced.pricing_warnings.0 contains "No LiteLLM pricing for ACP model 'm1'"
+{
+  "ok": true,
+  "price": {
+    "all_buckets": 0.000168,
+    "input_output_only": 4.5e-05
+  },
+  "priced": {
+    "status": "finished",
+    "cost": 0.000168,
+    "costs": 1,
+    "currency": "USD",
+    "prompt_tokens": 100,
+    "cache_read_tokens": 1000,
+    "cache_write_tokens": 200,
+    "reasoning_tokens": 30,
+    "pricing_warnings": []
+  },
+  "after_reported": {
+    "status": "finished",
+    "cost": 0.25,
+    "costs": 1,
+    "currency": "USD",
+    "prompt_tokens": 200,
+    "cache_read_tokens": 1010,
+    "cache_write_tokens": 200,
+    "reasoning_tokens": 30,
+    "pricing_warnings": []
+  },
+  "unpriced": {
+    "status": "finished",
+    "cost": 0.0,
+    "costs": 0,
+    "currency": "USD",
+    "prompt_tokens": 100,
+    "cache_read_tokens": 1000,
+    "cache_write_tokens": 200,
+    "reasoning_tokens": 30,
+    "pricing_warnings": [
+      "No LiteLLM pricing for ACP model 'm1' - cost stays 0 for this session"
+    ]
+  },
+  "_exit": 0,
+  "_seconds": 5.7,
+  "checks": [
+    {
+      "check": "priced.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "priced.cost eq 0.000168",
+      "ok": true,
+      "actual": "0.000168"
+    },
+    {
+      "check": "priced.costs eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "priced.currency eq USD",
+      "ok": true,
+      "actual": "USD"
+    },
+    {
+      "check": "priced.cache_read_tokens eq 1000",
+      "ok": true,
+      "actual": "1000"
+    },
+    {
+      "check": "priced.cache_write_tokens eq 200",
+      "ok": true,
+      "actual": "200"
+    },
+    {
+      "check": "priced.reasoning_tokens eq 30",
+      "ok": true,
+      "actual": "30"
+    },
+    {
+      "check": "priced.pricing_warnings len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
+      "check": "after_reported.cost eq 0.25",
+      "ok": true,
+      "actual": "0.25"
+    },
+    {
+      "check": "after_reported.costs eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "unpriced.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "unpriced.cost eq 0",
+      "ok": true,
+      "actual": "0.0"
+    },
+    {
+      "check": "unpriced.costs eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "unpriced.reasoning_tokens eq 30",
+      "ok": true,
+      "actual": "30"
+    },
+    {
+      "check": "unpriced.pricing_warnings.0 contains No LiteLLM pricing for ACP model 'm1'",
+      "ok": true,
+      "actual": "No LiteLLM pricing for ACP model 'm1' - cost stays 0 for this session"
+    }
+  ]
+}
+
+[exit 0 after 12s]
