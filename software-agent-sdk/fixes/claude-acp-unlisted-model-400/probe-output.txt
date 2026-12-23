@@ -1,0 +1,73 @@
+RUN=/tmp/claude-0/-home-user/ee43af71-25b4-53cf-9126-06559c0c908a/scratchpad/agent-server/20261223-094415-2515
+doctor ok: True
+LID=fe8e29b2-47b6-408f-9d41-355994966d63
+turn-finished
+current_model sonnet effort default
+models ['default', 'opus', 'fable', 'sonnet', 'haiku']
+efforts ['default', 'low', 'medium', 'high', 'xhigh', 'max']
+{
+  "ok": true,
+  "status": 400,
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/fe8e29b2-47b6-408f-9d41-355994966d63/switch_acp_model",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "model": "qa-f09-nope"
+    },
+    "files": []
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-length": "340",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": "ACP server rejected model 'qa-f09-nope', which is not one of the session's models (default, fable, haiku, opus, sonnet): [-32603] Internal error: API error: 400 The supported API model names are deepseek-flash, deepseek-v4-pro, but you passed qa-f09-nope. (request_id: 118a4ddd-f935-4eb0-a8d9-95a236706bee) \u00b7 model not changed"
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 397,
+  "saved": "/tmp/claude-0/-home-user/ee43af71-25b4-53cf-9126-06559c0c908a/scratchpad/agent-server/20261223-094415-2515/evidence/G-probe/unknown-model.json"
+}
+after-unknown model sonnet sonnet sonnet
+switched-haiku
+current_model haiku efforts ['default', 'low', 'medium', 'high', 'xhigh', 'max']
+{
+  "ok": true,
+  "status": 400,
+  "request": {
+    "method": "POST",
+    "path": "/api/conversations/fe8e29b2-47b6-408f-9d41-355994966d63/switch_acp_effort",
+    "query": [],
+    "auth": "header",
+    "body": {
+      "effort": "ultra"
+    },
+    "files": []
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-length": "130",
+      "content-type": "application/json"
+    },
+    "body": {
+      "detail": "Reasoning effort 'ultra' is not offered for the current model; choose one of: default, low, medium, high, xhigh, max."
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 93
+}
+{
+  "ok": true,
+  "run": "/tmp/claude-0/-home-user/ee43af71-25b4-53cf-9126-06559c0c908a/scratchpad/agent-server/20261223-094415-2515",
+  "helpers": [],
+  "server": "terminated",
+  "port_closed": true,
+  "orphans_reaped": [],
+  "evidence": "/tmp/claude-0/-home-user/ee43af71-25b4-53cf-9126-06559c0c908a/scratchpad/agent-server/20261223-094415-2515/evidence",
+  "evidence_files": 2
+}
