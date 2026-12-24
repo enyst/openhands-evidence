@@ -1,0 +1,222 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S21/acp_model_refusal \
+  --check fake.start_status eq finished --check fake.listed eq '["busy", "m1", "m2"]' \
+  --check fake.unlisted-x.type eq ValueError --check fake.unlisted-x.code eq -32603 \
+  --check fake.unlisted-x.message contains "'unlisted-x', which is not one of the session's models (busy, m1, m2)" \
+  --check fake.unlisted-x.sent eq '["unlisted-x"]' --check fake.unlisted-x.current_model_id eq m1 \
+  --check fake.busy.type eq RequestError --check fake.busy.code eq -32603 --check fake.busy.current_model_id eq m1 \
+  --check fake.no-such-model.type eq ValueError --check fake.no-such-model.code eq -32602 \
+  --check fake.no-such-model.message contains "rejected set_config_option(model)" \
+  --check fake.switch_m2.type eq null --check fake.switch_m2.current_model_id eq m2 --check fake.after_status eq finished \
+  --check codex.unlisted-x_high.type eq ValueError --check codex.unlisted-x_high.sent eq '["unlisted-x"]' \
+  --check codex.unlisted-x_high.current_model_id eq m1 \
+  --check codex.busy_high.type eq RequestError --check codex.busy_high.sent eq '["busy"]' \
+  --check codex.after_status eq finished
+{
+  "ok": true,
+  "fake": {
+    "start_status": "finished",
+    "listed": [
+      "busy",
+      "m1",
+      "m2"
+    ],
+    "unlisted-x": {
+      "type": "ValueError",
+      "message": "ACP server rejected model 'unlisted-x', which is not one of the session's models (busy, m1, m2): [-32603] Internal error",
+      "code": -32603,
+      "sent": [
+        "unlisted-x"
+      ],
+      "current_model_id": "m1",
+      "acp_model": "m1"
+    },
+    "busy": {
+      "type": "RequestError",
+      "message": "Internal error",
+      "code": -32603,
+      "sent": [
+        "busy"
+      ],
+      "current_model_id": "m1",
+      "acp_model": "m1"
+    },
+    "no-such-model": {
+      "type": "ValueError",
+      "message": "ACP server rejected set_config_option(model)(model='no-such-model'): Unknown model no-such-model",
+      "code": -32602,
+      "sent": [
+        "no-such-model"
+      ],
+      "current_model_id": "m1",
+      "acp_model": "m1"
+    },
+    "switch_m2": {
+      "type": null,
+      "message": null,
+      "code": null,
+      "sent": [
+        "m2"
+      ],
+      "current_model_id": "m2",
+      "acp_model": "m2"
+    },
+    "after_status": "finished"
+  },
+  "codex": {
+    "start_status": "finished",
+    "listed": [
+      "busy",
+      "gpt-5.5",
+      "m1",
+      "m2"
+    ],
+    "unlisted-x_high": {
+      "type": "ValueError",
+      "message": "ACP server rejected model 'unlisted-x/high', which is not one of the session's models (busy, gpt-5.5, m1, m2): [-32603] Internal error",
+      "code": -32603,
+      "sent": [
+        "unlisted-x"
+      ],
+      "current_model_id": "m1",
+      "acp_model": "m1"
+    },
+    "busy_high": {
+      "type": "RequestError",
+      "message": "Internal error",
+      "code": -32603,
+      "sent": [
+        "busy"
+      ],
+      "current_model_id": "m1",
+      "acp_model": "m1"
+    },
+    "switch_m2": {
+      "type": null,
+      "message": null,
+      "code": null,
+      "sent": [
+        "m2"
+      ],
+      "current_model_id": "m2",
+      "acp_model": "m2"
+    },
+    "after_status": "finished"
+  },
+  "_exit": 0,
+  "_seconds": 25.0,
+  "checks": [
+    {
+      "check": "fake.start_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "fake.listed eq [\"busy\", \"m1\", \"m2\"]",
+      "ok": true,
+      "actual": "[\"busy\", \"m1\", \"m2\"]"
+    },
+    {
+      "check": "fake.unlisted-x.type eq ValueError",
+      "ok": true,
+      "actual": "ValueError"
+    },
+    {
+      "check": "fake.unlisted-x.code eq -32603",
+      "ok": true,
+      "actual": "-32603"
+    },
+    {
+      "check": "fake.unlisted-x.message contains 'unlisted-x', which is not one of the session's models (busy, m1, m2)",
+      "ok": true,
+      "actual": "ACP server rejected model 'unlisted-x', which is not one of the session's models (busy, m1, m2): [-32603] Internal error"
+    },
+    {
+      "check": "fake.unlisted-x.sent eq [\"unlisted-x\"]",
+      "ok": true,
+      "actual": "[\"unlisted-x\"]"
+    },
+    {
+      "check": "fake.unlisted-x.current_model_id eq m1",
+      "ok": true,
+      "actual": "m1"
+    },
+    {
+      "check": "fake.busy.type eq RequestError",
+      "ok": true,
+      "actual": "RequestError"
+    },
+    {
+      "check": "fake.busy.code eq -32603",
+      "ok": true,
+      "actual": "-32603"
+    },
+    {
+      "check": "fake.busy.current_model_id eq m1",
+      "ok": true,
+      "actual": "m1"
+    },
+    {
+      "check": "fake.no-such-model.type eq ValueError",
+      "ok": true,
+      "actual": "ValueError"
+    },
+    {
+      "check": "fake.no-such-model.code eq -32602",
+      "ok": true,
+      "actual": "-32602"
+    },
+    {
+      "check": "fake.no-such-model.message contains rejected set_config_option(model)",
+      "ok": true,
+      "actual": "ACP server rejected set_config_option(model)(model='no-such-model'): Unknown model no-such-model"
+    },
+    {
+      "check": "fake.switch_m2.type eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "fake.switch_m2.current_model_id eq m2",
+      "ok": true,
+      "actual": "m2"
+    },
+    {
+      "check": "fake.after_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "codex.unlisted-x_high.type eq ValueError",
+      "ok": true,
+      "actual": "ValueError"
+    },
+    {
+      "check": "codex.unlisted-x_high.sent eq [\"unlisted-x\"]",
+      "ok": true,
+      "actual": "[\"unlisted-x\"]"
+    },
+    {
+      "check": "codex.unlisted-x_high.current_model_id eq m1",
+      "ok": true,
+      "actual": "m1"
+    },
+    {
+      "check": "codex.busy_high.type eq RequestError",
+      "ok": true,
+      "actual": "RequestError"
+    },
+    {
+      "check": "codex.busy_high.sent eq [\"busy\"]",
+      "ok": true,
+      "actual": "[\"busy\"]"
+    },
+    {
+      "check": "codex.after_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    }
+  ]
+}
+
+[exit 0 after 26s]

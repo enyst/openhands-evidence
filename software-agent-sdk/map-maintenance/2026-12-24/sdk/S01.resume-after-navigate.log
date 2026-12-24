@@ -1,0 +1,119 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+for MODE in sync async; do
+  control-sdk program S01/resume_after_navigate --arg "$MODE" \
+    --check status eq finished --check requests eq 4 --check active_branch_has_c1_result eq true \
+    --check last_request_calls eq '["c1"]' --check last_request_results eq '["c1"]' \
+    --check last_request_roles eq '["system", "user", "assistant", "tool", "user"]'
+done
+{
+  "mode": "sync",
+  "status": "finished",
+  "requests": 4,
+  "results_for_c1_in_log": 2,
+  "active_branch_has_c1_result": true,
+  "last_request_roles": [
+    "system",
+    "user",
+    "assistant",
+    "tool",
+    "user"
+  ],
+  "last_request_calls": [
+    "c1"
+  ],
+  "last_request_results": [
+    "c1"
+  ],
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 12.3,
+  "checks": [
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "requests eq 4",
+      "ok": true,
+      "actual": "4"
+    },
+    {
+      "check": "active_branch_has_c1_result eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "last_request_calls eq [\"c1\"]",
+      "ok": true,
+      "actual": "[\"c1\"]"
+    },
+    {
+      "check": "last_request_results eq [\"c1\"]",
+      "ok": true,
+      "actual": "[\"c1\"]"
+    },
+    {
+      "check": "last_request_roles eq [\"system\", \"user\", \"assistant\", \"tool\", \"user\"]",
+      "ok": true,
+      "actual": "[\"system\", \"user\", \"assistant\", \"tool\", \"user\"]"
+    }
+  ]
+}
+{
+  "mode": "async",
+  "status": "finished",
+  "requests": 4,
+  "results_for_c1_in_log": 2,
+  "active_branch_has_c1_result": true,
+  "last_request_roles": [
+    "system",
+    "user",
+    "assistant",
+    "tool",
+    "user"
+  ],
+  "last_request_calls": [
+    "c1"
+  ],
+  "last_request_results": [
+    "c1"
+  ],
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 14.8,
+  "checks": [
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "requests eq 4",
+      "ok": true,
+      "actual": "4"
+    },
+    {
+      "check": "active_branch_has_c1_result eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "last_request_calls eq [\"c1\"]",
+      "ok": true,
+      "actual": "[\"c1\"]"
+    },
+    {
+      "check": "last_request_results eq [\"c1\"]",
+      "ok": true,
+      "actual": "[\"c1\"]"
+    },
+    {
+      "check": "last_request_roles eq [\"system\", \"user\", \"assistant\", \"tool\", \"user\"]",
+      "ok": true,
+      "actual": "[\"system\", \"user\", \"assistant\", \"tool\", \"user\"]"
+    }
+  ]
+}
+
+[exit 0 after 28s]

@@ -1,0 +1,43 @@
+{
+  "exit": 0,
+  "seconds": 29.7,
+  "result": {
+    "ok": true,
+    "mode": "parallel",
+    "sequential_seconds": 4.06,
+    "parallel_seconds": 1.03,
+    "parallel_overlap": true,
+    "observation_order": [
+      "s0",
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "with_failure": {
+      "status": "finished",
+      "results": [
+        "ObservationEvent:ok1",
+        "AgentErrorEvent:sleeper",
+        "ObservationEvent:ok2",
+        "ObservationEvent:finish"
+      ]
+    },
+    "finish_batch": {
+      "status": "finished",
+      "actions": [
+        "sleeper",
+        "finish",
+        "sleeper"
+      ],
+      "ran": [
+        "before"
+      ],
+      "dropped_errors": [],
+      "unmatched_actions": 1
+    },
+    "limit_zero_rejected": true
+  },
+  "stdout_tail": "{\"ok\": true, \"mode\": \"parallel\", \"sequential_seconds\": 4.06, \"parallel_seconds\": 1.03, \"parallel_overlap\": true, \"observation_order\": [\"s0\", \"s1\", \"s2\", \"s3\"], \"with_failure\": {\"status\": \"finished\", \"results\": [\"ObservationEvent:ok1\", \"AgentErrorEvent:sleeper\", \"ObservationEvent:ok2\", \"ObservationEvent:finish\"]}, \"finish_batch\": {\"status\": \"finished\", \"actions\": [\"sleeper\", \"finish\", \"sleeper\"], \"ran\": [\"before\"], \"dropped_errors\": [], \"unmatched_actions\": 1}, \"limit_zero_rejected\": true}\n",
+  "stderr_tail": "sdk/programs/S \u2502                         \n                             \u2502 01/sleeper.py:53 in    \u2502                         \n                             \u2502 __call__               \u2502                         \n                             \u2502                        \u2502                         \n                             \u2502   50 \u2502   \u2502   \u2502   \u2502   { \u2502                         \n                             \u2502   51 \u2502   \u2502   \u2502   )     \u2502                         \n                             \u2502   52 \u2502   \u2502   if action \u2502                         \n                             \u2502 \u2771 53 \u2502   \u2502   \u2502   raise \u2502                         \n                             \u2502   54 \u2502   \u2502   return Sl \u2502                         \n                             \u2502   55                   \u2502                         \n                             \u2502   56                   \u2502                         \n                             \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f                         \n                             RuntimeError: sleeper boom                         \n                             failed on purpose                                  \n[12/24/26 09:04:37] WARNING  No persistence_dir provided; falling   state.py:681\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n[12/24/26 09:04:37] WARNING  Discarding 1 tool call(s) after        agent.py:293\n                             FinishTool: sleeper                                \n",
+  "ok": true
+}

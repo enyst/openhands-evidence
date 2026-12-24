@@ -1,0 +1,44 @@
+{
+  "ok": false,
+  "file": "F08-confirmation-security-secrets.md",
+  "summary": {
+    "pass": 1,
+    "fail": 1,
+    "xfail": 0,
+    "xpass": 0,
+    "blocked": 0,
+    "skipped": 0,
+    "no-commands": 0
+  },
+  "bullets": [
+    {
+      "bullet": "Preconditions",
+      "ids": [],
+      "line": 119,
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_ms": 35578,
+      "transcript": "/tmp/claude-0/scratch/agent-server/20261224-090352-3f35-map-f08/evidence/map-run/F08-confirmation-security-secrets-00-preconditions.json"
+    },
+    {
+      "bullet": "Is the wait current (`F08.waiting-run-active`).",
+      "ids": [
+        "F08.waiting-run-active"
+      ],
+      "line": 435,
+      "status": "fail",
+      "exit_code": 1,
+      "elapsed_ms": 5008,
+      "transcript": "/tmp/claude-0/scratch/agent-server/20261224-090352-3f35-map-f08/evidence/map-run/F08-confirmation-security-secrets-01-is-the-wait-current-f08-waiting-run-acti.json",
+      "failed_line": 7,
+      "failed_command": "control-agent-server api GET \"/api/conversations/$RA\" --check execution_status eq idle --check run_active eq false --save F08.waiting-run-active/idle",
+      "stdout_tail": "hTool\"\n        ],\n        \"agent_context\": null,\n        \"system_prompt\": null,\n        \"system_prompt_filename\": \"system_prompt.j2\",\n        \"security_policy_filename\": \"security_policy.j2\",\n        \"system_prompt_kwargs\": {\n          \"llm_security_analyzer\": true\n        },\n        \"condenser\": null,\n        \"critic\": null,\n        \"tool_concurrency_limit\": 1,\n        \"persona\": null,\n        \"include_security_risk_prediction\": true,\n        \"include_action_summary\": true,\n        \"kind\": \"Agent\"\n      },\n      \"client_tools\": [],\n      \"tool_module_qualnames\": {\n        \"terminal\": \"openhands.tools.terminal.definition\"\n      },\n      \"runtime_info\": {\n        \"runtime_status\": \"available\",\n        \"can_resume\": true,\n        \"runtime_error\": null\n      }\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 259,\n  \"checks\": [\n    {\n      \"check\": \"execution_status eq idle\",\n      \"ok\": true,\n      \"actual\": \"idle\"\n    },\n    {\n      \"check\": \"run_active eq false\",\n      \"ok\": false,\n      \"actual\": \"null\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/scratch/agent-server/20261224-090352-3f35-map-f08/evidence/F08.waiting-run-active/idle.json\",\n  \"hint\": \"failed check: run_active eq false\"\n}\n",
+      "stderr_tail": ""
+    }
+  ],
+  "run": "/tmp/claude-0/scratch/agent-server/20261224-090352-3f35-map-f08",
+  "launch_flags": [
+    "--checkout",
+    "/tmp/claude-0/scratch/base-as"
+  ]
+}

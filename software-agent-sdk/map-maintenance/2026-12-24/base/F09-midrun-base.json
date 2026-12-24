@@ -1,0 +1,60 @@
+{
+  "ok": false,
+  "file": "F09-model-switching-plugins.md",
+  "summary": {
+    "pass": 1,
+    "fail": 1,
+    "xfail": 1,
+    "xpass": 0,
+    "blocked": 0,
+    "skipped": 0,
+    "no-commands": 0
+  },
+  "bullets": [
+    {
+      "bullet": "Preconditions",
+      "ids": [],
+      "line": 172,
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_ms": 6618,
+      "transcript": "/tmp/claude-0/scratch/agent-server/20261224-091319-4954-map-f09/evidence/map-run/F09-model-switching-plugins-00-preconditions.json"
+    },
+    {
+      "bullet": "Switch during a running turn (`F09.switch-llm-mid-run`).",
+      "ids": [
+        "F09.switch-llm-mid-run"
+      ],
+      "line": 424,
+      "status": "fail",
+      "exit_code": 1,
+      "elapsed_ms": 124255,
+      "transcript": "/tmp/claude-0/scratch/agent-server/20261224-091319-4954-map-f09/evidence/map-run/F09-model-switching-plugins-01-switch-during-a-running-turn-f09-switch-.json",
+      "failed_line": 3,
+      "failed_command": "control-agent-server ws read qa-f09-midrun --kinds ActionEvent --contains 'sleep 20' --expect-min 1 --wait 120",
+      "stdout_tail": "{\n  \"ok\": true,\n  \"capture\": \"qa-f09-midrun\",\n  \"out\": \"/tmp/claude-0/scratch/agent-server/20261224-091319-4954-map-f09/captures/qa-f09-midrun.jsonl\",\n  \"hint\": \"`control-agent-server ws stop qa-f09-midrun` (or `ws read qa-f09-midrun`) after triggering the action\"\n}\n{\n  \"ok\": false,\n  \"capture\": \"qa-f09-midrun\",\n  \"out\": \"/tmp/claude-0/scratch/agent-server/20261224-091319-4954-map-f09/captures/qa-f09-midrun.jsonl\",\n  \"opened\": true,\n  \"stopped\": null,\n  \"frames\": 6,\n  \"kinds\": {\n    \"ConversationStateUpdateEvent\": 4,\n    \"ObservationEvent\": 1,\n    \"MessageEvent\": 1\n  },\n  \"close\": null,\n  \"matching\": 0,\n  \"matching_kinds\": [],\n  \"frames_shown\": []\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "bullet": "GET right after a mid-run switch (`F09.switch-llm-mid-run-get`), known bug.",
+      "ids": [
+        "F09.switch-llm-mid-run-get"
+      ],
+      "line": 446,
+      "status": "xfail",
+      "exit_code": 1,
+      "elapsed_ms": 28660,
+      "transcript": "/tmp/claude-0/scratch/agent-server/20261224-091319-4954-map-f09/evidence/map-run/F09-model-switching-plugins-02-get-right-after-a-mid-run-switch-f09-swi.json",
+      "failed_line": 10,
+      "failed_command": "control-agent-server api GET \"/api/conversations/$GID\" --quiet --check agent.llm.usage_id eq qa-f09-midget --save F09.switch-llm-mid-run-get/get",
+      "stdout_tail": "\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/98fc9970-8c08-46b0-b98b-00118e696a1f\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"6178\",\n      \"content-type\": \"application/json\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 167,\n  \"checks\": [\n    {\n      \"check\": \"execution_status eq running\",\n      \"ok\": true,\n      \"actual\": \"running\"\n    }\n  ]\n}\n{\n  \"ok\": false,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/98fc9970-8c08-46b0-b98b-00118e696a1f\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"6178\",\n      \"content-type\": \"application/json\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 70,\n  \"checks\": [\n    {\n      \"check\": \"agent.llm.usage_id eq qa-f09-midget\",\n      \"ok\": false,\n      \"actual\": \"default\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/scratch/agent-server/20261224-091319-4954-map-f09/evidence/F09.switch-llm-mid-run-get/get.json\",\n  \"hint\": \"failed check: agent.llm.usage_id eq qa-f09-midget\"\n}\n",
+      "stderr_tail": "",
+      "bug_predicate": "status eq 200 && checks.0.actual eq default"
+    }
+  ],
+  "run": "/tmp/claude-0/scratch/agent-server/20261224-091319-4954-map-f09",
+  "launch_flags": [
+    "--checkout",
+    "/tmp/claude-0/scratch/base-as"
+  ]
+}

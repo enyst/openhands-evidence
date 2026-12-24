@@ -1,0 +1,67 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S10/blocked_prompt --arg with-context \
+  --check message_has_context eq true --check user_prompt_hook_blocked.1 eq true \
+  --check blocked_id_is_message_id eq true --check hooks_after_message eq true \
+  --check run_error missing --check execution_status eq finished --check blocked_after_run eq 0
+{
+  "ok": true,
+  "blocked_after_send": 1,
+  "block_reason": "asking for the secret is not allowed",
+  "blocked_after_reopen": 1,
+  "same_message_blocked": true,
+  "action_block_after_reopen": true,
+  "run_error": null,
+  "execution_status": "finished",
+  "agent_messages": [],
+  "blocked_after_run": 0,
+  "action_block_after_pop": false,
+  "user_prompt_hook_blocked": [
+    false,
+    true
+  ],
+  "hook_message_id_set": true,
+  "blocked_id_is_message_id": true,
+  "hooks_after_message": true,
+  "message_has_context": true,
+  "_exit": 0,
+  "_seconds": 18.5,
+  "checks": [
+    {
+      "check": "message_has_context eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "user_prompt_hook_blocked.1 eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "blocked_id_is_message_id eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "hooks_after_message eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "run_error missing",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "blocked_after_run eq 0",
+      "ok": true,
+      "actual": "0"
+    }
+  ]
+}
+
+[exit 0 after 19s]

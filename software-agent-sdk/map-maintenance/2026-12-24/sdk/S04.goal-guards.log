@@ -1,0 +1,66 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S04/goal_check --arg guards \
+  --check confirm_evaluate eq "ValueError: Turn off confirmation to run a goal." \
+  --check confirm_judge eq "ValueError: Turn off confirmation to run a goal." \
+  --check confirm_sent eq 0 --check confirm_judge_calls eq 0 \
+  --check pending_status eq waiting_for_confirmation \
+  --check pending_while_waiting contains "Resolve pending tool approvals before running a goal" \
+  --check pending_after_navigate contains "Resolve pending tool calls before running a goal" --check pending_sent eq 0
+{
+  "mode": "guards",
+  "confirm_evaluate": "ValueError: Turn off confirmation to run a goal.",
+  "confirm_judge": "ValueError: Turn off confirmation to run a goal.",
+  "confirm_sent": 0,
+  "confirm_judge_calls": 0,
+  "pending_status": "waiting_for_confirmation",
+  "pending_while_waiting": "ValueError: Resolve pending tool approvals before running a goal.",
+  "pending_after_navigate": "ValueError: Resolve pending tool calls before running a goal. Check for prior effects before using reject_pending_actions() to discard pending calls.",
+  "pending_sent": 0,
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 16.5,
+  "checks": [
+    {
+      "check": "confirm_evaluate eq ValueError: Turn off confirmation to run a goal.",
+      "ok": true,
+      "actual": "ValueError: Turn off confirmation to run a goal."
+    },
+    {
+      "check": "confirm_judge eq ValueError: Turn off confirmation to run a goal.",
+      "ok": true,
+      "actual": "ValueError: Turn off confirmation to run a goal."
+    },
+    {
+      "check": "confirm_sent eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "confirm_judge_calls eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "pending_status eq waiting_for_confirmation",
+      "ok": true,
+      "actual": "waiting_for_confirmation"
+    },
+    {
+      "check": "pending_while_waiting contains Resolve pending tool approvals before running a goal",
+      "ok": true,
+      "actual": "ValueError: Resolve pending tool approvals before running a goal."
+    },
+    {
+      "check": "pending_after_navigate contains Resolve pending tool calls before running a goal",
+      "ok": true,
+      "actual": "ValueError: Resolve pending tool calls before running a goal. Check for prior effects before using reject_pending_actions() to discard pending calls."
+    },
+    {
+      "check": "pending_sent eq 0",
+      "ok": true,
+      "actual": "0"
+    }
+  ]
+}
+
+[exit 0 after 17s]

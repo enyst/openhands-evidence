@@ -1,0 +1,17 @@
+{
+  "file": "F34-typescript-client.md",
+  "bullet": "Per-call cancel and timeout (`F34.call-cancel`).",
+  "ids": [
+    "F34.call-cancel"
+  ],
+  "line": 2063,
+  "script": "cat > \"$F34/cancel.mjs\" <<'JS'\nimport { m, host, apiKey, F34, NOPE, assert } from './lib.mjs';\nconst reason = new Error('qa-f34-cancelled');\nconst workspace = new m.RemoteWorkspace({ host, apiKey, workingDir: `${F34}/work` });\nconst manager = new m.ConversationManager({ host, apiKey });\nconst running = new AbortController();\nconst started = Date.now();\nconst pending = workspace.executeCommand('sleep 8; echo qa-f34-late', undefined, 30, { signal: running.signal });\nsetTimeout(() => running.abort(reason), 500);\nawait assert.rejects(pending, (e) => e === reason);\nassert.ok(Date.now() - started < 4000, `cancel took ${Date.now() - started} ms`);\nawait assert.rejects(manager.countConversations({}, { signal: AbortSignal.abort(reason) }), (e) => e === reason);\nconst unknown = NOPE.replaceAll('-', '');\nawait assert.rejects(workspace.bash.batchGetEvents([unknown], { signal: AbortSignal.abort(reason) }), (e) => e === reason);\nassert.deepEqual(await workspace.bash.batchGetEvents([unknown], { signal: new AbortController().signal }), [null]);\nconst timed = Date.now();\nawait assert.rejects(workspace.executeCommand('sleep 5', undefined, 30, { timeout: 700 }),\n  (e) => e.message === 'Request timeout after 700ms' && !m.isHttpError(e));\nassert.ok(Date.now() - timed < 4000);\nassert.equal(await manager.countConversations({}, { timeout: 10000 }), await manager.countConversations());\nconsole.log('QA_F34_CANCEL_OK');\nJS\ncontrol-agent-server exec --timeout 60 --expect-output QA_F34_CANCEL_OK --save F34.call-cancel/program -- node \"$F34/cancel.mjs\"\n",
+  "exit_code": 0,
+  "elapsed_ms": 2297,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"exit_code\": 0,\n  \"elapsed_ms\": 1963,\n  \"stdout_tail\": \"QA_F34_CANCEL_OK\\n\",\n  \"stderr_tail\": \"\",\n  \"saved\": \"/tmp/claude-0/scratch/agent-server/20261224-103230-4fb7-map-f34/evidence/F34.call-cancel/program.json\"\n}\n",
+  "stderr": ""
+}

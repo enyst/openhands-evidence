@@ -1,0 +1,197 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S16/user_input_schema \
+  --check mode eq form --check asked_by eq AskedByMcpServer \
+  --check kinds eq '{"env": "choice", "region": "choice", "replicas": "number", "notify": "boolean", "tags": "multi", "note": "text", "token": "secret"}' \
+  --check env_options eq '["staging", "prod"]' --check dumped_schema_key eq true --check dumped_region_key eq true \
+  --check round_trip_equal eq true --check url_mode eq url \
+  --check answers.good eq null --check answers.decline eq null --check answers.url_accept eq null \
+  --check answers.bad contains "unknown field 'extra'" --check answers.bad contains "'env' is not one of the options" \
+  --check answers.bad contains "'replicas' expects a whole number" --check answers.bad contains "'tags' takes at most 2 picked" \
+  --check answers.bad contains "'note' takes at most 5 characters" \
+  --check answers.missing_required contains "'replicas' is required" \
+  --check answers.blank_accept contains "An accept on a form fills at least one field" \
+  --check answers.decline_with_content contains "Only an accept carries content" \
+  --check answers.url_with_content contains "A URL request's answer carries no content" \
+  --check refusals.recommended_not_option contains "recommended 'y' is not one of the options" \
+  --check refusals.duplicate_options contains "Option values must be unique" \
+  --check refusals.required_unknown contains "required names unknown fields" \
+  --check refusals.url_not_http contains "String should match pattern" \
+  --check refusals.for_request_alone contains "for_request needs for_conversation" \
+  --check refusals.extra_field contains "Extra inputs are not permitted"
+{
+  "mode": "form",
+  "asked_by": "AskedByMcpServer",
+  "asked_by_is_mcp": true,
+  "kinds": {
+    "env": "choice",
+    "region": "choice",
+    "replicas": "number",
+    "notify": "boolean",
+    "tags": "multi",
+    "note": "text",
+    "token": "secret"
+  },
+  "env_options": [
+    "staging",
+    "prod"
+  ],
+  "dumped_schema_key": true,
+  "dumped_region_key": true,
+  "round_trip_equal": true,
+  "url_mode": "url",
+  "answers": {
+    "good": null,
+    "bad": "ValueError: unknown field 'extra'; 'env' is not one of the options; 'replicas' expects a whole number; 'tags' takes at most 2 picked; 'note' takes at most 5 characters",
+    "missing_required": "ValueError: 'replicas' is required",
+    "blank_accept": "ValueError: An accept on a form fills at least one field",
+    "decline": null,
+    "decline_with_content": "ValidationError: 1 validation error for UserInputAnswer\n  Value error, Only an accept carries content [type=value_error, input_value={'action': 'decline', 'content': {'env': 'prod'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+    "url_accept": null,
+    "url_with_content": "ValueError: A URL request's answer carries no content"
+  },
+  "refusals": {
+    "recommended_not_option": "ValidationError: 1 validation error for UserInputRequest\nrequest.form.requestedSchema.properties.c.choice\n  Value error, recommended 'y' is not one of the options [type=value_error, input_value={'type': 'string', 'enum'...x'], 'recommended': 'y'}, input_type=dict]\n    For further information visit h",
+    "duplicate_options": "ValidationError: 1 validation error for UserInputRequest\nrequest.form.requestedSchema.properties.c.choice\n  Value error, Option values must be unique, got ['x', 'x'] [type=value_error, input_value={'type': 'string', 'enum': ['x', 'x']}, input_type=dict]\n    For further information visit https://erro",
+    "required_unknown": "ValidationError: 1 validation error for UserInputRequest\nrequest.form.requestedSchema\n  Value error, required names unknown fields: ['d'] [type=value_error, input_value={'properties': {'c': {'ty...n'}}, 'required': ['d']}, input_type=dict]\n    For further information visit https://errors.pydantic.de",
+    "url_not_http": "ValidationError: 1 validation error for UserInputRequest\nrequest.url.url\n  String should match pattern '^https?://' [type=string_pattern_mismatch, input_value='file:///etc', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_pattern_mismatch",
+    "for_request_alone": "ValidationError: 1 validation error for UserInputRequest\n  Value error, for_request needs for_conversation [type=value_error, input_value={'asked_by': {'type': 'mc...}}, 'for_request': 'r1'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+    "extra_field": "ValidationError: 1 validation error for UserInputRequest\nsurprise\n  Extra inputs are not permitted [type=extra_forbidden, input_value=1, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+  },
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 7.9,
+  "checks": [
+    {
+      "check": "mode eq form",
+      "ok": true,
+      "actual": "form"
+    },
+    {
+      "check": "asked_by eq AskedByMcpServer",
+      "ok": true,
+      "actual": "AskedByMcpServer"
+    },
+    {
+      "check": "kinds eq {\"env\": \"choice\", \"region\": \"choice\", \"replicas\": \"number\", \"notify\": \"boolean\", \"tags\": \"multi\", \"note\": \"text\", \"token\": \"secret\"}",
+      "ok": true,
+      "actual": "{\"env\": \"choice\", \"region\": \"choice\", \"replicas\": \"number\", \"notify\": \"boolean\", \"tags\": \"multi\", \"note\": \"text\", \"token\": \"secret\"}"
+    },
+    {
+      "check": "env_options eq [\"staging\", \"prod\"]",
+      "ok": true,
+      "actual": "[\"staging\", \"prod\"]"
+    },
+    {
+      "check": "dumped_schema_key eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "dumped_region_key eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "round_trip_equal eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "url_mode eq url",
+      "ok": true,
+      "actual": "url"
+    },
+    {
+      "check": "answers.good eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "answers.decline eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "answers.url_accept eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "answers.bad contains unknown field 'extra'",
+      "ok": true,
+      "actual": "ValueError: unknown field 'extra'; 'env' is not one of the options; 'replicas' expects a whole number; 'tags' takes at most 2 picked; 'note' takes at most 5 characters"
+    },
+    {
+      "check": "answers.bad contains 'env' is not one of the options",
+      "ok": true,
+      "actual": "ValueError: unknown field 'extra'; 'env' is not one of the options; 'replicas' expects a whole number; 'tags' takes at most 2 picked; 'note' takes at most 5 characters"
+    },
+    {
+      "check": "answers.bad contains 'replicas' expects a whole number",
+      "ok": true,
+      "actual": "ValueError: unknown field 'extra'; 'env' is not one of the options; 'replicas' expects a whole number; 'tags' takes at most 2 picked; 'note' takes at most 5 characters"
+    },
+    {
+      "check": "answers.bad contains 'tags' takes at most 2 picked",
+      "ok": true,
+      "actual": "ValueError: unknown field 'extra'; 'env' is not one of the options; 'replicas' expects a whole number; 'tags' takes at most 2 picked; 'note' takes at most 5 characters"
+    },
+    {
+      "check": "answers.bad contains 'note' takes at most 5 characters",
+      "ok": true,
+      "actual": "ValueError: unknown field 'extra'; 'env' is not one of the options; 'replicas' expects a whole number; 'tags' takes at most 2 picked; 'note' takes at most 5 characters"
+    },
+    {
+      "check": "answers.missing_required contains 'replicas' is required",
+      "ok": true,
+      "actual": "ValueError: 'replicas' is required"
+    },
+    {
+      "check": "answers.blank_accept contains An accept on a form fills at least one field",
+      "ok": true,
+      "actual": "ValueError: An accept on a form fills at least one field"
+    },
+    {
+      "check": "answers.decline_with_content contains Only an accept carries content",
+      "ok": true,
+      "actual": "ValidationError: 1 validation error for UserInputAnswer\n  Value error, Only an accept carries content [type=value_error, input_value={'action': 'decline', 'content': {'env': 'prod'}}, input_type=dict]"
+    },
+    {
+      "check": "answers.url_with_content contains A URL request's answer carries no content",
+      "ok": true,
+      "actual": "ValueError: A URL request's answer carries no content"
+    },
+    {
+      "check": "refusals.recommended_not_option contains recommended 'y' is not one of the options",
+      "ok": true,
+      "actual": "ValidationError: 1 validation error for UserInputRequest\nrequest.form.requestedSchema.properties.c.choice\n  Value error, recommended 'y' is not one of the options [type=value_error, input_value={'type"
+    },
+    {
+      "check": "refusals.duplicate_options contains Option values must be unique",
+      "ok": true,
+      "actual": "ValidationError: 1 validation error for UserInputRequest\nrequest.form.requestedSchema.properties.c.choice\n  Value error, Option values must be unique, got ['x', 'x'] [type=value_error, input_value={'t"
+    },
+    {
+      "check": "refusals.required_unknown contains required names unknown fields",
+      "ok": true,
+      "actual": "ValidationError: 1 validation error for UserInputRequest\nrequest.form.requestedSchema\n  Value error, required names unknown fields: ['d'] [type=value_error, input_value={'properties': {'c': {'ty...n'}"
+    },
+    {
+      "check": "refusals.url_not_http contains String should match pattern",
+      "ok": true,
+      "actual": "ValidationError: 1 validation error for UserInputRequest\nrequest.url.url\n  String should match pattern '^https?://' [type=string_pattern_mismatch, input_value='file:///etc', input_type=str]\n    For fu"
+    },
+    {
+      "check": "refusals.for_request_alone contains for_request needs for_conversation",
+      "ok": true,
+      "actual": "ValidationError: 1 validation error for UserInputRequest\n  Value error, for_request needs for_conversation [type=value_error, input_value={'asked_by': {'type': 'mc...}}, 'for_request': 'r1'}, input_ty"
+    },
+    {
+      "check": "refusals.extra_field contains Extra inputs are not permitted",
+      "ok": true,
+      "actual": "ValidationError: 1 validation error for UserInputRequest\nsurprise\n  Extra inputs are not permitted [type=extra_forbidden, input_value=1, input_type=int]\n    For further information visit https://error"
+    }
+  ]
+}
+
+[exit 0 after 8s]

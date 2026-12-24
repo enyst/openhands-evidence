@@ -1,0 +1,51 @@
+{
+  "ok": false,
+  "file": "F40-ask-user.md",
+  "summary": {
+    "pass": 1,
+    "fail": 1,
+    "xfail": 0,
+    "xpass": 0,
+    "blocked": 0,
+    "skipped": 1,
+    "no-commands": 0
+  },
+  "bullets": [
+    {
+      "bullet": "Preconditions",
+      "ids": [],
+      "line": 99,
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_ms": 4152,
+      "transcript": "/tmp/claude-0/scratch/agent-server/20261224-084714-44d1-map-f40/evidence/map-run/F40-ask-user-00-preconditions.json"
+    },
+    {
+      "bullet": "The feature flag (`F40.flag-gates`).",
+      "ids": [
+        "F40.flag-gates"
+      ],
+      "line": 112,
+      "status": "fail",
+      "exit_code": 1,
+      "elapsed_ms": 7978,
+      "transcript": "/tmp/claude-0/scratch/agent-server/20261224-084714-44d1-map-f40/evidence/map-run/F40-ask-user-01-the-feature-flag-f40-flag-gates.json",
+      "failed_line": 5,
+      "failed_command": "control-agent-server api POST \"/api/conversations/$OFF/user_input/qa-f40/answer\" --json '{\"action\": \"decline\"}' --expect 409 --check detail eq 'Decision cards are turned off' --save F40.flag-gates/off",
+      "stdout_tail": "de_action_summary\": true,\n        \"kind\": \"Agent\"\n      },\n      \"client_tools\": [],\n      \"tool_module_qualnames\": {},\n      \"runtime_info\": {\n        \"runtime_status\": \"available\",\n        \"can_resume\": true,\n        \"runtime_error\": null\n      }\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 302,\n  \"checks\": [\n    {\n      \"check\": \"agent.tools len-eq 0\",\n      \"ok\": true,\n      \"actual\": \"[]\"\n    }\n  ]\n}\n{\n  \"ok\": false,\n  \"status\": 404,\n  \"request\": {\n    \"method\": \"POST\",\n    \"path\": \"/api/conversations/65a7a271-9d49-4e80-a1e7-f6aceae73b64/user_input/qa-f40/answer\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"action\": \"decline\"\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 404,\n    \"headers\": {\n      \"content-length\": \"22\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"detail\": \"Not Found\"\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 252,\n  \"checks\": [\n    {\n      \"check\": \"detail eq Decision cards are turned off\",\n      \"ok\": false,\n      \"actual\": \"Not Found\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/scratch/agent-server/20261224-084714-44d1-map-f40/evidence/F40.flag-gates/off.json\",\n  \"hint\": \"expected 409, got 404\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "bullet": "A question left on an abandoned branch (`F40.goal-abandoned-branch`), known bug #6907.",
+      "ids": [
+        "F40.goal-abandoned-branch"
+      ],
+      "status": "skipped"
+    }
+  ],
+  "run": "/tmp/claude-0/scratch/agent-server/20261224-084714-44d1-map-f40",
+  "launch_flags": [
+    "--checkout",
+    "/tmp/claude-0/scratch/base-as"
+  ]
+}

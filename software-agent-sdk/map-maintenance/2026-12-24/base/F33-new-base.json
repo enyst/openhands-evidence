@@ -1,0 +1,59 @@
+{
+  "ok": false,
+  "file": "F33-sdk-remote-client.md",
+  "summary": {
+    "pass": 1,
+    "fail": 2,
+    "xfail": 0,
+    "xpass": 0,
+    "blocked": 0,
+    "skipped": 0,
+    "no-commands": 0
+  },
+  "bullets": [
+    {
+      "bullet": "Preconditions",
+      "ids": [],
+      "line": 137,
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_ms": 17126,
+      "transcript": "/tmp/claude-0/scratch/agent-server/20261224-084554-aca1-map-f33/evidence/map-run/F33-sdk-remote-client-00-preconditions.json"
+    },
+    {
+      "bullet": "A message sent twice under one id (`F33.send-message-id`).",
+      "ids": [
+        "F33.send-message-id"
+      ],
+      "line": 563,
+      "status": "fail",
+      "exit_code": 1,
+      "elapsed_ms": 26918,
+      "transcript": "/tmp/claude-0/scratch/agent-server/20261224-084554-aca1-map-f33/evidence/map-run/F33-sdk-remote-client-01-a-message-sent-twice-under-one-id-f33-se.json",
+      "failed_line": 1,
+      "failed_command": "control-agent-server exec --env PYTHONPATH=\"$F33\" --save F33.send-message-id/probe -- .venv/bin/python - <<'PY'\nimport uuid\nimport f33\nfrom openhands.sdk import Conversation\nfrom openhands.sdk.event import MessageEvent\n\nconv = Conversation(agent=f33.agent(), workspace=f33.workspace(\"msgid\"), visualizer=None, delete_on_close=False)\nmid = uuid.uuid4()\nconv.send_message(\"qa-f33 keyed message\", message_id=mid)\nconv.send_message(\"qa-f33 keyed other text\", message_id=mid)\nconv.send_message(\"qa-f33 unk",
+      "stdout_tail": "{\n  \"ok\": false,\n  \"exit_code\": 1,\n  \"elapsed_ms\": 25643,\n  \"stdout_tail\": \"\",\n  \"stderr_tail\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"/tmp/claude-0/scratch/base-as/openhands-sdk/openhands/sdk/observability/laminar.py\\\", line 320, in sync_wrapper\\n    return func(*args, **fkwargs)\\nTypeError: RemoteConversation.send_message() got an unexpected keyword argument 'message_id'. Did you mean 'message'?\\n\",\n  \"saved\": \"/tmp/claude-0/scratch/agent-server/20261224-084554-aca1-map-f33/evidence/F33.send-message-id/probe.json\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "bullet": "Confirmation without the events socket (`F33.confirmation-no-socket`).",
+      "ids": [
+        "F33.confirmation-no-socket"
+      ],
+      "line": 1567,
+      "status": "fail",
+      "exit_code": 1,
+      "elapsed_ms": 60179,
+      "transcript": "/tmp/claude-0/scratch/agent-server/20261224-084554-aca1-map-f33/evidence/map-run/F33-sdk-remote-client-02-confirmation-without-the-events-socket-f.json",
+      "failed_line": 5,
+      "failed_command": "control-agent-server exec --env PYTHONPATH=\"$F33\" --save F33.confirmation-no-socket/probe -- .venv/bin/python - <<'PY'\nimport os\nimport threading\nimport time\nimport f33\nfrom openhands.sdk import Conversation\nfrom openhands.sdk.event import ActionEvent, ObservationEvent\nfrom openhands.sdk.security.confirmation_policy import AlwaysConfirm\n\nos.environ[\"OPENHANDS_REMOTE_WS_READY_TIMEOUT\"] = \"3\"\nos.environ[\"OPENHANDS_REMOTE_WS_READY_REQUIRED\"] = \"false\"\nproxy = f33.Proxy(block_ws=True)\nagent = f33.ag",
+      "stdout_tail": "within 3.0 seconds for                             \\n                             conversation                                       \\n                             eb1bac0d-1784-45ac-9823                            \\n                             -88685da956bf;                                     \\n                             continuing after REST                              \\n                             reconciliation because                             \\n                             OPENHANDS_REMOTE_WS_REA                            \\n                             DY_REQUIRED is false.                              \\n[12/24/26 08:47:39] INFO     run() triggered         remote_conversation.py:1506\\n                             successfully: <Response                            \\n                             [200 OK]>                                          \\nTraceback (most recent call last):\\n  File \\\"<stdin>\\\", line 42, in <module>\\n  File \\\"<stdin>\\\", line 31, in bounded\\nAssertionError: <function <lambda> at 0x7f67f85879c0> still blocked after 25s\\n\",\n  \"saved\": \"/tmp/claude-0/scratch/agent-server/20261224-084554-aca1-map-f33/evidence/F33.confirmation-no-socket/probe.json\"\n}\n",
+      "stderr_tail": ""
+    }
+  ],
+  "run": "/tmp/claude-0/scratch/agent-server/20261224-084554-aca1-map-f33",
+  "launch_flags": [
+    "--checkout",
+    "/tmp/claude-0/scratch/base-as"
+  ]
+}

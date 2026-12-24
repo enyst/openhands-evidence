@@ -1,0 +1,75 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S19/send_message_request \
+  --check plain_keys eq '["content", "role", "run"]' --check with_id_keys eq '["content", "message_id", "role", "run"]' \
+  --check with_id_is_uuid eq true --check id_matches eq true --check message_role eq user \
+  --check bad_id eq '["message_id: uuid_parsing"]' \
+  --check schema_has_message_id eq true --check schema_description_mentions_resend eq true
+{
+  "plain_keys": [
+    "content",
+    "role",
+    "run"
+  ],
+  "with_id_keys": [
+    "content",
+    "message_id",
+    "role",
+    "run"
+  ],
+  "with_id_value": "9c9d00cc-fe7a-4fd5-a0b5-99038627786e",
+  "with_id_is_uuid": true,
+  "id_matches": true,
+  "message_role": "user",
+  "bad_id": [
+    "message_id: uuid_parsing"
+  ],
+  "schema_has_message_id": true,
+  "schema_description_mentions_resend": true,
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 25.0,
+  "checks": [
+    {
+      "check": "plain_keys eq [\"content\", \"role\", \"run\"]",
+      "ok": true,
+      "actual": "[\"content\", \"role\", \"run\"]"
+    },
+    {
+      "check": "with_id_keys eq [\"content\", \"message_id\", \"role\", \"run\"]",
+      "ok": true,
+      "actual": "[\"content\", \"message_id\", \"role\", \"run\"]"
+    },
+    {
+      "check": "with_id_is_uuid eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "id_matches eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "message_role eq user",
+      "ok": true,
+      "actual": "user"
+    },
+    {
+      "check": "bad_id eq [\"message_id: uuid_parsing\"]",
+      "ok": true,
+      "actual": "[\"message_id: uuid_parsing\"]"
+    },
+    {
+      "check": "schema_has_message_id eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "schema_description_mentions_resend eq true",
+      "ok": true,
+      "actual": "true"
+    }
+  ]
+}
+
+[exit 0 after 26s]

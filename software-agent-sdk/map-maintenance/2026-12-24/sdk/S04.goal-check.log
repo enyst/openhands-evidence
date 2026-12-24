@@ -1,0 +1,332 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S04/goal_check --arg check \
+  --check complete.status eq complete --check complete.iterations eq 2 --check complete.value.ok eq true \
+  --check complete.seen.0.stop_reason eq finished --check complete.seen.0.round eq 1 --check complete.seen.0.remaining_followups eq 3 \
+  --check complete.seen.1.remaining_followups eq 2 --check complete.seen.0.attempt_has_user_message eq false \
+  --check complete.seen.0.attempt_kinds eq '["ActionEvent", "ObservationEvent"]' \
+  --check complete.user_messages.0.sender eq goal --check complete.user_messages.1.text eq "QA_S04_FEEDBACK: add the tests" \
+  --check complete.user_messages.1.sender eq goal \
+  --check stop.status eq stopped --check stop.reason eq no_progress --check stop.value eq 7 --check stop.iterations eq 1 \
+  --check capped.status eq capped --check capped.reason eq followup_limit --check capped.iterations eq 2 --check capped.user_messages eq 2 \
+  --check no_followups.status eq capped --check no_followups.iterations eq 1 \
+  --check message_objective.status eq complete --check message_objective.user_messages.0.text eq QA_S04_MESSAGE_OBJECTIVE \
+  --check iteration_limit.stop_reasons eq '["iteration_limit"]' \
+  --check evaluator_error eq "RuntimeError: QA_S04_EVALUATOR_FAILED" --check wrong_return contains "must return Complete, Continue, or Stop" \
+  --check argument_errors.both contains "Provide either an evaluator or a judge LLM" \
+  --check argument_errors.neither contains "Provide either an evaluator or a judge LLM" \
+  --check argument_errors.max_iterations_with_evaluate contains "Use max_followups with an evaluator" \
+  --check argument_errors.negative_followups contains "max_followups must be an integer >= 0" \
+  --check argument_errors.blank_objective contains "must not be empty" \
+  --check argument_errors.assistant_message contains "must be a user message" \
+  --check argument_errors.message_with_judge contains "requires a string objective" \
+  --check argument_errors.blank_feedback contains "non-empty string" --check argument_errors.blank_stop_reason contains "non-empty string" \
+  --check argument_checks_sent eq 0
+# no model
+control-sdk exec --expect-output "Goal complete: approved" -- python examples/01_standalone_sdk/63_goal_completion_check.py
+# no model
+control-sdk exec --expect-output "I found a LICENSE file." --expect-output "EXAMPLE_COST: 0" -- python examples/01_standalone_sdk/64_goal_rollout.py
+{
+  "mode": "check",
+  "complete": {
+    "status": "complete",
+    "iterations": 2,
+    "reason": null,
+    "value": {
+      "ok": true
+    },
+    "seen": [
+      {
+        "stop_reason": "finished",
+        "round": 1,
+        "remaining_followups": 3,
+        "attempt_kinds": [
+          "ActionEvent",
+          "ObservationEvent"
+        ],
+        "attempt_has_user_message": false
+      },
+      {
+        "stop_reason": "finished",
+        "round": 2,
+        "remaining_followups": 2,
+        "attempt_kinds": [
+          "ActionEvent",
+          "ObservationEvent"
+        ],
+        "attempt_has_user_message": false
+      }
+    ],
+    "user_messages": [
+      {
+        "text": "QA_S04_OBJECTIVE",
+        "sender": "goal"
+      },
+      {
+        "text": "QA_S04_FEEDBACK: add the tests",
+        "sender": "goal"
+      }
+    ]
+  },
+  "stop": {
+    "status": "stopped",
+    "iterations": 1,
+    "reason": "no_progress",
+    "value": 7
+  },
+  "capped": {
+    "status": "capped",
+    "iterations": 2,
+    "reason": "followup_limit",
+    "value": null,
+    "user_messages": 2
+  },
+  "no_followups": {
+    "status": "capped",
+    "iterations": 1,
+    "reason": "followup_limit",
+    "value": null
+  },
+  "message_objective": {
+    "status": "complete",
+    "iterations": 1,
+    "reason": null,
+    "value": null,
+    "user_messages": [
+      {
+        "text": "QA_S04_MESSAGE_OBJECTIVE",
+        "sender": "goal"
+      }
+    ]
+  },
+  "iteration_limit": {
+    "status": "stopped",
+    "iterations": 1,
+    "reason": "iteration_limit",
+    "value": null,
+    "stop_reasons": [
+      "iteration_limit"
+    ]
+  },
+  "evaluator_error": "RuntimeError: QA_S04_EVALUATOR_FAILED",
+  "wrong_return": "TypeError: Goal evaluator must return Complete, Continue, or Stop.",
+  "argument_errors": {
+    "both": "ValueError: Provide either an evaluator or a judge LLM.",
+    "neither": "ValueError: Provide either an evaluator or a judge LLM.",
+    "max_iterations_with_evaluate": "ValueError: Use max_followups with an evaluator.",
+    "negative_followups": "ValueError: max_followups must be an integer >= 0.",
+    "blank_objective": "ValueError: Goal objective must not be empty.",
+    "assistant_message": "ValueError: Goal objective must be a user message.",
+    "message_with_judge": "TypeError: A judge LLM requires a string objective.",
+    "blank_feedback": "ValueError: Goal feedback must be a non-empty string.",
+    "blank_stop_reason": "ValueError: Goal stop reason must be a non-empty string."
+  },
+  "argument_checks_sent": 0,
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 14.8,
+  "checks": [
+    {
+      "check": "complete.status eq complete",
+      "ok": true,
+      "actual": "complete"
+    },
+    {
+      "check": "complete.iterations eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "complete.value.ok eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "complete.seen.0.stop_reason eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "complete.seen.0.round eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "complete.seen.0.remaining_followups eq 3",
+      "ok": true,
+      "actual": "3"
+    },
+    {
+      "check": "complete.seen.1.remaining_followups eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "complete.seen.0.attempt_has_user_message eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "complete.seen.0.attempt_kinds eq [\"ActionEvent\", \"ObservationEvent\"]",
+      "ok": true,
+      "actual": "[\"ActionEvent\", \"ObservationEvent\"]"
+    },
+    {
+      "check": "complete.user_messages.0.sender eq goal",
+      "ok": true,
+      "actual": "goal"
+    },
+    {
+      "check": "complete.user_messages.1.text eq QA_S04_FEEDBACK: add the tests",
+      "ok": true,
+      "actual": "QA_S04_FEEDBACK: add the tests"
+    },
+    {
+      "check": "complete.user_messages.1.sender eq goal",
+      "ok": true,
+      "actual": "goal"
+    },
+    {
+      "check": "stop.status eq stopped",
+      "ok": true,
+      "actual": "stopped"
+    },
+    {
+      "check": "stop.reason eq no_progress",
+      "ok": true,
+      "actual": "no_progress"
+    },
+    {
+      "check": "stop.value eq 7",
+      "ok": true,
+      "actual": "7"
+    },
+    {
+      "check": "stop.iterations eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "capped.status eq capped",
+      "ok": true,
+      "actual": "capped"
+    },
+    {
+      "check": "capped.reason eq followup_limit",
+      "ok": true,
+      "actual": "followup_limit"
+    },
+    {
+      "check": "capped.iterations eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "capped.user_messages eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "no_followups.status eq capped",
+      "ok": true,
+      "actual": "capped"
+    },
+    {
+      "check": "no_followups.iterations eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "message_objective.status eq complete",
+      "ok": true,
+      "actual": "complete"
+    },
+    {
+      "check": "message_objective.user_messages.0.text eq QA_S04_MESSAGE_OBJECTIVE",
+      "ok": true,
+      "actual": "QA_S04_MESSAGE_OBJECTIVE"
+    },
+    {
+      "check": "iteration_limit.stop_reasons eq [\"iteration_limit\"]",
+      "ok": true,
+      "actual": "[\"iteration_limit\"]"
+    },
+    {
+      "check": "evaluator_error eq RuntimeError: QA_S04_EVALUATOR_FAILED",
+      "ok": true,
+      "actual": "RuntimeError: QA_S04_EVALUATOR_FAILED"
+    },
+    {
+      "check": "wrong_return contains must return Complete, Continue, or Stop",
+      "ok": true,
+      "actual": "TypeError: Goal evaluator must return Complete, Continue, or Stop."
+    },
+    {
+      "check": "argument_errors.both contains Provide either an evaluator or a judge LLM",
+      "ok": true,
+      "actual": "ValueError: Provide either an evaluator or a judge LLM."
+    },
+    {
+      "check": "argument_errors.neither contains Provide either an evaluator or a judge LLM",
+      "ok": true,
+      "actual": "ValueError: Provide either an evaluator or a judge LLM."
+    },
+    {
+      "check": "argument_errors.max_iterations_with_evaluate contains Use max_followups with an evaluator",
+      "ok": true,
+      "actual": "ValueError: Use max_followups with an evaluator."
+    },
+    {
+      "check": "argument_errors.negative_followups contains max_followups must be an integer >= 0",
+      "ok": true,
+      "actual": "ValueError: max_followups must be an integer >= 0."
+    },
+    {
+      "check": "argument_errors.blank_objective contains must not be empty",
+      "ok": true,
+      "actual": "ValueError: Goal objective must not be empty."
+    },
+    {
+      "check": "argument_errors.assistant_message contains must be a user message",
+      "ok": true,
+      "actual": "ValueError: Goal objective must be a user message."
+    },
+    {
+      "check": "argument_errors.message_with_judge contains requires a string objective",
+      "ok": true,
+      "actual": "TypeError: A judge LLM requires a string objective."
+    },
+    {
+      "check": "argument_errors.blank_feedback contains non-empty string",
+      "ok": true,
+      "actual": "ValueError: Goal feedback must be a non-empty string."
+    },
+    {
+      "check": "argument_errors.blank_stop_reason contains non-empty string",
+      "ok": true,
+      "actual": "ValueError: Goal stop reason must be a non-empty string."
+    },
+    {
+      "check": "argument_checks_sent eq 0",
+      "ok": true,
+      "actual": "0"
+    }
+  ]
+}
+{
+  "exit": 0,
+  "seconds": 13.8,
+  "result": null,
+  "stdout_tail": " of edit 1 / 1]\n(content before edit)\n 1|\n(content after edit)\n+1|draft\n 2|\n[end of edit 1 / 1]\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nReport written.\n\nTokens: \u2191 input (total 0) \u2022 cache hit (total N/A) \u2022 \u2193 output (total 0) \u2022 $ \n(total 0.00)\n\nMessage from User \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nThe report must contain 'approved'. Update the file.\n\nTokens: \u2191 input (total 0) \u2022 cache hit (total N/A) \u2022 \u2193 output (total 0) \u2022 $ \n(total 0.00)\n\nAgent Action \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: file_editor: {\"command\": \"str_replace\", \"path\": \n\"/tmp/tmppizj2o0h/report.txt\", \"old_str\": \"draft\", \"new_str\": \"approved\"}\n\nAction: FileEditorAction\n\nArguments:\n  command: \"str_replace\"\n  path: \"/tmp/tmppizj2o0h/report.txt\"\n  old_str: \"draft\"\n  new_str: \"approved\"\n  kind: \"FileEditorAction\"\n\nTokens: \u2191 input (total 0) \u2022 cache hit (total N/A) \u2022 \u2193 output (total 0) \u2022 $ \n(total 0.00)\n\nObservation \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nTool: file_editor\nResult:\n[File /tmp/tmppizj2o0h/report.txt edited with 1 changes.]\n[begin of edit 1 / 1]\n(content before edit)\n-1|draft\n 2|\n(content after edit)\n+1|approved\n 2|\n[end of edit 1 / 1]\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nReport corrected.\n\nTokens: \u2191 input (total 0) \u2022 cache hit (total N/A) \u2022 \u2193 output (total 0) \u2022 $ \n(total 0.00)\n\nGoal complete: approved\nEXAMPLE_COST: 0.0\n",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 13.0,
+  "result": null,
+  "stdout_tail": "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nUse a workspace tool to attempt the task, then call Finish.\n\nTokens: \u2191 input (total 0) \u2022 cache hit (total N/A) \u2022 \u2193 output (total 0) \u2022 $ \n(total 0.00)\n\nAgent Action \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: file_editor: {\"command\": \"view\", \"path\": \"/tmp/tmpi8qgqarb\"}\n\nAction: FileEditorAction\n\nArguments:\n  command: \"view\"\n  path: \"/tmp/tmpi8qgqarb\"\n  kind: \"FileEditorAction\"\n\nTokens: \u2191 input (total 0) \u2022 cache hit (total N/A) \u2022 \u2193 output (total 0) \u2022 $ \n(total 0.00)\n\nObservation \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nTool: file_editor\nResult:\nHere's the files and directories up to 2 levels deep in /tmp/tmpi8qgqarb, \nexcluding hidden items:\n/tmp/tmpi8qgqarb/\n/tmp/tmpi8qgqarb/LICENSE\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nI checked the files.\n\nTokens: \u2191 input (total 0) \u2022 cache hit (total N/A) \u2022 \u2193 output (total 0) \u2022 $ \n(total 0.00)\n\nMessage from User \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nCall Finish with your findings or a concrete blocker.\n\nTokens: \u2191 input (total 0) \u2022 cache hit (total N/A) \u2022 \u2193 output (total 0) \u2022 $ \n(total 0.00)\n\nAgent Action \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: finish: {\"message\": \"I found a LICENSE file.\"}\n\nFinish with message:\nI found a LICENSE file.\n\nTokens: \u2191 input (total 0) \u2022 cache hit (total N/A) \u2022 \u2193 output (total 0) \u2022 $ \n(total 0.00)\n\nI found a LICENSE file.\nEXAMPLE_COST: 0\n",
+  "stderr_tail": "[12/24/26 10:21:28] WARNING  No persistence_dir provided; falling   state.py:694\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 43s]

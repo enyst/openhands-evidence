@@ -1,0 +1,111 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S05/batch_interjection \
+  --check status eq finished --check requests eq 2 \
+  --check log.1 eq action:call_0_0 --check log.2 eq "user:between calls" --check log.4 eq result:call_0_0 \
+  --check log.5 eq "user:between results" --check log.6 eq result:call_0_1 \
+  --check after_batch_roles eq '["assistant", "tool", "tool", "user"]' \
+  --check batch_calls eq '["call_0_0", "call_0_1"]' --check tool_results eq '["call_0_0", "call_0_1"]' \
+  --check last_user_texts eq '["between calls", "between results"]'
+{
+  "status": "finished",
+  "requests": 2,
+  "log": [
+    "user:start",
+    "action:call_0_0",
+    "user:between calls",
+    "action:call_0_1",
+    "result:call_0_0",
+    "user:between results",
+    "result:call_0_1",
+    "action:call_1_0",
+    "result:call_1_0"
+  ],
+  "request_roles": [
+    "system",
+    "user",
+    "assistant",
+    "tool",
+    "tool",
+    "user"
+  ],
+  "after_batch_roles": [
+    "assistant",
+    "tool",
+    "tool",
+    "user"
+  ],
+  "batch_calls": [
+    "call_0_0",
+    "call_0_1"
+  ],
+  "tool_results": [
+    "call_0_0",
+    "call_0_1"
+  ],
+  "last_user_texts": [
+    "between calls",
+    "between results"
+  ],
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 20.8,
+  "checks": [
+    {
+      "check": "status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "requests eq 2",
+      "ok": true,
+      "actual": "2"
+    },
+    {
+      "check": "log.1 eq action:call_0_0",
+      "ok": true,
+      "actual": "action:call_0_0"
+    },
+    {
+      "check": "log.2 eq user:between calls",
+      "ok": true,
+      "actual": "user:between calls"
+    },
+    {
+      "check": "log.4 eq result:call_0_0",
+      "ok": true,
+      "actual": "result:call_0_0"
+    },
+    {
+      "check": "log.5 eq user:between results",
+      "ok": true,
+      "actual": "user:between results"
+    },
+    {
+      "check": "log.6 eq result:call_0_1",
+      "ok": true,
+      "actual": "result:call_0_1"
+    },
+    {
+      "check": "after_batch_roles eq [\"assistant\", \"tool\", \"tool\", \"user\"]",
+      "ok": true,
+      "actual": "[\"assistant\", \"tool\", \"tool\", \"user\"]"
+    },
+    {
+      "check": "batch_calls eq [\"call_0_0\", \"call_0_1\"]",
+      "ok": true,
+      "actual": "[\"call_0_0\", \"call_0_1\"]"
+    },
+    {
+      "check": "tool_results eq [\"call_0_0\", \"call_0_1\"]",
+      "ok": true,
+      "actual": "[\"call_0_0\", \"call_0_1\"]"
+    },
+    {
+      "check": "last_user_texts eq [\"between calls\", \"between results\"]",
+      "ok": true,
+      "actual": "[\"between calls\", \"between results\"]"
+    }
+  ]
+}
+
+[exit 0 after 21s]

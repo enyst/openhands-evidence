@@ -1,0 +1,44 @@
+{
+  "ok": false,
+  "file": "F30-openai-gateway.md",
+  "summary": {
+    "pass": 1,
+    "fail": 1,
+    "xfail": 0,
+    "xpass": 0,
+    "blocked": 0,
+    "skipped": 0,
+    "no-commands": 0
+  },
+  "bullets": [
+    {
+      "bullet": "Preconditions",
+      "ids": [],
+      "line": 105,
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_ms": 2069,
+      "transcript": "/tmp/claude-0/scratch/agent-server/20261224-093529-16cc-map-f30/evidence/map-run/F30-openai-gateway-00-preconditions.json"
+    },
+    {
+      "bullet": "No message id on a gateway turn (`F30.inner-gateway-no-message-id`).",
+      "ids": [
+        "F30.inner-gateway-no-message-id"
+      ],
+      "line": 1127,
+      "status": "fail",
+      "exit_code": 1,
+      "elapsed_ms": 2512,
+      "transcript": "/tmp/claude-0/scratch/agent-server/20261224-093529-16cc-map-f30/evidence/map-run/F30-openai-gateway-01-no-message-id-on-a-gateway-turn-f30-inne.json",
+      "failed_line": 3,
+      "failed_command": "control-agent-server api POST \"/api/conversations/$MI_TO/events/_gateway/run\" --json \"{\\\"role\\\":\\\"user\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"QA_F30_MI\\\"}],\\\"run\\\":true,\\\"message_id\\\":\\\"$MI_ID\\\"}\" --expect 422 --check detail eq 'A gateway turn does not take a message_id' --save F30.inner-gateway-no-message-id/refused",
+      "stdout_tail": "n\"\n    },\n    \"body\": {\n      \"status\": \"finished\",\n      \"final_response\": \"I received \\\"QA_F30_MI\\\", but that alone isn't enough for me to act on. Could you clarify what you'd like me to do?\\n\\nFor example:\\n- Is `QA_F30_MI` a file, branch, ticket, checkpoint, or model name I should look for in this repo?\\n- Or should I implement/inspect/test something related to it (e.g., a specific feature or bug)?\\n\\nIf you give me a bit more context (or let me know the repo path), I'll explore and proceed right away.\",\n      \"usage\": {\n        \"model\": \"deepseek/deepseek-flash\",\n        \"prompt_tokens\": 3900,\n        \"completion_tokens\": 221,\n        \"cache_read_tokens\": 3328,\n        \"cache_write_tokens\": 0,\n        \"reasoning_tokens\": 47,\n        \"context_window\": 0,\n        \"per_turn_token\": 0,\n        \"response_id\": \"\"\n      }\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 1503,\n  \"checks\": [\n    {\n      \"check\": \"detail eq A gateway turn does not take a message_id\",\n      \"ok\": false,\n      \"actual\": \"null\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/scratch/agent-server/20261224-093529-16cc-map-f30/evidence/F30.inner-gateway-no-message-id/refused.json\",\n  \"hint\": \"expected 422, got 200\"\n}\n",
+      "stderr_tail": ""
+    }
+  ],
+  "run": "/tmp/claude-0/scratch/agent-server/20261224-093529-16cc-map-f30",
+  "launch_flags": [
+    "--checkout",
+    "/tmp/claude-0/scratch/base-as"
+  ]
+}
