@@ -1,0 +1,62 @@
+
+ RUN  v5.1.2 /tmp/claude-0/scratch/fix-7761/clients/typescript
+
+ ❯ src/__tests__/transport-options.test.ts (14 tests | 2 failed) 117ms
+   ❯ per-call signal on a GET request with a body (3)
+     × rejects with the abort reason when the signal aborts while the request is being set up 14ms
+     × rejects with the abort reason when the signal aborts while credentials resolve 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/transport-options.test.ts > per-call signal on a GET request with a body > rejects with the abort reason when the signal aborts while the request is being set up
+AssertionError: promise resolved "[ null ]" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+[
+  null,
+]
+
+ ❯ src/__tests__/transport-options.test.ts:239:28
+    237|       controller.abort(reason);
+    238|
+    239|       await expect(pending).rejects.toBe(reason);
+       |                            ^
+    240|       expect(requests).toBe(0);
+    241|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__tests__/transport-options.test.ts > per-call signal on a GET request with a body > rejects with the abort reason when the signal aborts while credentials resolve
+AssertionError: promise resolved "[ null ]" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+[
+  null,
+]
+
+ ❯ src/__tests__/transport-options.test.ts:269:28
+    267|       const pending = bash.batchGetEvents(['e1'], { signal: controller…
+    268|
+    269|       await expect(pending).rejects.toBe(reason);
+       |                            ^
+    270|       expect(requests).toBe(0);
+    271|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 12 passed (14)
+   Start at  10:05:23
+   Duration  1.38s (import 78%, transform 12%, tests 10%, worker 1%)
+
