@@ -1,0 +1,40 @@
+  [server] GET /api/bash/bash_events/ body="[\"a\"]"
+  [server] GET /api/bash/bash_events/ body="[\"a\"]"
+  [server] GET /api/bash/bash_events/ body="[\"a\"]"
+┌─────────┬─────────────────────────────────────────┬────────────┬────────────────────────────────────────────────────────────────────┬───────────┬────────────────┐
+│ (index) │ case                                    │ outcome    │ detail                                                             │ elapsedMs │ isCallerReason │
+├─────────┼─────────────────────────────────────────┼────────────┼────────────────────────────────────────────────────────────────────┼───────────┼────────────────┤
+│ 0       │ 'a) batchGetEvents, abort sync'         │ 'RESOLVED' │ '[null]'                                                           │ 3015      │                │
+│ 1       │ 'b) batchGetEvents, abort setTimeout 0' │ 'REJECTED' │ 'CallerAbort: caller-reason-b) batchGetEvents, abort setTimeout 0' │ 2         │ true           │
+│ 2       │ 'c) batchGetEvents, abort 500ms'        │ 'REJECTED' │ 'CallerAbort: caller-reason-c) batchGetEvents, abort 500ms'        │ 503       │ true           │
+│ 3       │ 'd) getEvent (fetch path), abort sync'  │ 'REJECTED' │ 'CallerAbort: caller-reason-d) getEvent (fetch path), abort sync'  │ 9         │ true           │
+└─────────┴─────────────────────────────────────────┴────────────┴────────────────────────────────────────────────────────────────────┴───────────┴────────────────┘
+[
+  {
+    "case": "a) batchGetEvents, abort sync",
+    "outcome": "RESOLVED",
+    "detail": "[null]",
+    "elapsedMs": 3015
+  },
+  {
+    "case": "b) batchGetEvents, abort setTimeout 0",
+    "outcome": "REJECTED",
+    "detail": "CallerAbort: caller-reason-b) batchGetEvents, abort setTimeout 0",
+    "isCallerReason": true,
+    "elapsedMs": 2
+  },
+  {
+    "case": "c) batchGetEvents, abort 500ms",
+    "outcome": "REJECTED",
+    "detail": "CallerAbort: caller-reason-c) batchGetEvents, abort 500ms",
+    "isCallerReason": true,
+    "elapsedMs": 503
+  },
+  {
+    "case": "d) getEvent (fetch path), abort sync",
+    "outcome": "REJECTED",
+    "detail": "CallerAbort: caller-reason-d) getEvent (fetch path), abort sync",
+    "isCallerReason": true,
+    "elapsedMs": 9
+  }
+]
