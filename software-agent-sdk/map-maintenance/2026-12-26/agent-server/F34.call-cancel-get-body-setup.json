@@ -1,0 +1,17 @@
+{
+  "file": "F34-typescript-client.md",
+  "bullet": "Cancel during request setup on the GET-with-body path (`F34.call-cancel-get-body-setup`).",
+  "ids": [
+    "F34.call-cancel-get-body-setup"
+  ],
+  "line": 2098,
+  "script": "cat > \"$F34/cancel-setup.mjs\" <<'JS'\nimport { writeFileSync } from 'node:fs';\nimport { m, host, apiKey, F34, NOPE, assert } from './lib.mjs';\nconst reason = new Error('qa-f34-cancelled');\nconst outcome = (p) => p.then((v) => ({ resolved: v }), (e) => ({ rejected: e === reason ? 'reason' : String(e) }));\nconst manager = new m.ConversationManager({ host, apiKey });\nconst viaFetch = new AbortController();\nconst count = outcome(manager.countConversations({}, { signal: viaFetch.signal }));\nviaFetch.abort(reason);\nassert.deepEqual(await count, { rejected: 'reason' });\nconst bash = new m.RemoteWorkspace({ host, apiKey, workingDir: `${F34}/work` }).bash;\nconst viaHttp = new AbortController();\nconst batch = outcome(bash.batchGetEvents([NOPE.replaceAll('-', '')], { signal: viaHttp.signal }));\nviaHttp.abort(reason);\nconst result = { fetch: await count, get_with_body: await batch };\nwriteFileSync(`${F34}/cancel-setup.json`, JSON.stringify(result));\nconsole.log(JSON.stringify(result));\nconsole.log('QA_F34_CANCEL_SETUP_OBSERVED');\nJS\ncontrol-agent-server exec --timeout 60 --expect-output QA_F34_CANCEL_SETUP_OBSERVED --save F34.call-cancel-get-body-setup/program -- node \"$F34/cancel-setup.mjs\"\ncontrol-agent-server assert --json \"$F34/cancel-setup.json\" --check get_with_body.rejected eq reason\n",
+  "exit_code": 0,
+  "elapsed_ms": 1285,
+  "failed_line": null,
+  "failed_command": null,
+  "failed_status": null,
+  "observation": null,
+  "stdout": "{\n  \"ok\": true,\n  \"exit_code\": 0,\n  \"elapsed_ms\": 765,\n  \"stdout_tail\": \"{\\\"fetch\\\":{\\\"rejected\\\":\\\"reason\\\"},\\\"get_with_body\\\":{\\\"rejected\\\":\\\"reason\\\"}}\\nQA_F34_CANCEL_SETUP_OBSERVED\\n\",\n  \"stderr_tail\": \"\",\n  \"saved\": \"/tmp/claude-0/-home-user/ee123539-6397-5088-8afd-55f10c31833f/scratchpad/agent-server/20261226-082338-690b-map-f34/evidence/F34.call-cancel-get-body-setup/program.json\"\n}\n{\n  \"ok\": true,\n  \"value\": {\n    \"fetch\": {\n      \"rejected\": \"reason\"\n    },\n    \"get_with_body\": {\n      \"rejected\": \"reason\"\n    }\n  },\n  \"checks\": [\n    {\n      \"check\": \"get_with_body.rejected eq reason\",\n      \"ok\": true,\n      \"actual\": \"reason\"\n    }\n  ]\n}\n",
+  "stderr": ""
+}

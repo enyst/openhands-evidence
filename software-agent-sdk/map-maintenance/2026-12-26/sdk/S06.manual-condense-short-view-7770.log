@@ -1,0 +1,113 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S06/short_request \
+  --check view_before eq 8 --check condense_error eq null --check condensations eq 1 \
+  --check agent_calls_during_condense eq 0 --check summary_offset eq 4 \
+  --check prefix_forgotten eq 0 --check forgets_first_user_message eq false \
+  --check prefix_kept eq true --check first_user_in_view eq true \
+  --check view_kinds_after.4 eq CondensationSummaryEvent \
+  --check prefix_kept_by_size eq '{"6": true, "7": true, "8": true, "9": true, "10": true}'
+{
+  "view_before": 8,
+  "view_kinds_before": [
+    "SystemPromptEvent",
+    "MessageEvent",
+    "MessageEvent",
+    "MessageEvent",
+    "MessageEvent",
+    "MessageEvent",
+    "MessageEvent",
+    "MessageEvent"
+  ],
+  "condense_error": null,
+  "condensations": 1,
+  "summary_offset": 1,
+  "forgotten": 7,
+  "forgets_first_user_message": true,
+  "prefix_forgotten": 3,
+  "prefix_kept": false,
+  "first_user_in_view": false,
+  "view_after": 2,
+  "view_kinds_after": [
+    "SystemPromptEvent",
+    "CondensationSummaryEvent"
+  ],
+  "summary": "SUMMARY-S: short.",
+  "summary_calls": 1,
+  "agent_calls_during_condense": 0,
+  "prefix_kept_by_size": {
+    "6": false,
+    "7": false,
+    "8": false,
+    "9": false,
+    "10": true
+  },
+  "summary_offset_by_size": {
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 4
+  },
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 4.6,
+  "checks": [
+    {
+      "check": "view_before eq 8",
+      "ok": true,
+      "actual": "8"
+    },
+    {
+      "check": "condense_error eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "condensations eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "agent_calls_during_condense eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "summary_offset eq 4",
+      "ok": false,
+      "actual": "1"
+    },
+    {
+      "check": "prefix_forgotten eq 0",
+      "ok": false,
+      "actual": "3"
+    },
+    {
+      "check": "forgets_first_user_message eq false",
+      "ok": false,
+      "actual": "true"
+    },
+    {
+      "check": "prefix_kept eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "first_user_in_view eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "view_kinds_after.4 eq CondensationSummaryEvent",
+      "ok": false,
+      "actual": "null"
+    },
+    {
+      "check": "prefix_kept_by_size eq {\"6\": true, \"7\": true, \"8\": true, \"9\": true, \"10\": true}",
+      "ok": false,
+      "actual": "{\"6\": false, \"7\": false, \"8\": false, \"9\": false, \"10\": true}"
+    }
+  ]
+}
+
+[exit 1 after 5s]

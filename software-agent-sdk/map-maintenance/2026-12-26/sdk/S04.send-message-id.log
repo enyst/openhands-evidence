@@ -1,0 +1,85 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S04/message_id \
+  --check saved_id_is_chosen eq true --check last_user_message_id_is_chosen eq true \
+  --check hook_context.0 eq "HOOK-CONTEXT: the build is green" \
+  --check after_resend eq '["QA_S04_FIRST"]' \
+  --check after_no_id eq '["QA_S04_FIRST", "QA_S04_NO_ID", "QA_S04_NO_ID"]' \
+  --check status_after_run eq finished --check finished_resend_new_events eq 0 \
+  --check status_after_finished_resend eq finished \
+  --check after_reload eq '["QA_S04_FIRST", "QA_S04_NO_ID", "QA_S04_NO_ID"]'
+{
+  "chosen": "ed046420-cd9d-4b7e-bd7f-b3193a5cf6f7",
+  "saved_id_is_chosen": true,
+  "last_user_message_id_is_chosen": true,
+  "hook_context": [
+    "HOOK-CONTEXT: the build is green"
+  ],
+  "after_resend": [
+    "QA_S04_FIRST"
+  ],
+  "after_no_id": [
+    "QA_S04_FIRST",
+    "QA_S04_NO_ID",
+    "QA_S04_NO_ID"
+  ],
+  "status_after_run": "finished",
+  "finished_resend_new_events": 0,
+  "status_after_finished_resend": "finished",
+  "after_reload": [
+    "QA_S04_FIRST",
+    "QA_S04_NO_ID",
+    "QA_S04_NO_ID"
+  ],
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 4.9,
+  "checks": [
+    {
+      "check": "saved_id_is_chosen eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "last_user_message_id_is_chosen eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "hook_context.0 eq HOOK-CONTEXT: the build is green",
+      "ok": true,
+      "actual": "HOOK-CONTEXT: the build is green"
+    },
+    {
+      "check": "after_resend eq [\"QA_S04_FIRST\"]",
+      "ok": true,
+      "actual": "[\"QA_S04_FIRST\"]"
+    },
+    {
+      "check": "after_no_id eq [\"QA_S04_FIRST\", \"QA_S04_NO_ID\", \"QA_S04_NO_ID\"]",
+      "ok": true,
+      "actual": "[\"QA_S04_FIRST\", \"QA_S04_NO_ID\", \"QA_S04_NO_ID\"]"
+    },
+    {
+      "check": "status_after_run eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "finished_resend_new_events eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "status_after_finished_resend eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "after_reload eq [\"QA_S04_FIRST\", \"QA_S04_NO_ID\", \"QA_S04_NO_ID\"]",
+      "ok": true,
+      "actual": "[\"QA_S04_FIRST\", \"QA_S04_NO_ID\", \"QA_S04_NO_ID\"]"
+    }
+  ]
+}
+
+[exit 0 after 5s]
