@@ -3,8 +3,8 @@ control-sdk program S01/direct_step --arg size \
   --check direct_llm_calls eq 1 --check direct_emitted eq '["MessageEvent"]' --check direct_notes_sent eq 8 \
   --check agent_view_is_state_view eq true --check run_condensations eq 1 --check run_status eq finished --check run_summary_sent eq true
 control-sdk program S01/direct_step --arg overflow \
-  --check step_raised eq LLMContextWindowExceedError --check step_requests eq 0 \
-  --check astep_raised eq LLMContextWindowExceedError --check astep_requests eq 0 \
+  --check step_raised eq LLMContextWindowExceedError --check step_requests eq 0 --check step_emitted len-eq 0 \
+  --check astep_raised eq LLMContextWindowExceedError --check astep_requests eq 0 --check astep_emitted len-eq 0 \
   --check run_status eq finished --check run_requests eq 1 --check run_condensations eq 1
 {
   "ok": true,
@@ -22,7 +22,7 @@ control-sdk program S01/direct_step --arg overflow \
   "run_notes_sent": 0,
   "run_summary_sent": true,
   "_exit": 0,
-  "_seconds": 6.3,
+  "_seconds": 4.7,
   "checks": [
     {
       "check": "direct_llm_calls eq 1",
@@ -75,7 +75,7 @@ control-sdk program S01/direct_step --arg overflow \
   "run_condensations": 1,
   "run_finish_messages": 1,
   "_exit": 0,
-  "_seconds": 8.1,
+  "_seconds": 4.9,
   "checks": [
     {
       "check": "step_raised eq LLMContextWindowExceedError",
@@ -88,6 +88,11 @@ control-sdk program S01/direct_step --arg overflow \
       "actual": "0"
     },
     {
+      "check": "step_emitted len-eq 0",
+      "ok": true,
+      "actual": "[]"
+    },
+    {
       "check": "astep_raised eq LLMContextWindowExceedError",
       "ok": true,
       "actual": "LLMContextWindowExceedError"
@@ -96,6 +101,11 @@ control-sdk program S01/direct_step --arg overflow \
       "check": "astep_requests eq 0",
       "ok": true,
       "actual": "0"
+    },
+    {
+      "check": "astep_emitted len-eq 0",
+      "ok": true,
+      "actual": "[]"
     },
     {
       "check": "run_status eq finished",
@@ -115,4 +125,4 @@ control-sdk program S01/direct_step --arg overflow \
   ]
 }
 
-[exit 0 after 15s]
+[exit 0 after 10s]
