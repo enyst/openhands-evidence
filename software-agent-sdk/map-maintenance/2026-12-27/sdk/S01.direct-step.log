@@ -1,0 +1,118 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S01/direct_step --arg size \
+  --check direct_llm_calls eq 1 --check direct_emitted eq '["MessageEvent"]' --check direct_notes_sent eq 8 \
+  --check agent_view_is_state_view eq true --check run_condensations eq 1 --check run_status eq finished --check run_summary_sent eq true
+control-sdk program S01/direct_step --arg overflow \
+  --check step_raised eq LLMContextWindowExceedError --check step_requests eq 0 \
+  --check astep_raised eq LLMContextWindowExceedError --check astep_requests eq 0 \
+  --check run_status eq finished --check run_requests eq 1 --check run_condensations eq 1
+{
+  "ok": true,
+  "mode": "size",
+  "view_len_before": 9,
+  "agent_view_is_state_view": true,
+  "direct_emitted": [
+    "MessageEvent"
+  ],
+  "direct_llm_calls": 1,
+  "direct_notes_sent": 8,
+  "direct_condensations": 0,
+  "run_condensations": 1,
+  "run_status": "finished",
+  "run_notes_sent": 0,
+  "run_summary_sent": true,
+  "_exit": 0,
+  "_seconds": 6.3,
+  "checks": [
+    {
+      "check": "direct_llm_calls eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "direct_emitted eq [\"MessageEvent\"]",
+      "ok": true,
+      "actual": "[\"MessageEvent\"]"
+    },
+    {
+      "check": "direct_notes_sent eq 8",
+      "ok": true,
+      "actual": "8"
+    },
+    {
+      "check": "agent_view_is_state_view eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "run_condensations eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "run_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "run_summary_sent eq true",
+      "ok": true,
+      "actual": "true"
+    }
+  ]
+}
+{
+  "ok": true,
+  "mode": "overflow",
+  "step_raised": "LLMContextWindowExceedError",
+  "step_emitted": [],
+  "step_requests": 0,
+  "astep_raised": "LLMContextWindowExceedError",
+  "astep_emitted": [],
+  "astep_requests": 0,
+  "run_status": "finished",
+  "run_requests": 1,
+  "run_condensations": 1,
+  "run_finish_messages": 1,
+  "_exit": 0,
+  "_seconds": 8.1,
+  "checks": [
+    {
+      "check": "step_raised eq LLMContextWindowExceedError",
+      "ok": true,
+      "actual": "LLMContextWindowExceedError"
+    },
+    {
+      "check": "step_requests eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "astep_raised eq LLMContextWindowExceedError",
+      "ok": true,
+      "actual": "LLMContextWindowExceedError"
+    },
+    {
+      "check": "astep_requests eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "run_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "run_requests eq 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "run_condensations eq 1",
+      "ok": true,
+      "actual": "1"
+    }
+  ]
+}
+
+[exit 0 after 15s]

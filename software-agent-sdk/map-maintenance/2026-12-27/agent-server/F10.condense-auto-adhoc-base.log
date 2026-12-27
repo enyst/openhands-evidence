@@ -1,0 +1,315 @@
+{
+  "ok": true,
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/api/conversations/b5a2c0b3-6d71-4e84-9c5c-30a06b524ef4",
+    "query": [],
+    "auth": "header",
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "6068",
+      "content-type": "application/json"
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 95,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "agent.condenser.kind eq LLMSummarizingCondenser",
+      "ok": true,
+      "actual": "LLMSummarizingCondenser"
+    }
+  ]
+}
+{
+  "ok": true,
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/api/conversations/b5a2c0b3-6d71-4e84-9c5c-30a06b524ef4/events/count",
+    "query": [
+      [
+        "kind",
+        "openhands.sdk.event.condenser.CondensationRequest"
+      ]
+    ],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "1",
+      "content-type": "application/json"
+    },
+    "body": 1,
+    "truncated": false
+  },
+  "elapsed_ms": 96,
+  "checks": [
+    {
+      "check": ". eq 1",
+      "ok": true,
+      "actual": "1"
+    }
+  ]
+}
+{
+  "ok": true,
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/api/conversations/b5a2c0b3-6d71-4e84-9c5c-30a06b524ef4/events/search",
+    "query": [
+      [
+        "kind",
+        "openhands.sdk.event.condenser.Condensation"
+      ]
+    ],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "487",
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "id": "537c25ca-42f3-4ab0-8a10-7cd7fecb1b97",
+          "timestamp": "2026-12-27T08:42:51.849591+00:00",
+          "source": "environment",
+          "parent_id": "622c66a3-a376-4846-b41a-2d909a02efe4",
+          "forgotten_event_ids": [
+            "f8530552-4899-4322-8f0f-cedc45961caf",
+            "7caf606e-d04e-4ca7-8127-fe4e8c3ffccb",
+            "464639f4-1c16-4fa7-88ca-a7c23c5dcedc",
+            "27fdcb04-dbd7-4fb6-bd9b-811f7e9b72d7"
+          ],
+          "summary": "QA_F10_SUMMARY",
+          "summary_offset": 2,
+          "llm_response_id": "chatcmpl-qa-b7036459",
+          "kind": "Condensation"
+        }
+      ],
+      "next_page_id": null
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 99,
+  "checks": [
+    {
+      "check": "items len-eq 1",
+      "ok": true,
+      "actual": "[{\"id\": \"537c25ca-42f3-4ab0-8a10-7cd7fecb1b97\", \"timestamp\": \"2026-12-27T08:42:51.849591+00:00\", \"source\": \"environment\", \"parent_id\": \"622c66a3-a376-4846-b41a-2d909a02efe4\", \"forgotten_event_ids\": [\"\u2026"
+    },
+    {
+      "check": "items.0.summary eq QA_F10_SUMMARY",
+      "ok": true,
+      "actual": "QA_F10_SUMMARY"
+    },
+    {
+      "check": "items.0.forgotten_event_ids len-ge 1",
+      "ok": true,
+      "actual": "[\"f8530552-4899-4322-8f0f-cedc45961caf\", \"7caf606e-d04e-4ca7-8127-fe4e8c3ffccb\", \"464639f4-1c16-4fa7-88ca-a7c23c5dcedc\", \"27fdcb04-dbd7-4fb6-bd9b-811f7e9b72d7\"]"
+    }
+  ],
+  "saved": "/tmp/claude-0/-home-user/03dd3a4f-741a-5a4c-920a-5ff99e3e5382/scratchpad/agent-server/shardA/20261227-084239-e5d4/evidence/F10.condense-auto/condensation.json"
+}
+{
+  "ok": true,
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/api/conversations/b5a2c0b3-6d71-4e84-9c5c-30a06b524ef4/events/search",
+    "query": [
+      [
+        "kind",
+        "openhands.sdk.event.llm_convertible.message.MessageEvent"
+      ],
+      [
+        "body",
+        "QA_F10_AFTER"
+      ]
+    ],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "474",
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "id": "c202bd70-809f-4531-b9a6-76d7de1fadfa",
+          "timestamp": "2026-12-27T08:42:51.880908+00:00",
+          "source": "agent",
+          "parent_id": "537c25ca-42f3-4ab0-8a10-7cd7fecb1b97",
+          "llm_message": {
+            "role": "assistant",
+            "content": [
+              {
+                "cache_prompt": false,
+                "type": "text",
+                "text": "QA_F10_AFTER"
+              }
+            ],
+            "attempt_id": "76d0a8a67ece438c9bebd056ca5c4f70",
+            "thinking_blocks": []
+          },
+          "llm_response_id": "chatcmpl-qa-9df368d2",
+          "activated_skills": [],
+          "extended_content": [],
+          "kind": "MessageEvent"
+        }
+      ],
+      "next_page_id": null
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 67,
+  "checks": [
+    {
+      "check": "items len-eq 1",
+      "ok": true,
+      "actual": "[{\"id\": \"c202bd70-809f-4531-b9a6-76d7de1fadfa\", \"timestamp\": \"2026-12-27T08:42:51.880908+00:00\", \"source\": \"agent\", \"parent_id\": \"537c25ca-42f3-4ab0-8a10-7cd7fecb1b97\", \"llm_message\": {\"role\": \"assist\u2026"
+    }
+  ]
+}
+{
+  "ok": true,
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/api/conversations/b5a58265-a7c7-4392-bd1c-986bd60e4fd1",
+    "query": [],
+    "auth": "header",
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "4091",
+      "content-type": "application/json"
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 66,
+  "checks": [
+    {
+      "check": "execution_status eq error",
+      "ok": true,
+      "actual": "error"
+    }
+  ]
+}
+{
+  "ok": true,
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/api/conversations/b5a58265-a7c7-4392-bd1c-986bd60e4fd1/events/search",
+    "query": [
+      [
+        "kind",
+        "openhands.sdk.event.conversation_error.ConversationErrorEvent"
+      ]
+    ],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "565",
+      "content-type": "application/json"
+    },
+    "body": {
+      "items": [
+        {
+          "id": "315dc9db-1ff6-4324-875b-fbcd4abea8a0",
+          "timestamp": "2026-12-27T08:42:57.657183+00:00",
+          "source": "environment",
+          "parent_id": "9cf45959-29b0-441c-a7fc-8ed17e2fa432",
+          "code": "LLMContextWindowExceedError",
+          "detail": "litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This model's maximum context length is 8192 tokens. However, your messages resulted in 9000 tokens.",
+          "classification": {
+            "kind": "agent_action",
+            "retryable": true,
+            "user_action": "retry"
+          },
+          "kind": "ConversationErrorEvent"
+        }
+      ],
+      "next_page_id": null
+    },
+    "truncated": false
+  },
+  "elapsed_ms": 67,
+  "checks": [
+    {
+      "check": "items len-eq 1",
+      "ok": true,
+      "actual": "[{\"id\": \"315dc9db-1ff6-4324-875b-fbcd4abea8a0\", \"timestamp\": \"2026-12-27T08:42:57.657183+00:00\", \"source\": \"environment\", \"parent_id\": \"9cf45959-29b0-441c-a7fc-8ed17e2fa432\", \"code\": \"LLMContextWindow\u2026"
+    },
+    {
+      "check": "items.0.code eq LLMContextWindowExceedError",
+      "ok": true,
+      "actual": "LLMContextWindowExceedError"
+    }
+  ],
+  "saved": "/tmp/claude-0/-home-user/03dd3a4f-741a-5a4c-920a-5ff99e3e5382/scratchpad/agent-server/shardA/20261227-084239-e5d4/evidence/F10.condense-auto/no-condenser-error.json"
+}
+{
+  "ok": true,
+  "status": 200,
+  "request": {
+    "method": "GET",
+    "path": "/api/conversations/b5a58265-a7c7-4392-bd1c-986bd60e4fd1/events/count",
+    "query": [
+      [
+        "kind",
+        "openhands.sdk.event.condenser.CondensationRequest"
+      ]
+    ],
+    "auth": "header",
+    "body": null,
+    "files": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "1",
+      "content-type": "application/json"
+    },
+    "body": 0,
+    "truncated": false
+  },
+  "elapsed_ms": 67,
+  "checks": [
+    {
+      "check": ". eq 0",
+      "ok": true,
+      "actual": "0"
+    }
+  ]
+}
+RECIPE_OK
