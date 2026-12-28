@@ -1,0 +1,80 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S06/new_user_message \
+  --check prefix_plus_new_over_half eq true --check condensations_before_new_message eq 0 \
+  --check condensations ge 1 --check run_error eq null --check execution_status eq finished \
+  --check forgets_new_message eq false --check new_message_in_view eq true \
+  --check next_request_has_head eq true --check next_request_has_tail eq true
+{
+  "prefix_tokens": 3526,
+  "history_tokens": 6753,
+  "new_message_tokens": 2132,
+  "max_tokens": 7819,
+  "prefix_plus_new_over_half": true,
+  "condensations_before_new_message": 0,
+  "condensations": 1,
+  "summary_offsets": [
+    2
+  ],
+  "forgets_new_message": true,
+  "new_message_in_view": false,
+  "agent_calls_after": 1,
+  "next_request_has_head": false,
+  "next_request_has_tail": false,
+  "summary_calls_after": 1,
+  "summary_input_has_head": true,
+  "summary_input_has_tail": false,
+  "run_error": null,
+  "execution_status": "finished",
+  "ok": true,
+  "_exit": 0,
+  "_seconds": 5.4,
+  "checks": [
+    {
+      "check": "prefix_plus_new_over_half eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "condensations_before_new_message eq 0",
+      "ok": true,
+      "actual": "0"
+    },
+    {
+      "check": "condensations ge 1",
+      "ok": true,
+      "actual": "1"
+    },
+    {
+      "check": "run_error eq null",
+      "ok": true,
+      "actual": "null"
+    },
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "forgets_new_message eq false",
+      "ok": false,
+      "actual": "true"
+    },
+    {
+      "check": "new_message_in_view eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "next_request_has_head eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "next_request_has_tail eq true",
+      "ok": false,
+      "actual": "false"
+    }
+  ]
+}
+
+[exit 1 after 6s]

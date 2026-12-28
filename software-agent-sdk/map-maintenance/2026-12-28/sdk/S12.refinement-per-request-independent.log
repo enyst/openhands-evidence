@@ -1,0 +1,86 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S12/refinement_run --arg per-request \
+  --check first.status eq finished --check first.counter eq 3 \
+  --check first.finish_scores len-eq 4 --check first.followups len-eq 3 \
+  --check second.status eq finished --check second.finish_scores len-eq 4 \
+  --check second.followups len-eq 3 --check second.followups.0 contains "iteration 1, predicted success likelihood: 20.0%" \
+  --check second.script_left eq 0
+{
+  "ok": true,
+  "first": {
+    "status": "finished",
+    "counter": 3,
+    "finish_scores": [
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "followups": [
+      "The task appears incomplete (iteration 1, predicted success likelihood: 20.0%).\n\nPlease review what you've done and verify each requirement is met.\nList what's working and what needs fixing, then complete the task.\n",
+      "The task appears incomplete (iteration 2, predicted success likelihood: 20.0%).\n\nPlease review what you've done and verify each requirement is met.\nList what's working and what needs fixing, then complete the task.\n",
+      "The task appears incomplete (iteration 3, predicted success likelihood: 20.0%).\n\nPlease review what you've done and verify each requirement is met.\nList what's working and what needs fixing, then complete the task.\n"
+    ],
+    "script_left": 4
+  },
+  "second": {
+    "status": "finished",
+    "counter": 3,
+    "finish_scores": [
+      0.2
+    ],
+    "followups": [],
+    "script_left": 3
+  },
+  "_exit": 0,
+  "_seconds": 5.0,
+  "checks": [
+    {
+      "check": "first.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "first.counter eq 3",
+      "ok": true,
+      "actual": "3"
+    },
+    {
+      "check": "first.finish_scores len-eq 4",
+      "ok": true,
+      "actual": "[0.2, 0.2, 0.2, 0.2]"
+    },
+    {
+      "check": "first.followups len-eq 3",
+      "ok": true,
+      "actual": "[\"The task appears incomplete (iteration 1, predicted success likelihood: 20.0%).\\n\\nPlease review what you've done and verify each requirement is met.\\nList what's working and what needs fixing, then"
+    },
+    {
+      "check": "second.status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "second.finish_scores len-eq 4",
+      "ok": false,
+      "actual": "[0.2]"
+    },
+    {
+      "check": "second.followups len-eq 3",
+      "ok": false,
+      "actual": "[]"
+    },
+    {
+      "check": "second.followups.0 contains iteration 1, predicted success likelihood: 20.0%",
+      "ok": false,
+      "actual": "null"
+    },
+    {
+      "check": "second.script_left eq 0",
+      "ok": false,
+      "actual": "3"
+    }
+  ]
+}
+
+[exit 1 after 5s]

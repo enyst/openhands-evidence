@@ -1,0 +1,41 @@
+{
+  "file": "F09-model-switching-plugins.md",
+  "bullet": "A turn on a route after a restart (`F09.model-router-restart-turn`), known bug #7734.",
+  "ids": [
+    "F09.model-router-restart-turn"
+  ],
+  "line": 1569,
+  "script": "control-agent-server api PATCH \"/api/conversations/$RT/model_router\" --json '{\"selection\": {\"mode\": \"manual\", \"manual_route_name\": \"flash\"}}' --expect 200\ncontrol-agent-server restart\ncontrol-agent-server api GET \"/api/conversations/$RT/model_router\" --check selection.manual_route_name eq flash --check routes len-eq 2\ncontrol-agent-server conversation send \"$RT\" --text 'Reply with the single word: ok' --wait --until finished,error --timeout 240\ncontrol-agent-server conversation events \"$RT\" --kinds ConversationErrorEvent --expect-count 0 --show 1 --save F09.model-router-restart-turn/errors  # bug: matching eq 1 && events.0.code eq LLMAuthenticationError\ncontrol-agent-server api GET \"/api/conversations/$RT\" --quiet --check execution_status eq finished \\\n  --check 'stats.usage_to_metrics.profile:deepseek-flash.accumulated_token_usage.prompt_tokens' gt \"$FL1\" --save F09.model-router-restart-turn/stats\ncontrol-agent-server api GET \"/api/conversations/$RT/model_router\" --check last_route_name eq flash\n",
+  "exit_code": 1,
+  "elapsed_ms": 12045,
+  "failed_line": 5,
+  "failed_command": "control-agent-server conversation events \"$RT\" --kinds ConversationErrorEvent --expect-count 0 --show 1 --save F09.model-router-restart-turn/errors",
+  "failed_status": 1,
+  "observation": {
+    "ok": false,
+    "id": "b03b010c-b3a7-46b8-87c4-f0d46ebca2c9",
+    "total": 32,
+    "kinds": {
+      "SystemPromptEvent": 1,
+      "MessageEvent": 6,
+      "ConversationStateUpdateEvent": 22,
+      "ActionEvent": 1,
+      "ObservationEvent": 1,
+      "ConversationErrorEvent": 1
+    },
+    "matching": 1,
+    "events": [
+      {
+        "id": "c81316e8-30e6-4a31-a6e1-700241100c15",
+        "kind": "ConversationErrorEvent",
+        "source": "environment",
+        "timestamp": "2026-12-28T08:30:56.509521+00:00",
+        "code": "LLMAuthenticationError",
+        "detail": "Your LLM API key appears to be invalid or has expired."
+      }
+    ],
+    "saved": "/tmp/claude-0/-home-user/f211ac09-3dc6-57b9-ae28-9717b13d73c9/scratchpad/agent-server-f09/20261228-083022-115e-map-f09/evidence/F09.model-router-restart-turn/errors.json"
+  },
+  "stdout": "{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"PATCH\",\n    \"path\": \"/api/conversations/b03b010c-b3a7-46b8-87c4-f0d46ebca2c9/model_router\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": {\n      \"selection\": {\n        \"mode\": \"manual\",\n        \"manual_route_name\": \"flash\"\n      }\n    },\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"251\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"enabled\": true,\n      \"selection\": {\n        \"mode\": \"manual\",\n        \"manual_route_name\": \"flash\"\n      },\n      \"last_route_name\": \"default\",\n      \"routes\": [\n        {\n          \"name\": \"default\",\n          \"model\": \"deepseek/deepseek-flash\",\n          \"label\": \"default\"\n        },\n        {\n          \"name\": \"flash\",\n          \"model\": \"deepseek/deepseek-flash\",\n          \"label\": \"flash\"\n        }\n      ]\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 72\n}\n{\n  \"ok\": true,\n  \"run\": \"/tmp/claude-0/-home-user/f211ac09-3dc6-57b9-ae28-9717b13d73c9/scratchpad/agent-server-f09/20261228-083022-115e-map-f09\",\n  \"url\": \"http://127.0.0.1:34499\",\n  \"rotated_key\": false,\n  \"hard\": false,\n  \"rotated_secret_key\": false,\n  \"kept_previous_secret_key\": false,\n  \"ready_ms\": 7098,\n  \"ready_path\": \"/ready\"\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"request\": {\n    \"method\": \"GET\",\n    \"path\": \"/api/conversations/b03b010c-b3a7-46b8-87c4-f0d46ebca2c9/model_router\",\n    \"query\": [],\n    \"auth\": \"header\",\n    \"body\": null,\n    \"files\": []\n  },\n  \"response\": {\n    \"status\": 200,\n    \"headers\": {\n      \"content-length\": \"251\",\n      \"content-type\": \"application/json\"\n    },\n    \"body\": {\n      \"enabled\": true,\n      \"selection\": {\n        \"mode\": \"manual\",\n        \"manual_route_name\": \"flash\"\n      },\n      \"last_route_name\": \"default\",\n      \"routes\": [\n        {\n          \"name\": \"default\",\n          \"model\": \"deepseek/deepseek-flash\",\n          \"label\": \"default\"\n        },\n        {\n          \"name\": \"flash\",\n          \"model\": \"deepseek/deepseek-flash\",\n          \"label\": \"flash\"\n        }\n      ]\n    },\n    \"truncated\": false\n  },\n  \"elapsed_ms\": 101,\n  \"checks\": [\n    {\n      \"check\": \"selection.manual_route_name eq flash\",\n      \"ok\": true,\n      \"actual\": \"flash\"\n    },\n    {\n      \"check\": \"routes len-eq 2\",\n      \"ok\": true,\n      \"actual\": \"[{\\\"name\\\": \\\"default\\\", \\\"model\\\": \\\"deepseek/deepseek-flash\\\", \\\"label\\\": \\\"default\\\"}, {\\\"name\\\": \\\"flash\\\", \\\"model\\\": \\\"deepseek/deepseek-flash\\\", \\\"label\\\": \\\"flash\\\"}]\"\n    }\n  ]\n}\n{\n  \"ok\": true,\n  \"status\": 200,\n  \"body\": {\n    \"success\": true\n  },\n  \"wait\": {\n    \"ok\": true,\n    \"status\": \"error\",\n    \"transitions\": [\n      \"running\",\n      \"error\"\n    ],\n    \"waited_ms\": 1056\n  }\n}\n{\n  \"ok\": false,\n  \"id\": \"b03b010c-b3a7-46b8-87c4-f0d46ebca2c9\",\n  \"total\": 32,\n  \"kinds\": {\n    \"SystemPromptEvent\": 1,\n    \"MessageEvent\": 6,\n    \"ConversationStateUpdateEvent\": 22,\n    \"ActionEvent\": 1,\n    \"ObservationEvent\": 1,\n    \"ConversationErrorEvent\": 1\n  },\n  \"matching\": 1,\n  \"events\": [\n    {\n      \"id\": \"c81316e8-30e6-4a31-a6e1-700241100c15\",\n      \"kind\": \"ConversationErrorEvent\",\n      \"source\": \"environment\",\n      \"timestamp\": \"2026-12-28T08:30:56.509521+00:00\",\n      \"code\": \"LLMAuthenticationError\",\n      \"detail\": \"Your LLM API key appears to be invalid or has expired.\"\n    }\n  ],\n  \"saved\": \"/tmp/claude-0/-home-user/f211ac09-3dc6-57b9-ae28-9717b13d73c9/scratchpad/agent-server-f09/20261228-083022-115e-map-f09/evidence/F09.model-router-restart-turn/errors.json\"\n}\n",
+  "stderr": ""
+}
