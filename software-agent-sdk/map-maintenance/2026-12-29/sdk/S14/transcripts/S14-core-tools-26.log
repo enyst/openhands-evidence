@@ -1,0 +1,39 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec -- git init -q .
+control-sdk exec --model-env -- python examples/04_llm_specific_tools/01_gpt5_apply_patch_preset.py
+control-sdk exec --expect-output GPT5 -- ls
+control-sdk exec --model-env -- python examples/04_llm_specific_tools/02_gemini_file_tools.py
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 27.1,
+  "result": null,
+  "stdout_tail": "files or \nhistory yet.\" \"It currently exists only as a fresh Git workspace seeded for \ndemonstration purposes.\" > GPT5_DEMO.txt && cat GPT5_DEMO.txt && wc -l \nGPT5_DEMO.txt\n\nTokens: \u2191 input 9.96K (total 47.5K) \u2022 cache hit 96.39% (total 88.13%) \u2022  \nreasoning 46 (total 90) \u2022 \u2193 output 185 (total 658) \u2022 $ (total 0.0027)\n\nObservation \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nTool: terminal\nResult:\nThis is an empty repository with no tracked source files or history yet.\nIt currently exists only as a fresh Git workspace seeded for demonstration \npurposes.\n2 GPT5_DEMO.txt\n\n\ud83d\udcc1 Working directory: \n<scratch>/sdk-ind\nep/S14/work/S14-core-tools-26/block1/runs/20261229-083352-749002/workspace\n\ud83d\udc0d Python interpreter: /usr/local/bin/python\n\u2705 Exit code: 0\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nCreated `GPT5_DEMO.txt` at the repo root with two lines:\n\n```\nThis is an empty repository with no tracked source files or history yet.\nIt currently exists only as a fresh Git workspace seeded for demonstration \npurposes.\n```\n\nNote: the repo has no commits and no tracked files, so the description reflects \nthat this is an empty, freshly initialized Git workspace \u2014 there was no code or \nREADME to describe.\n\nTokens: \u2191 input 10.25K (total 57.75K) \u2022 cache hit 96.14% (total 89.55%) \u2022  \nreasoning 0 (total 90) \u2022 \u2193 output 85 (total 743) \u2022 $ (total 0.0030)\n\nEXAMPLE_COST: 0.003012672\n",
+  "stderr_tail": "[12/29/26 08:33:56] WARNING  No persistence_dir provided; falling   state.py:694\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n[12/29/26 08:33:58] WARNING  Running as root - disabling Chromium    impl.py:514\n                             sandbox (required for root). This                  \n                             reduces security isolation.                        \n",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 0.0,
+  "result": null,
+  "stdout_tail": "GPT5_DEMO.txt\n",
+  "stderr_tail": "",
+  "ok": true
+}
+{
+  "exit": 0,
+  "seconds": 43.2,
+  "result": null,
+  "stdout_tail": "(total 89.20%) \u2022  reasoning (total \n229) \u2022 \u2193 output (total 1.2K) \u2022 $ (total 0.0033)\n\nAgent Action \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: Delete FACTS.txt and verify removal\n\nReasoning:\n \n\n$ rm -f FACTS.txt && ls -la && echo \"---GIT---\" && git status --short\n\nTokens: \u2191 input 9.76K (total 58.12K) \u2022 cache hit 94.46% (total 90.08%) \u2022  \nreasoning 1 (total 230) \u2022 \u2193 output 101 (total 1.3K) \u2022 $ (total 0.0036)\n\nObservation \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nTool: terminal\nResult:\ntotal 20\ndrwxr-xr-x 4 root root 4096 Dec 29 08:35 .\ndrwxr-xr-x 7 root root 4096 Dec 29 08:33 ..\ndrwxr-xr-x 7 root root 4096 Dec 29 08:34 .git\n-rw-r--r-- 1 root root  158 Dec 29 08:34 GPT5_DEMO.txt\ndrwxr-xr-x 3 root root 4096 Dec 29 08:34 logs\n---GIT---\n?? GPT5_DEMO.txt\n?? logs/\n\n\ud83d\udcc1 Working directory: \n<scratch>/sdk-ind\nep/S14/work/S14-core-tools-26/block1/runs/20261229-083352-749002/workspace\n\ud83d\udc0d Python interpreter: /usr/local/bin/python\n\u2705 Exit code: 0\n\nMessage from Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nDeleted. FACTS.txt is gone and the workspace is back to its original state \u2014 \nonly `GPT5_DEMO.txt` and `logs/` remain, both untracked, with no commits on \n`master`.\n\nTokens: \u2191 input 10.11K (total 68.22K) \u2022 cache hit 97.54% (total 91.18%) \u2022  \nreasoning 0 (total 230) \u2022 \u2193 output 46 (total 1.35K) \u2022 $ (total 0.0038)\n\nEXAMPLE_COST: 0.0037974479999999993\n",
+  "stderr_tail": "[12/29/26 08:34:24] WARNING  No persistence_dir provided; falling   state.py:694\n                             back to InMemoryFileStore. EventLog                \n                             data will not persist across requests.             \n",
+  "ok": true
+}
+
+[exit 0 after 71s]

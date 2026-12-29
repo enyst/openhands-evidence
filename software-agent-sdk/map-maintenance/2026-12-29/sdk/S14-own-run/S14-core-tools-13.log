@@ -1,0 +1,73 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+for backend in tmux subprocess; do
+  control-sdk program S14/terminal_tabs --arg "$backend" \
+    --check execution_status eq finished --check one_line_count eq 11 \
+    --check recipe_starts_with_tab eq true --check makefile_recipe eq $'\t@echo made' \
+    --check steps.make.exit_code eq 0 --check steps.make.text contains made
+done
+{
+  "ok": true,
+  "mode": "tmux",
+  "execution_status": "finished",
+  "steps": {
+    "cd": {
+      "exit_code": 0,
+      "is_error": false,
+      "text": "\n[The command completed with exit code 0.]\n[Current working directory: <scratch>/sdk/runs-pass/S14-enc/work/S14-core-tools-13/block1/runs/20261229-082533-f00ede/workspace/tabs]\n[Python interpreter: /usr/local/bin/python]\n[Command finished with exit code 0]"
+    },
+    "one_line": {
+      "exit_code": 0,
+      "is_error": false,
+      "text": "10\n[The command completed with exit code 0.]\n[Current working directory: <scratch>/sdk/runs-pass/S14-enc/work/S14-core-tools-13/block1/runs/20261229-082533-f00ede/workspace/tabs]\n[Python interpreter: /usr/local/bin/python]\n[Command finished with exit code 0]"
+    },
+    "heredoc": {
+      "exit_code": 0,
+      "is_error": false,
+      "text": "cat > Makefile <<'EOF'\nall:\nonly-file @echo made\nEOF\n[The command completed with exit code 0.]\n[Current working directory: <scratch>/sdk/runs-pass/S14-enc/work/S14-core-tools-13/block1/runs/20261229-082533-f00ede/workspace/tabs]\n[Python interpreter: /usr/local/bin/python]\n[Command finished with exit code 0]"
+    },
+    "make": {
+      "exit_code": 2,
+      "is_error": false,
+      "text": "Makefile:2: *** missing separator.  Stop.\n[The command completed with exit code 2.]\n[Current working directory: <scratch>/sdk/runs-pass/S14-enc/work/S14-core-tools-13/block1/runs/20261229-082533-f00ede/workspace/tabs]\n[Python interpreter: /usr/local/bin/python]\n[Command finished with exit code 2]"
+    }
+  },
+  "one_line_count": 10,
+  "makefile_recipe": "only-file @echo made",
+  "recipe_starts_with_tab": false,
+  "_exit": 0,
+  "_seconds": 4.5,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "one_line_count eq 11",
+      "ok": false,
+      "actual": "10"
+    },
+    {
+      "check": "recipe_starts_with_tab eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "makefile_recipe eq \t@echo made",
+      "ok": false,
+      "actual": "only-file @echo made"
+    },
+    {
+      "check": "steps.make.exit_code eq 0",
+      "ok": false,
+      "actual": "2"
+    },
+    {
+      "check": "steps.make.text contains made",
+      "ok": false,
+      "actual": "Makefile:2: *** missing separator.  Stop.\n[The command completed with exit code 2.]\n[Current working directory: <scratch>/sdk/runs-pass/S"
+    }
+  ]
+}
+
+[exit 1 after 5s]

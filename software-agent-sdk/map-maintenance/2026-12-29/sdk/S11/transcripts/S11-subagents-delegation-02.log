@@ -1,0 +1,116 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --field run)
+control-sdk program S11/task_resume_partial \
+  --check execution_status eq finished --check first.text eq ARCHIVE_ALPHA \
+  --check page1_written eq true --check page2_written eq false \
+  --check resumed.is_error eq true --check resumed.text contains "maximum iterations limit (1)" \
+  --check resumed_mentions_previous_answer eq false --check resumed_has_partial_section eq false \
+  --check fresh.is_error eq true --check fresh.text eq "Agent reached maximum iterations limit (1)."
+{
+  "ok": true,
+  "execution_status": "finished",
+  "observations": [
+    {
+      "task_id": "task_00000001",
+      "subagent": "pager",
+      "status": "completed",
+      "is_error": false,
+      "text": "ARCHIVE_ALPHA"
+    },
+    {
+      "task_id": "task_00000001",
+      "subagent": "pager",
+      "status": "error",
+      "is_error": true,
+      "text": "Agent reached maximum iterations limit (1).\nPartial result:\nARCHIVE_ALPHA"
+    },
+    {
+      "task_id": "task_00000002",
+      "subagent": "pager",
+      "status": "error",
+      "is_error": true,
+      "text": "Agent reached maximum iterations limit (1)."
+    }
+  ],
+  "first": {
+    "task_id": "task_00000001",
+    "subagent": "pager",
+    "status": "completed",
+    "is_error": false,
+    "text": "ARCHIVE_ALPHA"
+  },
+  "resumed": {
+    "task_id": "task_00000001",
+    "subagent": "pager",
+    "status": "error",
+    "is_error": true,
+    "text": "Agent reached maximum iterations limit (1).\nPartial result:\nARCHIVE_ALPHA"
+  },
+  "fresh": {
+    "task_id": "task_00000002",
+    "subagent": "pager",
+    "status": "error",
+    "is_error": true,
+    "text": "Agent reached maximum iterations limit (1)."
+  },
+  "page1_written": true,
+  "page2_written": false,
+  "resumed_mentions_previous_answer": true,
+  "fresh_mentions_previous_answer": false,
+  "resumed_has_partial_section": true,
+  "_exit": 0,
+  "_seconds": 5.3,
+  "checks": [
+    {
+      "check": "execution_status eq finished",
+      "ok": true,
+      "actual": "finished"
+    },
+    {
+      "check": "first.text eq ARCHIVE_ALPHA",
+      "ok": true,
+      "actual": "ARCHIVE_ALPHA"
+    },
+    {
+      "check": "page1_written eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "page2_written eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "resumed.is_error eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "resumed.text contains maximum iterations limit (1)",
+      "ok": true,
+      "actual": "Agent reached maximum iterations limit (1).\nPartial result:\nARCHIVE_ALPHA"
+    },
+    {
+      "check": "resumed_mentions_previous_answer eq false",
+      "ok": false,
+      "actual": "true"
+    },
+    {
+      "check": "resumed_has_partial_section eq false",
+      "ok": false,
+      "actual": "true"
+    },
+    {
+      "check": "fresh.is_error eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "fresh.text eq Agent reached maximum iterations limit (1).",
+      "ok": true,
+      "actual": "Agent reached maximum iterations limit (1)."
+    }
+  ]
+}
+
+[exit 1 after 5s]

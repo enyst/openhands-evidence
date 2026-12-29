@@ -1,0 +1,15 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/41_task_tool_set.py
+{
+  "exit": 124,
+  "seconds": 600.1,
+  "result": null,
+  "stdout_tail": " `pkill -f server` or `pkill \n-f python` as this might accidentally kill other important servers or processes\n  - Always use specific keywords that uniquely identify the target process\n  - Prefer using `ps aux` to find the exact process ID (PID) first, then kill \nthat specific PID\n  - When possible, use more targeted approaches like finding the PID from a \npidfile or using application-specific shutdown commands\n</PROCESS_MANAGEMENT>\n\nTools Available: 2\n  - task: Launch a subagent to handle complex, multi-step tasks autonomously....\n  Parameters: {\"type\": \"object\", \"description\": \"Schema for launching a \nsub-agent task.\", \"properties\": {\"description\": {\"type\": \"string\", \n\"description\": \"A short (3-5 word) description of the task.\"}, \"prompt\":...\n  - finish: Signals the completion of the current task or conversation....\n  Parameters: {\"type\": \"object\", \"properties\": {\"message\": {\"type\": \"string\", \n\"description\": \"Final message to send to the user.\"}}, \"required\": [\"message\"]}\n\nUser Message to Quiz Host Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nPick any animal you like and use the task tool to delegate to the \n'animal_expert' sub-agent. Ask it to generate a single multiple-choice question \n(A-D) about that animal. Once you get the question back, think step-by-step \nabout which answer is correct and pick one (A, B, C, or D). Tell the user the \nquestion and your chosen answer.\n\nTokens: \u2191 input (total 0) \u2022 cache hit (total N/A) \u2022 \u2193 output (total 0) \u2022 $ \n(total 0.00)\n\n",
+  "stderr_tail": "timed out",
+  "missing_output": [
+    "EXAMPLE_COST"
+  ],
+  "ok": false
+}
+
+[exit 1 after 600s]

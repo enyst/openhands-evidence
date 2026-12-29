@@ -1,0 +1,15 @@
+$ export SDK_VERIFY_RUN=$(control-sdk new --llm deepseek-flash --field run)
+control-sdk exec --model-env --expect-output "EXAMPLE_COST" -- python examples/01_standalone_sdk/41_task_tool_set.py
+{
+  "exit": 124,
+  "seconds": 600.1,
+  "result": null,
+  "stdout_tail": "rces.\n\n**My chosen answer: B) Bamboo** \u2705 \u2014 this matches the correct answer.\n\nTokens: \u2191 input 4.77K (total 13.36K) \u2022 cache hit 91.20% (total 90.04%) \u2022  \nreasoning 33 (total 420) \u2022 \u2193 output 252 (total 957) \u2022 $ (total 0.0016)\n\nUser Message to Quiz Host Agent \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nNow use the task tool to resume the previous 'animal_expert' sub-agent \nconversation. Tell it which answer you picked and ask it whether that answer is \ncorrect. Report the result to the user.\n\nTokens: \u2191 input (total 13.36K) \u2022 cache hit (total 90.04%) \u2022  reasoning (total \n420) \u2022 \u2193 output (total 957) \u2022 $ (total 0.0016)\n\nQuiz Host Agent Action \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nSummary: Resume subagent to verify chosen answer B\n\nAction: TaskAction\n\nArguments:\n  description: \"Verify chosen answer with subagent\"\n  prompt: \"I answered B) Bamboo to your question. Is that answer correct? Please\nconfirm and briefly explain why.\"\n  subagent_type: \"animal_expert\"\n  resume: \"task_00000001\"\n  kind: \"TaskAction\"\n\nTokens: \u2191 input 5.04K (total 18.4K) \u2022 cache hit 94.04% (total 91.14%) \u2022  \nreasoning 0 (total 420) \u2022 \u2193 output 163 (total 1.12K) \u2022 $ (total 0.0019)\n\nMessage from User \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nI answered B) Bamboo to your question. Is that answer correct? Please confirm \nand briefly explain why.\n\nTokens: \u2191 input (total 4.17K) \u2022 cache hit (total 82.94%) \u2022  reasoning (total \n362) \u2022 \u2193 output (total 505) \u2022 $ (total 0.0008)\n\n",
+  "stderr_tail": "timed out",
+  "missing_output": [
+    "EXAMPLE_COST"
+  ],
+  "ok": false
+}
+
+[exit 1 after 600s]
