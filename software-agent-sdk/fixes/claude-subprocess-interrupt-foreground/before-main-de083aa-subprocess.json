@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "mode": "subprocess",
+  "worker_ready": true,
+  "arun_returned_after_s": 0.01,
+  "raised": [],
+  "execution_status": "paused",
+  "worker_got_sigint": false,
+  "worker_finished_anyway": true,
+  "worker_pgrp": 23564,
+  "shell_pgrp": 23556,
+  "separate_process_group": true,
+  "_exit": 0,
+  "_seconds": 8.4,
+  "checks": [
+    {
+      "check": "worker_ready eq true",
+      "ok": true,
+      "actual": "true"
+    },
+    {
+      "check": "arun_returned_after_s lt 5",
+      "ok": true,
+      "actual": "0.01"
+    },
+    {
+      "check": "execution_status eq paused",
+      "ok": true,
+      "actual": "paused"
+    },
+    {
+      "check": "worker_got_sigint eq true",
+      "ok": false,
+      "actual": "false"
+    },
+    {
+      "check": "worker_finished_anyway eq false",
+      "ok": false,
+      "actual": "true"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "execution_status": "finished",
+  "observations": [
+    {
+      "task_id": "task_00000001",
+      "subagent": "pager",
+      "status": "completed",
+      "is_error": false,
+      "text": "ARCHIVE_ALPHA"
+    },
+    {
+      "task_id": "task_00000001",
+      "subagent": "pager",
+      "status": "error",
+      "is_error": true,
+      "text": "Agent reached maximum iterations limit (1)."
+    },
+    {
+      "task_id": "task_00000002",
+      "subagent": "pager",
+      "status": "error",
+      "is_error": true,
+      "text": "Agent reached maximum iterations limit (1)."
+    }
+  ],
+  "first": {
+    "task_id": "task_00000001",
+    "subagent": "pager",
+    "status": "completed",
+    "is_error": false,
+    "text": "ARCHIVE_ALPHA"
+  },
+  "resumed": {
+    "task_id": "task_00000001",
+    "subagent": "pager",
+    "status": "error",
+    "is_error": true,
+    "text": "Agent reached maximum iterations limit (1)."
+  },
+  "fresh": {
+    "task_id": "task_00000002",
+    "subagent": "pager",
+    "status": "error",
+    "is_error": true,
+    "text": "Agent reached maximum iterations limit (1)."
+  },
+  "page1_written": true,
+  "page2_written": false,
+  "resumed_mentions_previous_answer": false,
+  "fresh_mentions_previous_answer": false,
+  "resumed_has_partial_section": false,
+  "_exit": 0,
+  "_seconds": 4.2,
+  "checks": [
+    {
+      "check": "resumed_mentions_previous_answer eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "resumed_has_partial_section eq false",
+      "ok": true,
+      "actual": "false"
+    },
+    {
+      "check": "fresh.text eq Agent reached maximum iterations limit (1).",
+      "ok": true,
+      "actual": "Agent reached maximum iterations limit (1)."
+    },
+    {
+      "check": "page1_written eq true",
+      "ok": true,
+      "actual": "true"
+    }
+  ]
+}
